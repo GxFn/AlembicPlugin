@@ -115,7 +115,7 @@ lib/
 
 ## 技术与代码规则
 
-- 语言：TypeScript (ES2024, NodeNext)，Node.js >= 22。
+- 语言：TypeScript (ES2024, NodeNext)，Node.js >= 24.22.2。
 - 模块系统：ESM (`"type": "module"`)，import 路径必须带 `.js` 后缀。
 - 路径别名以 `package.json` imports 字段为准，当前包括 `#shared/*`、`#infra/*`、`#service/*`、`#inject/*`、`#workflows/*`、`#recipe-generation/*`、`#codex/*`。`#codex/*` 是保留的兼容别名，当前解析到 `lib/runtime/*`，不要据此新增或记录旧 Codex 目录分层。
 - Lint / Format：Biome 2.x，不使用 Prettier/ESLint。
