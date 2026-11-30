@@ -34,7 +34,7 @@
     "alembic-codex-mcp": "dist/bin/host-mcp.js"
   },
   "engines": {
-    "node": ">=24.22.2"
+    "node": ">=26.13.1"
   },
   "license": "MIT",
   "publishConfig": {

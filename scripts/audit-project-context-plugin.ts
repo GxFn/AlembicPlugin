@@ -309,7 +309,11 @@ async function probeScenarioInWorker(
           })
       );
     });
-    worker.once('error', (error) => finish({ detail: error.message, label, status: 'failed' }));
+    // @types/node 26 把 WorkerEventMap 的 'error' 参数改成 unknown；这里显式注解为 Error，
+    // 保持与 @types/node 22 时完全相同的类型与运行时行为（只做类型层面的等价改写）。
+    worker.once('error', (error: Error) =>
+      finish({ detail: error.message, label, status: 'failed' })
+    );
     worker.once('exit', (code) => {
       if (code !== 0 && !timeoutTriggered && !completionTriggered) {
         finish({ detail: `Probe worker exited with code ${code}.`, label, status: 'failed' });

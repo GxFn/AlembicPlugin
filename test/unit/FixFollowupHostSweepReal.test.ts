@@ -11,7 +11,7 @@
  * 通过 retrieval readiness（boundary-constraint / guard 类知识豁免）。普通 code-pattern 条目没有
  * native retrievalProfile 时被 readiness 挡住、保持 staging——第二个用例把这条边界固定下来。
  *
- * 需要真实 alembic_init（加载 ../AlembicCore 的 better-sqlite3）：仅 Node 24 可跑通。
+ * 需要真实 alembic_init（加载 ../AlembicCore 的 better-sqlite3）：仅 Node 26 可跑通。
  */
 import fs from 'node:fs';
 import os from 'node:os';

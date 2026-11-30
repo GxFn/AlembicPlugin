@@ -7,7 +7,7 @@
  * （executionPlan / dimensions / hostAgentContract，完整版落盘于 meta.fullBriefingRef），
  * op=status 能回读同一 completed 记录，且用户仓库内零文件（数据都在 ghost dataRoot）。
  *
- * 需要真实 alembic_init（加载 ../AlembicCore 的 better-sqlite3）：仅 Node 24 可跑通。
+ * 需要真实 alembic_init（加载 ../AlembicCore 的 better-sqlite3）：仅 Node 26 可跑通。
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';

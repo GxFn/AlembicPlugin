@@ -111,7 +111,7 @@ describe('single Zod validation-message formatter', () => {
     expect(fs.existsSync(path.join(projectRoot, '.asd'))).toBe(false);
   });
 
-  // 需要真实 alembic_init（加载 ../AlembicCore 的 better-sqlite3）：仅 Node 24 可跑通。
+  // 需要真实 alembic_init（加载 ../AlembicCore 的 better-sqlite3）：仅 Node 26 可跑通。
   test('alembic_job op=bootstrap reports the same validation message as alembic_bootstrap', async () => {
     process.env.ALEMBIC_HOME = fs.mkdtempSync(path.join(os.tmpdir(), 'alembic-fix-fmt-home-'));
     createdRoots.push(process.env.ALEMBIC_HOME);
