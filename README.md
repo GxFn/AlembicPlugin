@@ -6,7 +6,7 @@ Distill your codebase into a knowledge base that AI coding agents query while th
 
 [![npm version](https://img.shields.io/npm/v/alembic-ai.svg?style=flat-square)](https://www.npmjs.com/package/alembic-ai)
 [![License](https://img.shields.io/npm/l/alembic-ai.svg?style=flat-square)](https://github.com/GxFn/Alembic/blob/main/LICENSE)
-[![Node](https://img.shields.io/badge/node-%E2%89%A522.5-brightgreen?style=flat-square)](https://nodejs.org)
+[![Node](https://img.shields.io/badge/node-%E2%89%A526-brightgreen?style=flat-square)](https://nodejs.org)
 
 [中文](README_CN.md)
 
