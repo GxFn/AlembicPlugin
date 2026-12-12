@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-12",
+  "scope": "本轮 Codex 会话提供的工具名称列表。没有启动实例或调用业务工具。",
+  "names": [
+    "alembic_bootstrap",
+    "alembic_code_guard",
+    "alembic_consolidate",
+    "alembic_dimension_complete",
+    "alembic_evolve",
+    "alembic_graph",
+    "alembic_init",
+    "alembic_job",
+    "alembic_plan",
+    "alembic_prime",
+    "alembic_project_skill",
+    "alembic_recipe_map",
+    "alembic_rescan",
+    "alembic_runtime",
+    "alembic_search",
+    "alembic_status",
+    "alembic_submit_knowledge",
+    "alembic_work"
+  ],
+  "prior": "上轮 stdio tools/list 在现有 dist 观察到 19 项、安装实例 18 项。本轮不复用为运行时实测。"
+}

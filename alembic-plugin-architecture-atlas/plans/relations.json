@@ -1,0 +1,2499 @@
+[
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-01-ask",
+    "from": "宿主智能体",
+    "to": "知识工具",
+    "label": "按任务选择",
+    "why": "Skill 提供操作建议。是否搜索以及怎样写查询由宿主决定。",
+    "ref": {
+      "path": "plugins/alembic-codex/skills/alembic/SKILL.md",
+      "line": 30,
+      "symbol": "",
+      "snippet": "4. Use `alembic_work` when the user has asked for concrete implementation, fix, refactor, review, or other evidence-producing work.\n5. Use `alembic_recipe_map`, `alembic_search`, or `alembic_graph` when more project context is needed.\n6. Make code changes according to approved Recipes and project evidence.\n7. After meaningful code edits, call `alembic_work` with changed files, evidence refs, and summary. If it recommends Guard, call `alembic_code_guard` with the explicit returned files; if it skips Guard, report the lifecycle reason instead of forcing a no-args Guard."
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-01-serve",
+    "from": "知识工具",
+    "to": "插件运行时",
+    "label": "接收请求",
+    "why": "MCP 回调接收参数。用户项目与安装位置分别解析。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 240,
+      "symbol": "registerHandlers",
+      "snippet": "\n    server.setRequestHandler(CallToolRequestSchema, async (request, extra) => {\n      const { name, arguments: args } = request.params;\n      const startedAt = Date.now();"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-01-core",
+    "from": "插件运行时",
+    "to": "确定性内核",
+    "label": "消费包接口",
+    "why": "项目事实通过 Core 的公开包入口接入。具体工具有各自的调用路径。",
+    "ref": {
+      "path": "lib/service/module/ModuleService.ts",
+      "line": 30,
+      "symbol": "",
+      "snippet": "  RepoContext,\n} from '@alembic/core/project-context';\nimport { ProjectContextCapabilities } from '@alembic/core/project-context-capabilities';\nimport {"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-01-boundary",
+    "from": "插件运行时",
+    "to": "宿主智能体",
+    "label": "标明分析归属",
+    "why": "模块分析中的宿主接管结果标示由谁继续分析。没有启动一个新的本地推理引擎。",
+    "ref": {
+      "path": "lib/service/module/ModuleService.ts",
+      "line": 759,
+      "symbol": "scanProject",
+      "snippet": "\n    return attachHostAgentManagedBoundary(\n      {\n        guardAudit,"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-02-cod",
+    "from": "Codex 清单",
+    "to": "Codex 启动器",
+    "label": "相对路径",
+    "why": "插件根下的 .mcp.json 指向相对脚本，cwd 为点。",
+    "ref": {
+      "path": "plugins/alembic-codex/.mcp.json",
+      "line": 5,
+      "symbol": "",
+      "snippet": "      \"command\": \"node\",\n      \"args\": [\"./bin/alembic-start.mjs\"],\n      \"cwd\": \".\",\n      \"env\": {"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-02-cla",
+    "from": "Claude 清单",
+    "to": "Claude 启动器",
+    "label": "根占位符",
+    "why": "Claude 在清单内声明 mcpServers，宿主替换插件根。",
+    "ref": {
+      "path": "plugins/alembic-claude-code/.claude-plugin/plugin.json",
+      "line": 28,
+      "symbol": "",
+      "snippet": "      \"args\": [\n        \"${CLAUDE_PLUGIN_ROOT}/bin/alembic-start.mjs\"\n      ],\n      \"cwd\": \"${CLAUDE_PLUGIN_ROOT}\","
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-02-c1",
+    "from": "Codex 启动器",
+    "to": "同版运行包",
+    "label": "检查再启动",
+    "why": "先确认缓存中的入口与包身份。失败时不能从清单断言进程已经存在。",
+    "ref": {
+      "path": "plugins/alembic-codex/bin/alembic-start.mjs",
+      "line": 66,
+      "symbol": "",
+      "snippet": "  const readyRuntime = await ensureRuntimeReady({ env: process.env, launchPlan });\n  const child = spawn(readyRuntime.command, readyRuntime.args, {\n    cwd: launchPlan.cwd,\n    env: readyRuntime.env,"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-02-c2",
+    "from": "Claude 启动器",
+    "to": "同版运行包",
+    "label": "检查再启动",
+    "why": "两个启动器各自创建进程，共享实现，不要求复用进程。",
+    "ref": {
+      "path": "plugins/alembic-claude-code/bin/alembic-start.mjs",
+      "line": 66,
+      "symbol": "",
+      "snippet": "  const readyRuntime = await ensureRuntimeReady({ env: process.env, launchPlan });\n  const child = spawn(readyRuntime.command, readyRuntime.args, {\n    cwd: launchPlan.cwd,\n    env: readyRuntime.env,"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-02-bin",
+    "from": "同版运行包",
+    "to": "host-mcp",
+    "label": "定位 bin",
+    "why": "运行包的可执行文件映射指向编译产物。",
+    "ref": {
+      "path": "packages/alembic-runtime/package.json",
+      "line": 34,
+      "symbol": "",
+      "snippet": "  \"bin\": {\n    \"alembic-codex-mcp\": \"dist/bin/host-mcp.js\"\n  },\n  \"engines\": {"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-02-env",
+    "from": "host-mcp",
+    "to": "宿主适配器",
+    "label": "准备环境",
+    "why": "先根据物理清单选实现，再补充环境。",
+    "ref": {
+      "path": "bin/host-mcp.ts",
+      "line": 11,
+      "symbol": "",
+      "snippet": "const { resolveHostAdapter } = await import('../lib/host-runtime/index.js');\nresolveHostAdapter().ensureRuntimeEnvironment();\n\nprocess.on('uncaughtException', (error) => {"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-02-sdk",
+    "from": "host-mcp",
+    "to": "HostMcpServer",
+    "label": "启动服务",
+    "why": "导入服务器后启动。关闭回调只在启动成功后注册。",
+    "ref": {
+      "path": "bin/host-mcp.ts",
+      "line": 36,
+      "symbol": "",
+      "snippet": "\nstartHostMcpServer()\n  .then((server) => {\n    shutdown.register(() => server.shutdown(), 'host-mcp-server');"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-02-io",
+    "from": "HostMcpServer",
+    "to": "stdio 通道",
+    "label": "连接 SDK",
+    "why": "连接允许接收工具调用。业务项目还没有因此被初始化。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 212,
+      "symbol": "start",
+      "snippet": "    });\n    await this.sdkServer.connect(new StdioServerTransport());\n    process.stderr.write(`Alembic Codex MCP ready — ${getToolCatalog().length} tools\\n`);\n  }"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-03-market",
+    "from": "本地 Marketplace",
+    "to": "Codex 插件",
+    "label": "解析 source",
+    "why": "仓库内入口指向子模块。安装的仓库修订仍要另查。",
+    "ref": {
+      "path": ".agents/plugins/marketplace.json",
+      "line": 11,
+      "symbol": "",
+      "snippet": "        \"source\": \"local\",\n        \"path\": \"./plugins/alembic-codex\"\n      },\n      \"policy\": {"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-03-skills",
+    "from": "Codex 插件",
+    "to": "技能目录",
+    "label": "发现文本",
+    "why": "读取五份 SKILL.md。说明文本不会自行运行工具。",
+    "ref": {
+      "path": "plugins/alembic-codex/.codex-plugin/plugin.json",
+      "line": 25,
+      "symbol": "",
+      "snippet": "  ],\n  \"skills\": \"./skills/\",\n  \"mcpServers\": \"./.mcp.json\",\n  \"interface\": {"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-03-cc",
+    "from": "Claude Code",
+    "to": "技能目录",
+    "label": "发现文本",
+    "why": "两端有同名技能，宿主指引可以分开维护。",
+    "ref": {
+      "path": "plugins/alembic-claude-code/.claude-plugin/plugin.json",
+      "line": 23,
+      "symbol": "",
+      "snippet": "  ],\n  \"skills\": \"./skills/\",\n  \"mcpServers\": {\n    \"alembic\": {"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-03-export",
+    "from": "项目 Skill 工具",
+    "to": "交付服务",
+    "label": "授权导出",
+    "why": "将导出授权传给交付服务。还要通过命名、路径、已有文件和所有权检查。",
+    "ref": {
+      "path": "lib/service/skills/ProjectSkillService.ts",
+      "line": 353,
+      "symbol": "export",
+      "snippet": "      receipt,\n      authorize: args.authorizeProjectSkillExport === true,\n      grantedBy: HOST_AGENT_SOURCE,\n      overwriteManaged: args.overwrite !== false,"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-03-root",
+    "from": "交付服务",
+    "to": "宿主技能根",
+    "label": "确定目标",
+    "why": "目标取决于适配器。写入收据与宿主实际加载属于不同证据。",
+    "ref": {
+      "path": "lib/service/skills/ProjectSkillDelivery.ts",
+      "line": 98,
+      "symbol": "getProjectSkillRoot",
+      "snippet": "export function getProjectSkillRoot(projectRoot: string): string {\n  return resolveHostAdapter().projectSkillRoot(projectRoot);\n}\n"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-04-shape",
+    "from": "插件根",
+    "to": "形态判定",
+    "label": "检查两份清单",
+    "why": "只有没有 .mcp.json 且有 Claude 清单，才判定为 Claude Code。",
+    "ref": {
+      "path": "lib/host-runtime/context/RuntimeContext.ts",
+      "line": 93,
+      "symbol": "detectPluginHostShape",
+      "snippet": "  // 皆缺的 fallback）保持历史 codex 形态，避免改变既有 Codex 运行时行为。\n  if (!existsSync(mcpPath) && existsSync(claudeManifestPath)) {\n    return 'claude-code';\n  }"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-04-cc",
+    "from": "形态判定",
+    "to": "Claude 适配器",
+    "label": "Claude 形态",
+    "why": "适配器依据 expectedPluginHost 分流。",
+    "ref": {
+      "path": "lib/host-runtime/host-adapter/resolveHostAdapter.ts",
+      "line": 18,
+      "symbol": "resolveHostAdapter",
+      "snippet": "  const expectedHost = resolveHostRuntimeContext(env).expectedPluginHost;\n  return expectedHost === CLAUDE_CODE_PLUGIN_HOST ? CLAUDE_CODE_HOST_ADAPTER : CODEX_HOST_ADAPTER;\n}\n"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-04-cod",
+    "from": "形态判定",
+    "to": "Codex 适配器",
+    "label": "其余情况",
+    "why": "两份皆有或皆无时也会落到 Codex。该结果不保证清单健康。",
+    "ref": {
+      "path": "lib/host-runtime/context/RuntimeContext.ts",
+      "line": 96,
+      "symbol": "detectPluginHostShape",
+      "snippet": "  }\n  return 'codex';\n}\n"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-04-cd",
+    "from": "Claude 适配器",
+    "to": ".claude/skills",
+    "label": "项目导出",
+    "why": "允许没有界面资产，把插件根占位符规范化用于清单比较。",
+    "ref": {
+      "path": "lib/host-runtime/host-adapter/ClaudeCodeHostAdapter.ts",
+      "line": 61,
+      "symbol": "projectSkillRoot",
+      "snippet": "  projectSkillRoot(projectRoot: string): string {\n    return join(projectRoot, '.claude', 'skills');\n  }\n"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-04-xd",
+    "from": "Codex 适配器",
+    "to": ".agents/skills",
+    "label": "项目导出",
+    "why": "需要 Codex 的界面资产，MCP 启动参数直接使用。",
+    "ref": {
+      "path": "lib/host-runtime/host-adapter/CodexHostAdapter.ts",
+      "line": 53,
+      "symbol": "projectSkillRoot",
+      "snippet": "  projectSkillRoot(projectRoot: string): string {\n    return join(projectRoot, '.agents', 'skills');\n  }\n"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-05-enter",
+    "from": "host-mcp",
+    "to": "startHostMcpServer",
+    "label": "动态导入后调用",
+    "why": "先设置宿主环境和退出处理器，启动失败写 stderr。",
+    "ref": {
+      "path": "bin/host-mcp.ts",
+      "line": 36,
+      "symbol": "",
+      "snippet": "\nstartHostMcpServer()\n  .then((server) => {\n    shutdown.register(() => server.shutdown(), 'host-mcp-server');"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-05-start",
+    "from": "startHostMcpServer",
+    "to": "start",
+    "label": "等待就绪",
+    "why": "构造 HostMcpServer，启动时还没有必要打开知识库。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 1199,
+      "symbol": "startHostMcpServer",
+      "snippet": "  const server = new HostMcpServer();\n  await server.start();\n  return server;\n}"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-05-sdk",
+    "from": "start",
+    "to": "SDK 实例",
+    "label": "声明 tools",
+    "why": "从目录生成初始化指引。申明服务器名和包版本。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 197,
+      "symbol": "start",
+      "snippet": "    const tools = getToolCatalog();\n    this.sdkServer = new SdkMcpServer(\n      { name: 'alembic', version: getPackageVersion() },\n      {"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-05-list",
+    "from": "注册处理器",
+    "to": "tools/list",
+    "label": "返回目录",
+    "why": "请求列表不要求已有知识数据库。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 238,
+      "symbol": "registerHandlers",
+      "snippet": "\n    server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: getToolCatalog() }));\n\n    server.setRequestHandler(CallToolRequestSchema, async (request, extra) => {"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-05-call",
+    "from": "注册处理器",
+    "to": "tools/call",
+    "label": "交给回调",
+    "why": "具体请求才有工具名、参数和取消信号。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 240,
+      "symbol": "registerHandlers",
+      "snippet": "\n    server.setRequestHandler(CallToolRequestSchema, async (request, extra) => {\n      const { name, arguments: args } = request.params;\n      const startedAt = Date.now();"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-05-register",
+    "from": "start",
+    "to": "注册处理器",
+    "label": "设置回调",
+    "why": "先注册，再接入 transport。注册函数不会立即调用某个业务工具。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 204,
+      "symbol": "start",
+      "snippet": "    );\n    this.registerHandlers();\n    // 事件循环看门狗:同步钉死(正则回溯/无界同步 IO)时软超时救不了(计时器不触发),\n    // worker 线程从旁路报告并按阈值退出让宿主重生——2026-07-10 事故的最后防线。"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-05-connect",
+    "from": "start",
+    "to": "stdio",
+    "label": "建立连接",
+    "why": "协议流走标准输入输出，就绪行写入标准错误。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 212,
+      "symbol": "start",
+      "snippet": "    });\n    await this.sdkServer.connect(new StdioServerTransport());\n    process.stderr.write(`Alembic Codex MCP ready — ${getToolCatalog().length} tools\\n`);\n  }"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-06-list",
+    "from": "tools/list",
+    "to": "getToolCatalog",
+    "label": "请求目录",
+    "why": "同一目录可多次构建，成员不随项目状态筛选。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 238,
+      "symbol": "registerHandlers",
+      "snippet": "\n    server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: getToolCatalog() }));\n\n    server.setRequestHandler(CallToolRequestSchema, async (request, extra) => {"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-06-merge",
+    "from": "getToolCatalog",
+    "to": "按名称合并",
+    "label": "后值覆盖",
+    "why": "4 个本地声明加 16 个通用声明，status 重名。保留后者的输入描述。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/host/tool-catalog.ts",
+      "line": 9,
+      "symbol": "getToolCatalog",
+      "snippet": "export function getToolCatalog() {\n  const toolsByName = new Map([...LOCAL_TOOLS, ...TOOLS].map((tool) => [tool.name, tool] as const));\n  return [...toolsByName.values()]\n    .map(withMcpToolAnnotations)"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-06-schema",
+    "from": "按名称合并",
+    "to": "工具合同",
+    "label": "补齐元数据",
+    "why": "依次添加注解、输出 schema 和 projectRoot 输入。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/host/tool-catalog.ts",
+      "line": 12,
+      "symbol": "getToolCatalog",
+      "snippet": "    .map(withMcpToolAnnotations)\n    .map(withMcpOutputSchema)\n    .map(withProjectRootInput);\n}"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-06-call",
+    "from": "tools/call",
+    "to": "本地分发",
+    "label": "先检查控制工具",
+    "why": "执行时走独立分支。名字用于路由，列表次序不决定所有权。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 414,
+      "symbol": "handleToolCallInCurrentProject",
+      "snippet": "\n    const localDispatch = dispatchLocalTool(name, args, {\n      buildColdStartKnowledgeStatus: () => this.buildColdStartKnowledgeStatus(),\n      buildDiagnostics: () => this.buildDiagnostics(),"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-06-status",
+    "from": "本地分发",
+    "to": "buildStatus",
+    "label": "默认状态视图",
+    "why": "aspect 还能选择 knowledge 或 runtime。此处先于嵌入服务器。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/host/local-tool-dispatcher.ts",
+      "line": 38,
+      "symbol": "dispatchLocalTool",
+      "snippet": "      }\n      return { handled: true, result: handlers.buildStatus() };\n    }\n    case 'alembic_init':"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-06-others",
+    "from": "本地分发",
+    "to": "嵌入执行器",
+    "label": "本地未匹配",
+    "why": "五个只读工具专门分流，其余请求先核对数据库。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 429,
+      "symbol": "handleToolCallInCurrentProject",
+      "snippet": "\n    const result = await this.callPluginOwnedTool(name, args, executionContext, options);\n    this.trackSession(name);\n    return result;"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-07-explicit",
+    "from": "请求参数",
+    "to": "显式根检查",
+    "label": "与当前根不同",
+    "why": "路径先规范化比较。另一个显式根必须本身可信，不用当前目录替补。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 331,
+      "symbol": "handleToolCall",
+      "snippet": "      // 不能交给 scoped server（其 projectRoot='' 会让 buildProjectRuntimeContext 回落到 PWD/cwd）。\n      const explicitResolution = resolveExplicitRequestRoot(requestedRoot);\n      if (!isTrustedProjectRoot(explicitResolution)) {\n        Logger.getInstance().warn("
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-07-reject",
+    "from": "显式根检查",
+    "to": "要求提供根",
+    "label": "拒绝",
+    "why": "返回 PROJECT_ROOT_REQUIRED。确认目标存在并重新给出绝对路径。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 337,
+      "symbol": "handleToolCall",
+      "snippet": "        );\n        return projectRootRequiredResponse(name, explicitResolution);\n      }\n      let scopedServer = this.#scopedProjectServers.get(canonicalRequestedRoot);"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-07-scope",
+    "from": "显式根检查",
+    "to": "项目服务器",
+    "label": "按规范路径查找",
+    "why": "缓存以规范路径为键，公开响应保留调用方逻辑路径。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 339,
+      "symbol": "handleToolCall",
+      "snippet": "      }\n      let scopedServer = this.#scopedProjectServers.get(canonicalRequestedRoot);\n      if (!scopedServer) {\n        const candidate = new HostMcpServer({"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-07-env",
+    "from": "默认候选",
+    "to": "项目服务器",
+    "label": "定位启动根",
+    "why": "启动时未得到可信根也能列工具。无显式覆盖且无根时拒绝业务请求。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 183,
+      "symbol": "HostMcpServer",
+      "snippet": "  constructor(options: HostMcpServerOptions = {}) {\n    const rootResolution = resolveProjectRootFromEnv({ projectRoot: options.projectRoot });\n    this.projectRootResolution = rootResolution;\n    // MCP transport 与静态 catalog 不拥有项目身份。启动环境只有插件 cache/package cwd"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-07-identity",
+    "from": "项目服务器",
+    "to": "运行上下文",
+    "label": "绑定本次根",
+    "why": "去掉外层 projectRoot，处理器使用执行上下文。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 412,
+      "symbol": "handleToolCallInCurrentProject",
+      "snippet": "  ): Promise<unknown> {\n    const executionContext = await this.resolveToolExecutionContext(name);\n\n    const localDispatch = dispatchLocalTool(name, args, {"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-07-facts",
+    "from": "运行上下文",
+    "to": "工作区事实",
+    "label": "读取定位结果",
+    "why": "projectId、范围、当前文件夹、dataRoot 与 databasePath 分开记录。",
+    "ref": {
+      "path": "lib/host-runtime/context/ProjectLocationService.ts",
+      "line": 32,
+      "symbol": "resolve",
+      "snippet": "    const resolver = resolveScopeAwareWorkspace(resolvedRoot);\n    const facts = resolver.toFacts();\n    const location = {\n      projectRoot: resolvedRoot,"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-08-gate",
+    "from": "作业请求",
+    "to": "拒绝",
+    "label": "数据库不存在",
+    "why": "先检查初始化。失败不创建作业记录。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 789,
+      "symbol": "enqueueJob",
+      "snippet": "    // 未初始化项目的 runtimeDir 在仓库内，任何 job 记录都会在用户仓库落盘。\n    if (!isRequestProjectInitialized(executionContext.projectRoot)) {\n      return attachProjectRuntimeContext(\n        projectNotInitializedResult(toolName, executionContext.projectRoot),"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-08-queue",
+    "from": "作业请求",
+    "to": "queued",
+    "label": "建立记录",
+    "why": "启动路径把工作流参数与作业控制字段分开。",
+    "ref": {
+      "path": "lib/host-runtime/jobs/PluginJobStore.ts",
+      "line": 56,
+      "symbol": "create",
+      "snippet": "      kind: input.kind,\n      status: 'queued',\n      projectRoot: this.location.projectRoot,\n      dataRoot: this.location.dataRoot,"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-08-run",
+    "from": "queued",
+    "to": "running",
+    "label": "写入开始时间",
+    "why": "随后直接等待嵌入执行器。进程可能在结束记录之前中断。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 825,
+      "symbol": "enqueueJob",
+      "snippet": "    });\n    store.markRunning(job.id);\n    try {\n      // 走 EmbeddedToolExecutor.execute：与 alembic_bootstrap / alembic_rescan 共用插件自有"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-08-fail",
+    "from": "running",
+    "to": "failed",
+    "label": "业务失败",
+    "why": "投影后的业务错误进入记录，抛出异常另有 catch 分支。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 843,
+      "symbol": "enqueueJob",
+      "snippet": "        );\n        const failedJob = store.fail(job.id, new Error(outcome.message), outcome.result);\n        return failureResult(toolName, outcome.message, {\n          code: outcome.errorCode,"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-08-done",
+    "from": "running",
+    "to": "completed",
+    "label": "工作流已返回",
+    "why": "此处的工作流结果可能是一份交给宿主的简报，不等于所有维度已经完成。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 854,
+      "symbol": "enqueueJob",
+      "snippet": "      }\n      const completedJob = store.complete(job.id, outcome.result);\n      return attachProjectRuntimeContext(\n        { success: true, data: { job: completedJob, jobRoute } },"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-08-read",
+    "from": "按 ID 查询",
+    "to": "已存记录",
+    "label": "读取 JSON",
+    "why": "同一请求项目内查找。未找到与任务失败要分开报告。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 880,
+      "symbol": "readJob",
+      "snippet": "    if (jobId) {\n      const job = store.get(jobId);\n      return job\n        ? { success: true, data: { job, jobRoute, projectRuntime } }"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-09-read",
+    "from": "嵌入执行器",
+    "to": "快照服务",
+    "label": "只读检索",
+    "why": "五种公共读取先于通用初始化门禁分流。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/host/embedded-executor.ts",
+      "line": 86,
+      "symbol": "execute",
+      "snippet": "      if (name === 'alembic_search') {\n        const result = await executeReadOnlySearch(args, executionContext);\n        return attachExecutionContext(result, executionContext, this.#hostProjectRoot);\n      }"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-09-engine",
+    "from": "快照服务",
+    "to": "Core 检索引擎",
+    "label": "注入端口",
+    "why": "快照连接只提供限定的依赖，避免运行全量迁移与维护。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/host/read-only-search-executor.ts",
+      "line": 127,
+      "symbol": "createReadOnlySearchContainer",
+      "snippet": "  );\n  const searchEngine = new SearchEngine(db, { knowledgeRetrievalPort });\n\n  return {"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-09-write",
+    "from": "嵌入执行器",
+    "to": "McpServer",
+    "label": "已初始化",
+    "why": "只在需要完整容器时启动。服务器拥有明确的请求根。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/host/embedded-executor.ts",
+      "line": 241,
+      "symbol": "EmbeddedToolExecutor",
+      "snippet": "      // Plugin-owned tools execute in-process for this request-scoped project.\n      await server.initialize();\n      sharedPluginOwnedMcpServer = server;\n      sharedPluginOwnedMcpServerKey = scopeKey;"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-09-container",
+    "from": "McpServer",
+    "to": "ServiceContainer",
+    "label": "加载容器",
+    "why": "启动会核对项目排除规则并装配所需服务。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/McpServer.ts",
+      "line": 239,
+      "symbol": "initialize",
+      "snippet": "      const { getServiceContainer } = await import('#inject/ServiceContainer.js');\n      this.container = getServiceContainer();\n      await (\n        this.container as unknown as { initialize(opts: Record<string, unknown>): Promise<void> }"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-09-knowledge",
+    "from": "ServiceContainer",
+    "to": "知识模块",
+    "label": "登记工厂",
+    "why": "注册与真正创建服务的时刻有区别。",
+    "ref": {
+      "path": "lib/injection/ServiceContainer.ts",
+      "line": 241,
+      "symbol": "initialize",
+      "snippet": "      AppModule.register(this);\n      KnowledgeModule.register(this);\n      VectorModule.register(this);\n      GuardModule.register(this);"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-09-new",
+    "from": "知识模块",
+    "to": "Core 知识服务",
+    "label": "按需构造",
+    "why": "创建与查询通过 Core 公共入口复用。宿主路由仍在本仓。",
+    "ref": {
+      "path": "lib/injection/modules/KnowledgeModule.ts",
+      "line": 35,
+      "symbol": "registerKnowledgeServices",
+      "snippet": "    (ct: ServiceContainer) =>\n      new KnowledgeService(\n        ct.get('knowledgeRepository'),\n        ct.get('auditLogger'),"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-10-graph",
+    "from": "结构问题",
+    "to": "Graph",
+    "label": "读源码事实",
+    "why": "按请求项目构建结构上下文，知识库缺失时仍可继续。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/host/read-only-graph-executor.ts",
+      "line": 64,
+      "symbol": "executeReadOnlyGraph",
+      "snippet": "  const ctx: McpContext = { container, projectRuntime: graphRuntime, projectContextExecution };\n  return graph(ctx, args);\n}\n"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-10-temp",
+    "from": "Graph",
+    "to": "项目临时分区",
+    "label": "未初始化",
+    "why": "允许写入临时结构索引和续页状态，不自动建立项目知识库。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/host/read-only-graph-executor.ts",
+      "line": 46,
+      "symbol": "executeReadOnlyGraph",
+      "snippet": "    ? projectRuntime\n    : withUninitializedGraphDataRoot(projectRuntime, projectRoot);\n  const dataRoot = resolve(requireIdentityPath(graphRuntime.identity.dataRoot, 'dataRoot'));\n  const container: McpServiceContainer = {"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-10-page",
+    "from": "Graph",
+    "to": "构建会话",
+    "label": "继续分页",
+    "why": "必须保留有效续页引用与项目身份。取消续页有专门分支。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/structure.ts",
+      "line": 224,
+      "symbol": "graph",
+      "snippet": "    }\n    const page = await execution.buildSessions.readContinuation<GraphPageEntry>({\n      cursor,\n      projectRoot,"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-10-build",
+    "from": "Graph",
+    "to": "源码图",
+    "label": "直接解析",
+    "why": "适用于直接返回的分支。渐进式构建另有发布续页的步骤。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/structure.ts",
+      "line": 261,
+      "symbol": "graph",
+      "snippet": "  }\n  const output = await defaultProjectGraphProvider.resolveAlembicGraph(input, providerOptions);\n  const factSessionRef = output.meta.projectContext?.factSessionRef;\n  if (!execution || !factSessionRef) {"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-10-map",
+    "from": "规范定位",
+    "to": "Recipe Map",
+    "label": "读取快照",
+    "why": "需要知识读取路径。缺库时不返回假挂载关系。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/host/read-only-recipe-map-executor.ts",
+      "line": 68,
+      "symbol": "executeReadOnlyRecipeMap",
+      "snippet": "    const ctx: McpContext = { container, projectRuntime, projectContextExecution };\n    return await recipeMap(ctx, args);\n  } finally {\n    db.close();"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-10-mount",
+    "from": "Recipe Map",
+    "to": "挂载与汇总",
+    "label": "映射知识",
+    "why": "常规路径构建挂载关系。带预算的路径可采用 bounded 版本。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/recipe-map.ts",
+      "line": 148,
+      "symbol": "recipeMap",
+      "snippet": "    ? await defaultRecipeMapProvider.resolveBoundedRecipeMap(request, deps)\n    : await defaultRecipeMapProvider.resolveRecipeMap(request, deps);\n  const factSessionRef = output.meta.factSessionRef;\n  if (!execution || !factSessionRef) {"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-11-recv",
+    "from": "SDK 回调",
+    "to": "handleToolCall",
+    "label": "项目分流",
+    "why": "传递工具名、参数和取消信号。根不可信会在调用执行器前返回。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 250,
+      "symbol": "registerHandlers",
+      "snippet": "          this.#withToolCallDeadline(name, args, (deadlineSignal) =>\n            this.handleToolCall(name, args || {}, {\n              hostTurnMeta: readHostTurnMetaFromMcpRequest(request),\n              // 两种取消共享清理链；sender 无权覆盖内部 TOOL_TIMEOUT 的错误类型。"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-11-root",
+    "from": "handleToolCall",
+    "to": "当前项目分发",
+    "label": "匹配根",
+    "why": "图示为当前根分支。另一可信根走 scopedServer 的同名方法。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 368,
+      "symbol": "handleToolCall",
+      "snippet": "    const { projectRoot: _projectRoot, ...localArgs } = args;\n    return this.handleToolCallInCurrentProject(name, localArgs, options);\n  }\n"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-11-dispatch",
+    "from": "当前项目分发",
+    "to": "callPluginOwnedTool",
+    "label": "本地未接管",
+    "why": "Search 不属于四个本地控制工具。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 429,
+      "symbol": "handleToolCallInCurrentProject",
+      "snippet": "\n    const result = await this.callPluginOwnedTool(name, args, executionContext, options);\n    this.trackSession(name);\n    return result;"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-11-embed",
+    "from": "callPluginOwnedTool",
+    "to": "execute",
+    "label": "交给执行器",
+    "why": "绑定本次项目上下文。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 926,
+      "symbol": "callPluginOwnedTool",
+      "snippet": "        };\n    const result = await this.embeddedToolExecutor().execute(\n      name,\n      args,"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-11-read",
+    "from": "execute",
+    "to": "executeReadOnlySearch",
+    "label": "匹配工具名",
+    "why": "在通用初始化门禁前转入只读路由。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/host/embedded-executor.ts",
+      "line": 86,
+      "symbol": "execute",
+      "snippet": "      if (name === 'alembic_search') {\n        const result = await executeReadOnlySearch(args, executionContext);\n        return attachExecutionContext(result, executionContext, this.#hostProjectRoot);\n      }"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-11-open",
+    "from": "executeReadOnlySearch",
+    "to": "只读容器",
+    "label": "装配检索端口",
+    "why": "读取快照，用 query_only 连接。缺库在此前返回。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/host/read-only-search-executor.ts",
+      "line": 69,
+      "symbol": "executeReadOnlySearch",
+      "snippet": "    db.pragma('query_only = ON');\n    containerHandle = await createReadOnlySearchContainer(\n      db,\n      snapshot,"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-11-bind",
+    "from": "只读容器",
+    "to": "Core SearchEngine",
+    "label": "构造并注入",
+    "why": "由 HybridCandidateRetriever 与 KnowledgeTruthProjector 组成策略。另一个稀疏引擎只供检索回调使用。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/host/read-only-search-executor.ts",
+      "line": 127,
+      "symbol": "createReadOnlySearchContainer",
+      "snippet": "  );\n  const searchEngine = new SearchEngine(db, { knowledgeRetrievalPort });\n\n  return {"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-11-invoke",
+    "from": "executeReadOnlySearch",
+    "to": "search 处理器",
+    "label": "传入 ctx",
+    "why": "处理器拿到已注入服务的容器。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/host/read-only-search-executor.ts",
+      "line": 85,
+      "symbol": "executeReadOnlySearch",
+      "snippet": "    };\n    return await search(ctx, args as SearchArgs);\n  } finally {\n    containerHandle?.dispose();"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-11-engine",
+    "from": "search 处理器",
+    "to": "Core SearchEngine",
+    "label": "调用 search",
+    "why": "普通检索从容器取 searchEngine。get 和 expand 改用 knowledgeService.get。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/search.ts",
+      "line": 67,
+      "symbol": "search",
+      "snippet": "    const engine = ctx.container.get('searchEngine') as SearchEngineLike;\n    const response = await engine.search(query, searchOptions(args, requestedMode, limit));\n    items = Array.isArray(response.items) ? response.items.slice(0, limit) : [];\n    const route = publicSearchRoute("
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-11-result",
+    "from": "search 处理器",
+    "to": "检索结果",
+    "label": "整理结果",
+    "why": "引擎返回后计算实际路径。finally 释放容器、关闭连接并清理快照。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/search.ts",
+      "line": 130,
+      "symbol": "search",
+      "snippet": "\n  return createAlembicSearchMcpResult({\n    ok: true,\n    status,"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-11-ret",
+    "from": "SDK 回调",
+    "to": "MCP 回执",
+    "label": "等待后序列化",
+    "why": "调用栈返回到注册的 SDK 回调后，才投影并封装结构化结果。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 261,
+      "symbol": "registerHandlers",
+      "snippet": "        });\n        return serializeMcpToolResult(name, result, { isErrorResult });\n      } catch (err: unknown) {\n        const message = err instanceof Error ? err.message : String(err);"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-12-snapshot",
+    "from": "检查请求",
+    "to": "知识不可用",
+    "label": "缺少读取路径",
+    "why": "传输可以成功，投影为 skipped。没有执行规则检查。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/host/read-only-code-guard-executor.ts",
+      "line": 37,
+      "symbol": "executeReadOnlyCodeGuard",
+      "snippet": "  if (readRoute.state === 'unavailable') {\n    return createKnowledgeUnavailableResult('alembic_code_guard', projectRuntime);\n  }\n  const dataRoot = resolve(readRoute.dataRoot);"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-12-engine",
+    "from": "检查请求",
+    "to": "检查引擎",
+    "label": "创建只读实例",
+    "why": "合并配置，快照只读，效果为 observe-only。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/host/read-only-code-guard-executor.ts",
+      "line": 51,
+      "symbol": "executeReadOnlyCodeGuard",
+      "snippet": "    const { knowledgeRepository, sourceRefRepository } = createReadOnlyCodeGuardRepositories(db);\n    const guardCheckEngine = new GuardCheckEngine(\n      db as unknown as ConstructorParameters<typeof GuardCheckEngine>[0],\n      {"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-12-scope",
+    "from": "检查引擎",
+    "to": "范围解析",
+    "label": "注入处理器",
+    "why": "检查参数由处理器确定，先核对显式文件、代码或工作引用。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/host/read-only-code-guard-executor.ts",
+      "line": 87,
+      "symbol": "executeReadOnlyCodeGuard",
+      "snippet": "    const ctx: McpContext = { container, projectRuntime };\n    return await codeGuardHandler(ctx, args);\n  } finally {\n    db.close();"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-12-code",
+    "from": "范围解析",
+    "to": "内联检查",
+    "label": "有代码",
+    "why": "内联代码走 guardCheck，读取语言和适用规则。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/agent-public-tools.ts",
+      "line": 802,
+      "symbol": "executeScopedCodeGuard",
+      "snippet": "  if (scope.hasCode) {\n    return guardHandlers.guardCheck(ctx, {\n      code: args.code,\n      filePath: args.filePath,"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-12-files",
+    "from": "范围解析",
+    "to": "文件审查",
+    "label": "有文件",
+    "why": "传入限定的文件列表，不隐式扫描整个仓库。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/agent-public-tools.ts",
+      "line": 808,
+      "symbol": "executeScopedCodeGuard",
+      "snippet": "  }\n  return guardHandlers.guardReview(ctx, { files: scope.files });\n}\n"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-12-verify",
+    "from": "文件审查",
+    "to": "覆盖与违规",
+    "label": "执行文件审计",
+    "why": "回执还要检查覆盖完整性、实际采用规则、违规及无法检查的文件。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/guard.ts",
+      "line": 551,
+      "symbol": "guardReview",
+      "snippet": "    try {\n      const auditResult = engine.auditFiles(\n        readableFiles.map((file) => ({\n          path: file.filePath,"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-13-draft",
+    "from": "计划请求",
+    "to": "草案",
+    "label": "draft",
+    "why": "分析当前项目，给出选择空间。宿主还需判断范围和预算。",
+    "ref": {
+      "path": "lib/recipe-pipeline/plan/plan-tool.ts",
+      "line": 187,
+      "symbol": "routePlanTool",
+      "snippet": "    case 'draft':\n      return draftPlan(ctx, args);\n    case 'confirm':\n      return confirmPlan(ctx, args);"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-13-confirm",
+    "from": "计划请求",
+    "to": "确认",
+    "label": "confirm",
+    "why": "明确阶段、维度、范围和规模。不是用一个历史草案 ID 恢复服务端状态。",
+    "ref": {
+      "path": "lib/recipe-pipeline/plan/plan-tool.ts",
+      "line": 189,
+      "symbol": "routePlanTool",
+      "snippet": "    case 'confirm':\n      return confirmPlan(ctx, args);\n    case 'get':\n      return blocked("
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-13-choice",
+    "from": "确认",
+    "to": "planSelection",
+    "label": "校验后返回",
+    "why": "Core 拒绝确认载荷时不会进入成功分支。",
+    "ref": {
+      "path": "lib/recipe-pipeline/plan/plan-confirm.ts",
+      "line": 71,
+      "symbol": "confirmPlan",
+      "snippet": "  }\n  return confirmedPlanResponse(projectRoot, intent, buildPlanSelection(intent));\n}\n"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-13-generation",
+    "from": "宿主转交",
+    "to": "冷启动",
+    "label": "调用 bootstrap",
+    "why": "需要另一次 MCP 调用。宿主传入确认结果，不能仅传文字摘要。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/McpServer.ts",
+      "line": 415,
+      "symbol": "_resolveHandler",
+      "snippet": "      alembic_bootstrap: (ctx, args) =>\n        generateForHostAgent(\n          ctx as Parameters<typeof generateForHostAgent>[0],\n          args as Parameters<typeof generateForHostAgent>[1]"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-13-gate",
+    "from": "冷启动",
+    "to": "阶段校验",
+    "label": "核对选择",
+    "why": "先决定本次生成范围，失败时回到计划选择。",
+    "ref": {
+      "path": "lib/recipe-pipeline/generate/cold-start.ts",
+      "line": 151,
+      "symbol": "prepareColdStartPlanGate",
+      "snippet": "): Promise<ColdStartPlanGatePreparation> {\n  const planGate = await resolvePlanGenerationGate(ctx, args, {\n    defaultStage: 'coldStart',\n    toolName: 'alembic_bootstrap',"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-13-check",
+    "from": "阶段校验",
+    "to": "已验证的选择",
+    "label": "检查阶段",
+    "why": "coldStart 对应完整启动，重扫的选择不能在此复用。",
+    "ref": {
+      "path": "lib/recipe-pipeline/plan/plan-generation-gate.ts",
+      "line": 122,
+      "symbol": "resolvePlanGenerationGate",
+      "snippet": "  }\n  const planSelection = validatePlanSelection(input?.planSelection, generationStage);\n  if (!planSelection.ok) {\n    if (planSelection.dimensionBudgetsRejected) {"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-14-full",
+    "from": "生成路由",
+    "to": "冷启动",
+    "label": "full",
+    "why": "同一入口按 mode 选择完整生成。",
+    "ref": {
+      "path": "lib/recipe-pipeline/generate/generate-workflow.ts",
+      "line": 39,
+      "symbol": "runGenerateWorkflow",
+      "snippet": "  if (options.mode === 'full') {\n    return runHostAgentGenerateFullWorkflow(ctx as FullContext, args as GenerateInput);\n  }\n  return runHostAgentGenerateIncrementalWorkflow(ctx as IncrementalContext, args as RescanInput);"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-14-inc",
+    "from": "生成路由",
+    "to": "重扫",
+    "label": "incremental",
+    "why": "增量生成进入知识重扫逻辑。",
+    "ref": {
+      "path": "lib/recipe-pipeline/generate/generate-workflow.ts",
+      "line": 41,
+      "symbol": "runGenerateWorkflow",
+      "snippet": "  }\n  return runHostAgentGenerateIncrementalWorkflow(ctx as IncrementalContext, args as RescanInput);\n}\n"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-14-session",
+    "from": "冷启动",
+    "to": "分析会话",
+    "label": "建立上下文",
+    "why": "会话记录分析范围与进度。源码解读仍须由宿主完成。",
+    "ref": {
+      "path": "lib/recipe-pipeline/generate/cold-start.ts",
+      "line": 283,
+      "symbol": "buildColdStartMissionBriefingResponse",
+      "snippet": "): Promise<Record<string, unknown> & { message?: string }> {\n  const session = createProjectContextHostAgentSession({\n    container: ctx.container,\n    dimensions: input.briefingDimensions,"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-14-brief",
+    "from": "冷启动",
+    "to": "宿主阅读",
+    "label": "交付简报",
+    "why": "这是附带项目指引的返回分支。其他路径可返回普通简报或提前停止。",
+    "ref": {
+      "path": "lib/recipe-pipeline/generate/cold-start.ts",
+      "line": 389,
+      "symbol": "buildColdStartMissionBriefing",
+      "snippet": "  );\n  return briefingWithProjectContextGuide;\n}\n"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-14-submit",
+    "from": "提交请求",
+    "to": "证据门禁",
+    "label": "校验引用",
+    "why": "读取与产出发生在宿主侧，另一次提交才进入这条分支。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/tool-router.ts",
+      "line": 960,
+      "symbol": "buildSubmitKnowledgeEvidenceGateResponse",
+      "snippet": "\n  const evidenceGate = validateRecipeProductionEvidenceGate({\n    args,\n    items,"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-14-quality",
+    "from": "证据门禁",
+    "to": "Core 规范",
+    "label": "逐条核验",
+    "why": "核对范围与条目证据，错误会带回具体违反项。",
+    "ref": {
+      "path": "lib/recipe-pipeline/curate/recipe-evidence-gate.ts",
+      "line": 269,
+      "symbol": "validateRecipeProductionEvidenceGate",
+      "snippet": "\n  const itemViolations = validateAgainst(items, {\n    stage: 2,\n    path: 'host-cold-start',"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-15-style",
+    "from": "提交",
+    "to": "内容质量",
+    "label": "第一阶段",
+    "why": "先核对内容。有限的风格豁免不等于跳过源码证据。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/tool-router.ts",
+      "line": 193,
+      "symbol": "routeSubmitKnowledgeTool",
+      "snippet": "  preprocessSubmitKnowledgeItems(itemsResult.items, options);\n  const contentQualityGate = validateSubmitKnowledgeContentQuality(itemsResult.items);\n  if (!contentQualityGate.ok) {\n    // C-6 修正(审计缺陷②):软规则申辩接在本 stage-1 门——软违规(风格判断:祈使动词/"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-15-evidence",
+    "from": "内容质量",
+    "to": "证据校验",
+    "label": "第二阶段",
+    "why": "违反证据约束时可提前返回，生产网关尚未创建条目。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/tool-router.ts",
+      "line": 240,
+      "symbol": "routeSubmitKnowledgeTool",
+      "snippet": "  const dataRoot = requireRequestProjectRuntime(ctx).identity.dataRoot;\n  const evidenceGateResponse = buildSubmitKnowledgeEvidenceGateResponse({\n    args,\n    bootstrapSession,"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-15-write",
+    "from": "证据校验",
+    "to": "生产网关",
+    "label": "创建或暂存",
+    "why": "生产策略由 Core 网关执行。返回可能混合多类结果。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/tool-router.ts",
+      "line": 370,
+      "symbol": "createSubmitKnowledgeRecipes",
+      "snippet": "  );\n  const result = await gateway.createOrStage(\n    {\n      items: items as CreateRecipeItem[],"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-15-count",
+    "from": "生产网关",
+    "to": "新增计数",
+    "label": "只计 created",
+    "why": "比较 count 和 total。部分创建时按条目识别剩余工作。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/tool-router.ts",
+      "line": 579,
+      "symbol": "buildSubmitKnowledgeResponse",
+      "snippet": ") {\n  const successCount = gatewayResult.created.length;\n  const data: Record<string, unknown> = {\n    count: successCount,"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-15-blocked",
+    "from": "生产网关",
+    "to": "阻塞明细",
+    "label": "重叠或不足",
+    "why": "重复知识不保证产生新候选。先看已有条目、提案和重叠依据。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/tool-router.ts",
+      "line": 740,
+      "symbol": "appendBlockedSubmitData",
+      "snippet": "  }\n  data.blockedItems = gatewayResult.blocked;\n  data.blockedSummary = {\n    blockedCount: gatewayResult.blocked.length,"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-15-pending",
+    "from": "生产网关",
+    "to": "语义复核",
+    "label": "有待处理项",
+    "why": "检查 nextAction 或 nextActionBlocked。宿主决定后续语义裁决。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/tool-router.ts",
+      "line": 593,
+      "symbol": "buildSubmitKnowledgeResponse",
+      "snippet": "  appendProposalSubmitData(data, gatewayResult, supersedes);\n  appendPendingSemanticReviewData(data, gatewayResult);\n  appendRelationshipGroundingData(data, items);\n  appendSubmitFreshnessData(data, freshness);"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-15-fresh",
+    "from": "生产网关",
+    "to": "新鲜度",
+    "label": "补充状态",
+    "why": "已落库与向量、关系刷新成功须分别取证。降级时回看原因。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/tool-router.ts",
+      "line": 261,
+      "symbol": "routeSubmitKnowledgeTool",
+      "snippet": "  trackSubmitKnowledgeResult(ctx, itemsResult.items, options.dimensionId, gatewayResult);\n  const freshness = await refreshCreatedRecipeFreshness(ctx.container, gatewayResult.created);\n  return buildSubmitKnowledgeResponse(\n    gatewayResult,"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-16-enter",
+    "from": "完成请求",
+    "to": "工作流校验",
+    "label": "传递上下文",
+    "why": "维度 ID、当前会话与范围必须彼此匹配。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/host-agent/dimension-completion.ts",
+      "line": 16,
+      "symbol": "dimensionComplete",
+      "snippet": "export async function dimensionComplete(ctx: McpContext, args: HostAgentDimensionCompleteArgs) {\n  return envelope(await runHostAgentDimensionCompletionWorkflow(ctx, args));\n}\n"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-16-missing",
+    "from": "工作流校验",
+    "to": "缺少会话",
+    "label": "拒绝",
+    "why": "先查会话存在性和所属项目。不能用其他会话 ID 凑数。",
+    "ref": {
+      "path": "lib/recipe-pipeline/generate/dimension-completion.ts",
+      "line": 1560,
+      "symbol": "resolveHostAgentCompletionSession",
+      "snippet": "        : 'No active bootstrap session. Call alembic_bootstrap first.',\n      errorCode: 'SESSION_NOT_FOUND',\n      meta: { tool: 'alembic_dimension_complete' },\n    },"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-16-verify",
+    "from": "工作流校验",
+    "to": "完成门禁",
+    "label": "核对证据",
+    "why": "核对实际候选数量、发现与分析文本。存在单独的质量失败处理。",
+    "ref": {
+      "path": "lib/recipe-pipeline/generate/dimension-completion.ts",
+      "line": 1432,
+      "symbol": "validateDimensionCompletionBeforeSideEffects",
+      "snippet": "  });\n  const evidenceGate = validateDimensionCompletionEvidenceGate({\n    analysisText: input.analysisText,\n    candidateCount: input.candidateCount,"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-16-waive",
+    "from": "完成门禁",
+    "to": "数量例外",
+    "label": "诚实耗尽",
+    "why": "至少一条已核候选、两个有效引用文件、理由至少 50 个字符并开启 noPadding。只针对数量下限。",
+    "ref": {
+      "path": "lib/recipe-pipeline/curate/recipe-evidence-gate.ts",
+      "line": 424,
+      "symbol": "validateDimensionCompletionEvidenceGate",
+      "snippet": "  // session-bound Recipe 时可豁免（0 条仍拒——\"什么都没产\"不构成诚实收尾）。\n  const honestExhaustedWaiver =\n    noPadding === true &&\n    verifiedCandidateCount >= 1 &&"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-16-mark",
+    "from": "完成门禁",
+    "to": "记录维度",
+    "label": "接受并标记",
+    "why": "返回 updated 和质量报告，维度完成和整轮完成仍不同。",
+    "ref": {
+      "path": "lib/recipe-pipeline/generate/dimension-completion.ts",
+      "line": 633,
+      "symbol": "markDimensionCompleteOrFailure",
+      "snippet": "  | { success: false; response: HostAgentDimensionCompletionResponse } {\n  const { updated, qualityReport } = session.markDimensionComplete(input.dimensionId, {\n    analysisText: input.analysisText,\n    keyFindings: input.keyFindings,"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-16-end",
+    "from": "记录维度",
+    "to": "最终收尾",
+    "label": "整轮完成",
+    "why": "只有 isComplete 时才进入最终收尾与知识技能刷新逻辑。",
+    "ref": {
+      "path": "lib/recipe-pipeline/generate/dimension-completion.ts",
+      "line": 722,
+      "symbol": "persistAndBroadcastDimensionCompletion",
+      "snippet": "  if (isComplete) {\n    await (dependencies.runCompletionFinalizer ?? runWorkflowCompletionFinalizer)({\n      ctx,\n      session,"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-16-skill",
+    "from": "最终收尾",
+    "to": "技能刷新",
+    "label": "单独回执",
+    "why": "首次完成与重复更新需要区分。另查同步结果，不以完成标记代替。",
+    "ref": {
+      "path": "lib/recipe-pipeline/generate/dimension-completion.ts",
+      "line": 729,
+      "symbol": "persistAndBroadcastDimensionCompletion",
+      "snippet": "    });\n    knowledgeSkillAutoSync = await refreshKnowledgeSkillsAfterFinalCompletion({\n      ctx,\n      dependencies,"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-17-scan",
+    "from": "重扫选择",
+    "to": "增量简报",
+    "label": "校验计划",
+    "why": "可返回无需新增工作的分支。先读实际范围与缺口。",
+    "ref": {
+      "path": "lib/recipe-pipeline/generate/knowledge-rescan.ts",
+      "line": 149,
+      "symbol": "runHostAgentGenerateIncrementalWorkflow",
+      "snippet": "  const t0 = Date.now();\n  const planGate = await resolvePlanGenerationGate(ctx, args, {\n    defaultStage: resolveDefaultRescanGenerationStage(args),\n    toolName: 'alembic_rescan',"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-17-change",
+    "from": "宿主裁决",
+    "to": "更新提案",
+    "label": "propose_evolution",
+    "why": "对照旧证据与新源码。提交更新动作不能证明观察窗口已结束。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/host-agent/evolve.ts",
+      "line": 181,
+      "symbol": "handleProposeEvolution",
+      "snippet": "    recipeId: decision.recipeId,\n    action: 'update',\n    source: HOST_AGENT_SOURCE,\n    confidence: 0.8,"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-17-gone",
+    "from": "宿主裁决",
+    "to": "废弃请求",
+    "label": "confirm_deprecation",
+    "why": "检查网关结果并单独验证新鲜度。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/host-agent/evolve.ts",
+      "line": 276,
+      "symbol": "handleConfirmDeprecation",
+      "snippet": "    recipeId: decision.recipeId,\n    action: 'deprecate',\n    source: HOST_AGENT_SOURCE,\n    confidence: 0.9,"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-17-keep",
+    "from": "宿主裁决",
+    "to": "刷新核验",
+    "label": "仍有效",
+    "why": "仅 skipReason 为 still_valid 的分支提交有效性确认。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/host-agent/evolve.ts",
+      "line": 318,
+      "symbol": "handleSkipDecision",
+      "snippet": "      recipeId: decision.recipeId,\n      action: 'valid',\n      source: HOST_AGENT_SOURCE,\n      confidence: 0.5,"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-17-ask",
+    "from": "新增后有歧义",
+    "to": "语义裁决",
+    "label": "建议合并检查",
+    "why": "可按建议继续。Evolve 不会必然调用 Consolidate。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/tool-router.ts",
+      "line": 828,
+      "symbol": "appendConsolidateNextAction",
+      "snippet": "  data.nextAction = {\n    tool: 'alembic_consolidate',\n    args: { decisions },\n    required: false,"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-17-merge",
+    "from": "语义裁决",
+    "to": "更新目标",
+    "label": "merge",
+    "why": "要求 mergeTargetId。缺失时记入 errors。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/consolidate.ts",
+      "line": 99,
+      "symbol": "consolidateHandler",
+      "snippet": "          // Step 1: 更新目标 Recipe（注入合并内容）\n          const updateResult = await gateway.submit({\n            recipeId: decision.mergeTargetId,\n            action: 'update',"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-17-deprecate",
+    "from": "更新目标",
+    "to": "废弃新条目",
+    "label": "更新未报错",
+    "why": "随后再次提交 deprecate。核对两个条目的实际状态。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/consolidate.ts",
+      "line": 116,
+      "symbol": "consolidateHandler",
+      "snippet": "          // Step 2: 废弃新 Recipe（已合并到目标）\n          if (!updateResult.error) {\n            await gateway.submit({\n              recipeId: decision.newRecipeId,"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-17-keepNew",
+    "from": "语义裁决",
+    "to": "保留独立条目",
+    "label": "keep",
+    "why": "独立规则无需合并。reject 则向网关提交废弃。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/consolidate.ts",
+      "line": 82,
+      "symbol": "consolidateHandler",
+      "snippet": "      switch (decision.action) {\n        case 'keep': {\n          // 无操作 — Recipe 保留原样\n          result.kept++;"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-18-cancel",
+    "from": "宿主取消",
+    "to": "请求信号",
+    "label": "保留来源",
+    "why": "把外部取消单独归类。已经中止的信号也会在进入工作前检查。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/tool-call-deadline.ts",
+      "line": 32,
+      "symbol": "withMcpRequestSignal",
+      "snippet": "    );\n    error.name = 'AbortError';\n    controller.abort(error);\n  };"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-18-signal",
+    "from": "请求信号",
+    "to": "执行路径",
+    "label": "组合信号",
+    "why": "发送方和截止时间共同影响可协作取消的工作。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 253,
+      "symbol": "registerHandlers",
+      "snippet": "              // 两种取消共享清理链；sender 无权覆盖内部 TOOL_TIMEOUT 的错误类型。\n              signal: AbortSignal.any([senderSignal, deadlineSignal]),\n            })\n          )"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-18-deadline",
+    "from": "超过时限",
+    "to": "执行路径",
+    "label": "主动中止",
+    "why": "异步等待超时后触发清理。额外等待有上限，并不承诺操作回滚。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/tool-call-deadline.ts",
+      "line": 80,
+      "symbol": "raceToolCallDeadline",
+      "snippet": "  );\n  controller.abort(timeoutError);\n  if (cancellable) {\n    const cleanupAckMs = Math.max(0, options.cleanupAckMs ?? 1_000);"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-18-report",
+    "from": "执行路径",
+    "to": "失败回执",
+    "label": "错误分类",
+    "why": "区分 TOOL_TIMEOUT、CANCELLED 和内部错误。retryable 只提供恢复线索。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 280,
+      "symbol": "registerHandlers",
+      "snippet": "            ...failureResult(name, message, {\n              code: timedOut ? 'TOOL_TIMEOUT' : cancelled ? 'CANCELLED' : 'INTERNAL_ERROR',\n              data: {\n                ...(projectRuntime ? { projectRuntime } : {}),"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-18-sync",
+    "from": "同步卡死",
+    "to": "进程终止",
+    "label": "看门狗阈值",
+    "why": "另一个线程可在满足终止条件时结束进程。宿主重启没有在此函数内证明。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/EventLoopWatchdog.ts",
+      "line": 158,
+      "symbol": "WORKER_SOURCE",
+      "snippet": "    // process.exit() 在 worker 内只结束 worker;SIGKILL 才能终结被钉死的整个进程。\n    process.kill(pid, 'SIGKILL');\n  }\n}, checkIntervalMs);"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-18-snapshot",
+    "from": "快照不稳定",
+    "to": "重取快照",
+    "label": "指纹变化",
+    "why": "限定为读取副本，最多尝试三轮。没有对业务写入做同样重放。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/host/read-only-search-snapshot.ts",
+      "line": 130,
+      "symbol": "createReadOnlySearchSnapshot",
+      "snippet": "      const after = captureFingerprints(observedSources);\n      if (!fingerprintsEqual(before, after)) {\n        process.stderr.write(\n          `[MCP/Search] read snapshot raced with source activity; retrying attempt=${attempt}/${MAX_SNAPSHOT_ATTEMPTS}\\n`"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-19-input",
+    "from": "嵌入路由",
+    "to": "参数解析",
+    "label": "包装处理器",
+    "why": "该分支适用于嵌入的通用路由。本地控制与只读执行器各有校验。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/McpServer.ts",
+      "line": 366,
+      "symbol": "_executeMcpHandler",
+      "snippet": "\n    const wrapped = wrapHandler(name, handler as Parameters<typeof wrapHandler>[1]);\n\n    const result = await wrapped(ctx, args);"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-19-parse",
+    "from": "参数解析",
+    "to": "业务处理",
+    "label": "按工具解析",
+    "why": "存在 schema 时解析清理后的参数。参数合法不等于允许任意文件操作。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/errorHandler.ts",
+      "line": 129,
+      "symbol": "wrapHandler",
+      "snippet": "      const safeArgs = rawArgs ?? {};\n      const args = zodSchema ? zodSchema.parse(safeArgs) : safeArgs;\n\n      return await handlerFn(ctx, args as Record<string, unknown>);"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-19-redact",
+    "from": "错误输入",
+    "to": "清理详情",
+    "label": "裁剪敏感键",
+    "why": "递归清理错误详情不等于对所有日志或业务文本作保密承诺。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/output-contract.ts",
+      "line": 337,
+      "symbol": "createCleanMcpError",
+      "snippet": "}): z.infer<typeof CleanMcpErrorSchema> {\n  const details = sanitizeCleanMcpErrorDetails(input.details);\n  const code = normalizeHostMcpErrorCode(input.code);\n  return CleanMcpErrorSchema.parse({"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-19-project",
+    "from": "生产者载荷",
+    "to": "输出投影",
+    "label": "按名字选择",
+    "why": "不同工具的成功、跳过和拒绝有各自投影。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/output-contract.ts",
+      "line": 411,
+      "symbol": "serializeMcpToolResult",
+      "snippet": "  const { payload, transportMeta } = splitMcpTransportMetadata(value);\n  const projected = projectMcpToolOutput(toolName, payload);\n  if (projected) {\n    return createMcpStructuredToolResult(projected, transportMeta);"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-19-wire",
+    "from": "输出投影",
+    "to": "MCP 结构化结果",
+    "label": "构造信封",
+    "why": "普通文本摘要和详细结构各有用途。客户端要同时核对 isError、ok、status。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/output-contract.ts",
+      "line": 394,
+      "symbol": "createMcpStructuredToolResult",
+      "snippet": "    ...(transportMeta ? { _meta: transportMeta } : {}),\n    structuredContent: parsed,\n    content: [{ type: 'text', text: parsed.summary }],\n    isError: parsed.ok ? undefined : true,"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-19-clean",
+    "from": "清理请求",
+    "to": "预览目标",
+    "label": "未确认",
+    "why": "只列出路径。确认后的分支实际递归删除项目 jobs 目录，不能用来试探权限。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 738,
+      "symbol": "cleanupRuntime",
+      "snippet": "\n    if (args.confirm !== true) {\n      return {\n        success: true,"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-20-choose",
+    "from": "构建入口",
+    "to": "Core 来源",
+    "label": "优先同级",
+    "why": "同级仓库优先，vendor 快照只在满足回退条件时参与。",
+    "ref": {
+      "path": "scripts/local-source-paths.mjs",
+      "line": 10,
+      "symbol": "coreCandidates",
+      "snippet": "const coreCandidates = [\n  { label: '../AlembicCore', path: resolve(repoRoot, '..', 'AlembicCore') },\n  { label: 'vendor/AlembicCore', path: join(repoRoot, 'vendor', 'AlembicCore') },\n];"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-20-compile",
+    "from": "Core 来源",
+    "to": "插件构建",
+    "label": "先编译 Core",
+    "why": "根脚本还会清理 dist，随后编译 TypeScript。本图谱不执行它。",
+    "ref": {
+      "path": "package.json",
+      "line": 38,
+      "symbol": "",
+      "snippet": "  \"scripts\": {\n    \"build\": \"npm run build:core && node scripts/clean-dist.mjs && tsc\",\n    \"build:check\": \"npm run build:core && tsc --noEmit\",\n    \"build:core\": \"node scripts/build-core.mjs\","
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-20-shared",
+    "from": "共享段",
+    "to": "权威比对",
+    "label": "委托主仓",
+    "why": "主仓存在时从权威侧比对声明的共享段。缺少权威检出会跳过，应保留这一状态。",
+    "ref": {
+      "path": "scripts/run-shared-asset-drift-gate.mjs",
+      "line": 38,
+      "symbol": "result",
+      "snippet": "// 严格模式：不传 --allow-pending-sync；插件副本已同步后任何 pending-sync 都是失败\nconst result = spawnSync(process.execPath, [gateScript, '--sibling', repoRoot], {\n  cwd: mainPath,\n  stdio: 'inherit',"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-20-shell",
+    "from": "两套资源",
+    "to": "跨壳比对",
+    "label": "规范化宿主差异",
+    "why": "有意不同的宿主字段与公共资产分开比较。",
+    "ref": {
+      "path": "scripts/check-cross-shell-drift.mjs",
+      "line": 134,
+      "symbol": "",
+      "snippet": "    if (file.startsWith(`bin${path.sep}`) || file.startsWith('bin/')) {\n      a = Buffer.from(normalizeBin(a));\n      b = Buffer.from(normalizeBin(b));\n    }"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-20-gate",
+    "from": "插件构建",
+    "to": "发布门禁",
+    "label": "核验分发",
+    "why": "核对 Marketplace 指向、版本与插件目录。工作流还运行包边界、测试与 smoke。",
+    "ref": {
+      "path": ".github/workflows/release.yml",
+      "line": 71,
+      "symbol": "",
+      "snippet": "      - name: Verify plugin distribution\n        run: npm run verify:plugin-distribution\n\n      - name: Verify Codex plugin packaging"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-20-publish",
+    "from": "发布门禁",
+    "to": "独立包",
+    "label": "限定发布目录",
+    "why": "发布流程限定准备后的运行包工作目录。根包设为 private。",
+    "ref": {
+      "path": ".github/workflows/release.yml",
+      "line": 130,
+      "symbol": "",
+      "snippet": "          else\n            npm publish --access public\n            echo \"已发布 ${PKG_NAME}@${PKG_VERSION}。\"\n          fi"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-21-bundle",
+    "from": "构建目录",
+    "to": "独立运行包",
+    "label": "捆绑 Core",
+    "why": "准备脚本将 Core 打入运行包。开发依赖与打包后的依赖来源不同。",
+    "ref": {
+      "path": "scripts/prepare-codex-runtime-package.mjs",
+      "line": 97,
+      "symbol": "writeRuntimePackageJson",
+      "snippet": "    // 已打包 Core 缺失的依赖，必须从 Core 单源声明提升到生成包，由 npm 正常解析。\n    bundledDependencies: ['@alembic/core'],\n  };\n  delete runtimePackage.private;"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-21-pin",
+    "from": "启动器",
+    "to": "缓存探测",
+    "label": "精确版本",
+    "why": "固定包名和版本，检查入口。dry-run 在实际获取包之前结束。",
+    "ref": {
+      "path": "plugins/alembic-codex/bin/alembic-start.mjs",
+      "line": 159,
+      "symbol": "ensureRuntimeReady",
+      "snippet": "  const cache = launchPlan.runtimeCache;\n  const firstProbe = probeCachedRuntime(cache);\n  if (firstProbe.status === 'ready') {\n    emitTrace(env, 'runtime-cache-reuse', {"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-21-hit",
+    "from": "缓存探测",
+    "to": "运行命令",
+    "label": "命中",
+    "why": "复用已有安装。相同版本本身没有逐文件证明内容最新。",
+    "ref": {
+      "path": "plugins/alembic-codex/bin/alembic-start.mjs",
+      "line": 164,
+      "symbol": "ensureRuntimeReady",
+      "snippet": "      packageVersion: firstProbe.packageVersion,\n      entrypointPath: firstProbe.entrypointPath,\n    });\n    return runtimeCommand({ launchPlan, entrypointPath: firstProbe.entrypointPath });"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-21-miss",
+    "from": "缓存探测",
+    "to": "安装锁",
+    "label": "未命中且可联网",
+    "why": "离线且无有效缓存时报告错误，不继续安装。",
+    "ref": {
+      "path": "plugins/alembic-codex/bin/alembic-start.mjs",
+      "line": 186,
+      "symbol": "ensureRuntimeReady",
+      "snippet": "\n  const lock = await acquireRuntimeLock({\n    env,\n    lockDir: cache.lockDir,"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-21-probe",
+    "from": "安装锁",
+    "to": "二次探测",
+    "label": "避免并发安装",
+    "why": "其他启动器可能已经完成安装。仍然缺失才请求安装。",
+    "ref": {
+      "path": "plugins/alembic-codex/bin/alembic-start.mjs",
+      "line": 193,
+      "symbol": "ensureRuntimeReady",
+      "snippet": "  try {\n    const secondProbe = probeCachedRuntime(cache);\n    if (secondProbe.status === 'ready') {\n      emitTrace(env, 'runtime-cache-reuse-after-lock', {"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-21-install",
+    "from": "二次探测",
+    "to": "运行命令",
+    "label": "安装后核对",
+    "why": "校验安装结果和可执行入口。失败不应当作服务已启动。",
+    "ref": {
+      "path": "plugins/alembic-codex/bin/alembic-start.mjs",
+      "line": 206,
+      "symbol": "ensureRuntimeReady",
+      "snippet": "\n    const installProbe = probeCachedRuntime(cache);\n    if (installProbe.status === 'version-mismatch') {\n      throw createStartupError({"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-21-start",
+    "from": "运行命令",
+    "to": "子进程",
+    "label": "启动 Node",
+    "why": "运行包入口由 Node 执行，协议连接还需由 SDK 完成。",
+    "ref": {
+      "path": "plugins/alembic-codex/bin/alembic-start.mjs",
+      "line": 66,
+      "symbol": "",
+      "snippet": "  const readyRuntime = await ensureRuntimeReady({ env: process.env, launchPlan });\n  const child = spawn(readyRuntime.command, readyRuntime.args, {\n    cwd: launchPlan.cwd,\n    env: readyRuntime.env,"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-22-source",
+    "from": "源码清单",
+    "to": "静态目录",
+    "label": "按名称合并",
+    "why": "普通目录包含 lifecycle。项目状态影响调用结果。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/host/tool-catalog.ts",
+      "line": 9,
+      "symbol": "getToolCatalog",
+      "snippet": "export function getToolCatalog() {\n  const toolsByName = new Map([...LOCAL_TOOLS, ...TOOLS].map((tool) => [tool.name, tool] as const));\n  return [...toolsByName.values()]\n    .map(withMcpToolAnnotations)"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-22-manifest",
+    "from": "构建产物",
+    "to": "内容散列",
+    "label": "重新计算",
+    "why": "该脚本能比对内容。本次仅只读提取已有清单和入口散列。",
+    "ref": {
+      "path": "scripts/check-runtime-pack-freshness.mjs",
+      "line": 56,
+      "symbol": "",
+      "snippet": "    sourceHash: computeSourceHash(repoRoot),\n    distContentHash: computeDistContentHash(distDir),\n    publicEntry: 'dist/bin/host-mcp.js',\n    publicEntryHash: computeFileHash(join(repoRoot, 'dist', 'bin', 'host-mcp.js')),"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-22-entry",
+    "from": "构建产物",
+    "to": "公开入口",
+    "label": "核对字节",
+    "why": "单个入口可能相同，内部目录与策略文件仍可不同。",
+    "ref": {
+      "path": "scripts/check-runtime-pack-freshness.mjs",
+      "line": 58,
+      "symbol": "",
+      "snippet": "    publicEntry: 'dist/bin/host-mcp.js',\n    publicEntryHash: computeFileHash(join(repoRoot, 'dist', 'bin', 'host-mcp.js')),\n  };\n  const provenance = validateBuildProvenance(manifest, live);"
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-22-gate",
+    "from": "构建清单",
+    "to": "打包门禁",
+    "label": "检查来源",
+    "why": "来源缺失或过时会阻止打包，避免把旧 dist 当作当前代码。",
+    "ref": {
+      "path": "scripts/prepare-codex-runtime-package.mjs",
+      "line": 46,
+      "symbol": "",
+      "snippet": "  provenance.ok,\n  `dist build provenance is stale or incomplete: ${provenance.failures.join('; ')}. Run npm run build before preparing the runtime package.`\n);\nassert("
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-22-life",
+    "from": "静态目录",
+    "to": "重新激活",
+    "label": "限制动作",
+    "why": "仅允许 reactivate。看到名字也不能由此执行发布或审核。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/knowledge.ts",
+      "line": 22,
+      "symbol": "MCP_ALLOWED_LIFECYCLE_ACTIONS",
+      "snippet": " */\nconst MCP_ALLOWED_LIFECYCLE_ACTIONS = new Set(['reactivate']);\n\nexport async function knowledgeLifecycle("
+    }
+  },
+  {
+    "level": "相关断言见本专题",
+    "id": "R-23-dry",
+    "from": "静态配置",
+    "to": "启动计划",
+    "label": "dry-run",
+    "why": "验证命令、目标包和参数，未启动业务服务器。",
+    "ref": {
+      "path": "scripts/verify-codex-plugin.mjs",
+      "line": 336,
+      "symbol": "verifyStartupDryRun",
+      "snippet": "function verifyStartupDryRun() {\n  const result = spawnSync(process.execPath, [startupPath, '--dry-run'], {\n    cwd: pluginRoot,\n    encoding: 'utf8',"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-23-pack",
+    "from": "打包样本",
+    "to": "模拟安装",
+    "label": "展开资源",
+    "why": "模拟市场目录，不能推出桌面端已经使用。",
+    "ref": {
+      "path": "scripts/smoke-codex-plugin.mjs",
+      "line": 97,
+      "symbol": "",
+      "snippet": "\n  const installedPlugin = simulateMarketplaceInstall({ packageRoot, runtimeSpecifier });\n  const shellDryRun = runStartupDryRun(installedPlugin.installedRoot, runtimeSpecifier);\n  const startupRuntime = verifyStartupRuntimeProbe();"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-23-stdio",
+    "from": "打包样本",
+    "to": "协议客户端",
+    "label": "stdio",
+    "why": "隔离样本使用真实协议客户端，运行这一步需要另外的执行记录。",
+    "ref": {
+      "path": "scripts/smoke-codex-plugin.mjs",
+      "line": 403,
+      "symbol": "runStdioSmoke",
+      "snippet": "  const stderr = [];\n  const transport = new StdioClientTransport({\n    command: process.execPath,\n    args: [join(packageRoot, 'dist', 'bin', 'host-mcp.js')],"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-23-tools",
+    "from": "协议客户端",
+    "to": "工具集合",
+    "label": "listTools",
+    "why": "核对必要工具与已退役名称。只对当前进程有效。",
+    "ref": {
+      "path": "scripts/smoke-codex-plugin.mjs",
+      "line": 428,
+      "symbol": "runStdioSmoke",
+      "snippet": "    const toolsResult = await withTimeout(\n      client.listTools(undefined, { timeout: 5000 }),\n      7000,\n      () => `MCP tools/list timed out\\n${stderr.join('')}`"
+    }
+  },
+  {
+    "level": "仅源码定位，未绑定专项断言",
+    "id": "R-23-call",
+    "from": "协议客户端",
+    "to": "业务回执",
+    "label": "callTool",
+    "why": "调用参数、结果语义和磁盘变化各自验收。此处只审阅测试源码。",
+    "ref": {
+      "path": "scripts/smoke-codex-plugin.mjs",
+      "line": 580,
+      "symbol": "callStdioJsonTool",
+      "snippet": "  const result = await withTimeout(\n    client.callTool({ name, arguments: args }, undefined, { timeout: 5000 }),\n    7000,\n    () => `MCP stdio ${name} timed out\\n${stderr.join('')}`"
+    }
+  },
+  {
+    "id": "J-A-root",
+    "from": "宿主",
+    "to": "本地控制",
+    "label": "确认项目",
+    "why": "防止把插件位置当成源码目录。",
+    "fact": "status 报告目标根与数据库存在性。",
+    "branch": "已初始化跳过创建。根不正确先停止。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/host/local-tool-dispatcher.ts",
+      "line": 38,
+      "symbol": "dispatchLocalTool",
+      "snippet": "      }\n      return { handled: true, result: handlers.buildStatus() };\n    }\n    case 'alembic_init':"
+    }
+  },
+  {
+    "id": "J-A-init",
+    "from": "宿主",
+    "to": "本地控制",
+    "label": "按需初始化",
+    "why": "当前项目确需首次建库。",
+    "fact": "SetupService 步骤和回读状态提供初始化证据。",
+    "branch": "模式冲突或回读不一致先诊断。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 533,
+      "symbol": "initializeWorkspace",
+      "snippet": "    const statusData = readOptionalRecord(status.data) ?? {};\n    const postInitConsistency = verifyPostInitConsistency({\n      initData: readOptionalRecord(initResult.data) ?? {},\n      markerReadback: this.#hostAdapter.readInitMarker(this.projectRoot),"
+    }
+  },
+  {
+    "id": "J-A-draft",
+    "from": "宿主",
+    "to": "计划服务",
+    "label": "请求草案",
+    "why": "需要从实际模块选择网络层范围。",
+    "fact": "draft 返回事实和分析空间。",
+    "branch": "可先缩小范围或放弃。",
+    "ref": {
+      "path": "lib/recipe-pipeline/plan/plan-tool.ts",
+      "line": 187,
+      "symbol": "routePlanTool",
+      "snippet": "    case 'draft':\n      return draftPlan(ctx, args);\n    case 'confirm':\n      return confirmPlan(ctx, args);"
+    },
+    "edge": "R-13-draft"
+  },
+  {
+    "id": "J-A-confirm",
+    "from": "计划服务",
+    "to": "宿主",
+    "label": "交还选择",
+    "why": "宿主提交明确的维度、规模与证据。",
+    "fact": "confirm 成功得到 coldStart 的 planSelection。",
+    "branch": "未通过则修正预算和模块绑定。",
+    "ref": {
+      "path": "lib/recipe-pipeline/plan/plan-confirm.ts",
+      "line": 71,
+      "symbol": "confirmPlan",
+      "snippet": "  }\n  return confirmedPlanResponse(projectRoot, intent, buildPlanSelection(intent));\n}\n"
+    },
+    "edge": "R-13-choice"
+  },
+  {
+    "id": "J-A-start",
+    "from": "宿主",
+    "to": "生成流程",
+    "label": "传入选择",
+    "why": "分析需要与已确认范围相符。",
+    "fact": "bootstrap 检查阶段与计划。",
+    "branch": "已有会话和重建条件须单独处理。",
+    "ref": {
+      "path": "lib/recipe-pipeline/generate/cold-start.ts",
+      "line": 151,
+      "symbol": "prepareColdStartPlanGate",
+      "snippet": "): Promise<ColdStartPlanGatePreparation> {\n  const planGate = await resolvePlanGenerationGate(ctx, args, {\n    defaultStage: 'coldStart',\n    toolName: 'alembic_bootstrap',"
+    },
+    "edge": "R-13-gate"
+  },
+  {
+    "id": "J-A-brief",
+    "from": "生成流程",
+    "to": "宿主",
+    "label": "交付简报",
+    "why": "明确本轮要阅读的源码。",
+    "fact": "简报提供当前维度与执行指引。",
+    "branch": "只在需要分析时继续。",
+    "ref": {
+      "path": "lib/recipe-pipeline/generate/cold-start.ts",
+      "line": 389,
+      "symbol": "buildColdStartMissionBriefing",
+      "snippet": "  );\n  return briefingWithProjectContextGuide;\n}\n"
+    },
+    "edge": "R-14-brief"
+  },
+  {
+    "id": "J-A-read",
+    "from": "宿主",
+    "to": "宿主",
+    "label": "核对源码",
+    "why": "阅读网络封装和真实调用点。",
+    "fact": "宿主可形成引用、约定和例外，须另有阅读证据。",
+    "branch": "没有依据就不声称有该规则。",
+    "ref": {
+      "path": "plugins/alembic-codex/skills/alembic/SKILL.md",
+      "line": 47,
+      "symbol": "",
+      "snippet": "\nUse `alembic_bootstrap` for default host-agent cold start and `alembic_rescan` for host-agent refresh. The host agent reads the Mission Briefing, analyzes the project, submits knowledge, and completes dimensions; this path does not require an Alembic AI Provider.\n\nUse `alembic_job` only for explicit Plugin-owned local jobs. Job lookup and tool execution depend only on the current request project."
+    }
+  },
+  {
+    "id": "J-A-create",
+    "from": "宿主",
+    "to": "生产网关",
+    "label": "提交知识",
+    "why": "将有来源的约定转为可核验条目。",
+    "fact": "通过质量门禁后创建或暂存，记录逐条结果。",
+    "branch": "拒绝时修正引用，合并提案另行复核。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/tool-router.ts",
+      "line": 370,
+      "symbol": "createSubmitKnowledgeRecipes",
+      "snippet": "  );\n  const result = await gateway.createOrStage(\n    {\n      items: items as CreateRecipeItem[],"
+    },
+    "edge": "R-15-write"
+  },
+  {
+    "id": "J-A-finish",
+    "from": "宿主",
+    "to": "生成流程",
+    "label": "申请维度完成",
+    "why": "把提交 ID、发现和引用与会话对应。",
+    "fact": "会话标记会给出维度质量和进度。",
+    "branch": "未满足条件继续补证。还有维度时继续下一维度。",
+    "ref": {
+      "path": "lib/recipe-pipeline/generate/dimension-completion.ts",
+      "line": 633,
+      "symbol": "markDimensionCompleteOrFailure",
+      "snippet": "  | { success: false; response: HostAgentDimensionCompletionResponse } {\n  const { updated, qualityReport } = session.markDimensionComplete(input.dimensionId, {\n    analysisText: input.analysisText,\n    keyFindings: input.keyFindings,"
+    },
+    "edge": "R-16-mark"
+  },
+  {
+    "id": "J-A-settle",
+    "from": "生成流程",
+    "to": "宿主",
+    "label": "交付收尾结果",
+    "why": "需要区分完成、刷新与发布。",
+    "fact": "整轮完成才会进入最终处理。",
+    "branch": "单看完成标记不能断言技能已加载。",
+    "ref": {
+      "path": "lib/recipe-pipeline/generate/dimension-completion.ts",
+      "line": 722,
+      "symbol": "persistAndBroadcastDimensionCompletion",
+      "snippet": "  if (isComplete) {\n    await (dependencies.runCompletionFinalizer ?? runWorkflowCompletionFinalizer)({\n      ctx,\n      session,"
+    },
+    "edge": "R-16-end"
+  },
+  {
+    "id": "J-B-intent",
+    "from": "开发者",
+    "to": "宿主",
+    "label": "提出超时需求",
+    "why": "先明确要改的网络行为。",
+    "fact": "智能体决定是否使用项目技能。此步是教学假设。",
+    "branch": "纯问答无需开始工作记录。",
+    "ref": {
+      "path": "plugins/alembic-codex/skills/alembic/SKILL.md",
+      "line": 10,
+      "symbol": "",
+      "snippet": "\nKnowledge-dependent Alembic behavior is project-scoped. Use Recipes, Guard, project knowledge, structure, priming, or knowledge search proactively only when the current project has a project-level Alembic knowledge skill in `.agents/skills` or a local Alembic knowledge base. Empty or uninitialized projects should not trigger proactive knowledge work unless the user explicitly asks for Alembic setup, status, diagnostics, bootstrap, rescan, Guard, or knowledge operations.\n\n## First Move"
+    }
+  },
+  {
+    "id": "J-B-prime",
+    "from": "宿主",
+    "to": "知识工具",
+    "label": "预热任务",
+    "why": "获得与网络封装有关的项目材料。",
+    "fact": "Prime 返回候选、引用或无匹配。",
+    "branch": "无库与无命中分开解释。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/host/read-only-prime-executor.ts",
+      "line": 77,
+      "symbol": "executeReadOnlyPrime",
+      "snippet": "    const ctx: McpContext = { container, projectRuntime };\n    return await primeHandler(ctx, args);\n  } finally {\n    searchHandle?.dispose();"
+    }
+  },
+  {
+    "id": "J-B-work",
+    "from": "宿主",
+    "to": "工作记录",
+    "label": "按需开始工作",
+    "why": "保留需要修改的文件范围。",
+    "fact": "start 在范围有效时返回 workRef。",
+    "branch": "状态查询可能跳过。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/agent-public-tools.ts",
+      "line": 418,
+      "symbol": "workStartHandler",
+      "snippet": "\nexport async function workStartHandler(ctx: McpContext, args: AgentWorkStartArgs) {\n  const intake = buildAgentToolContext(args);\n  const detailRefs = buildBaseDetailRefs("
+    }
+  },
+  {
+    "id": "J-B-query",
+    "from": "宿主",
+    "to": "知识工具",
+    "label": "检索超时约定",
+    "why": "需要比当前上下文更精确的知识。",
+    "fact": "search 按词或过滤条件查询。",
+    "branch": "已有充分证据可略过。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/host/embedded-executor.ts",
+      "line": 86,
+      "symbol": "execute",
+      "snippet": "      if (name === 'alembic_search') {\n        const result = await executeReadOnlySearch(args, executionContext);\n        return attachExecutionContext(result, executionContext, this.#hostProjectRoot);\n      }"
+    },
+    "edge": "R-11-read"
+  },
+  {
+    "id": "J-B-engine",
+    "from": "知识工具",
+    "to": "Core",
+    "label": "执行检索",
+    "why": "把查询交给注入的检索引擎。",
+    "fact": "引擎返回候选与检索元数据。",
+    "branch": "详情请求改走 get。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/search.ts",
+      "line": 67,
+      "symbol": "search",
+      "snippet": "    const engine = ctx.container.get('searchEngine') as SearchEngineLike;\n    const response = await engine.search(query, searchOptions(args, requestedMode, limit));\n    items = Array.isArray(response.items) ? response.items.slice(0, limit) : [];\n    const route = publicSearchRoute("
+    },
+    "edge": "R-11-engine"
+  },
+  {
+    "id": "J-B-answer",
+    "from": "知识工具",
+    "to": "宿主",
+    "label": "投影回执",
+    "why": "让宿主知道实际走了哪条路径。",
+    "fact": "结果携带 actualMode 与诊断。",
+    "branch": "按需要展开来源，零命中时核对过滤。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/search.ts",
+      "line": 130,
+      "symbol": "search",
+      "snippet": "\n  return createAlembicSearchMcpResult({\n    ok: true,\n    status,"
+    },
+    "edge": "R-11-result"
+  },
+  {
+    "id": "J-B-graph",
+    "from": "宿主",
+    "to": "知识工具",
+    "label": "查找调用点",
+    "why": "追到实际客户端封装和调用者。",
+    "fact": "Graph 可给出项目节点与关系。",
+    "branch": "必要时续页，动态调用还要另证。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/host/read-only-graph-executor.ts",
+      "line": 64,
+      "symbol": "executeReadOnlyGraph",
+      "snippet": "  const ctx: McpContext = { container, projectRuntime: graphRuntime, projectContextExecution };\n  return graph(ctx, args);\n}\n"
+    },
+    "edge": "R-10-graph"
+  },
+  {
+    "id": "J-B-edit",
+    "from": "宿主",
+    "to": "宿主",
+    "label": "修改并测试",
+    "why": "按源码判断应在哪里设置超时。",
+    "fact": "只有真实差异和测试结果能证明执行。",
+    "branch": "若证据冲突，先澄清场景。",
+    "ref": {
+      "path": "plugins/alembic-codex/skills/alembic/SKILL.md",
+      "line": 31,
+      "symbol": "",
+      "snippet": "5. Use `alembic_recipe_map`, `alembic_search`, or `alembic_graph` when more project context is needed.\n6. Make code changes according to approved Recipes and project evidence.\n7. After meaningful code edits, call `alembic_work` with changed files, evidence refs, and summary. If it recommends Guard, call `alembic_code_guard` with the explicit returned files; if it skips Guard, report the lifecycle reason instead of forcing a no-args Guard.\n8. If a reusable convention appears, submit a candidate with `alembic_submit_knowledge`; do not write Recipe files directly."
+    }
+  },
+  {
+    "id": "J-B-finish",
+    "from": "宿主",
+    "to": "工作记录",
+    "label": "结束工作",
+    "why": "交付 changedFiles 和验证引用。",
+    "fact": "finish 可返回 guardRecommendation。",
+    "branch": "建议跳过时按原因说明。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/agent-public-tools.ts",
+      "line": 593,
+      "symbol": "workFinishHandler",
+      "snippet": "    finishRef,\n    guardRecommendation: buildGuardRecommendation(guardDecision, {\n      sourceEvidenceRefs: record.sourceEvidenceRefs,\n      validationPlan: args.validationPlan,"
+    }
+  },
+  {
+    "id": "J-B-guard",
+    "from": "宿主",
+    "to": "知识工具",
+    "label": "按建议审查文件",
+    "why": "核对本次范围与适用规则。",
+    "fact": "得到覆盖、违规与可能的跳过原因。",
+    "branch": "覆盖不足时缩小范围重查。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/agent-public-tools.ts",
+      "line": 808,
+      "symbol": "executeScopedCodeGuard",
+      "snippet": "  }\n  return guardHandlers.guardReview(ctx, { files: scope.files });\n}\n"
+    },
+    "edge": "R-12-files"
+  },
+  {
+    "id": "J-B-tell",
+    "from": "宿主",
+    "to": "开发者",
+    "label": "说明验证结论",
+    "why": "分开说明规范检查和超时行为。",
+    "fact": "可报告已检查范围与尚未证实的行为。",
+    "branch": "无网络行为测试时明确保留结论。",
+    "ref": {
+      "path": "plugins/alembic-codex/skills/alembic/SKILL.md",
+      "line": 32,
+      "symbol": "",
+      "snippet": "6. Make code changes according to approved Recipes and project evidence.\n7. After meaningful code edits, call `alembic_work` with changed files, evidence refs, and summary. If it recommends Guard, call `alembic_code_guard` with the explicit returned files; if it skips Guard, report the lifecycle reason instead of forcing a no-args Guard.\n8. If a reusable convention appears, submit a candidate with `alembic_submit_knowledge`; do not write Recipe files directly.\n"
+    }
+  },
+  {
+    "id": "J-C-change",
+    "from": "开发者",
+    "to": "宿主",
+    "label": "说明变更",
+    "why": "确定旧规则指向哪些版本的源码。",
+    "fact": "这是外部触发，未假设插件持续监听。",
+    "branch": "可只做单条有效性判断。",
+    "ref": {
+      "path": "plugins/alembic-codex/skills/alembic/SKILL.md",
+      "line": 47,
+      "symbol": "",
+      "snippet": "\nUse `alembic_bootstrap` for default host-agent cold start and `alembic_rescan` for host-agent refresh. The host agent reads the Mission Briefing, analyzes the project, submits knowledge, and completes dimensions; this path does not require an Alembic AI Provider.\n\nUse `alembic_job` only for explicit Plugin-owned local jobs. Job lookup and tool execution depend only on the current request project."
+    }
+  },
+  {
+    "id": "J-C-plan",
+    "from": "宿主",
+    "to": "流程",
+    "label": "选择重扫范围",
+    "why": "使用与增量阶段匹配的 planSelection。",
+    "fact": "重扫门禁校验当前范围。",
+    "branch": "缺少有效选择先 draft 和 confirm。",
+    "ref": {
+      "path": "lib/recipe-pipeline/generate/knowledge-rescan.ts",
+      "line": 149,
+      "symbol": "runHostAgentGenerateIncrementalWorkflow",
+      "snippet": "  const t0 = Date.now();\n  const planGate = await resolvePlanGenerationGate(ctx, args, {\n    defaultStage: resolveDefaultRescanGenerationStage(args),\n    toolName: 'alembic_rescan',"
+    },
+    "edge": "R-17-scan"
+  },
+  {
+    "id": "J-C-brief",
+    "from": "流程",
+    "to": "宿主",
+    "label": "返回范围与缺口",
+    "why": "宿主要对比旧来源和当前文件。",
+    "fact": "需要工作时交回分析材料。",
+    "branch": "无工作按实际响应结束。",
+    "ref": {
+      "path": "lib/recipe-pipeline/generate/knowledge-rescan.ts",
+      "line": 142,
+      "symbol": "runHostAgentKnowledgeRescanWorkflow",
+      "snippet": "\nexport async function runHostAgentKnowledgeRescanWorkflow(ctx: McpContext, args: RescanInput) {\n  const { runGenerateWorkflow } = await import('./generate-workflow.js');\n  return runGenerateWorkflow(ctx, args, { mode: 'incremental' });"
+    }
+  },
+  {
+    "id": "J-C-decision",
+    "from": "宿主",
+    "to": "演化网关",
+    "label": "按条目裁决",
+    "why": "判断旧约定是否仍然有效。",
+    "fact": "可提议更新、确认废弃或跳过。",
+    "branch": "证据不足保留不确定性。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/host-agent/evolve.ts",
+      "line": 139,
+      "symbol": "processEvolveDecision",
+      "snippet": "  try {\n    switch (decision.action) {\n      case 'propose_evolution':\n        await handleProposeEvolution(ctx, gateway, decision, result, freshness);"
+    }
+  },
+  {
+    "id": "J-C-proposal",
+    "from": "演化网关",
+    "to": "宿主",
+    "label": "检查网关回应",
+    "why": "将更新决定与应用结果分开。",
+    "fact": "提案、错误和刷新结果有独立字段。",
+    "branch": "查看 errors，观察期状态需要后续证据。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/host-agent/evolve.ts",
+      "line": 102,
+      "symbol": "evolveForHostAgent",
+      "snippet": "  return envelope({\n    success: true,\n    data: result,\n    message:"
+    }
+  },
+  {
+    "id": "J-C-fill",
+    "from": "宿主",
+    "to": "生产网关",
+    "label": "按需补缺",
+    "why": "只提交独立且有实据的新知识。",
+    "fact": "生产结果有新增计数及阻塞项。",
+    "branch": "没有缺口不调用提交。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/tool-router.ts",
+      "line": 579,
+      "symbol": "buildSubmitKnowledgeResponse",
+      "snippet": ") {\n  const successCount = gatewayResult.created.length;\n  const data: Record<string, unknown> = {\n    count: successCount,"
+    },
+    "edge": "R-15-count"
+  },
+  {
+    "id": "J-C-pending",
+    "from": "生产网关",
+    "to": "宿主",
+    "label": "指出重叠项",
+    "why": "存在歧义时需要语义判断。",
+    "fact": "nextAction 提示可能需要 Consolidate。",
+    "branch": "无待审项跳过，目标不全先核对。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/tool-router.ts",
+      "line": 828,
+      "symbol": "appendConsolidateNextAction",
+      "snippet": "  data.nextAction = {\n    tool: 'alembic_consolidate',\n    args: { decisions },\n    required: false,"
+    },
+    "edge": "R-17-ask"
+  },
+  {
+    "id": "J-C-merge",
+    "from": "宿主",
+    "to": "演化网关",
+    "label": "按需合并",
+    "why": "决定保留、合并或拒绝。",
+    "fact": "merge 先更新目标再处理新条目。",
+    "branch": "核对两个条目的真实状态与错误。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/consolidate.ts",
+      "line": 99,
+      "symbol": "consolidateHandler",
+      "snippet": "          // Step 1: 更新目标 Recipe（注入合并内容）\n          const updateResult = await gateway.submit({\n            recipeId: decision.mergeTargetId,\n            action: 'update',"
+    },
+    "edge": "R-17-merge"
+  },
+  {
+    "id": "J-C-finish",
+    "from": "宿主",
+    "to": "流程",
+    "label": "核对进度",
+    "why": "有维度会话时才申请维度完成。",
+    "fact": "按本轮完成门禁返回进度。",
+    "branch": "刷新失败单独复查。",
+    "ref": {
+      "path": "lib/recipe-pipeline/generate/dimension-completion.ts",
+      "line": 1432,
+      "symbol": "validateDimensionCompletionBeforeSideEffects",
+      "snippet": "  });\n  const evidenceGate = validateDimensionCompletionEvidenceGate({\n    analysisText: input.analysisText,\n    candidateCount: input.candidateCount,"
+    },
+    "edge": "R-16-verify"
+  }
+]

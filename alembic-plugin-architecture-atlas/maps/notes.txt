@@ -1,0 +1,23 @@
+01|外部边界|先查根包 dependencies 和体系说明。插件工作流没有把 @alembic/agent 注册成运行时依赖。独立主应用及 Dashboard 的实现未在本图谱内审计。|pkg:125,README_CN:175,host-managed-boundary:81|boundary
+02|进程身份|两个入口锁定同一包名与版本。对等测试比较 runtimePackage、runtimeBin 和同项目的状态，无法证明两个桌面宿主在同一次会话中连接成功。|codexBin:34,ccBin:34,RuntimeContext:59|c1,c2,bin
+03|授权边界|内置技能可引导宿主选择工具。项目导出检查授权、受管目标和源路径。插件和根目录不能按文件总数直接比对。|skillDoc:62,ProjectSkillDelivery:279,skill:85|skills
+04|实际与预期|宿主环境的补值与形态选择分别发生。显式声明不被覆盖。用 expectedPluginHost 和 pluginHost 对照诊断，避免把环境字符串当作文件证据。|RuntimeContext:44,RuntimeContext:69,ClaudeCodeHostAdapter:37|cc,cod
+05|回执结构|createMcpStructuredToolResult 保留结构化结果。未预期错误也要走失败投影。看门狗、服务端和执行器都有退出责任。|output-contract:387,HostMcpServer:216,host-mcp:38|call
+06|参数校验点|本地控制走手工分发。公开读取自行解析输入。通用写入进入 wrapHandler，调用者应比较最终目录字段与实际接受的字段。|PluginToolSurfaceCatalog:276,errorHandler:129,read-only-search-executor:51|merge,schema
+07|隔离的粒度|顶层服务器按规范路径选择子服务器。内嵌容器的复用还核对 projectRoot、projectScopeId 和 currentFolderId，换键时释放旧实例。这并不证明并发请求的所有全局状态都已隔离。|ProjectRootResolver:203,ProjectRootResolver:209,embedded-executor:222,embedded-executor:230|reject,scope
+08|恢复证据|记录落盘使用临时文件和重命名。消失的进程不会因为查询状态而重启。启动参数有误与工作流执行后失败有不同的记录时点。|PluginJobStore:151,HostMcpServer:829,HostMcpServer:905|gate,read,done
+09|查找消费者|知识、检索和演化工厂在 ServiceContainer 初始化时登记，业务服务由消费者按名取出。类型导入不能证明执行了网关。|ServiceContainer:259,KnowledgeModule:21,KnowledgeEvolutionModule:194|read
+10|从结构到规则|未建库的 Graph 使用受限临时目录，首选目录不可信时转到进程私有目录。Recipe Map 可走有限预算投影。|read-only-graph-executor:46,structure:250,recipe-map:147|graph,page,mount,temp
+11|检索端口的两位消费者|PrimeSearchPipeline 调用注入的搜索对象，把 kind 为 rule 的条目与其他知识分组。普通 Search 读取相同类型的引擎，按实际元数据标记使用路径。|PrimeSearchPipeline:84,PrimeSearchPipeline:91,search:69,read-only-search-executor:87|engine,result
+12|作用范围|文件检查与内联检查在不同方法结束。observe-only 限制活库写回。Prime 对齐是一项观察，不能单独推翻文件审计。|read-only-code-guard-executor:78,agent-public-tools:634,guard:204,publicOut:1125|scope,verify,snapshot
+13|防止误重建|已有可用知识时，冷启动检查 rebuild。先评估是否应该走增量维护。确认选择要满足 Schema 的条件分支。|cold-start:1160,plan-generation-gate:122,mcp-tools:1020|choice,check
+14|内容与证据|内容结构、来源证据和会话范围分步核对。简报可能按预算投影，阅读完整材料与报告提交是两件不同的事。|tool-router:193,recipe-evidence-gate:269,cold-start:283|full,inc,quality
+15|结果层次|内部 success 判定依赖新增数。公开投影还会处理状态和白名单。质量检查失败、被阻塞和已建提案须分别复查。|tool-router:598,tool-router:604,tool-router:631,coreOut:374|style,pending,fresh
+16|进度与最终结果|维度完成后可仍为 1/2。最终收尾才调用刷新逻辑。数量例外不跳过对实际候选归属的核验。|recipe-evidence-gate:429,recipe-evidence-gate:474,lib/recipe-pipeline/generate/dimension-completion.ts:721|missing,waive,mark,skill
+17|两次写入之间|merge 第二次提交的返回值不单独取出检查。只有在网关未抛异常的前提下计数才会继续。要判断真实效果，读回两个条目和相关提案。|consolidate:117,consolidate:131,evolve:102,KnowledgeEvolutionModule:194|keep,gone,ask
+18|有限恢复|捕获稳定快照与重放写请求的安全条件不同。取消信号可中断配合的工作，无法凭它认定外部写入已经撤销。|read-only-search-snapshot:20,tool-call-deadline:82,HostMcpServer:306|deadline,report
+19|写路径的附带维护|部分请求在执行处理器前触发访问时清扫，时限、每轮上限与失败隔离均由专用模块负责。权限与数据安全仍需结合宿主配置审计。|staging-access-sweep:3,staging-access-sweep:8,staging-access-sweep:13,HostMcpServer:751|redact,wire
+20|读取流水线|工作流检出子模块和同级 Core。发布检查锁定独立运行包目录，根包发布命令会被拒绝。漂移门禁另有跨仓和跨壳检查路径。|release:29,release:108,verify-release-package-boundary:13,run-shared-asset-drift-gate:28|publish
+21|缓存和打包|先检查固定点和分发配置，再对照安装后的内容。Core 通过打包脚本进入运行包。该事实由打包逻辑和安装样本支持，不能推广为每个版本。|prepare-codex-runtime-package:151,codexBin:204,codexBin:256|hit,miss,install
+22|工具清单|同一个 lifecycle 名称在两份产物中都能找到。旧安装目录的可见性仍受层级限制。构建清单、安装采样和会话快照见台账。|tools:347,PluginToolSurfaceCatalog:252,knowledge:42|source,gate
+23|验证层级|测试材料可以说明预期行为。打包样本、stdio 会话、工作树和桌面加载各自需要自己的回执。这里列出检查入口，不将历史结果计入本次验收。|smoke-codex-plugin:443,smoke-codex-plugin:461,ci:1|dry

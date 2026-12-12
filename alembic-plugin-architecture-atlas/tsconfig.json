@@ -1,0 +1,1 @@
+{"compilerOptions":{"module":"ESNext","moduleResolution":"Bundler","target":"ES2023","lib":["ES2023","DOM","DOM.Iterable"],"strict":true,"skipLibCheck":true,"noEmit":true,"allowSyntheticDefaultImports":true},"include":["src"]}

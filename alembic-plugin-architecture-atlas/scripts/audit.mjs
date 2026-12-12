@@ -1,0 +1,375 @@
+// 正常校验永不写回基线。review 只允许在库存与 AST 重新验证后登记已经审阅的文档。
+import assert from 'node:assert/strict';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { ast, baseline, defs, documents, edges, files, registry } from './compile.mjs';
+import { extras } from './content.mjs';
+import { pageKey, readerHash, sizes } from './identity.mjs';
+import { git, inventory, read, save, sha, source, topics } from './inventory.mjs';
+import { scan } from './scan.mjs';
+
+const action = process.argv[2] || 'all';
+assert(['review', 'current', 'structure', 'diagrams', 'all'].includes(action));
+const fileSet = new Set(files.map((f) => f.path));
+const kit = JSON.parse(source('package.json'));
+const same = (a, b, key) =>
+  assert.equal(sha(JSON.stringify(a)), sha(JSON.stringify(b)), `${key} 与核验记录不一致`);
+function validateCurrent() {
+  const current = inventory();
+  assert.equal(kit.dependencies['@alembic/core'], 'file:../AlembicCore');
+  assert(!kit.dependencies['@alembic/agent']);
+  assert(!Object.hasOwn(kit.scripts, 'verify:codex-session'), '会话验证脚本状态变化，需要复核问题登记');
+  assert(!kit.imports['#codex/*'] && !kit.imports['#recipe-generation/*']);
+  assert(kit.imports['#host-runtime/*'] && kit.imports['#recipe-pipeline/*']);
+  const recorded = new Map(files.map((f) => [f.path, f.sha]));
+  const deltas = current.filter((f) => recorded.get(f.path) !== f.sha).map((f) => f.path);
+  for (const p of recorded.keys()) {
+    if (!current.some((f) => f.path === p)) {
+      deltas.push(p);
+    }
+  }
+  assert(!deltas.length, `先复核来源与受影响的图，已变更文件 ${deltas.join(', ')}`);
+  same(current, files, '文件库存');
+  assert.equal(kit.version, baseline.version);
+  for (const line of baseline.submodules) {
+    const [, commit, path] = line.match(/^160000 commit (\w+)\t(.+)$/);
+    if (path.startsWith('plugins/')) {
+      assert.equal(git('-C', path, 'rev-parse', 'HEAD'), commit, '已检出 shell 与固定点不同');
+    }
+  }
+  same(
+    git(
+      'ls-tree',
+      'HEAD',
+      'plugins/alembic-codex',
+      'plugins/alembic-claude-code',
+      'vendor/AlembicCore',
+    ).split('\n'),
+    baseline.submodules,
+    '子模块固定点',
+  );
+  const now = scan(current);
+  same(now, ast, 'TypeScript AST · 定义、声明、导入和消费行');
+  assert.equal(now.unresolved.length, 0);
+  const exportsPath = [
+    'node_modules/@alembic/core/package.json',
+    '../AlembicCore/package.json',
+    'vendor/AlembicCore/package.json',
+  ].find((p) => existsSync(`../${p}`));
+  assert(exportsPath, '需要可读的 Core 包清单，未找到本地来源或回退子模块');
+  const core = JSON.parse(source(exportsPath)),
+    keys = Object.keys(core.exports);
+  for (const e of now.edges.filter((e) => e.to.startsWith('@alembic/core'))) {
+    const target = e.to.replace('@alembic/core', '.');
+    assert(
+      keys.some((key) => key === target || (key.endsWith('*') && target.startsWith(key.slice(0, -1)))),
+      `Core 未公开 ${target}`,
+    );
+  }
+  assert.equal(
+    core.version,
+    JSON.parse(source('packages/alembic-runtime/package.json')).dependencies['@alembic/core'],
+  );
+  console.log(
+    `来源核验通过 · ${current.length} 文件 · ${now.edges.length} 直接引用 · ${now.dynamic.length} 运行时表达式另计`,
+  );
+}
+if (['current', 'all', 'review'].includes(action)) {
+  validateCurrent();
+}
+const docs = documents(),
+  extra = extras();
+const { guides, journeys, tools, cases, artifacts, observed } = extra;
+const diagramRows = docs
+  .flatMap((d) => [
+    {
+      route: `flow/${d.id}`,
+      title: d.questionGraph,
+      meta: d.metadata,
+      ids: d.flow.map((e) => e.id),
+      displayed: d.flow.length,
+    },
+    {
+      route: `files/${d.id}`,
+      title: `${d.title} · 文件依赖`,
+      meta: d.graph,
+      ids: d.allIds,
+      displayed: d.edgeIds.length,
+    },
+  ])
+  .concat(
+    journeys.map((j) => ({
+      route: `journey/${j.id}`,
+      title: j.title,
+      meta: j.metadata,
+      ids: j.items.map((e) => e.id),
+      displayed: j.items.length,
+    })),
+  );
+const pages = [
+  ...docs.map((d) => ({
+    route: `topic/${d.id}`,
+    title: d.title,
+    meta: { ...d.metadata, diagramId: `${d.id}-article`, viewType: '专题解读' },
+  })),
+  ...diagramRows,
+  ...[guides, tools, cases].flatMap((list, i) =>
+    list.map((v) => ({
+      route: `${['guide', 'tools', 'cases'][i]}/${v.name || v.id}`,
+      title: v.title,
+      meta: v.metadata,
+    })),
+  ),
+];
+const known = new Set([
+  ...pages.map((p) => p.route),
+  'home',
+  'topics',
+  'tools',
+  'cases',
+  'index',
+  'ledger',
+]);
+const currentFiles = new Map(files.map((f) => [f.path, f.sha]));
+function structure() {
+  assert.equal(docs.length, topics.length);
+  assert.equal(new Set(pages.map((p) => p.route)).size, pages.length);
+  assert.equal(new Set(pages.map((p) => p.meta.diagramId)).size, pages.length);
+  assert.deepEqual(
+    tools.map((t) => t.name).sort(),
+    Object.keys(registry).sort(),
+    '合同与注册工具不一致',
+  );
+  assert.equal(new Set(edges.map((e) => e.id)).size, edges.length);
+  assert.equal(registry.alembic_status.length, 2);
+  assert.equal(
+    new Set(docs.flatMap((d) => d.flow.map((e) => e.id))).size,
+    docs.flatMap((d) => d.flow).length,
+  );
+  for (const item of pages) {
+    const m = item.meta;
+    for (const k of [
+      'diagramId',
+      'viewType',
+      'truthKind',
+      'reviewDepth',
+      'verifiedAt',
+      'baselineCommit',
+      'sourcePaths',
+      'schemaPaths',
+      'testPaths',
+      'refreshTriggers',
+      'sourceFingerprint',
+    ]) {
+      assert(m[k]?.length, `${item.route} 缺少 ${k}`);
+    }
+    assert.equal(m.baselineCommit, baseline.commit);
+    const paths = [...new Set([...m.sourcePaths, ...m.schemaPaths, ...m.testPaths])].sort();
+    for (const p of paths) {
+      assert(fileSet.has(p) && existsSync(`../${p}`), `${item.route} 失效路径 ${p}`);
+    }
+    assert.equal(m.sourceFingerprint, sha(paths.map((p) => `${p}=${currentFiles.get(p)}`).join('\n')));
+  }
+  const refs = new Map();
+  function inspect(v) {
+    if (typeof v === 'string') {
+      for (const [, link] of v.matchAll(/\]\(#\/([^)]+)\)/g)) {
+        const [route, query] = link.split('?');
+        assert(known.has(route), `未知页面 ${route}`);
+        const edge = new URLSearchParams(query).get('edge');
+        if (edge) {
+          assert(
+            diagramRows.some((d) => d.route === route && d.ids.includes(edge)),
+            `失效边 ${edge}`,
+          );
+        }
+      }
+      return;
+    }
+    if (!v || typeof v !== 'object') {
+      return;
+    }
+    if (v.path && v.line && v.snippet) {
+      assert(fileSet.has(v.path));
+      const ls = source(v.path).split('\n');
+      assert.equal(v.snippet, ls.slice(Math.max(0, v.line - 2), v.line + 2).join('\n'));
+      if (v.symbol) {
+        assert(
+          defs[v.path]?.some(
+            ([name, start, end]) => name === v.symbol && start <= v.line && v.line <= end,
+          ),
+          `缺少符号 ${v.symbol}`,
+        );
+      }
+      if (v.assertion) {
+        assert(
+          ast.tests[v.path]?.some(
+            (test) =>
+              test.title === v.test &&
+              test.assertions.some(([line, s]) => line === v.line && s === v.assertion),
+          ),
+        );
+      }
+      refs.set(`${v.path}#${v.line}`, v);
+    }
+    for (const child of Object.values(v)) {
+      inspect(child);
+    }
+  }
+  inspect([docs, extra]);
+  for (const t of tools) {
+    for (const k of [
+      'skill',
+      'input',
+      'handler',
+      'service',
+      'core',
+      'success',
+      'failure',
+      'host',
+      'module',
+      'effect',
+      'level',
+      'schema',
+    ]) {
+      assert(t[k]?.trim(), `${t.name} 缺 ${k}`);
+    }
+    assert(t.refs.length >= 5 && t.sample.assertion && t.hosts.length === 2);
+    assert(docs.some((d) => d.id === t.topic));
+    assert(
+      t.refs.some((r) => r.symbol === t.handler.split(':')[1]),
+      `${t.name} 未命中真实 handler`,
+    );
+  }
+  for (const d of docs) {
+    assert(d.flow.every((e) => e.ref && e.id && e.why && e.from && e.to && e.label));
+    assert(
+      d.main.every((p) => edges.some((e) => d.edgeIds.includes(e.id) && (e.from === p || e.to === p))),
+      `${d.id} 未接通入口`,
+    );
+    assert(d.allIds.every((id) => edges.some((e) => e.id === id && d.main.includes(e.from))));
+    assert(d.body.includes('## ') && d.checks.length && d.evidence.length);
+  }
+  for (const journey of journeys) {
+    assert(journey.items.every((e) => e.id && e.ref && e.fact && e.why && e.label && e.branch));
+    assert.equal(new Set(journey.items.map((e) => e.id)).size, journey.items.length);
+  }
+  assert.deepEqual(artifacts.dist.names, Object.keys(registry).sort());
+  assert.deepEqual(
+    artifacts.cache.names.filter((n) => !observed.names.includes(n)),
+    ['alembic_knowledge_lifecycle'],
+  );
+  assert(
+    artifacts.cache.references.flatMap((r) => r.anchors).some((a) => a[1].includes("tier: 'admin'")),
+  );
+  assert.equal(artifacts.dist.version, artifacts.cache.version);
+  assert(observed.names.every((n) => registry[n]));
+  console.log(
+    `结构核验通过 · ${pages.length} 文档 · ${diagramRows.length} 图 · ${refs.size} 个源行锚点`,
+  );
+}
+structure();
+const catalog = pages.map((p) => ({ route: p.route, title: p.title, ...p.meta }));
+const table = (labels, values) =>
+  `${[`|${labels.join('|')}|`, `|${labels.map(() => '---').join('|')}|`, ...values.map((v) => `|${v.join('|')}|`)].join('\n')}\n`;
+const record = {
+  'plans/documents.json': catalog,
+  'plans/contracts.json': tools,
+  'plans/relations.json': docs.flatMap((d) => d.flow).concat(journeys.flatMap((j) => j.items)),
+  'plans/diagrams.json': diagramRows,
+  'plans/review.md': `# 逐图审阅台账\n\n编号可用于站内检索。文件图使用同一 AST 索引。交接边只证明图注明的那类关系。直接、间接及未覆盖的范围须结合下方测试与各边说明阅读。\n\n${table(
+    ['路由', '问题', '默认 / 总关系', '指纹前缀', '相关测试文件'],
+    diagramRows.map((d) => [
+      `\u0060#/${d.route}\u0060`,
+      d.title,
+      `${d.displayed} / ${d.ids.length}`,
+      d.meta.sourceFingerprint.slice(0, 12),
+      d.meta.testPaths.length,
+    ]),
+  )}\n## 工具与断言\n\n${table(
+    ['合同', '实际处理器', '抽查范围', '断言位置'],
+    tools.map((t) => [t.name, t.handler, t.level, `${t.sample.path}:${t.sample.line}`]),
+  )}\n**未覆盖**　真实宿主启动、独立包下载、业务写入、跨进程恢复和外部代码改动。此处测试均指核对测试源码，未运行产品测试。浏览器结果见 [逐图回执](browser.json)。\n`,
+  'plans/progress.md': `# 逐文档进度\n\n基线 ${baseline.commit}。核读表示源码、声明与测试锚点已审阅。实时渲染单列在 browser.json，以页面和窗口尺寸为键。\n\n${table(
+    ['页面', '主题', '材料', '核读', '关联文件 / 断言文件'],
+    pages.map((t) => [
+      t.route,
+      t.title,
+      t.meta.truthKind,
+      t.meta.verifiedAt,
+      `${t.meta.sourcePaths.length} / ${t.meta.testPaths.length}`,
+    ]),
+  )}`,
+  'plans/file-index.json': files.map((f) => ({
+    path: f.path,
+    definitions: defs[f.path]?.length || 0,
+    imports: edges.filter((e) => e.from === f.path).map((e) => e.id),
+    importedBy: edges.filter((e) => e.to === f.path).map((e) => e.id),
+    documents: catalog
+      .filter((t) => [...t.sourcePaths, ...t.schemaPaths, ...t.testPaths].includes(f.path))
+      .map((t) => t.diagramId),
+  })),
+};
+for (const [key, data] of Object.entries(record)) {
+  const text = typeof data === 'string' ? data : `${JSON.stringify(data, null, 2)}\n`;
+  if (action === 'review') {
+    save(key, text);
+  } else {
+    assert.equal(sha(read(key)), sha(text), `审阅内容变化，复核后再运行 review · ${key}`);
+  }
+}
+for (const dir of ['plans', 'maps']) {
+  for (const file of readdirSync(dir)) {
+    assert(
+      !/\/(Users|home)\/[^/\s]+\/|(?:sk-|ghp_)[\w-]{20,}/.test(read(`${dir}/${file}`)),
+      `材料含私人路径或凭证形态，停止发布 ${file}`,
+    );
+  }
+}
+if (action === 'all' || action === 'diagrams') {
+  const receipt = JSON.parse(read('plans/browser.json'));
+  assert.equal(
+    receipt.readerHash,
+    readerHash(),
+    '阅读器或内容变化，请重新运行 npm run browser 并查看截图',
+  );
+  assert.equal(receipt.baseline, baseline.commit);
+  assert.equal(receipt.runs.length, sizes.length);
+  for (const wh of sizes) {
+    const key = pageKey(...wh);
+    const run = receipt.runs.find((r) => r.size === key);
+    assert(
+      run &&
+        run.diagrams.length === diagramRows.length &&
+        receipt.actions.some((a) => a.startsWith(key)),
+    );
+    for (const diagram of diagramRows) {
+      const r = run.diagrams.find((d) => d.route === diagram.route);
+      assert(
+        r &&
+          r.width >= 250 &&
+          r.height >= 90 &&
+          !r.overlap &&
+          !r.clipped.length &&
+          !r.broken &&
+          r.minText >= 11,
+        `${diagram.route} ${key}`,
+      );
+      if (r.nodes) {
+        assert(r.visible >= 1 && r.arrows === diagram.displayed);
+        if (diagram.route.startsWith('files/')) {
+          assert.equal(r.full, diagram.ids.length, `全图缺边 ${diagram.route}`);
+        }
+      } else {
+        assert(diagram.route.startsWith('journey/') && r.arrows === 4);
+      }
+    }
+    assert(receipt.screens[`home-${key}.png`]);
+  }
+  for (const [file, hash] of Object.entries(receipt.screens)) {
+    assert(/^[\w-]+\.png$/.test(file));
+    assert.equal(sha(readFileSync(`proof/${file}`)), hash, `截图变化 ${file}`);
+  }
+  console.log(
+    `回执核验通过 · ${sizes.length * diagramRows.length} 张图形视图 · ${Object.keys(receipt.screens).length} 张留档截图`,
+  );
+}

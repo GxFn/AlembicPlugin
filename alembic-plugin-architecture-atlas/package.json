@@ -1,0 +1,33 @@
+{
+  "name": "alembic-plugin-architecture-atlas",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=26.13.1"
+  },
+  "scripts": {
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "typecheck": "tsc --noEmit",
+    "check:structure": "node scripts/audit.mjs structure",
+    "check:current": "node scripts/audit.mjs current",
+    "check:diagrams": "node scripts/audit.mjs diagrams",
+    "build": "node scripts/build.mjs",
+    "check": "npm run typecheck && node scripts/audit.mjs all && npm run build",
+    "review": "node scripts/audit.mjs review",
+    "browser": "node scripts/browser.mjs"
+  },
+  "dependencies": {
+    "@types/d3-selection": "^3.0.14",
+    "@types/d3-zoom": "^3.0.9",
+    "@types/node": "^26.6.12",
+    "d3-selection": "^3.0.1",
+    "d3-zoom": "^3.0.1",
+    "elkjs": "^0.11.0",
+    "esbuild": "^0.25.12",
+    "lucide": "^0.468.0",
+    "marked": "^16.4.2",
+    "playwright-core": "^1.56.1",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-12",
+  "dist": {
+    "version": "0.3.0",
+    "commit": "d61a11a49172cdfd1b5f38a953a4d53d8c3cdad3",
+    "core": "84fa5b47a656e1fc4b0f93a069fc6ecd964f8cc5",
+    "declaredDistHash": "93fc2a7ac3b075ff452f108f41697d5063401164d46382b6e84a630e2c4701ec",
+    "entryHash": "92f99c8a1ac72f5ade855e122a41973e2bcd620320688a639da2648bf75c1a05",
+    "names": [
+      "alembic_bootstrap",
+      "alembic_code_guard",
+      "alembic_consolidate",
+      "alembic_dimension_complete",
+      "alembic_evolve",
+      "alembic_graph",
+      "alembic_init",
+      "alembic_job",
+      "alembic_knowledge_lifecycle",
+      "alembic_plan",
+      "alembic_prime",
+      "alembic_project_skill",
+      "alembic_recipe_map",
+      "alembic_rescan",
+      "alembic_runtime",
+      "alembic_search",
+      "alembic_status",
+      "alembic_submit_knowledge",
+      "alembic_work"
+    ],
+    "references": [
+      {
+        "file": "dist/lib/host-runtime/mcp/tools.js",
+        "hash": "0ece0ba1e94e898afd4212a0204e3ed8d2d284135023fad946d03ded8298af8b",
+        "anchors": [
+          [
+            279,
+            "name: 'alembic_knowledge_lifecycle',"
+          ]
+        ]
+      },
+      {
+        "file": "dist/lib/host-runtime/mcp/host/local-tool-catalog.js",
+        "hash": "154a859944af05a1b335910ed8c13ac8d6b077cdabc4f9da57c4877b294c35b2",
+        "anchors": []
+      },
+      {
+        "file": "dist/lib/host-runtime/mcp/host/tool-catalog.js",
+        "hash": "dacfd37fa9cb47e68bbdf413a9efdddfb5e6c0339ef2365756f395906a1aabdf",
+        "anchors": [
+          [
+            8,
+            "const toolsByName = new Map([...LOCAL_TOOLS, ...TOOLS].map((tool) => [tool.name, tool]));"
+          ]
+        ]
+      }
+    ]
+  },
+  "cache": {
+    "version": "0.3.0",
+    "commit": null,
+    "core": "815bef986bded4256f30cff25b04bc77d329d78f",
+    "declaredDistHash": "6ce16a0781eb126c91de329a818f113eccd204ccb3206413e2cea7be4e9eade8",
+    "entryHash": "e2ff192fb524532e90ee8ff2902c71dca13342fca22944da19f133f76ea48a0c",
+    "names": [
+      "alembic_bootstrap",
+      "alembic_code_guard",
+      "alembic_consolidate",
+      "alembic_dimension_complete",
+      "alembic_evolve",
+      "alembic_graph",
+      "alembic_init",
+      "alembic_job",
+      "alembic_knowledge_lifecycle",
+      "alembic_plan",
+      "alembic_prime",
+      "alembic_project_skill",
+      "alembic_recipe_map",
+      "alembic_rescan",
+      "alembic_runtime",
+      "alembic_search",
+      "alembic_status",
+      "alembic_submit_knowledge",
+      "alembic_work"
+    ],
+    "references": [
+      {
+        "file": "dist/lib/host-runtime/mcp/tools.js",
+        "hash": "06662fa519a3b0dbe5e183f9924a1362026b17d6074d164c2c6e74a86193fc26",
+        "anchors": [
+          [
+            296,
+            "name: 'alembic_knowledge_lifecycle',"
+          ],
+          [
+            297,
+            "tier: 'admin',"
+          ]
+        ]
+      },
+      {
+        "file": "dist/lib/host-runtime/policy/ToolPolicy.js",
+        "hash": "1c5d815759425cca869a8bd2abce6f6de3efa01c9c1f2c411619b5bbd3115d02",
+        "anchors": [
+          [
+            207,
+            "(input.tierOrder[tool.tier || 'agent'] ?? 0) <= maxTier);"
+          ]
+        ]
+      },
+      {
+        "file": "dist/lib/host-runtime/mcp/host/tool-visibility.js",
+        "hash": "135ba755e4b9a92060c30075f9ae12e67aab032df2880a4d7379fcdb1eb74c2b",
+        "anchors": []
+      },
+      {
+        "file": "dist/lib/host-runtime/context/RuntimeContext.js",
+        "hash": "dac9cb3cd82c69bed07220a2615ac69b5d0323699f9900fbb20eb82091a65ba5",
+        "anchors": [
+          [
+            12,
+            "export const DEFAULT_MCP_TIER = 'agent';"
+          ]
+        ]
+      }
+    ]
+  }
+}

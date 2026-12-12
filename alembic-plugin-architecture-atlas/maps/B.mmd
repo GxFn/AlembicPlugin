@@ -1,0 +1,29 @@
+sequenceDiagram
+    %% 日常编码|假定已有项目知识。Search、Graph 与 Guard 根据任务需要选择，工具之间不存在必然的自动串联。
+    participant P0 as 开发者
+    participant P1 as 宿主
+    participant P2 as 知识工具
+    participant P3 as 工作记录
+    participant P4 as Core
+    %% intent|先明确要改的网络行为。|智能体决定是否使用项目技能。此步是教学假设。|纯问答无需开始工作记录。|skillDoc:10
+    P0->>P1: 提出超时需求
+    %% prime|获得与网络封装有关的项目材料。|Prime 返回候选、引用或无匹配。|无库与无命中分开解释。|read-only-prime-executor:77
+    P1->>P2: 预热任务
+    %% work|保留需要修改的文件范围。|start 在范围有效时返回 workRef。|状态查询可能跳过。|agent-public-tools:418
+    P1->>P3: 按需开始工作
+    %% query|需要比当前上下文更精确的知识。|search 按词或过滤条件查询。|已有充分证据可略过。|11-read
+    P1->>P2: 检索超时约定
+    %% engine|把查询交给注入的检索引擎。|引擎返回候选与检索元数据。|详情请求改走 get。|11-engine
+    P2->>P4: 执行检索
+    %% answer|让宿主知道实际走了哪条路径。|结果携带 actualMode 与诊断。|按需要展开来源，零命中时核对过滤。|11-result
+    P2->>P1: 投影回执
+    %% graph|追到实际客户端封装和调用者。|Graph 可给出项目节点与关系。|必要时续页，动态调用还要另证。|10-graph
+    P1->>P2: 查找调用点
+    %% edit|按源码判断应在哪里设置超时。|只有真实差异和测试结果能证明执行。|若证据冲突，先澄清场景。|skillDoc:31
+    P1->>P1: 修改并测试
+    %% finish|交付 changedFiles 和验证引用。|finish 可返回 guardRecommendation。|建议跳过时按原因说明。|agent-public-tools:593
+    P1->>P3: 结束工作
+    %% guard|核对本次范围与适用规则。|得到覆盖、违规与可能的跳过原因。|覆盖不足时缩小范围重查。|12-files
+    P1->>P2: 按建议审查文件
+    %% tell|分开说明规范检查和超时行为。|可报告已检查范围与尚未证实的行为。|无网络行为测试时明确保留结论。|skillDoc:32
+    P1->>P0: 说明验证结论

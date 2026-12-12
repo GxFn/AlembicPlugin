@@ -1,0 +1,350 @@
+// 仅启动本项目编译出的静态站与无持久用户资料的测试浏览器。全部请求限制到回环测试端口。
+
+import { strict as assert } from 'node:assert';
+import { mkdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { chromium } from 'playwright-core';
+import { pageKey, readerHash, sizes } from './identity.mjs';
+import { read, save, sha } from './inventory.mjs';
+import { serve } from './serve.mjs';
+import './build.mjs';
+const db = JSON.parse(read('dist/atlas.json'));
+const hash = readerHash();
+const server = await serve();
+const host = `http://127.0.0.1:${server.address().port}`;
+const report = {
+  date: new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Los_Angeles' }).format(new Date()),
+  readerHash: hash,
+  baseline: db.baseline.commit,
+  browser: '',
+  runs: [],
+  screens: {},
+  actions: [],
+};
+const errors = [];
+mkdirSync('.tmp', { recursive: true });
+mkdirSync('proof', { recursive: true });
+process.env.TMPDIR = resolve('.tmp');
+const probe = process.argv.includes('--probe');
+let browser;
+try {
+  browser = await chromium.launch({
+    headless: true,
+    ...(process.env.ATLAS_CHROME
+      ? { executablePath: process.env.ATLAS_CHROME }
+      : { channel: 'chrome' }),
+  });
+  report.browser = `Chromium ${browser.version()}`;
+  const run = async ([width, height]) => {
+    const context = await browser.newContext({
+      viewport: { width, height },
+      deviceScaleFactor: 1,
+      locale: 'zh-CN',
+      hasTouch: width < 500,
+      reducedMotion: 'reduce',
+    });
+    await context.route('**/*', (route) =>
+      route.request().url().startsWith(`${host}/`) ? route.continue() : route.abort(),
+    );
+    const page = await context.newPage();
+    page.setDefaultTimeout(15000);
+    page.on('pageerror', (e) => {
+      console.error('页面异常', e.message.slice(0, 160));
+      errors.push(e.message.slice(0, 180));
+    });
+    const key = pageKey(width, height),
+      run = { size: key, diagrams: [], pages: 0 };
+    report.runs.push(run);
+    const goto = async (route) => {
+      await page.goto(`${host}/#/${route}`);
+      await page.waitForFunction(
+        (r) =>
+          location.hash === `#/${r}` &&
+          document.querySelector('main') &&
+          document.title.includes('AlembicPlugin'),
+        route,
+      );
+      await page.evaluate(
+        () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+      );
+      const info = await page.evaluate(() => [
+        document.documentElement.scrollWidth - innerWidth,
+        document.querySelector('h1')?.innerText,
+      ]);
+      if (info[0] > 1 || !info[1] || info[1] === '没有找到这个入口') {
+        errors.push([key, route, info]);
+      }
+      run.pages++;
+    };
+    const screen = async (name) => {
+      const file = `${name}-${key}.png`;
+      const data = await page.screenshot({
+        animations: 'disabled',
+        path: (probe ? '.tmp/' : 'proof/') + file,
+      });
+      report.screens[file] = sha(data);
+    };
+    const button = async (action) => page.locator(`[data-act="${action}"]`).first().click();
+    const ready = () => page.waitForSelector('.diagram[data-ready="1"]');
+    const target = async (route) => {
+      await goto(route);
+      await ready();
+      await page.locator('.diagram').evaluate((e) => e.scrollIntoView({ block: 'start' }));
+      const stats = await page.evaluate(() => {
+        const svg = document.querySelector('.canvas,.seqbox svg'),
+          view = svg.getBoundingClientRect();
+        const nodes = [...svg.querySelectorAll('[data-node]')],
+          arrows = [...svg.querySelectorAll('[data-e], [data-step]')];
+        const overlap = nodes.some((n, i) =>
+          nodes.slice(i + 1).some((b) => {
+            const x = n.getBoundingClientRect(),
+              y = b.getBoundingClientRect();
+            return (
+              Math.min(x.right, y.right) - Math.max(x.left, y.left) > 1 &&
+              Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 1
+            );
+          }),
+        );
+        const clipped = nodes
+          .filter((n) =>
+            [...n.querySelectorAll('text')].some(
+              (t) => t.getComputedTextLength() > n.querySelector('rect').getBBox().width - 6,
+            ),
+          )
+          .map((n) => n.dataset.node);
+        const visible = nodes.filter((n) => {
+          const r = n.getBoundingClientRect();
+          return (
+            r.left < view.right && r.right > view.left && r.top < view.bottom && r.bottom > view.top
+          );
+        }).length;
+        const sizes = [...svg.querySelectorAll('text')].map(
+          (t) => parseFloat(getComputedStyle(t).fontSize) * t.getScreenCTM().a,
+        );
+        return {
+          nodes: nodes.length,
+          arrows: arrows.length,
+          visible,
+          overlap,
+          clipped,
+          minText: Math.round(Math.min(...sizes) * 10) / 10,
+          width: Math.round(view.width),
+          height: Math.round(view.height),
+          broken: arrows.some((a) => !a.getBBox().width && !a.getBBox().height),
+        };
+      });
+      if (
+        stats.minText < 11 ||
+        stats.overlap ||
+        stats.clipped.length ||
+        stats.width < 250 ||
+        stats.height < 90 ||
+        stats.broken ||
+        stats.arrows < 1 ||
+        (stats.nodes && !stats.visible)
+      ) {
+        errors.push([key, route, stats]);
+        console.log('图形检查', route, key, stats.clipped, stats.visible);
+      }
+      run.diagrams.push({ route, ...stats });
+    };
+    await goto('home');
+    await screen('home');
+    for (const r of [
+      'guide/start',
+      'guide/journey',
+      'guide/objects',
+      'guide/principles',
+      'tools',
+      'index',
+      'cases',
+      'ledger',
+      'topics',
+    ]) {
+      await goto(r);
+      if ((width === 865 && r === 'tools') || (width === 1440 && r === 'guide/start')) {
+        await screen(r.replace('/', '-'));
+      }
+    }
+    for (const d of db.docs) {
+      await goto(`topic/${d.id}`);
+      for (const r of ['files', 'flow']) {
+        await target(`${r}/${d.id}`);
+        const actual = run.diagrams.at(-1);
+        if (actual.arrows !== (r === 'files' ? d.edgeIds.length : d.flow.length)) {
+          errors.push(`edge count ${key}${r}${d.id}`);
+        }
+        // 每幅文件图还要展开一次全量直接引用，防止入口概览通过、全图实际缺边。
+        if (r === 'files') {
+          await button('mode1');
+          await ready();
+          actual.full = await page.locator('.canvas [data-e]').count();
+          assert.equal(actual.full, d.allIds.length);
+          await button('mode0');
+          await ready();
+        }
+        if (width === 1440 && d.id === '02' && r === 'files') {
+          await screen('imports');
+        }
+        if (width === 1440 && d.id === '04' && r === 'files') {
+          await screen('adapters');
+        }
+        if (width === 1440 && r === 'files' && d.id === '11') {
+          await page.locator('.toolbar input').fill('@alembic/core/search');
+          await ready();
+          await screen('core');
+        }
+        if (width === 390 && d.id === '11' && r === 'files') {
+          await screen('files');
+        }
+        if (width === 1280 && d.id === '11' && r === 'flow') {
+          await page.keyboard.press('ArrowRight');
+          await screen('search');
+        }
+      }
+    }
+    for (const j of db.journeys) {
+      await target(`journey/${j.id}`);
+      for (let i = 0; i < j.items.length; i++) {
+        await page.keyboard.press('ArrowRight');
+        assert.equal(
+          await page.locator('.handoff h3').innerText(),
+          j.items[(i + 1) % j.items.length].label,
+        );
+        assert.equal(await page.locator('.seqbox .now').count(), 1);
+        if (j.id === 'B' && i === 4 && (width === 390 || width === 1440)) {
+          await screen('journey');
+        }
+      }
+      await button('whole');
+      assert.equal(await page.locator('.seqbox [data-step]').count(), j.items.length);
+    }
+    for (const t of db.tools) {
+      await goto(`tools/${t.name}`);
+    }
+    for (const c of db.cases) {
+      await goto(`cases/${c.id}`);
+    }
+    await goto('tools');
+    await page.locator('[data-key=host]').selectOption({ label: '本轮 Codex 可见' });
+    assert.equal(await page.locator('#matches a').count(), db.observed.names.length);
+    await page.locator('[data-key=q]').fill('alembic_search');
+    assert.equal(await page.locator('#matches a').count(), 1);
+    await page.locator('[data-key=host]').selectOption({ label: 'Claude Code' });
+    await page.locator('[data-key=effect]').selectOption({ label: '只读' });
+    await page.locator('[data-key=module]').selectOption({ label: '公开查询' });
+    await page.locator('#matches a').first().click();
+    await page.waitForSelector('.facts');
+    await page.goBack();
+    await page.waitForSelector('#matches');
+    assert.equal(await page.locator('[data-key=q]').inputValue(), 'alembic_search');
+    await goto('cases');
+    await page.locator('.case a').nth(15).scrollIntoViewIfNeeded();
+    await page.locator('.case a').nth(15).click();
+    await page.waitForSelector('.case');
+    await page.goBack();
+    await page.waitForFunction(
+      () => document.querySelectorAll('.case').length > 1 && window.scrollY > 0,
+    );
+    await page.locator('[data-key=q]').fill('PROJECT_NOT_INITIALIZED');
+    assert.equal(await page.locator('.case').count(), 1);
+    await goto('home');
+    await button('list');
+    assert(await page.locator('.cards.list').count());
+    await button('grid');
+    await page.locator('[data-group="架构基础"]').click();
+    assert.equal(await page.locator('.cards a:visible').count(), 6);
+    await button('search');
+    await page.locator('dialog input').fill('executeReadOnlySearch');
+    assert(
+      (await page.locator('dialog .results').innerText()).includes('read-only-search-executor.ts'),
+    );
+    await page.keyboard.press('Escape');
+    await goto('topic/02');
+    await button('save');
+    await button('saved');
+    assert((await page.locator('dialog').innerText()).includes('双宿主启动'));
+    await page.keyboard.press('Escape');
+    await button('focus');
+    assert(await page.locator('body.focus').count());
+    await button('focus');
+    await button('theme');
+    assert(await page.locator('html.light').count());
+    if (width === 865) {
+      await page.waitForSelector('#toast.on', { state: 'hidden' });
+      await screen('light');
+    }
+    await button('theme');
+    await goto('files/11');
+    await ready();
+    const input = page.locator('.toolbar input');
+    await input.fill('I-90a6374627');
+    await ready();
+    assert.equal(await page.locator('.rel').count(), 1);
+    await page.locator('.rel button').click();
+    assert((await page.locator('.inspect').innerText()).includes('SearchEngine'));
+    await page.locator('.inspect details summary').click();
+    assert(
+      (await page.locator('.inspect .use').allInnerTexts()).some((s) => s.includes('new SearchEngine')),
+    );
+    await button('evidence');
+    assert(await page.locator('#I-90a6374627.active').count());
+    await page.locator('.rel a').first().click();
+    await page.waitForSelector('pre.match');
+    assert((await page.locator('pre.match').innerText()).includes('import'));
+    await goto('journey/B?step=J-B-guard');
+    await ready();
+    assert((await page.locator('.handoff h3').innerText()).includes('审查文件'));
+    await goto('flow/11?edge=R-11-engine');
+    await ready();
+    assert((await page.locator('.inspect').innerText()).includes('R-11-engine'));
+    await page.locator('.inspect summary').click();
+    assert((await page.locator('.inspect pre').innerText()).includes('engine.search'));
+    await goto('files/02');
+    await ready();
+    await page.locator('[data-node="bin/host-mcp.ts"]').first().press('Enter');
+    await button('mode2');
+    await ready();
+    await button('mode4');
+    await ready();
+    await button('mode3');
+    await page.waitForSelector('.diagram[data-ready=empty]');
+    await button('mode2');
+    await ready();
+    await button('mode1');
+    await ready();
+    assert.equal(await page.locator('.rel').count(), db.docs.find((d) => d.id === '02').allIds.length);
+    await button('mode0');
+    await ready();
+    await button('fit');
+    await button('out');
+    await button('in');
+    await button('layout');
+    await ready();
+    await button('full');
+    await page.waitForSelector('.diagram:fullscreen,.diagram.expanded');
+    await button('full');
+    if (width < 500) {
+      await button('menu');
+      assert(await page.locator('dialog[open]').count());
+      await button('close');
+    }
+    report.actions.push(
+      `${key} · 旅程逐步前进 / 筛选与返回 / 收藏 / 主题 / 专注 / 搜索 / 图表互定位 / 三向邻接 / 全量 / 深链接 / 布局与全屏`,
+    );
+    console.log(key, run.diagrams.length, 'graphs', run.pages, 'pages', errors.length, 'findings');
+    await context.close();
+  };
+  for (const group of [sizes.slice(2), sizes.slice(0, 2)]) {
+    await Promise.all(group.map(run));
+  }
+  if (errors.length) {
+    console.error(JSON.stringify(errors.slice(0, 10)));
+    throw new Error(`${errors.length} 个浏览器检查未通过`);
+  }
+  assert.equal(readerHash(), hash, '验收期间阅读器发生变化');
+  save(probe ? '.tmp/probe.json' : 'plans/browser.json', report);
+} finally {
+  await browser?.close();
+  server.close();
+}

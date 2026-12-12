@@ -1,0 +1,25 @@
+{
+  "version": "0.3.0",
+  "commit": "7bcae635c20ff18cce41d462e2f472e429bb2e01",
+  "date": "2026-12-12",
+  "initialStatus": "",
+  "submodules": [
+    "160000 commit 71839ae209de39f217f1647d28ca7e6de7033a5d\tplugins/alembic-claude-code",
+    "160000 commit 03ed6e6a6e2b676a9faecad5c6188b03ed1e7bc9\tplugins/alembic-codex",
+    "160000 commit edd79d26d9d539fd52e17cf67299ccdba20b4e5a\tvendor/AlembicCore"
+  ],
+  "counts": {
+    "仓库": 22,
+    "LICENSE": 1,
+    "bin": 1,
+    "config": 7,
+    "docs": 2,
+    "实现": 202,
+    "packages": 2,
+    "plugins": 36,
+    "scripts": 40,
+    "skills": 4,
+    "templates": 7,
+    "测试": 246
+  }
+}

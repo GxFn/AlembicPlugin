@@ -1,0 +1,3422 @@
+[
+  {
+    "path": ".agents/plugins/marketplace.json",
+    "sha": "0675c7f9ddd90a7ffeeaaac0c7094948da0dbe255441192ba65b85c8c7005c16",
+    "size": 352,
+    "kind": "仓库"
+  },
+  {
+    "path": ".git-blame-ignore-revs",
+    "sha": "34d609063463087f3a42e54e3bbdf692b6e11306de4db142a7b1e3067819fe86",
+    "size": 41,
+    "kind": "仓库"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "sha": "9952a75ebaddc17ef4c097398735782281a0916b76ab95e7307341e9b91eddf3",
+    "size": 3595,
+    "kind": "仓库"
+  },
+  {
+    "path": ".github/workflows/release.yml",
+    "sha": "d4eeaedeb6f8072495f427b0edeeb6568cdd97fbf19a50db23bc16e54a84dfdc",
+    "size": 5372,
+    "kind": "仓库"
+  },
+  {
+    "path": ".gitignore",
+    "sha": "d510e476f6fad2bf9e30a67e6207771cc4b8f8f4c4331947446349ffc75cce06",
+    "size": 2534,
+    "kind": "仓库"
+  },
+  {
+    "path": ".gitmodules",
+    "sha": "caca411122cf969ea482c8088509c813af3daaa4b3d9ba741b1860463383668f",
+    "size": 352,
+    "kind": "仓库"
+  },
+  {
+    "path": ".husky/commit-msg",
+    "sha": "ec039bf0289d2c14739387606ab5749e3ba0d660f679acf28c50e9212fa483fe",
+    "size": 189,
+    "kind": "仓库"
+  },
+  {
+    "path": ".husky/pre-commit",
+    "sha": "e2b7c9733375d7182af2033bda9a7d2a05d0db5eef5be53d26eb7b5f3df8fbc3",
+    "size": 16,
+    "kind": "仓库"
+  },
+  {
+    "path": ".npmignore",
+    "sha": "1dfd82e7e1a660db692736546bf37c1c635e93c129e556851fbcd344d7075d57",
+    "size": 354,
+    "kind": "仓库"
+  },
+  {
+    "path": ".nvmrc",
+    "sha": "20d2add851bf39edcc6b5e830930f962db7e19dffa2cab8610eed551eda6c302",
+    "size": 3,
+    "kind": "仓库"
+  },
+  {
+    "path": "AGENTS.md",
+    "sha": "8033a5f9cd8255a0650b4615d832a2c9ae71afe580036ebb412b4979693e3696",
+    "size": 13941,
+    "kind": "仓库"
+  },
+  {
+    "path": "CHANGELOG.md",
+    "sha": "60e39575edf2903cab2992011f854319bbb80d317c71be816f7416ac4b721cd4",
+    "size": 111094,
+    "kind": "仓库"
+  },
+  {
+    "path": "CLAUDE.md",
+    "sha": "1304e0a9f14dafbd96486a66726d13d801404f74c4700acf9fc421d4649e2141",
+    "size": 13310,
+    "kind": "仓库"
+  },
+  {
+    "path": "LICENSE",
+    "sha": "7621f3df7b356d295275659101747a5a6f7510b85690fa9354a29ff3bfd9877c",
+    "size": 1067,
+    "kind": "LICENSE"
+  },
+  {
+    "path": "README.md",
+    "sha": "937fbc8a3b3117bc60027eb3cee7e7ae823372f1b6c79685fdc75ca037157b6d",
+    "size": 24418,
+    "kind": "仓库"
+  },
+  {
+    "path": "README_CN.md",
+    "sha": "f454d919e786345ba59c406a4e2744ed37da42919662f8a1d6ec677209c25c37",
+    "size": 21455,
+    "kind": "仓库"
+  },
+  {
+    "path": "SOUL.md",
+    "sha": "4769a2b9a44bc6e291adb3d0f19a29ec84ad27f0344510868af0fb661cbe26e3",
+    "size": 1284,
+    "kind": "仓库"
+  },
+  {
+    "path": "bin/host-mcp.ts",
+    "sha": "0ab76f44695aa598a806e39a3f8f97e2283f525ce929d84f20618cb7ef17b509",
+    "size": 1566,
+    "kind": "bin"
+  },
+  {
+    "path": "biome.json",
+    "sha": "24fe2c266d00aafe71d36de062cea32b7790eba2da5a55012ce35c6ece97d8bd",
+    "size": 1345,
+    "kind": "仓库"
+  },
+  {
+    "path": "config/constitution.yaml",
+    "sha": "cb629c99cd605b79d12b4de45aada01e4b2c59cfaf9eb15f4a485973a9101bb0",
+    "size": 876,
+    "kind": "config"
+  },
+  {
+    "path": "config/core-import-boundary-allowlist.json",
+    "sha": "5bf9397fb3cf1ae6bf22e79bbfc9cd3a81c26a880dcd36071e12a4cb9b007a26",
+    "size": 4767,
+    "kind": "config"
+  },
+  {
+    "path": "config/default.json",
+    "sha": "46a5e155bd9db34e1d993aeac69b7d0fadb90af49b32742f3f19d09acd2a57ac",
+    "size": 2502,
+    "kind": "config"
+  },
+  {
+    "path": "config/doctrine-lint-exemptions.json",
+    "sha": "caf45d7b7d610d5690bb0aa6b9aadb4420b94311d758d951221e8a3295edac52",
+    "size": 2370,
+    "kind": "config"
+  },
+  {
+    "path": "config/error-registry-adoption.json",
+    "sha": "7f9254fda42ca040a386c559ac9fc230166b69e9a29f131f179faf2796f9d8e0",
+    "size": 5407,
+    "kind": "config"
+  },
+  {
+    "path": "config/naming-lint.json",
+    "sha": "20c435125716d938540fc7cd493cf92b33cb880cbf935d53221d8871c5d28190",
+    "size": 1860,
+    "kind": "config"
+  },
+  {
+    "path": "config/shared-asset-manifest.json",
+    "sha": "fb5cd0df10e7629145bfd0e1657478752e4e83c65cce2e761bf551592f28cc8b",
+    "size": 5899,
+    "kind": "config"
+  },
+  {
+    "path": "docs/declared-effects.md",
+    "sha": "57e2e24cfa27ea267b422d7f7d3a3f79559882e7fd43db851b6cfa0500bae6c3",
+    "size": 3856,
+    "kind": "docs"
+  },
+  {
+    "path": "docs/legacy-register.md",
+    "sha": "d405580080cbc3633febad98722afff2c295df6d782cd879b0180014d4faebf7",
+    "size": 3748,
+    "kind": "docs"
+  },
+  {
+    "path": "lib/bootstrap.ts",
+    "sha": "520adb5a02a8adb36260672225aa06c6f202ff26cbb2f196afb026bce50459b4",
+    "size": 8689,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/cli/SetupService.ts",
+    "sha": "0941a78bf918e9346aecf6e9b8cb87a7f1f67ce6b4d63016ff86452ac3b373d1",
+    "size": 33180,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/README.md",
+    "sha": "1b0df7405c5d1dad452157761ebb5ad10740580d53aa9b6cd90f557576498359",
+    "size": 956,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/context/EmbeddedRuntimeContract.ts",
+    "sha": "d0dc642c71cc7f19df2d4bd90ddb7975c77b1b0c17e94bd3cce7b16a48b60f62",
+    "size": 312,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/context/JobContext.ts",
+    "sha": "4054c2a751aa4609e30c964689e16d2231d3c74d0dcba22cacb61d599e1c7b27",
+    "size": 412,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/context/PluginRegistry.ts",
+    "sha": "4b5d000870c2f9c5a78aac5f3534162cbabb1135c6a7d9ddf45ce6a2dad7dceb",
+    "size": 5000,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/context/ProjectLocationService.ts",
+    "sha": "a8b82dd0e65df60ddeaf3d2f76d7f6a77ee68083928502ec0bbca4aa750e8581",
+    "size": 2912,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/context/ProjectRootResolver.ts",
+    "sha": "17f06735c099a12b1221abd37dfbd3ce58ba8cabee12438522193aebbf13f9bc",
+    "size": 10478,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/context/ProjectRuntimeContext.ts",
+    "sha": "41ac9d27986ceedcdcc7a809250622ae878e2ad7903f6d4b688bdaf8fa4f9e45",
+    "size": 3189,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/context/RuntimeContext.ts",
+    "sha": "0bcfbe15f5774e8ff59da89baf9a8441f70d0ca7c0e99350cac27d82a73d9150",
+    "size": 5019,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/context/StrictPublicKnowledgeResolver.ts",
+    "sha": "d37f6e71164403c7891af274576d928d913e7dc64a3a21257e7b141325d94f3b",
+    "size": 33280,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/context/StrictPublicationError.ts",
+    "sha": "9c64c9108b5884dabf39b13c383f39ab2479a6127e0076af4f1e5a4fe967a3ec",
+    "size": 2987,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/diagnostics/BuildProvenance.ts",
+    "sha": "ee8dfc0076bd303a99178c8d94bb59438618032af89c612ccd440ec7c78128db",
+    "size": 3321,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/host-adapter/ClaudeCodeHostAdapter.ts",
+    "sha": "72be39b3867d2c2b219497180bdd3bcbbae493d2569f1a5b9cfa24cea5ca7476",
+    "size": 3633,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/host-adapter/CodexHostAdapter.ts",
+    "sha": "2df4b0589564bebeb30e596faf1039b19a4ee121f6fe5d2704e7ad0e9a0dc574",
+    "size": 2833,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/host-adapter/HostAdapter.ts",
+    "sha": "b7c1033444225ebc60e7b9e3acf411581eb597601ad9a20451839d18fe7c024c",
+    "size": 4386,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/host-adapter/resolveHostAdapter.ts",
+    "sha": "620123ad609e4996f971e1dd4605d0ec374ca00d55602413e2f6004b4e56205e",
+    "size": 1725,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/ide-agent/IDEAgentAnalysisSurface.ts",
+    "sha": "4df4bc96e592d81002a2bc14d0c5cc647945fbf5dd20aac86e53f1e4f3823c07",
+    "size": 927,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/index.ts",
+    "sha": "7f8ea7f8571a69feb4dc174f6ae223cad3d74f31dec4e5c2d116abe2b2faf125",
+    "size": 657,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/jobs/PluginJobStore.ts",
+    "sha": "b47b148103abb34fa3f8fc1d04fe75d2485692a45dc5a1a3728faa9f8bfef9bc",
+    "size": 5238,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/EventLoopWatchdog.ts",
+    "sha": "e0b9ec867a86a98d27587feeb131ec9ea4b02c774de8e5d8e34d10adfe03f8d3",
+    "size": 15358,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+    "sha": "599bdf60c3b49697979baae5ce46fb65ecbe8e37b8f30b0059eab0e8ae37910c",
+    "size": 46158,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/McpServer.ts",
+    "sha": "a50c6695c0db108f1c5ea36b37e611e567658d8fe99c2f769d115e96a10dd967",
+    "size": 17495,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/PluginToolSurfaceCatalog.ts",
+    "sha": "5aa6acd95b49f3201b6a02c722d4bfb91098791eaad298f291fc9ee46efe8abf",
+    "size": 10034,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/RateLimiter.ts",
+    "sha": "d9e62bedc8a9e0886dd196b868fc6f0c6185af18d0a36f29f515cc61cea0310f",
+    "size": 1847,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/core-tools/output.ts",
+    "sha": "9adf0faf04ccfb9c31598b936cd476f47ac6500014b21dc11d073e34cf1a341e",
+    "size": 32728,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/envelope.ts",
+    "sha": "e5223055498b4200a4d5b1faeded03a1a973e5da8cb06c716d535dffb7e748f6",
+    "size": 1294,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/error-taxonomy.ts",
+    "sha": "7bd34a3ea820d960bba14172b078eef936e94d36219e658bbd9f659091c3bd23",
+    "size": 12868,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/errorHandler.ts",
+    "sha": "28eb66de938506b778f193f8ed3b7af76250c58862370717bdea501044f83c88",
+    "size": 5970,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/handlers/agent-public-tools.ts",
+    "sha": "fc7ef83272f0bdfd0b539e632f8b4787ee7cebc90d5d44c0344e208734ef306b",
+    "size": 57748,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/handlers/candidate.ts",
+    "sha": "7717b0bb584b2e3f0c45782fb6206ea4f4031bd99c6aea933537b74f90538521",
+    "size": 5094,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/handlers/consolidate.ts",
+    "sha": "f87f5c3e85d69a7705bd8b07f9a70f8d77558cf0c0993c3ed1a538e57ecc3f7e",
+    "size": 6283,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/handlers/guard.ts",
+    "sha": "0c8a7e4c6571d8a6c730e8094265310d0a4ebb73083d0a8393aa7eeeeef143f2",
+    "size": 42439,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/handlers/host-agent/dimension-completion.ts",
+    "sha": "9b7b6a691360f30c3bfcead545703f430b74d742c2b75d81696b3839254ce36d",
+    "size": 663,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/handlers/host-agent/evolve.ts",
+    "sha": "eb481cf40abf53468e43af80e5b86e121f3d7c96cbb3a3606e48eb2466604a0f",
+    "size": 10805,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/handlers/host-agent/generate.ts",
+    "sha": "f274ecdbf5f40271f19ed499a02f1af04fad62e67fcd458184d1dffb79967de5",
+    "size": 389,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/handlers/host-agent/rescan.ts",
+    "sha": "7752c7dcb10d16ec33f4513da6131fff2f64173c5edc83d62737d7724257b86d",
+    "size": 378,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/handlers/knowledge.ts",
+    "sha": "dac7ce5dea5d54ab3729556bb06bcdea5194d5eba577424577226e26cf811118",
+    "size": 2198,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/handlers/recipe-content-quality-gate.ts",
+    "sha": "23e7d79f7ebc2ff19972a41bf675b17b0e6b0916d1dabbd5a58bf03934c84003",
+    "size": 1999,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/handlers/recipe-map.ts",
+    "sha": "e444699fa171cd0dcaeabdf612e7032a419c8b42f92e0433bb950757a280d336",
+    "size": 26954,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/handlers/search.ts",
+    "sha": "f9ff684a852e224a37604df945696ac775363caafb800e1b254d1b140f1623f5",
+    "size": 10185,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/handlers/skill.ts",
+    "sha": "3b0980bb4353f0254f8d958330337253c1cd4d0a7440b54317f86aa03c6a13e1",
+    "size": 3296,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/handlers/structure.ts",
+    "sha": "5d5c92bba5baa13f25c12ff592c02863936d0d0ba1a2476a14a152160dc783be",
+    "size": 19801,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/handlers/system.ts",
+    "sha": "0ef33d7f88aee6554ddb06c3d293bcdf0e5b3efeaae8da80e1e9d1d7223ae940",
+    "size": 1671,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/handlers/tool-router.ts",
+    "sha": "1b5ddb3a8752ddd89582deaa5bda1fc48d9ba00d5439427b82e61ea77449d73e",
+    "size": 40505,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/handlers/types.ts",
+    "sha": "80822c302f48b996afae27577eec9c3a35f191fc818a5bb00a9ef3f7176d8e3f",
+    "size": 8668,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/host/embedded-executor.ts",
+    "sha": "8830f2cdb80f9e840cbf7820fca42c9f399ab0d1b65900b7c0be431ff4865874",
+    "size": 18423,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/host/guidance.ts",
+    "sha": "176f701d45bfb6d83fd7074396d1dd4efaf9273fa741fa73bec024dda5a27f36",
+    "size": 7329,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/host/knowledge-unavailable-result.ts",
+    "sha": "55bc23bd4393b47cbfa8e76c8f08cfad71d4691950ec0cfc838ffc5620c87533",
+    "size": 8816,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/host/local-tool-catalog.ts",
+    "sha": "5fd3236518b15c68940e6d197aff12a9bd7f9051839cdd67ef97fcbeec7f58bb",
+    "size": 4481,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/host/local-tool-dispatcher.ts",
+    "sha": "2ebe1389c19a9d54f2036d2af6144e3dd904af421242e521d0762a4603125f1a",
+    "size": 2746,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/host/project-root.ts",
+    "sha": "a53ccca24c379901d1b371cf6134752f24115daa2656d8453407c9316c8861ba",
+    "size": 267,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/host/public-knowledge-read-route.ts",
+    "sha": "3f9c389826477ffa5d37a1bd1166c47287799ff55debd5ad4259bbcc481fb24c",
+    "size": 1756,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/host/read-only-code-guard-executor.ts",
+    "sha": "d99d1e4ea9831a9fad45cc3dd55a9a894f983d7d97426027ce89aaed8c60aee9",
+    "size": 5421,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/host/read-only-graph-executor.ts",
+    "sha": "11f16ede28984467d8bab42deb178fc338e724c0095ae9c62b72a92cbb0b29e6",
+    "size": 9531,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/host/read-only-hnsw-vector-reader.ts",
+    "sha": "eb441c77c36411e2ed7e331965913bbb1caf63b7b667493679bfcfe5c33896a6",
+    "size": 6458,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/host/read-only-json-vector-reader.ts",
+    "sha": "7233555ffe3e2bfa0d0301b50a09934f467dee6bb476db954531df7c728d3f2d",
+    "size": 4530,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/host/read-only-prime-executor.ts",
+    "sha": "0cec08e62a13d8aeba77a429e7461b4ae59b9f933ecf32d86f6081797fe31649",
+    "size": 3914,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/host/read-only-recipe-map-executor.ts",
+    "sha": "cf7adefb88eb87b30ced233c3ed9ec38c829973c6a6d56b983a001ad09ac2ec8",
+    "size": 3410,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/host/read-only-search-executor.ts",
+    "sha": "bf204305cbb4c7e0322c42aa274d87d2db25b1ef0c391fb6f2d126206084dff2",
+    "size": 9973,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/host/read-only-search-snapshot.ts",
+    "sha": "3d49a311d85795cb1977b7d2800c790a9d1b634d86dfdf473e69b44d362261a8",
+    "size": 6462,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/host/results.ts",
+    "sha": "3bdb77fb0a121cf16a4b2b115587780e8d86b75fb15661d6e2cc844c721bef45",
+    "size": 961,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/host/staging-access-sweep.ts",
+    "sha": "840728df8765f7b7cd334854395733d30563aacf9c2efc5f842cc30c394bbe64",
+    "size": 16674,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/host/tool-catalog.ts",
+    "sha": "e47c47c6cd35614aa1892eb3648c0e27dfd55c6f4d6efef3c409ea44373e6776",
+    "size": 1128,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/knowledge-context-tools/graph-output.ts",
+    "sha": "3b443d4267d50063fa76e8f5b236a4a69baf157ff415a174544e7ccf33dd0d92",
+    "size": 4748,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/knowledge-context-tools/output.ts",
+    "sha": "d583c17485d4e8501bef963ba923dc50647f5b9881a4fb00c8dd0671ad9be8f8",
+    "size": 757,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/knowledge-context-tools/recipe-map-output.ts",
+    "sha": "c2d158057c6c6c84420d95b669e542425fe2809c903b7e004ee4ed7d44a89222",
+    "size": 7964,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/knowledge-context-tools/search-output.ts",
+    "sha": "8c8b4b694a131e2b9288f6d0eaf5c7a15282ab0cb05e627d2ea9214c2c35e975",
+    "size": 6844,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/local-tools/output.ts",
+    "sha": "cf9e97128e611b401e8aa7dc797d589f808bf950970622adab1b3d585264023f",
+    "size": 14479,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/output-contract.ts",
+    "sha": "20554ccdfeae1d874191592b9c0c17db2656ae566ef51e1b6da5795d341ba0b9",
+    "size": 21675,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/project-runtime-output-schema.ts",
+    "sha": "029e4dda96bd4cff7ae3ed8a0a0b9e4dad5b17faf8be0f7196917ad152d7b4d0",
+    "size": 2822,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/public-tools/contract.ts",
+    "sha": "2d5fa113639140495f97afae2d76dfa6497d11fe63cec07b67331e42b6ad6adb",
+    "size": 13843,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/public-tools/descriptions.ts",
+    "sha": "c41a3a07e7e5f2c5f4dda8e9ce73b9cb081871d45f2878ee2e6e7a32bfae2146",
+    "size": 2758,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/public-tools/index.ts",
+    "sha": "40325e4cff5ac0b89b58387d262084f57c4e520a1b789d9915b30d7ea5224242",
+    "size": 95,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/public-tools/output.ts",
+    "sha": "42ccf6453246e5f7e68a4662568abc7fce2b541403b31c65f8feac01db5b6ad2",
+    "size": 50537,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/session-usage.ts",
+    "sha": "e84483804747466df2ab532c36cecc4eb4cb776b21ac43b7ec0346ea0e42bfae",
+    "size": 1204,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/tool-call-deadline.ts",
+    "sha": "9eb80a8439696809652ca1911d665c25666672519c23f9f97301377962d8ca77",
+    "size": 3425,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/tools.ts",
+    "sha": "f5b150a5da0b4d04537af1c71c7bc1f1149dbfbb3834a3504b9e179ed90a0999",
+    "size": 20283,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/mcp/zodToMcpSchema.ts",
+    "sha": "8b76c4c28684655b6003e3a8bbecf52917d57cd0652407c7296e784987d189f1",
+    "size": 3396,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/status/OnboardingContract.ts",
+    "sha": "170bb21d1efe6f62e0fd7f7dd15b901ec28080cb83c9ea563d47cca61a2f22bd",
+    "size": 46849,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/host-runtime/status/SourcePresenceProbe.ts",
+    "sha": "14dc4f6f17073a1ad82b533f576ba61de5cbb7cc774ac998b87c183538e4e757",
+    "size": 2975,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/infrastructure/audit/AuditLogger.ts",
+    "sha": "4f232ad7ae870cc422c4a88980e9da410a54435778a8dd9222c91432df22f90f",
+    "size": 4190,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/infrastructure/audit/AuditStore.ts",
+    "sha": "619dd0016f3982231d28da70ea8b73c0d184477fa4f02177a84ccfc962eb33cd",
+    "size": 5884,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/infrastructure/config/AppConfigLoader.ts",
+    "sha": "5be767e2809abdab95b2675fdff5c950b11dd1f7a2e7d521985d908304177e98",
+    "size": 220,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/infrastructure/database/SqliteDatabaseAccess.ts",
+    "sha": "d9046be3c956c694d9b4da0638923ac4920ecaaafceee743857876508aff1376",
+    "size": 10884,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/injection/ServiceContainer.ts",
+    "sha": "aaf4c006b0852345186effb125311a92c67dfd85894951e7f58bffef7e6a1097",
+    "size": 12868,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/injection/ServiceMap.ts",
+    "sha": "03e0dcbc94f3698cba3124e7f5f95f423e76d36567357504602ec8c4f1a62edb",
+    "size": 6959,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/injection/modules/AppModule.ts",
+    "sha": "6dc07e9f476ef11f07d9703b1f320266649d34a5f655b9cd0cc222bcc6ea2222",
+    "size": 3936,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/injection/modules/GuardModule.ts",
+    "sha": "775f59be7b99bff2e1572399881430657ae7db79a7339353612a56145f735700",
+    "size": 5168,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/injection/modules/InfraModule.ts",
+    "sha": "c60d17d4352d3619f78569f4ba9f756e9f0d95fd3b580ff6470c5055b049a424",
+    "size": 7678,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/injection/modules/KnowledgeEvolutionModule.ts",
+    "sha": "64e862735dbc6e4e1be4b282f76538993193880cdce815e93abbd46c941d3c13",
+    "size": 10302,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/injection/modules/KnowledgeModule.ts",
+    "sha": "9fb02ff13566321fc2efa354a4c3d834449f570094e7c01f309a364fe1e9da03",
+    "size": 5342,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/injection/modules/KnowledgeRetrievalModule.ts",
+    "sha": "916f05514821bb3f6f5a925807238429d21cd4dec7e90a7955c0ab7f2d8c0399",
+    "size": 6559,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/injection/modules/SignalModule.ts",
+    "sha": "a287c60954b092ec812f1012c6f1566c37fbc5c536a37946a875a780ce5e86df",
+    "size": 2024,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/injection/modules/SkillHooksModule.ts",
+    "sha": "950ac90ff0bdf16fa0c5a74443f286f31194ed597ad2d3ae75a6ebcce6b37cf4",
+    "size": 628,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/injection/modules/VectorModule.ts",
+    "sha": "6b7a5bc6f5f7cb442ddfa851a149212d19caa3db10c6274857f16bb0477c4379",
+    "size": 11260,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/project-facts/PluginCertifiedProjectFactsProducer.ts",
+    "sha": "99fa9512ed4d8255b20abbc8eb4c8de104e0791adbc7f12a6f7f5655de02e0a9",
+    "size": 13724,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/project-facts/PluginCertifiedProjectFactsRuntime.ts",
+    "sha": "69c32019e475f9256c1abe70b461d8d8688b9709ff26ba06b76d08348f7c340c",
+    "size": 33850,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/README.md",
+    "sha": "df365065c7c8680120fe2a8eccf195c9376de44f7d322d8aad10c40796e3f35c",
+    "size": 1604,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/canonical-module-axis.ts",
+    "sha": "8aae8ec9bbefab2ecc14ee6663804051e16b7477a5277e1c133fd14f79fabd8a",
+    "size": 4132,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/contracts.ts",
+    "sha": "f52da371aa0b05067d65ca7394592c2b4bd5739f8aacb813ff4d225dd4b61530",
+    "size": 4159,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/curate/README.md",
+    "sha": "a678073b8706678cd16ece01cd517f8a7a2fd5e36472e57cfb1b7982ce32cedd",
+    "size": 378,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/curate/recipe-evidence-gate.ts",
+    "sha": "be3535cbc9dd9e74940a022b9a942abf2e8366d02bea0156fc1fe8bde2f0266a",
+    "size": 20111,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/generate/HostAgentAnalysisSurface.ts",
+    "sha": "1521d64aceb376667bb7508719c0077ae5f57abd20cc3e9c825cefc13d128e6d",
+    "size": 11909,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/generate/briefing-budget.ts",
+    "sha": "ae8224f895a5fd3e4972fef6e676890adafd33087b6dd70fb87168352de44172",
+    "size": 5726,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/generate/cold-start.ts",
+    "sha": "184ca108219f9369dbc44e4278cb6e25299f7c6579b0dbf9a0ad615349baac18",
+    "size": 56217,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/generate/completeness-critic.ts",
+    "sha": "0e14cc26bfb1f3879833d7425820c20d7edfa8129faa19183865723aefcd2208",
+    "size": 21573,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/generate/completion/CompletionSteps.ts",
+    "sha": "c7118e7c2395a70f537d4a411b72865a83c5fdf984e9a54957d6d04037e83cac",
+    "size": 2906,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/generate/completion/WorkflowCompletionFinalizer.ts",
+    "sha": "05918b63122e397dce015d332fdb9fbe4772d65d012e815022aae0cc9a21e4e7",
+    "size": 3547,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/generate/completion/WorkflowCompletionTypes.ts",
+    "sha": "96eed127cdbfd3cbc890a358e899d716a3773193b09ce6f44446af814b868d28",
+    "size": 2509,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/generate/coverage-ledger-target-axis.ts",
+    "sha": "08a3bdbf69d7c8d3b159f150094ed1e23f3bc86f58f8806ee1b71302def01eb0",
+    "size": 1599,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/generate/coverage-module-axis.ts",
+    "sha": "15ee33388c33287197941759adb78c5a16c86e0c4942be2f66c64d6d0c06e9bd",
+    "size": 2059,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/generate/dimension-completion.ts",
+    "sha": "d834445e981edcb860900b5f47d3856e70fbdb22485498dc4085278d0413bedc",
+    "size": 69372,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/generate/generate-workflow.ts",
+    "sha": "a571f4bdb2c1f623b0402d7936fb6f2d8b4d1bdee7a76ea2cec5d5fd6596cd1e",
+    "size": 1846,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/generate/knowledge-index-rebuild.ts",
+    "sha": "387723e00aba7002427cd9826a90eadb3b05bbe84e5cbfba9af23e5a623e7c29",
+    "size": 13930,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/generate/knowledge-rescan.ts",
+    "sha": "7fc634cdc459dbd2db5883a13a403891817ba7b7a65536ce4f3b8ce1d788ef23",
+    "size": 79358,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/generate/project-context-analysis.ts",
+    "sha": "7b8bfa5bf11dcedfc94ee0961b68356b42521e482ca91f229f849ed3ab8950f7",
+    "size": 23662,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/generate/recipe-region-vector.ts",
+    "sha": "fcf598918ef9540575e90b14f1b33e138b22e7c53fd96c26c42f13d32b3ba673",
+    "size": 8479,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/generate/rescan-project-scope.ts",
+    "sha": "085206d2f1bf889e6ad64f54a51e6e3d5ee9ed48ff8962c470921e01b4aff3e5",
+    "size": 2838,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/generate/runtime/GenerateEventEmitter.ts",
+    "sha": "1c0db38831da2542c6fae71fd476c824e9101fec37095e4782bd2919fad8cfea",
+    "size": 5403,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/generate/runtime/GenerateTaskManager.ts",
+    "sha": "7aebefb21ebe90d250b80122707127b78135c211ee2ad10bc41e70c9944c91d2",
+    "size": 17444,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/generate/skill-delivery/WorkflowSkillCompletionCapability.ts",
+    "sha": "7f20392af787feb702b77ddf9fb846bc6f675415398dfa4eaca16909ad02c69d",
+    "size": 8345,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/index.ts",
+    "sha": "b059a8b840df303284f7de2f799992b825c8381579ba6cd11d782ad0e36deaa2",
+    "size": 32,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/plan/README.md",
+    "sha": "6068a0b1b703f1939e082ee2e8326f76dc81df62b22e76cf8896a96ee393170a",
+    "size": 379,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/plan/plan-confirm.ts",
+    "sha": "9f524c30d7a8b9d8bacddc11fcac8143f29a0ee2f8853ecbc53b32684fe0d55a",
+    "size": 19524,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/plan/plan-generation-gate.ts",
+    "sha": "12ac385ec07a8d1876e34e04006cbaa37abcd0a611528a939ecc304e65b69fc4",
+    "size": 20916,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/plan/plan-tool.ts",
+    "sha": "9ca9578cc164cbb626b675833245ce08242d1b468e3573a32a0de466ea027986",
+    "size": 21649,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/plan/project-context-anchoring.ts",
+    "sha": "6f185d486ae3443b46f9b651625b2a18650396eeff196496a48e0ad0c1bd01f8",
+    "size": 12487,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/sustain/HostAgentFileChangeHandler.ts",
+    "sha": "66e339f7a67914a67d88480b7e3fe06603c7452e312aacc0eabe09c776d4a85e",
+    "size": 27359,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/sustain/PluginOpportunisticEvolution.ts",
+    "sha": "bb9fba554e4ef07eb6bd0aa72beca7ed826b169f01c12887afa2cd39ebcd365b",
+    "size": 10083,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/sustain/RecipeFreshnessRuntime.ts",
+    "sha": "90b96863fa4ede2c15787c60ef562a082f8ce4b725bd931b760ab2ddef0227aa",
+    "size": 14686,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/sustain/git-diff-checkpoint/CommitDrivenMaintenance.ts",
+    "sha": "2f234a11bf18bac58b95247110b5152431dd0178a0e6f3c72d9b8bb66ffc45c1",
+    "size": 6993,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/sustain/git-diff-checkpoint/DurableGitDiffCheckpointRouting.ts",
+    "sha": "6a17d3ef852ab354ab0b87bbde84efa1a2e5db750b12e8651fb4727a4522e5ec",
+    "size": 10476,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/sustain/git-diff-checkpoint/GitDiffCheckpointService.ts",
+    "sha": "b1fc0c0158fbf845c7c88b987e3fc48eb32dcdff6edddfd5499632601d141d83",
+    "size": 704,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/sustain/git-diff-checkpoint/GitDiffCheckpointStatus.ts",
+    "sha": "e6cae902c3218f2c15ec47be0b237946363deb350dd4c6a17a6ad1e672ccb9d0",
+    "size": 1703,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/sustain/git-diff-checkpoint/GitDiffScanner.ts",
+    "sha": "239ae6a70b224fdf751bbe8f823eb03b52555e50874386054cb75f06e4b96c1e",
+    "size": 14451,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/sustain/git-diff-checkpoint/ProjectDiffIgnore.ts",
+    "sha": "b9d796ad5573f59417174b6bd16070dd52f15ad4cf793aefbaec00f0d545ba2a",
+    "size": 2549,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/sustain/git-diff-checkpoint/index.ts",
+    "sha": "befc5d5deb011d84e1b87b55fd42083bc06a18208e622b621040282f136dfeb3",
+    "size": 1039,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/vector/ContextualEnricher.ts",
+    "sha": "9968d080614ff872efc89f96cb1002ee4763bd796dbbdb933cbdce742cfab254",
+    "size": 806,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/vector/LocalEmbedding.ts",
+    "sha": "9c95572c2c502714f77a8db86aa16b94f2b9a9ed75d448e5b1f44b9b220fce81",
+    "size": 6879,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/vector/recipe-embedding-sim-provider.ts",
+    "sha": "b95bec4f59e74f1ecda4eb95fbcdd206e83b36f34f216b54e6ce8a9c7d0b6a83",
+    "size": 11770,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/recipe-pipeline/vector/recipe-vector-generation-runtime.ts",
+    "sha": "2c6d9ea8e1a53bbdeff92c05e61629687f3fdb3018d1ac797740088a7231a02e",
+    "size": 19189,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/repository/guard/ReadOnlyCodeGuardServices.ts",
+    "sha": "a51ed7431ca88b3b198303446ed8058da845f20f25a5596bcff74e26cee6315a",
+    "size": 3159,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/repository/guard/RequestScopedGuardMaintenance.ts",
+    "sha": "678c0cfce93f46fa159ae6e2bdf203b2fe947cf629de729f6b10245632a0a740",
+    "size": 3076,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/repository/recipe-map/ReadOnlyRecipeMapServices.ts",
+    "sha": "6b9a7c3102b513cc3bed8d10b2519bbc41590fcc81229cdc7aaca7f6e94e0f82",
+    "size": 6709,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/repository/search/ReadOnlySearchServices.ts",
+    "sha": "8c7392d57f3521c71f8926b68a000583f6983c696f8c23e252f7ebe121ab8cc3",
+    "size": 4616,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/repository/skills/ProjectSkillKnowledgeRepository.ts",
+    "sha": "b5a031ea883185dfa925a8eb7bb7d7a13b43a5183963cac03daa57f966bfe3cf",
+    "size": 3290,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/FileChangeDispatcher.ts",
+    "sha": "a6fd568a50fb2bc933cf460b0b18fe0ca9f51df484c371a5c33b573a2f117567",
+    "size": 201,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/cleanup/CleanupService.ts",
+    "sha": "8b62fb611ac53c3a9c1cc683f26210b180a3577f5a02e1ed7ceac9deb828bc64",
+    "size": 29362,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/knowledge/KnowledgeState.ts",
+    "sha": "6666d757d89c52cce9964a098fe4235979ce85519a4dff9def978c2102418fc8",
+    "size": 18021,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/module/ModuleService.ts",
+    "sha": "a3a89cadb154d5a6547663e2939da1475a4abe1adf169b2421cb2a9747e1f52c",
+    "size": 46705,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/module/host-managed-boundary.ts",
+    "sha": "2c8311a29184af64fba2a0ac7c6c11eef927e4887a48a3758864087745658840",
+    "size": 3375,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/contracts/AlembicGraphOutput.ts",
+    "sha": "86090de4a92f0463e0c8d38e056ada03807a27013a7c5966932e2172cb2bcc6c",
+    "size": 15177,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/contracts/AlembicRecipeMapOutput.ts",
+    "sha": "3d125484985097ff7cbb7fba07de5373bb3c4516cee5bc69fc57e16253a2fbaa",
+    "size": 15349,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/contracts/AlembicSearchOutput.ts",
+    "sha": "aab2176c8e6b38aae2e377c430983f60cb3aa2f22d5d3b97cf895b59bffc1a30",
+    "size": 5185,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/contracts/KnowledgeContextBaseInput.ts",
+    "sha": "9d304e7a7afd4130b6413b36ba4aefd38bf6a9266cfe1353ec6c92c0b7870adc",
+    "size": 6069,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/contracts/KnowledgeContextRefs.ts",
+    "sha": "48ecd5a10eaf7b4d05025a9ba4cec568f96be44bd0217fae947486b5dde0148b",
+    "size": 5583,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/contracts/KnowledgeContextStatus.ts",
+    "sha": "9c68d9be7cffc20289b4d7e575da96a6efb52cb669ae2ea2985a531ee0185ae9",
+    "size": 2883,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/contracts/ProjectContextRegion.ts",
+    "sha": "fba6c9ce27a86a7bf23b1c3431efa51f69df9755700e85653a19c7f316b957ee",
+    "size": 5241,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/contracts/ToolOutputPrimitives.ts",
+    "sha": "28030cf317485d5928dceb4376f9831c5b7b8c14cbd41e4d1ea3b9a974fca236",
+    "size": 4459,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/contracts/index.ts",
+    "sha": "6573d429bb7f3e8a4e67be9f159936c651fadaa37f5825adf3f8c5eac16b6536",
+    "size": 350,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/index.ts",
+    "sha": "a4d141061052bce9f2ee5d470616689cca778c8f31b776bb3749d1118b7fe3a9",
+    "size": 148,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/project/GitSubmoduleRepoDiscovery.ts",
+    "sha": "0b373271f7030c86b60b048c169a89921b2e05051b81a9472c5d008cb14270ed",
+    "size": 2366,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/project/ProjectGraphProvider.ts",
+    "sha": "fcdf671be7c5bff507d5ebe1690c7660d1acb1578e5992232ae65597c76f1b99",
+    "size": 227991,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/project/ProjectIdentityProvider.ts",
+    "sha": "661be049380be6960a0f4a2675eff44ab38877a17905cc607fbb0282ad14a15b",
+    "size": 1515,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/project/ProjectIndexRelations.ts",
+    "sha": "d648de5918593dc413b25944a70c51b1b13e16078f06935dd986f063e231b28f",
+    "size": 4045,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/project/ProjectStructureProvider.ts",
+    "sha": "5ad31753ae4236bf28b625c40a893f1a4a04588e9020f9eb54be2d03fe9f55f7",
+    "size": 204,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/project/index.ts",
+    "sha": "bb8879c48ac7540b38d996a0d3fbd9a58b0563ab37d66c5a5721e255e146262e",
+    "size": 180,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/recipe-map/RecipeMapProvider.ts",
+    "sha": "2b359d479ee9e701048723c8e35bdcedbb4b297b3614e99892baa166f26e0bb0",
+    "size": 27694,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/recipe-map/index.ts",
+    "sha": "2627f779b590c429669e6646fa603a59f4a0accc583a6a8446b5054e7dcab0a7",
+    "size": 71,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/recipe-map/mounting.ts",
+    "sha": "8c9cf2f2f0038ad07ebf49e4beeff7f7f7daac4ab1c141d5e2ac5b50a7695b5a",
+    "size": 17304,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/retrieval/ContextExpansionProvider.ts",
+    "sha": "f528f8803b136d828e799667efe9dcce0f574ba0aa298a19d5a32e67f2abafe9",
+    "size": 1104,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/retrieval/KnowledgeDetailProvider.ts",
+    "sha": "1a914405360273cf4c89d0702fbc31102bcf61156eef60d5b057548edc744f98",
+    "size": 1475,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/retrieval/KnowledgeRetrievalProvider.ts",
+    "sha": "cd9ea1c77f20350e48e5923f896724ddc3c20c4ac12b72a9e8d6dda419bc05c3",
+    "size": 932,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/retrieval/RecipeCandidateProvider.ts",
+    "sha": "4cd4d53c4e20a45d0a3e4bc33ee4e4be4b339eed79e96ef9f0e6027e0137ac38",
+    "size": 5998,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/retrieval/RecipeRelationChainProvider.ts",
+    "sha": "b5105f9a5116dc9b8e6aa897ef624466dc086b5a5d1eff5744f054a40e79792a",
+    "size": 6411,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/retrieval/SearchProvider.ts",
+    "sha": "feb79ec172501abc0660ece54a0fba263788afe3535922d85132b386c8a93938",
+    "size": 182,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/retrieval/VectorRerankProvider.ts",
+    "sha": "047e11bcd9b7bfbb418fd24c0a7d321bc4eb7d17c8cfb49970c1605995e0b918",
+    "size": 2433,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/retrieval/index.ts",
+    "sha": "c2d8c885901076df092eb1533a78fe915dce65c2f3e4fe1a230c12a142ae168c",
+    "size": 318,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/session/ProjectContextBuildSessionManager.ts",
+    "sha": "841510c6a4deff5e45c92136b2c760e7e812c09e3926971e1f456736d9cc7a22",
+    "size": 36208,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/support/ContextBudgeter.ts",
+    "sha": "472d996d3148608699f0a76753263c3d4d4ad51a4e17d335c1ea8e4495100634",
+    "size": 1826,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/support/ContextCache.ts",
+    "sha": "c61efbe4e739611b5acb466d53eb2a5ae9b10a2746871666a0fdc0b88ea2301b",
+    "size": 628,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/support/RefRegistry.ts",
+    "sha": "83ed1edf242f133755230cb1d7cd7ed35b2846a209320264efd91ab061a5ed8e",
+    "size": 1564,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/support/ResultRanker.ts",
+    "sha": "a034b90dac9a56e6d7ebad2d994deab5421a4298ac10cc5b4ee0076a809f526f",
+    "size": 496,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/support/ScoreTrace.ts",
+    "sha": "7a7f0d1fbfe74ec161c8a77363cef0cff1daf3ba4b13c10ba75818637ac0d5c8",
+    "size": 396,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/project-knowledge-context/support/index.ts",
+    "sha": "80abf5702565761217074908caa1dac049dcfb5b352646684bf6b34ea988bc55",
+    "size": 175,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/skills/ProjectSkillDelivery.ts",
+    "sha": "a23316d2c26c82269c548f36832d65fcb6e3baaa45eae3630fbb10dd735f5db2",
+    "size": 24616,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/skills/ProjectSkillService.ts",
+    "sha": "c83d19c489494a9a38edd3889757867f078dc40ecb8cf112bb17657bb7e172a6",
+    "size": 36906,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/skills/SkillHooks.ts",
+    "sha": "f6279bbf2ae5cec442fb3889038174de70cd639b95fd2c62e9263e75e5ec2afb",
+    "size": 15756,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/skills/types.ts",
+    "sha": "b881c9364c76e9515d7413d6d5af06729edc95e9afb622310d8786a5a067fe3b",
+    "size": 1525,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/task/PrimeKnowledgeMaterial.ts",
+    "sha": "f419ffdf56f168dba8748dbf9879ecf97c5b8b8d2915647be38962215b810375",
+    "size": 6050,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/task/PrimeSearchPipeline.ts",
+    "sha": "f99163259cefc090e25a86750fc6ae86e0b42cc65878b6d958111813fddce133",
+    "size": 7448,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/task/TaskLifecyclePolicy.ts",
+    "sha": "c9f0f2a1bc0c30f367861879984a2ccd10f97e10745fe5850ba305dae875cba4",
+    "size": 14373,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/service/task/host-turn-meta.ts",
+    "sha": "44eeecd01fc137bfde9268aaf561fca23f44689e63424247aec1457861a87cba",
+    "size": 3017,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/shared/package-assets.ts",
+    "sha": "ee16e0f283b7b25245219d7a1c001316645e3cbd4b61638924dcb2e5fef546d6",
+    "size": 1992,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/shared/project-scope-runtime.ts",
+    "sha": "4c9c10fa8d58728fc3ca050367c24bf7b0fa4e9f3c9c604b8d345f5b74535fe1",
+    "size": 3174,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/shared/schemas/http-requests.ts",
+    "sha": "2785ce443c52ac4eedc0de9d9e190eb54a8d1f096e0cffebdfb5917a5417ffb5",
+    "size": 7553,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/shared/schemas/mcp-tools.ts",
+    "sha": "c250d892ebbd7ed6e305ed190b036b16104037ebd942a78f655d7aa1deb42c36",
+    "size": 65816,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/types/common.d.ts",
+    "sha": "1425a4f991e26d2132f35ada05bb6ff2d2ad9cfec23121d16d6679127c7f7c18",
+    "size": 578,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/types/generate.d.ts",
+    "sha": "5ecbceaa7e73e0c28aa5d862b4428635e96b0693312ff9902c636a093499690c",
+    "size": 421,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/types/global.d.ts",
+    "sha": "56114f495e2ab3157c4a1828dd5b321fee942e7dc6c4ff06ab933e5c27894c04",
+    "size": 505,
+    "kind": "实现"
+  },
+  {
+    "path": "lib/types/guard.d.ts",
+    "sha": "47fae7f6610e45f2bc4f0f0c67fcce01b6c02402812360614f8f708c4b99ebea",
+    "size": 196,
+    "kind": "实现"
+  },
+  {
+    "path": "package-lock.json",
+    "sha": "be8bda2f183cad2f960b82c734184bf551ffe9c0dd16c6a7a025d769de0a0819",
+    "size": 159675,
+    "kind": "仓库"
+  },
+  {
+    "path": "package.json",
+    "sha": "dd730ee2fb10bd8d818a08dd15ea965b762a91604babe24d50fa3e747e6673b0",
+    "size": 7906,
+    "kind": "仓库"
+  },
+  {
+    "path": "packages/alembic-runtime/README.md",
+    "sha": "08f9fb7175e6639970da6fe7188ce86dbc5ce7db6589d0de493bbba779362f05",
+    "size": 1174,
+    "kind": "packages"
+  },
+  {
+    "path": "packages/alembic-runtime/package.json",
+    "sha": "bb35e67a5c1766ac25144ca23d90d51eb9a9db72a59b5b83f218b3d92833442e",
+    "size": 1834,
+    "kind": "packages"
+  },
+  {
+    "path": "plugins/alembic-claude-code/.claude-plugin/marketplace.json",
+    "sha": "28da0a5c93224654f154e11875250ab63dc3ea612209f5f82bb0234e044a48e7",
+    "size": 619,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-claude-code/.claude-plugin/plugin.json",
+    "sha": "011b7144dd9f2a0a51756604fc39e6c86e0d5a4d6f5e713b6036ef49ba249835",
+    "size": 993,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-claude-code/.git-blame-ignore-revs",
+    "sha": "c02a49d6f4581ae89611dfbbd6c322b8a0fd0071f3780a0fbd5bbeb9d43c42e0",
+    "size": 41,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-claude-code/.gitignore",
+    "sha": "512e1d45d575c6b394deb2296bcd5de0861a8cb0bfe2a9080103a7a4cbbc72b0",
+    "size": 77,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-claude-code/LICENSE",
+    "sha": "7621f3df7b356d295275659101747a5a6f7510b85690fa9354a29ff3bfd9877c",
+    "size": 1067,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-claude-code/PLUGIN-SOURCE.json",
+    "sha": "5d7128089a0a8a49dbb1ca7128483284521d5e5c61437256a8db1a832499a2e5",
+    "size": 1471,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-claude-code/README.md",
+    "sha": "37d3af8aca2746a62f2c9b365ce7d8700276cd500e89a6bcb14dd5b2b32dbb95",
+    "size": 4540,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-claude-code/bin/alembic-start.mjs",
+    "sha": "31c65fb47d8eeae885e6313f43675ed6e94bab12c45b71c53ec31a2c22ac22d7",
+    "size": 23559,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-claude-code/package.json",
+    "sha": "782b57ccb9107f7ad3d009ab30bca96fbd63eedda6e702439d9b480af2a9da4f",
+    "size": 148,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-claude-code/skills/alembic-create/SKILL.md",
+    "sha": "1208fda725706736efdb6613eead0c0e5c1433c75fa98ffbe86bcc32b6da76ae",
+    "size": 3606,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-claude-code/skills/alembic-guard/SKILL.md",
+    "sha": "51a9e7e3d1615e628fd66ae3a86aa883f67f9cb4576fd0e457f376a21ec02027",
+    "size": 2905,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-claude-code/skills/alembic-recipes/SKILL.md",
+    "sha": "449d8a87806c1a9e0878accaafe9a12ada1a36701659b75df6c9c04526a7db55",
+    "size": 3268,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-claude-code/skills/alembic-structure/SKILL.md",
+    "sha": "cac31667d22fd721156d5acc86d8a14afa06d97b55664ccce49d5b16ee649a3e",
+    "size": 3017,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-claude-code/skills/alembic/SKILL.md",
+    "sha": "0f098a6615337391b6005d1484917a1e3c4a97302a4f67a9860ad7d7877744fd",
+    "size": 8215,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-codex/.agents/plugins/marketplace.json",
+    "sha": "abe542c858dfb9ad68ffba78c911e83eb086db1b39055271068abfd1a8d88fdf",
+    "size": 330,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-codex/.alembic-codex-plugin-repo",
+    "sha": "cdfe1ead693a69ff8a13c4413ba31efdd432c4c803dbf4751d07f2b2a8e19258",
+    "size": 107,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-codex/.codex-marketplace-syncignore",
+    "sha": "c546acc572f84c371146b9b4f8433cd73c489cb1b62cdaa462607b0f08633183",
+    "size": 142,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-codex/.codex-plugin/plugin.json",
+    "sha": "00e157edfb425c7bbfe9a2f0d11205b9cb5e2c12d33a7484d4e6d4706e32fd79",
+    "size": 1970,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-codex/.git-blame-ignore-revs",
+    "sha": "750783e6a2c4d65823e265a6b2d238dd1786e10df45aa04f8fc82304b842e6cc",
+    "size": 41,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-codex/.gitignore",
+    "sha": "512e1d45d575c6b394deb2296bcd5de0861a8cb0bfe2a9080103a7a4cbbc72b0",
+    "size": 77,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-codex/.mcp.json",
+    "sha": "8700e8102ada9a386d165d8e3a7b9558084a46693727d6f8b943fa91a6ddf126",
+    "size": 353,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-codex/LICENSE",
+    "sha": "7621f3df7b356d295275659101747a5a6f7510b85690fa9354a29ff3bfd9877c",
+    "size": 1067,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-codex/PLUGIN-SOURCE.json",
+    "sha": "082ce6df807188cb4437001ae96dd73cdccf6fdab54dfb2504b5f80b8aa37799",
+    "size": 268,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-codex/README.md",
+    "sha": "d2ae1dc6089db88f613fdc7552dad98879c2244b2640e0292cee4cb329f31062",
+    "size": 7581,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-codex/README.zh-CN.md",
+    "sha": "35cf1d03d97665bb571ebd14001f7036f7f75da5ed640868963a7205a3ecd424",
+    "size": 5749,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-codex/RELEASE-PLAYBOOK.md",
+    "sha": "a9637f1806f25b59986df04a7ebcb2f1129f6be124e4c440ab21545fb497a4a5",
+    "size": 2398,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-codex/assets/alembic-codex-status.svg",
+    "sha": "1bf2143a06499aaf8f709b9d0a3144c7969a7f1b93de3571dc69337bd9605139",
+    "size": 2875,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-codex/assets/alembic-logo.svg",
+    "sha": "c5ea79dc7a3444106273fdcc0cf3d0aecd3ebd78431e47d5168f1ec0a821c53e",
+    "size": 395,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-codex/assets/alembic-small.svg",
+    "sha": "9fda3263448ff8b772e7546e85915147b4d892697567c6280275769b23a96d97",
+    "size": 393,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-codex/bin/alembic-start.mjs",
+    "sha": "0467c9c3c072b1b29b801919ba280a383a03fe119628d854b6f7f550dc678ed7",
+    "size": 23553,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-codex/package.json",
+    "sha": "598918139f81245b1cbab28fbb8c184e895dded0f1e16db997e2021238e52c42",
+    "size": 142,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-codex/skills/alembic-create/SKILL.md",
+    "sha": "39089157264973eb91dd07d8d0f4fd5c752aca1555493703d5dac6dd4793b15c",
+    "size": 3594,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-codex/skills/alembic-guard/SKILL.md",
+    "sha": "51a9e7e3d1615e628fd66ae3a86aa883f67f9cb4576fd0e457f376a21ec02027",
+    "size": 2905,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-codex/skills/alembic-recipes/SKILL.md",
+    "sha": "df06c22e89acb6f1ed063f5f44148df8c40d3707de7377994416370ed180b17c",
+    "size": 3273,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-codex/skills/alembic-structure/SKILL.md",
+    "sha": "cac31667d22fd721156d5acc86d8a14afa06d97b55664ccce49d5b16ee649a3e",
+    "size": 3017,
+    "kind": "plugins"
+  },
+  {
+    "path": "plugins/alembic-codex/skills/alembic/SKILL.md",
+    "sha": "0f098a6615337391b6005d1484917a1e3c4a97302a4f67a9860ad7d7877744fd",
+    "size": 8215,
+    "kind": "plugins"
+  },
+  {
+    "path": "scripts/analyze-signals.ts",
+    "sha": "fbc29ea76f375dd90ae264869a1cf1ae7f19374d880434135bd45a9cf94ed25a",
+    "size": 7802,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/audit-project-context-plugin.ts",
+    "sha": "39a11188715568c2c06fef643b3059339e6a43600b4f8f7716dee69c6adefa5f",
+    "size": 45190,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/build-core.mjs",
+    "sha": "bc9769c3722c810373e1d9508c35fb4cf96314daad370438a5872dd2e8837cfa",
+    "size": 618,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/check-codex-recipe-loop-evidence.mjs",
+    "sha": "e755d0d46749c54fd3231d78e8a7d9a06edf8b79a3c215b90c022e4b6641b74d",
+    "size": 968,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/check-cross-shell-drift.mjs",
+    "sha": "0c37a9dc658219930b4857197a7445584b87427bd0f1301b707957a6818f74b8",
+    "size": 6408,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/check-runtime-pack-freshness.mjs",
+    "sha": "45566c357b1e48b5b9dc69a8c602f2be89a461d2e8fd79a8de57ef801ba1b232",
+    "size": 6218,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/check-shared-asset-drift.mjs",
+    "sha": "f1b1f137ea82fe3a946f8d16bbf9ba47f9914f16ec97cb3a3fb70e1defa1c88d",
+    "size": 18709,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/clean-dist.mjs",
+    "sha": "7d1dcd8051ee94de49f4a639279177f203d59eb897c65a363763522eeedee902",
+    "size": 173,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/clean-scratch.mjs",
+    "sha": "830597f8f1c6dfaa5a247a84f4e8ae4b93177e1c4dc5bb3200e28226e7ee88ac",
+    "size": 6294,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/codemod-rename.mjs",
+    "sha": "26a084fd924c38610bcc99742ef57da158f760d6f7329c899fa35c5c9b141bf3",
+    "size": 9197,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/dev-reload-codex-plugin.mjs",
+    "sha": "f4a02a62213321273f9a031aa48bba5b6a9737e5a900710e1ec82bd5350ae1a6",
+    "size": 10106,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/dev-verify-codex-plugin.mjs",
+    "sha": "70657a55b064fd350c97e7669badebf2ef0fa3e81b9a7f4a55be1ccc898a39e2",
+    "size": 20313,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/dev-watch-codex-plugin.mjs",
+    "sha": "5b953c9883898c1c96719cfb1c221157f240a4d376a95d271052428c6d0c826b",
+    "size": 8540,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/lib/codex-recipe-loop-evidence-checker.mjs",
+    "sha": "1a3fa9c73bc3ebd9bcaa5eeea37b60f3ec1103349cca8debc355db5e047d248a",
+    "size": 11919,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/lib/runtime-pack-freshness.mjs",
+    "sha": "83c223f9318b8cde5e5f8300f3210ee9018ef9ba3736de5cf57e2f48cf2f0ccf",
+    "size": 4655,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/lint-consumer-core-imports.mjs",
+    "sha": "e43120d9017a3b7c67242413cc1cd60a4c6c21619e94317ed576be144273f357",
+    "size": 884,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/lint-doctrine.mjs",
+    "sha": "2b6ac380e8059518d8e3ec0bbc7fcf775731cc107514eb4a3850aab62c48208d",
+    "size": 4244,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/lint-layer-boundary.mjs",
+    "sha": "4f9e63d35e97eb77dc8fd69d2b8274b7208620c4bac2829d004c290e38cee53c",
+    "size": 3181,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/lint-naming.mjs",
+    "sha": "4c40fe7b0b82841e197f332d82ef5146697bff3fda0b05f601c6c7c77141d05e",
+    "size": 2849,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/lint-repo-boundary.mjs",
+    "sha": "bd90983ab2a12a54aa7a07a56541706ffd306d0bd5fcdaad3b595a43f2cfc7af",
+    "size": 3973,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/lint-scope-resolution.mjs",
+    "sha": "6b8b37b734f286b0bb815e00d150ea040ace6cdba79db73d8d5f5e86918762f5",
+    "size": 4421,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/local-source-paths.mjs",
+    "sha": "dc918abc93941797763c7e6633be4f4aacba94e678ead23951fd0fce353b9207",
+    "size": 2345,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/postbuild.mjs",
+    "sha": "7728d81511cfffc0c9ab1161d7583200d1d03d130f6c29514ef01b35e5ce0768",
+    "size": 2150,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/prepare-codex-plugin-runtime.mjs",
+    "sha": "567b23de4c13ec75b03c34a116d20093cf1928653f440dda17e4cd793fc8d026",
+    "size": 1945,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/prepare-codex-runtime-package.mjs",
+    "sha": "9eeff5eb823114f4305f87b0f9268cf645a07205b73cdb2b073cf78dc440557c",
+    "size": 10827,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/probe-codex-plugin-startup-runtime.mjs",
+    "sha": "87c9fc5744efebb07e3e657faf1e938433079d1bf85284913ef04e175d322ad6",
+    "size": 12975,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/probe-mcp-error-taxonomy.mjs",
+    "sha": "09dfa20464b719cdc414193eeeb6ab73115199c933e84a5192034719b0c645ca",
+    "size": 5242,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/rebuild-local-knowledge-indexes.mjs",
+    "sha": "7bd4230d7f547af8a41008e89958b14851d546fcd41089a5d9745519d74127ff",
+    "size": 13863,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/release-codex-plugin.mjs",
+    "sha": "52c37acb84289abfe5198ff820751a0e39240f7657b91ab30ae2fd4f36ebc1c4",
+    "size": 2509,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/release.ts",
+    "sha": "fc6555517a2259305557070aa47dadc59605a71e9ac6411db09d870c8670e7cb",
+    "size": 6820,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/report-agent-extraction-boundary.mjs",
+    "sha": "5daac754e155b8f7ec5faad9cc2a1baf5ed7242028ff2555131baf4e61b51f62",
+    "size": 5974,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/resolve-local-sources.mjs",
+    "sha": "8baa2523d8d469f0e4bf10aaf19befd4b22c16cb2549740a3f3b33fbbd81c24d",
+    "size": 759,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/run-shared-asset-drift-gate.mjs",
+    "sha": "e3792a7edfac055d37483a611e93b8f683d0fa3f526ce7e1fbfe8e8d012b0c4c",
+    "size": 1925,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/smoke-codex-plugin.mjs",
+    "sha": "81665ec368957d6b7dcdc08ba4d736d4c542f5a21a4cf02461823a04e17738c8",
+    "size": 21839,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/sync-codex-plugin-cache.mjs",
+    "sha": "c41dbaddcc06135a3b5fec791164976c92415ebca83250d0f1b7f0c19a3f5d6b",
+    "size": 14365,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/verify-codex-plugin-tools-local.mjs",
+    "sha": "5639fe926372fbbbe808af54dfac12600d09b13da42769da55d2975b5af9c073",
+    "size": 42537,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/verify-codex-plugin.mjs",
+    "sha": "6cc92903677a7c2ba28588461b5851bb1e20c06c83811e5872c8bbfdd3eab67e",
+    "size": 16551,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/verify-codex-runtime-package-boundary.mjs",
+    "sha": "d6b1a6f6fd40bb35dffb64347fa14ff1675775f3d87234d40c82666664ec5636",
+    "size": 13858,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/verify-plugin-distribution.mjs",
+    "sha": "97f3cc25beb2bcfe2d14993cdd329da1f6c5ebab65ba94dea84666596d9753fc",
+    "size": 5869,
+    "kind": "scripts"
+  },
+  {
+    "path": "scripts/verify-release-package-boundary.mjs",
+    "sha": "48b1d03aaa7326eaf5f69f53b3352b21209cf890bcd150c970055d9d465b8761",
+    "size": 15990,
+    "kind": "scripts"
+  },
+  {
+    "path": "skills/alembic-create/SKILL.md",
+    "sha": "25d2a7e459214305e65c950ed5792341565b995d00f8a63fdf1d18c1df0e44a3",
+    "size": 9125,
+    "kind": "skills"
+  },
+  {
+    "path": "skills/alembic-guard/SKILL.md",
+    "sha": "092bbf14ef25a8d3ccb2411a81e809e1cfce62c770aa443e9e8817a849a23ffa",
+    "size": 3387,
+    "kind": "skills"
+  },
+  {
+    "path": "skills/alembic-recipes/SKILL.md",
+    "sha": "f34bf1283b7024d47a019ed9ab53350de3928f60478e930c149f94310c17b07e",
+    "size": 4787,
+    "kind": "skills"
+  },
+  {
+    "path": "skills/alembic-structure/SKILL.md",
+    "sha": "afa96a2188ffe489efb62d1e562cb32678799905fac5f2a1cd766cea8a1abb64",
+    "size": 3781,
+    "kind": "skills"
+  },
+  {
+    "path": "templates/constitution.yaml",
+    "sha": "cb629c99cd605b79d12b4de45aada01e4b2c59cfaf9eb15f4a485973a9101bb0",
+    "size": 876,
+    "kind": "templates"
+  },
+  {
+    "path": "templates/recipes-setup/README.md",
+    "sha": "7bf210d54e117ecf39f1c23b0adac57f0c5ebf9bc26ad6d4806a99a9a6c74cf8",
+    "size": 8076,
+    "kind": "templates"
+  },
+  {
+    "path": "templates/recipes-setup/_template.md",
+    "sha": "d61fd44af9ffbb33efe32cb39f1abce646c1235ec229aca02e0364d2318a13ab",
+    "size": 3348,
+    "kind": "templates"
+  },
+  {
+    "path": "templates/recipes-setup/example.md",
+    "sha": "09f3bdc3fa0c2d9efc12c0a862a80aa87f7467e603ee6a091ff86222a0be7e26",
+    "size": 4228,
+    "kind": "templates"
+  },
+  {
+    "path": "templates/recipes-setup/seed-error-handling.md",
+    "sha": "6910b7186a4596b356981c84bf78de1d7ee308f8e7c703b5746914d46c89b161",
+    "size": 1683,
+    "kind": "templates"
+  },
+  {
+    "path": "templates/recipes-setup/seed-naming-convention.md",
+    "sha": "e86495093a68ceed9679f0859edf3cbc57bda4a28df1add72f4ccd82284176d3",
+    "size": 1709,
+    "kind": "templates"
+  },
+  {
+    "path": "templates/recipes-setup/seed-thread-safety.md",
+    "sha": "68c4baeaf57fc4ea255068dc597d08ce740e6c94abd709eaae0b14f64f4d87d7",
+    "size": 1700,
+    "kind": "templates"
+  },
+  {
+    "path": "test/codex-acceptance-packs/architecture-recipe-loop/README.md",
+    "sha": "e3d852e17eecd830673304bf3ee88d889c26ecfd3fb8ed388a1b64842eec9ee4",
+    "size": 2701,
+    "kind": "测试"
+  },
+  {
+    "path": "test/codex-acceptance-packs/architecture-recipe-loop/pack.json",
+    "sha": "b09734162e38baf885221e39aed387e8d3fc6f5bc9deff3ba6333b9f2bdcd8dc",
+    "size": 2806,
+    "kind": "测试"
+  },
+  {
+    "path": "test/codex-scenarios/cold-start/bootstrap-missing-ai.json",
+    "sha": "a8f4c499dcadef1f13555e59edccc8e67ac0e3800272219c0613561fa55e1a9d",
+    "size": 3904,
+    "kind": "测试"
+  },
+  {
+    "path": "test/codex-scenarios/cold-start/explicit-init.json",
+    "sha": "3187f26e442976f8802b7c769b08e007bb2aad8eb5e09c8f8fdef2059a8c6d56",
+    "size": 1133,
+    "kind": "测试"
+  },
+  {
+    "path": "test/codex-scenarios/cold-start/init-then-bootstrap-ai-ready.json",
+    "sha": "499180d83a04ac06535c2fd62bcddbfe0effc53ea5090362e96803cf130a6815",
+    "size": 4506,
+    "kind": "测试"
+  },
+  {
+    "path": "test/codex-scenarios/preflight/missing-project-root.json",
+    "sha": "14d878d9dc76e1e27151c62bd828c956544e8c92dcce6f36438c9920600e24aa",
+    "size": 885,
+    "kind": "测试"
+  },
+  {
+    "path": "test/fixtures/factory.ts",
+    "sha": "a99faf2ce4162dba8b98571e2c823dbdb336fe7ed2b24761440d6d3ad7fa1d9d",
+    "size": 1103,
+    "kind": "测试"
+  },
+  {
+    "path": "test/fixtures/strict-publication-v1/fixture-manifest.json",
+    "sha": "2d26f8638f4380434f0898d73461c09fa84548712d5095a146837ce6f9697cfb",
+    "size": 1314,
+    "kind": "测试"
+  },
+  {
+    "path": "test/fixtures/strict-publication-v1/recipe-publications/active.json",
+    "sha": "bdeedfd5a0e1e5f1c800d4bcc6a2983e21433a51c277b5fdd0a180428b84ff30",
+    "size": 1687,
+    "kind": "测试"
+  },
+  {
+    "path": "test/fixtures/strict-publication-v1/recipe-publications/marker.json",
+    "sha": "f72f68401dd8689c5ef3f4555bdb8fd7b43a9dc05236a126d5a2ed17b54dbb26",
+    "size": 341,
+    "kind": "测试"
+  },
+  {
+    "path": "test/fixtures/strict-publication-v1/recipe-publications/snapshots/snapshot-23eb0db0c7f77684b3c604f5515a5951faa2193c8597172105946dbb20b1692d/candidate-coverage.json",
+    "sha": "e95e6e5a793a217a8d9713dd20f3ac213b0efbcdbfe5df203a4baa4a9fe5209f",
+    "size": 5669,
+    "kind": "测试"
+  },
+  {
+    "path": "test/fixtures/strict-publication-v1/recipe-publications/snapshots/snapshot-23eb0db0c7f77684b3c604f5515a5951faa2193c8597172105946dbb20b1692d/data/.asd/alembic.db",
+    "sha": "9ba3e81a29ad521cef1e847821fcee7b9b55ac2e48748a1453a11f92f5353032",
+    "size": 565248,
+    "kind": "测试"
+  },
+  {
+    "path": "test/fixtures/strict-publication-v1/recipe-publications/snapshots/snapshot-23eb0db0c7f77684b3c604f5515a5951faa2193c8597172105946dbb20b1692d/data/.asd/config.json",
+    "sha": "1aecbf11b9684d9281ac99499f55ad542153fb98d4ea27263833cc51beaf8cb0",
+    "size": 510,
+    "kind": "测试"
+  },
+  {
+    "path": "test/fixtures/strict-publication-v1/recipe-publications/snapshots/snapshot-23eb0db0c7f77684b3c604f5515a5951faa2193c8597172105946dbb20b1692d/data/.asd/context/recipe-vector-active.json",
+    "sha": "97a17924d9fea2a8c345c486d6435369c075a3c45ac01e2b2b983f65689cccd5",
+    "size": 172,
+    "kind": "测试"
+  },
+  {
+    "path": "test/fixtures/strict-publication-v1/recipe-publications/snapshots/snapshot-23eb0db0c7f77684b3c604f5515a5951faa2193c8597172105946dbb20b1692d/data/.asd/context/recipe-vector-generations/75abdb099a96a552751e37e1-529c0223-fccc-41df-be50-20b6e25826b5/manifest.json",
+    "sha": "fa12e4320b686426548c872f4de86bd22862633543d3cdfe3b1279b51473dca5",
+    "size": 6429,
+    "kind": "测试"
+  },
+  {
+    "path": "test/fixtures/strict-publication-v1/recipe-publications/snapshots/snapshot-23eb0db0c7f77684b3c604f5515a5951faa2193c8597172105946dbb20b1692d/data/.asd/context/recipe-vector-generations/75abdb099a96a552751e37e1-529c0223-fccc-41df-be50-20b6e25826b5/store/.asd/context/index/vector_index.json",
+    "sha": "8073c161e3059b700d65e2f2560676208628b6df8c59c1e357f5453ebee4a3b2",
+    "size": 80318,
+    "kind": "测试"
+  },
+  {
+    "path": "test/fixtures/strict-publication-v1/recipe-publications/snapshots/snapshot-23eb0db0c7f77684b3c604f5515a5951faa2193c8597172105946dbb20b1692d/data/Alembic/recipes/agent-guidelines/strict-expression-module-src-agent-guidelines.md",
+    "sha": "8cf19c723fc03f7d942cca4b642aa9d592433f89937a82a799927b00f83ca21e",
+    "size": 3420,
+    "kind": "测试"
+  },
+  {
+    "path": "test/fixtures/strict-publication-v1/recipe-publications/snapshots/snapshot-23eb0db0c7f77684b3c604f5515a5951faa2193c8597172105946dbb20b1692d/data/Alembic/recipes/coding-standards/strict-expression-module-src-coding-standards.md",
+    "sha": "dc2195a4b07f5c2c30c5a3a972ea96e45b4ac7c377dff7a11ca4dc981992f7d0",
+    "size": 3501,
+    "kind": "测试"
+  },
+  {
+    "path": "test/fixtures/strict-publication-v1/recipe-publications/snapshots/snapshot-23eb0db0c7f77684b3c604f5515a5951faa2193c8597172105946dbb20b1692d/data/Alembic/recipes/cross-dimension-synthesis/strict-expression-module-src-cross-dimension-synthesis.md",
+    "sha": "ffd9d478d06b20f1b8389dcf8485a954f986afe6fd0643347c71b86fdafd7ce8",
+    "size": 3736,
+    "kind": "测试"
+  },
+  {
+    "path": "test/fixtures/strict-publication-v1/recipe-publications/snapshots/snapshot-23eb0db0c7f77684b3c604f5515a5951faa2193c8597172105946dbb20b1692d/data/Alembic/recipes/design-patterns/strict-expression-module-src-design-patterns.md",
+    "sha": "38aa396f4b2250bfa3bf1d8a4b2b2e2556b393e5d7159df0ffd321efbd148ff4",
+    "size": 3648,
+    "kind": "测试"
+  },
+  {
+    "path": "test/fixtures/strict-publication-v1/recipe-publications/snapshots/snapshot-23eb0db0c7f77684b3c604f5515a5951faa2193c8597172105946dbb20b1692d/data/Alembic/recipes/testing-quality/strict-expression-module-src-testing-quality.md",
+    "sha": "07462b264c908a4264e7d946ae14d570a7f6fe234c0cac55e4de08eda8680ab5",
+    "size": 3648,
+    "kind": "测试"
+  },
+  {
+    "path": "test/fixtures/strict-publication-v1/recipe-publications/snapshots/snapshot-23eb0db0c7f77684b3c604f5515a5951faa2193c8597172105946dbb20b1692d/data/Alembic/recipes/ts-js-module/strict-expression-module-src-ts-js-module.md",
+    "sha": "3f24afc36ac2f4cb310b70b0f79bb80f1d723bb3edd82ea37495c8a8d1412adb",
+    "size": 3597,
+    "kind": "测试"
+  },
+  {
+    "path": "test/fixtures/strict-publication-v1/recipe-publications/snapshots/snapshot-23eb0db0c7f77684b3c604f5515a5951faa2193c8597172105946dbb20b1692d/data/candidate-data-manifest.json",
+    "sha": "b7949cf801395faa3a548d7d379bebf2d864d5fec051cbed8dd0ceaa0e6382af",
+    "size": 3249,
+    "kind": "测试"
+  },
+  {
+    "path": "test/fixtures/strict-publication-v1/recipe-publications/snapshots/snapshot-23eb0db0c7f77684b3c604f5515a5951faa2193c8597172105946dbb20b1692d/data/serving-coverage.json",
+    "sha": "e95e6e5a793a217a8d9713dd20f3ac213b0efbcdbfe5df203a4baa4a9fe5209f",
+    "size": 5669,
+    "kind": "测试"
+  },
+  {
+    "path": "test/fixtures/strict-publication-v1/recipe-publications/snapshots/snapshot-23eb0db0c7f77684b3c604f5515a5951faa2193c8597172105946dbb20b1692d/final-coverage.json",
+    "sha": "5c0b5f44ee788bae5f6f98abf75524cbce34ca069c5e50c4853ec5e6648cee95",
+    "size": 1997,
+    "kind": "测试"
+  },
+  {
+    "path": "test/fixtures/strict-publication-v1/recipe-publications/snapshots/snapshot-23eb0db0c7f77684b3c604f5515a5951faa2193c8597172105946dbb20b1692d/g4-receipt.json",
+    "sha": "c3ae987b6bd4edeb98a83308658386157a0f921eac1c6237a1d01dec899e7abb",
+    "size": 241,
+    "kind": "测试"
+  },
+  {
+    "path": "test/fixtures/strict-publication-v1/recipe-publications/snapshots/snapshot-23eb0db0c7f77684b3c604f5515a5951faa2193c8597172105946dbb20b1692d/lineage.json",
+    "sha": "6a2d6d48678c88a6176b689170ff75ce4f883967a3ff3a0fcb2d9e82d7b1826d",
+    "size": 912,
+    "kind": "测试"
+  },
+  {
+    "path": "test/fixtures/strict-publication-v1/recipe-publications/snapshots/snapshot-23eb0db0c7f77684b3c604f5515a5951faa2193c8597172105946dbb20b1692d/manifest.json",
+    "sha": "4ef86ed93d86a5d61939063ab3f5958723d91b966d33c133a6c4c3862aa4e7b7",
+    "size": 1017,
+    "kind": "测试"
+  },
+  {
+    "path": "test/fixtures/strict-publication-v1/recipe-publications/snapshots/snapshot-23eb0db0c7f77684b3c604f5515a5951faa2193c8597172105946dbb20b1692d/serving-snapshot-validation.json",
+    "sha": "ce65c3f887a1627f848c1f52800930c27929d887ffdf19e0a9fecb803f0af32e",
+    "size": 3775,
+    "kind": "测试"
+  },
+  {
+    "path": "test/integration/Concurrency.test.ts",
+    "sha": "4d7c7ca57b3cb1f3d22aa686ef0952fced0db6595dc35ebf05d8cdf1653ab2c8",
+    "size": 5262,
+    "kind": "测试"
+  },
+  {
+    "path": "test/integration/DomainLifecycle.test.ts",
+    "sha": "4831f791d0d4f597f8798323651970b5f537fd42b4c33ae0e90c5e1e56d8869c",
+    "size": 7883,
+    "kind": "测试"
+  },
+  {
+    "path": "test/integration/DrizzleORM.test.ts",
+    "sha": "a5a48d23ea72302bc00c1efc1b59892f7b86cf97dfd7e7ed4b5096120835575d",
+    "size": 4619,
+    "kind": "测试"
+  },
+  {
+    "path": "test/integration/EventBus.test.ts",
+    "sha": "5932def6fc19666467b2d32b3d86503e08f2d8090578f5dd45627c7b4377c22e",
+    "size": 3690,
+    "kind": "测试"
+  },
+  {
+    "path": "test/integration/GenerateLifecycle.test.ts",
+    "sha": "a89c42134e1260b5289be03e7776f7770bfb064be253c466e5123d66fd38bf4e",
+    "size": 2561,
+    "kind": "测试"
+  },
+  {
+    "path": "test/integration/GoSupport.test.ts",
+    "sha": "a346c747507f7f0f19295be4c4e3e28b085742dc02961398908f4185e54115c8",
+    "size": 21307,
+    "kind": "测试"
+  },
+  {
+    "path": "test/integration/GuardCheck.test.ts",
+    "sha": "83f0fa4daae91c654ea7306d4e30a705a8f723b7bdbccb689297849163c94ecc",
+    "size": 16559,
+    "kind": "测试"
+  },
+  {
+    "path": "test/integration/GuardImmuneSystem.test.ts",
+    "sha": "4150f1a5f87a8978ee49046092f10471df11bb5acccbf2a40fe1e68d386c4641",
+    "size": 3869,
+    "kind": "测试"
+  },
+  {
+    "path": "test/integration/GuardServiceFlow.test.ts",
+    "sha": "fad48d80ca0db769515576faafd66ff030aa8511225c185ffdbcf20fd740c3f5",
+    "size": 6878,
+    "kind": "测试"
+  },
+  {
+    "path": "test/integration/IndexingPipeline.test.ts",
+    "sha": "92f368058e3375dc63d243d0cd7cf1dd810e60caeaea36c84241d975b6afdd2d",
+    "size": 9724,
+    "kind": "测试"
+  },
+  {
+    "path": "test/integration/KnowledgeCRUD.test.ts",
+    "sha": "454e2575947831c0b0639188554cdc09bb2348702090ebd8de0b4dc8e6d08683",
+    "size": 13795,
+    "kind": "测试"
+  },
+  {
+    "path": "test/integration/KnowledgeGovernance.test.ts",
+    "sha": "285d53877a9a1772a2bb8a642258c2104afadcc03a5ea59731e522a32e0899a4",
+    "size": 3454,
+    "kind": "测试"
+  },
+  {
+    "path": "test/integration/RealProjectAst.test.ts",
+    "sha": "9fd76516ad58070a0a9673882bcf0882a05209f5b2b468a5f270a198940aed9f",
+    "size": 7870,
+    "kind": "测试"
+  },
+  {
+    "path": "test/integration/RealProjectDiscovery.test.ts",
+    "sha": "3086263b3defa8339dcd7b9df4dac0f2e33fedfe49da697ad2ee2cbe7cd76d65",
+    "size": 7021,
+    "kind": "测试"
+  },
+  {
+    "path": "test/integration/RealProjectEnhancement.test.ts",
+    "sha": "e07ea034b105129bbc76e7a08c75a3d1f93248fc05e16650e296903b0b60ca18",
+    "size": 9579,
+    "kind": "测试"
+  },
+  {
+    "path": "test/integration/RealProjectGenerate.test.ts",
+    "sha": "c8a498bf50d1c980d69963605394601df62126a392444c33cfbefda8775d46b0",
+    "size": 11664,
+    "kind": "测试"
+  },
+  {
+    "path": "test/integration/RealProjectLanguage.test.ts",
+    "sha": "78daf6c513932c0f46cd739378e801e1e49b5396dc81da2ec4ce7d0ee7f12485",
+    "size": 5554,
+    "kind": "测试"
+  },
+  {
+    "path": "test/integration/ServiceContainer.test.ts",
+    "sha": "e0240ae7810f27f865eb20161b0d3848685b555c6cdb666d64a26607ff21c598",
+    "size": 5229,
+    "kind": "测试"
+  },
+  {
+    "path": "test/integration/ShutdownCoordinator.test.ts",
+    "sha": "534055be440ddc2881ae251f09161859027c913fe11fcbd1cb50ac448b893997",
+    "size": 6552,
+    "kind": "测试"
+  },
+  {
+    "path": "test/integration/SignalIntegration.test.ts",
+    "sha": "4e07536f0049be865229d0eb9ec0e7f6e8c410dc7cce6aa899bd730ed161e15d",
+    "size": 4890,
+    "kind": "测试"
+  },
+  {
+    "path": "test/integration/SubmitKnowledgeProduction.test.ts",
+    "sha": "f085581e28c7676c13080e42b11bb87f45c6a12e787ad9bdb232c2bbaa0bc5ba",
+    "size": 9693,
+    "kind": "测试"
+  },
+  {
+    "path": "test/integration/WrapHandler.test.ts",
+    "sha": "7d69f0ef4fa236820ac5060ab983a031611a842131684c0e74e0b0e2d2d479fa",
+    "size": 8484,
+    "kind": "测试"
+  },
+  {
+    "path": "test/integration/ZodSchemas.test.ts",
+    "sha": "4a327a07a1245a40cfdc4b28c262d2d7a14b41c76acc8278a3c6ce18e0c7cc39",
+    "size": 23454,
+    "kind": "测试"
+  },
+  {
+    "path": "test/integration/ZodToMcpSchema.test.ts",
+    "sha": "aa80e3f74d9d990e1c4e5e4eb0391cdb89e6455c97f7f95177978e5303da389d",
+    "size": 9120,
+    "kind": "测试"
+  },
+  {
+    "path": "test/integration/cross-module/GuardImmuneWiring.test.ts",
+    "sha": "781ca5ca4860c6df1a7bbf0067b0860143f13b42f5171f98ffc00963ebf3db7e",
+    "size": 2940,
+    "kind": "测试"
+  },
+  {
+    "path": "test/integration/cross-module/SignalBusWiring.test.ts",
+    "sha": "eeaf9c95ffd63b94fe075a49951a994d1d7719e5e7ced5c0abcca91ea6e9fb32",
+    "size": 2909,
+    "kind": "测试"
+  },
+  {
+    "path": "test/setup.ts",
+    "sha": "2bc6013aa0fd423bba02bdc44392706476bf5fae44a460f3b72c4fc0e3218945",
+    "size": 931,
+    "kind": "测试"
+  },
+  {
+    "path": "test/support/summarizeAstFiles.ts",
+    "sha": "c6de8430ccf5db857785ff5af339f6152676a2c911cd10dd756bf361e01c3430",
+    "size": 1812,
+    "kind": "测试"
+  },
+  {
+    "path": "test/tsconfig.json",
+    "sha": "0ff96077067ceaece2060ede1aff4ffb20794fa1a0b50d6c8c0be1cf52d37ebf",
+    "size": 240,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/AgentPublicToolsContract.test.ts",
+    "sha": "e7f422b785cecfad3361d353ac23ba96364f113155fae403b7c5cbe67a535cc7",
+    "size": 8829,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/AuditEmission-MissionBriefing.test.ts",
+    "sha": "f96af4c8ac6999c367ed8e50fe37de54e480734fd35a093a095c59a4385a286c",
+    "size": 3180,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/AuditLogger.test.ts",
+    "sha": "0656f77a63af9cbb1506e281d5b2da75e3562c8129df8067ba3298d0d7e54bd1",
+    "size": 5623,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/BriefingBudget.test.ts",
+    "sha": "6981ae359179ccd0ba8b5858fafb924a16609a41d78a536beba6127c4c2ef58a",
+    "size": 10047,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/CanonicalModuleAxis.test.ts",
+    "sha": "30428a4f532f52b479d1dca56f6aa568ee69080a821a2a9f63d58071183c4854",
+    "size": 3260,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/ClaudeCodeHostAdapter.test.ts",
+    "sha": "12943733413178e5b7171baa9b86b141ce4cd704081b6eb4eca1d544128dedf8",
+    "size": 4377,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/ClaudeCodeHostRuntime.test.ts",
+    "sha": "90d03797284805392906558f1bcbac8c8c9a4a0a652f0d467b219be2bbd3c5ec",
+    "size": 11094,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/CleanupService.test.ts",
+    "sha": "f0377c198680a0f678e7af33033eda90629b10b0b408f63f3ea050ae0c31edf8",
+    "size": 5750,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/CodexDevReloadScript.test.ts",
+    "sha": "ceee27738e9477c04eab0b0601ea4be6a6187eb6f22b6a2dd80718bcfbe297ab",
+    "size": 7765,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/CodexKnowledgeState.test.ts",
+    "sha": "6d24c0eb061435994d94a4576f3b2a41b05df87550e0a5a46f2fb188d89e92b4",
+    "size": 12943,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/CodexPluginCacheSync.test.ts",
+    "sha": "aa877729922117b2bf614f852c3e9ff5d5f907257543059d7eb7e0315dcc456f",
+    "size": 7269,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/CodexPluginStartScript.test.ts",
+    "sha": "d44b0a0935beb33ddd2f4aee82fe93d1bbd853ee092f6f70ddb59ecfdec26365",
+    "size": 1436,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/CodexProjectRootResolver.test.ts",
+    "sha": "a6b8ca1c3e24ac29961065132ed6ee90b1eed01ee4fedc54c7f0ef02a87be387",
+    "size": 3115,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/CodexRecipeLoopEvidenceChecker.test.ts",
+    "sha": "67b1c3e27a250d4b2f993ca5eb69b9b60dcc9c491c10fb0291de9a6d622c62aa",
+    "size": 9097,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/CodexSkillGuidance.test.ts",
+    "sha": "55094bcd52bf8f160a82fa78d6b3c4e4ac1e25b6c41f71f2f8163c712e2322d3",
+    "size": 4633,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/CommitDrivenMaintenanceDedup.test.ts",
+    "sha": "cc0d40d84a5dd829b02c2c5d075c1d7050398fcab953fd008129f722a71c1cf2",
+    "size": 4183,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/CommitDrivenMaintenanceScanRoot.test.ts",
+    "sha": "ae0f7b0eb937c08ee0b472966a7741d00a7783f68d374497c3dcdc19c48efd51",
+    "size": 4930,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/ConfigLoader.test.ts",
+    "sha": "72cf8df98f025e721486028134b9f3a22c797fabdead49f5ecb051a3f9590326",
+    "size": 1575,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/ConsolidationAdvisor.test.ts",
+    "sha": "1b19a6501dbc88ad7476980e13dd1138945171a06da0fecd417da263d418e8eb",
+    "size": 13336,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/ContentImpactAnalyzer.test.ts",
+    "sha": "e2b51b443864d2dbc2daac2345bc99b16aca3840a9e545cff723059876ed277a",
+    "size": 11807,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/CoverageLedgerTargetAxis.test.ts",
+    "sha": "bd38195d7fb3f435c45c53bbd5d46e769899554f21b5c1a19e61985523c85c27",
+    "size": 1833,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/CoverageLedgerWiring.test.ts",
+    "sha": "2ed84b1a5c3cf06d6f9d88592f727046200a3b4de449761e39fc27829381760e",
+    "size": 26987,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/CustomConfigDiscoverer.test.ts",
+    "sha": "762d175db3985a5fb42de3a9a54811ca3cc3b89f44d795233863f0bd8d072656",
+    "size": 16215,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/DataLossWorkflowGates.test.ts",
+    "sha": "e3f3253927b0a1a70771f5234befe0cfdc9301fd48c681239734c3779ee960a1",
+    "size": 5785,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/DecayDetector.test.ts",
+    "sha": "719c7b2b83cb0830f0143908566d56fbfcea05bf3f858f350e1dbec9b4cdbc83",
+    "size": 10051,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/DeferredRequestRootBootstrap.test.ts",
+    "sha": "10f74213c3111eff0b6e339ac2c56fb56724b09af9d25b0a3e70555a7c719f19",
+    "size": 6023,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/Errors.test.ts",
+    "sha": "c38fa49eef718888545edb3078cc78c66d912dea2370dac385ea3f56cc1bd5c2",
+    "size": 2161,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/EvolutionPolicy.test.ts",
+    "sha": "84b2110fd060d809c4f066d284e03305d64deee3796f558f4567c0fd9fe8a759",
+    "size": 7414,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/EvolveFreshness.test.ts",
+    "sha": "d04210172768ec729924a69d414b1d90747209e8160b9d8fc797d3941022076f",
+    "size": 6821,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FieldWeightedScorer.test.ts",
+    "sha": "9751bff989a10e6bc2b4c7e6e86801c50f3eb7dd5beab1a5647f185e78277fe2",
+    "size": 10750,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FileDiffSnapshotStore.test.ts",
+    "sha": "7fb8a1126e2c464b7c19cbfcf436369fac469d6c5d0a5eac1df2e52c7d7a7c23",
+    "size": 893,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixDimensionAutoSyncFirstCompletion.test.ts",
+    "sha": "6561f557f370937767673d3ce8be5563a87138d4d3e869d461b7e1a71a196f8f",
+    "size": 6832,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixErrorProjectionAgentPublic.test.ts",
+    "sha": "e092de736ffbb63d6c2382a8ff400a94cf202e16d3a0d8e8c3a14e6a6562d266",
+    "size": 13624,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixErrorProjectionCrossTool.test.ts",
+    "sha": "0a72d15901c39b8210196c342741fe6cfe3b261300aad03208a358f398fb3db8",
+    "size": 17951,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixErrorProjectionLongMessage.test.ts",
+    "sha": "a599cd2e6ff2b7be993b3564239c1cd90e4cdfade484e6fa133a92312e4dc7f1",
+    "size": 5960,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixFollowupContract.test.ts",
+    "sha": "307821faaf13e86992c32826168d3619431f2e97d5975bd04f1dc1302c23b902",
+    "size": 10367,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixFollowupHostJobStoreList.test.ts",
+    "sha": "7ebf2dd0558b2ad48653bbd614c8b11ed6790bfa92037a31572e11ded52a631e",
+    "size": 2337,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixFollowupHostJobSuccess.test.ts",
+    "sha": "0d51d8cb03a3e848dad906b8b1ac9f3b6b873b2cb0ec45e1234a439c10b29382",
+    "size": 10418,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixFollowupHostSweepReal.test.ts",
+    "sha": "ab492071dec8eb5e6044d62ec88422092b2d89016a1204060151004716e788ee",
+    "size": 10153,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixFollowupHostValidationFormatter.test.ts",
+    "sha": "2175246958b476ae6adc2215d804faaebc7f4fdfce70ff47c5605948323f40a8",
+    "size": 6379,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixFollowupMiscGuidance.test.ts",
+    "sha": "863e211164cc82dc7c678cfb74c2294d76607996812ec6b9c5132f3b1b71f4db",
+    "size": 2291,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixFollowupMiscProbeGraph.test.ts",
+    "sha": "459f70dc23539771746b9a87308379e4a93e91846f19ef1b003a7e67b178acce",
+    "size": 7899,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixFollowupPipelineAutoSyncQualityRetry.test.ts",
+    "sha": "da759c0e749ee64e7ac84efd5cb2937ce50adc81146c4cabddb505263dacdf36",
+    "size": 10368,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixFollowupPipelineNoWorkRetainedSession.test.ts",
+    "sha": "0577c0ac39ec6c54a0ca54d524b51e8e0689fc2303fc2377249134c67c7241fb",
+    "size": 9187,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixHostShellExplicitProjectRoot.test.ts",
+    "sha": "b469167fb60bd747e0af153f7d40d4f96ea2e716cb877e9faa809362d68278e6",
+    "size": 12433,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixHostShellGraphRuntimeRoot.test.ts",
+    "sha": "eaddd4da7b3c76bc8f2899b7196bcd77bb476fe16006e0809bc308eab0f5b007",
+    "size": 8702,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixHostShellJobWorkflow.test.ts",
+    "sha": "3060b812f0d5c08ca90246a72142a8a7d8b67b0e37d189534f15b5060fc4aaa0",
+    "size": 7384,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixHostShellStagingSweep.test.ts",
+    "sha": "f43436409e299efd280a3f2bdf93008bf2ec4ce28598421d3161ca893ae415ef",
+    "size": 8467,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixHostShellUninitializedProject.test.ts",
+    "sha": "828655599b006385f5dc78f9b7a74711d744c99953afef64848f60625d2bd9c1",
+    "size": 11057,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixPlanRescanContractDimensionBudgets.test.ts",
+    "sha": "5d430028e3ca9d98a75da41551f81f02a9f723d92c4afb4211decd8085a1566d",
+    "size": 12376,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixPlanRescanContractInlineBudget.test.ts",
+    "sha": "4c4748f306138be288d130e70021eba3605b2f5969d5041ee61c51214f629c52",
+    "size": 11210,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixPlanRescanContractVisibility.test.ts",
+    "sha": "8781f99258b2c564ad6510a24aaed2aa42d87561e108ee3f85a1dafc6b446393",
+    "size": 16004,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixReleaseBoundaryWorkflowPublish.test.ts",
+    "sha": "0e624ab9454ade53f55bc1dd12e3580a76ee30aa29d1209f25b23d2c71765b23",
+    "size": 16121,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixResidualReadOnlyValidation.test.ts",
+    "sha": "ffab302fa0de7da2e35844d1ecb2887d7b55af5fe67681fef075c731c8901cc8",
+    "size": 4928,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixResidualToolGuidance.test.ts",
+    "sha": "b3265a74fd229434169c509f4a33358e0c6427bbc0313ae63b8322320d8790e5",
+    "size": 2063,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixSkillNameLegacyRuntimeLoad.test.ts",
+    "sha": "1d4b6d22efcd1a66e58b8ab35acd5f626bf144869f77cbb7453d74d423f2ac71",
+    "size": 4694,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixSkillNameSourceConfinement.test.ts",
+    "sha": "1f747dfd838e97d9b2ac026e1c9c0585bcb193ac15521ca0ef3f10f39dcb8ffb",
+    "size": 7150,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixSkillNameTraversal.test.ts",
+    "sha": "c6d8b8392b4bcc3eb6194ffc8c3340d7e8681a35ecedf78434794fd42d80868c",
+    "size": 9087,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixStdoutLoggingVectorModule.test.ts",
+    "sha": "604ee5eac6f0599f7399ff4c564da8fd41d349ac7723b76e904948beee8a1a13",
+    "size": 5988,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixStdoutLoggingVectorStderrMirror.test.ts",
+    "sha": "536b300fcc439b45dcd11b38533f2c9a3b4106b42000dd30c7d6d67e51d65061",
+    "size": 6026,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixStrictRescanLeaseCertifiedSession.test.ts",
+    "sha": "63e390d6eb39d92883bf4a9c68c81e4a731a495dc3361552d706e3925ee09619",
+    "size": 18595,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixWatchdogInspector.test.ts",
+    "sha": "988ff426984ae9f48d0ad5f4b33efa15468e43e0c015753c6e5bb704591d34c9",
+    "size": 4976,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixWatchdogSuspendSafety.test.ts",
+    "sha": "39f2fc690f77d661e975236842125840573a21808002e639102ed031506ad694",
+    "size": 4132,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/FixWatchdogTermination.test.ts",
+    "sha": "7d1cf2b36e9483440ca5dd83eb5587947f3b259a7354e4b00837e0cc3d94fd10",
+    "size": 4125,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/GenerateDedup.test.ts",
+    "sha": "32af775d59d029212db01d5fc94b1ec7985c3f3beae5af3bb1cc2a2bf9e9c67f",
+    "size": 10330,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/GenerateTerminalToolset.test.ts",
+    "sha": "2712259fbe2b7f78193ca4f3b0e5f7f2ae5fb55727e23e074f1424977660649e",
+    "size": 4337,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/GitDiffCheckpoint.test.ts",
+    "sha": "993db6d29e5b74c5766031b4b1c5d06262499552e1b507ac4da97e19162aa5f0",
+    "size": 20666,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/GuardAppliedRulesModes.test.ts",
+    "sha": "038949e9b0ff0215e67200e83c69044351a830a27d33596845183f21fd6c2fed",
+    "size": 2864,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/GuardModuleFileFirst.test.ts",
+    "sha": "07f620a0d2c69d7505a55c558faecb821626e1a4630df52224067f36f6f4e5ac",
+    "size": 3340,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/GuardScopeFiltering.test.ts",
+    "sha": "7bc7fb01fd8f55d857f383969f2e0ee80c17f5d422857579f0fe9a6870df4d0b",
+    "size": 4569,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/HostAgentAnalysisSurface.test.ts",
+    "sha": "305f09800970b3afcc4b515c9f157c3e1b2d0580d867ce13ea2dd1d906871ab4",
+    "size": 7401,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/HostAgentDimensionCompletionWorkflow.test.ts",
+    "sha": "a99aac67e3c52302772c0da0b955f509be3f736b8d4712431588d953208b7a22",
+    "size": 46707,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/HostAgentFileChangeHandler.test.ts",
+    "sha": "b45b43da4cbd571217b409ea0443d2b576b4f3550446c5a75cc8b8b026f9f61a",
+    "size": 34699,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/HostAgentGenerateCompat.test.ts",
+    "sha": "774fddc5618b0395f79e23db3b89638a450fb35e24d6c22c05f26154e80723bf",
+    "size": 3148,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/HostAgentGenerateRoute.test.ts",
+    "sha": "d48992af245ca46382d1954286babdd7ae6bd010c7941ff2d8a4fea0775c2d6d",
+    "size": 396,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/HostAgentGenerateWorkflow.test.ts",
+    "sha": "43ce005bb172105388b9c9adc992694dad9e0a35fcdeac27cfc27177bd1505f0",
+    "size": 3492,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/HostAgentProjectContextDirectSwitch.test.ts",
+    "sha": "9b40bc1119603e3b7b614f370d2bb76ae9e3e2f69411b0d00e303d9462edf21b",
+    "size": 14640,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/HostAgentProjectContextScopeParity.test.ts",
+    "sha": "8263469a21b749df19ccc2d24b0a07f1ecb54d77a9d0a12ece3119825c10f540",
+    "size": 4470,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/HostAgentRecipeEvidenceGate.test.ts",
+    "sha": "b7d4cb17681ad8cbd0bd7ebe0a592ed1ebcf09fde0190fa87c16d61b1944d9c8",
+    "size": 12077,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/HostAgentSessionLease.test.ts",
+    "sha": "20cd5e6f296df8a66b98ac0e56129c469c71321a34966cdbb6ff24bf74c694a5",
+    "size": 49757,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/HostManagedBoundary.test.ts",
+    "sha": "e7802064a7a94778f8ff4c8b185025ed3d760129ceb20d904bc63e7e84807d8e",
+    "size": 2525,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/HostMcpServerPlanSelectionJobForwarding.test.ts",
+    "sha": "3e9f5e3ed8e5905eafc2655b588d90a5c8c1ac717239c107364ea3381e3b1e74",
+    "size": 9804,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/HostNeutralMcpErrors.test.ts",
+    "sha": "351e252436ae1a52f7841075c168cd117d6332e16d2f1531269fbfa5f4438fc5",
+    "size": 19194,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/IndependentMcpProjectLocation.test.ts",
+    "sha": "2f737717bf6cbb847a164e6fd4c64ba00e13fbafc67dd5ea54e5a72086af042b",
+    "size": 9543,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/JobStore.test.ts",
+    "sha": "da91c331b8bd657c3775bcd8fb25316d6cfe76ecad426df6aa893fe2c706ed99",
+    "size": 4839,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/KnowledgeContextContracts.test.ts",
+    "sha": "7e74022ab1a24929e184e68accf68d55fd2e0ba30c44a9f462ab37ebf32cf47e",
+    "size": 4341,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/KnowledgeEntry.test.ts",
+    "sha": "ec96315acae5577d066f9999dd9abfa5f5f34a58572a9cecae6b6a554b1cacea",
+    "size": 15587,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/KnowledgeFileWriter.test.ts",
+    "sha": "1a50f8b80a553f7623419bdea072fee25a460a32b3d2eab3bbc8088cacd78f80",
+    "size": 23651,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/KnowledgeIndexRebuildRepair.test.ts",
+    "sha": "0e52367688f40562a42abd41462e76d08acb1eb7e2b08ed9a14d9c366fc7b286",
+    "size": 12567,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/KnowledgeModuleFileFirst.test.ts",
+    "sha": "63df9f62da10d3b9d3c4d5271ba03ccb58d0c30393a88cc0f786aeff4a8aab43",
+    "size": 5395,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/KnowledgeModuleFreshness.test.ts",
+    "sha": "b7e4459978688edf8fc9f280de4a4cbdaa9f27a08f04ed96787cbc752f0ba9b8",
+    "size": 3263,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/KnowledgeModuleProposalSignal.test.ts",
+    "sha": "5bcd5db157c32d61a663a4051a752a7e665eac24d91f2b278fa40f904a909b47",
+    "size": 1800,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/KnowledgeModuleRuntimeRoot.test.ts",
+    "sha": "b2604ed7de8a6a777f6b6baf08df85b20eb558b9bd822230f60a318396d6022f",
+    "size": 2190,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/KnowledgeRescanIntent.test.ts",
+    "sha": "71ca1171fd2036e759153d96dd29bc86dfad4638c3c3f9a6a02dda481fe7fb95",
+    "size": 729,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/KnowledgeRescanPlan.test.ts",
+    "sha": "1ba955b16ba3b43766f18875023cb9188582de8f6a0dc3aa16bdd473a349027e",
+    "size": 15678,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/KnowledgeService.test.ts",
+    "sha": "ea159202e9e492b85ce8da0ec1d7af562bc30f635dbc30dd1f827ff8cbfe8a59",
+    "size": 27862,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/KnowledgeVectorMaintenanceWiring.test.ts",
+    "sha": "2153e3139c22eb92fe71aae468d4a1c258210c869b077175d900d8b99e4d94d8",
+    "size": 3324,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/LanguageServiceDetect.test.ts",
+    "sha": "0db1e356960811b199d6a923fd50e654823547384837559efa18072e3adc95a7",
+    "size": 5344,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/Lifecycle.test.ts",
+    "sha": "943e61f1a5835dd4d8c401cfee68e4720b27cbda2ff7fd8a7b688a6e653aa85f",
+    "size": 3658,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/LintScopeResolution.test.ts",
+    "sha": "0e5b5a739595fe47576c44a3ce442ec29ad2a9998f5d55a1b6c1eab0d698b4bf",
+    "size": 2596,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/LocalEmbedding.test.ts",
+    "sha": "366ed6e97259d2da4b71722e0f9e1bdeec23827e34895d61b1e414cf4c12d263",
+    "size": 13177,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/McpCleanOutputContract.test.ts",
+    "sha": "b75419b4889d96d2e35e525779139a41b689cdc0d02e3a6c0a38dba2a39c1a94",
+    "size": 11651,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/McpCodexLocalToolsCleanOutputContract.test.ts",
+    "sha": "41123ff3f21feb196ecff607e2aa2d2e9753db195d8fc172e774f2e07702bb95",
+    "size": 10505,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/McpCoreToolsCleanOutputContract.test.ts",
+    "sha": "124ddd028a57b76a383c366e47f5e66bcdfafa55c297d6aea7ec13b67da15b67",
+    "size": 17976,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/McpErrorRegistryAdoption.test.ts",
+    "sha": "48a4cac78564ed0c7db235700621bd3c5cfaaf8247c26268671c4a865d9fd93e",
+    "size": 3135,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/McpToolSchemaHonesty.test.ts",
+    "sha": "547a0dbfc7f61aee3b11a1318c60cca600c6e9c478c0aefd84be227cb4737a56",
+    "size": 6821,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/MissionBriefingProfile.test.ts",
+    "sha": "77a12ca89f18866c1a0e0c690c81cc05b229fdc1e8b30aed6fd08696a899e720",
+    "size": 5269,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/ModuleBindingFlatten.test.ts",
+    "sha": "6a9a992ca5702209252d0be21650863fa913406561e1a10313a082f00d3a8d0d",
+    "size": 5244,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/ModuleServiceHostManagedBoundary.test.ts",
+    "sha": "b85b4ce0a17ea2673f76e4be1fca0a99b9346b56cd3f226549ace7c4d0859c2d",
+    "size": 2917,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/MultiLanguageParsers.test.ts",
+    "sha": "e08a6462e3508dada519eb5fdaa0043f1d4abbcff0e686ca82d43ea6944a085f",
+    "size": 23870,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/PathGuard.test.ts",
+    "sha": "2d0d271732c67d6dcf54484a232bd6846618a1fe8b573e9812a6fe95cc3300fc",
+    "size": 15110,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/PlanConfirmStatelessSelection.test.ts",
+    "sha": "56d09867c97887ce4f824a1ff5e99613ab4ac8834c43dd0570ac869b63b8fcc8",
+    "size": 7427,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/PlanDraftNativeScopeWiring.test.ts",
+    "sha": "cea83f380d1dce523e20fc1bca991316d2a4ad64e94e87b5afbb367c7d3c5dee",
+    "size": 11404,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/PlanDraftTwoBlockProjector.test.ts",
+    "sha": "00ca25e3d34c401073009b4861b8180ca224be6c9317142904f66d1871d2ea09",
+    "size": 9297,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/PlanDrivenGenerationGate.test.ts",
+    "sha": "65072dd78d1922ac7e767c5acb9fe5d4e8212be776b32af8f814df319ae01400",
+    "size": 36237,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/PlanSelectionGateStateless.test.ts",
+    "sha": "61e2f2106bd22a40da26d0af17bb2b8eee07a0e1d5335d2c45344eb70f7184d5",
+    "size": 13058,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/PluginCertifiedDependencyEvidence.test.ts",
+    "sha": "d5ff1080ee563dd769cc7077833ed53de7dba97505aca5d3ddd07e24ad23a890",
+    "size": 8495,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/PluginCertifiedEmptyStartLoadedEntrypoint.test.ts",
+    "sha": "aade4111c7f6e4660fe665ec044a8b01dfcd18c1748d0986e55b884c500b1299",
+    "size": 47258,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/PluginCertifiedProjectFactsRuntime.test.ts",
+    "sha": "d7abe9d627e942c9afaa8b356cc0dd6518554d80593a9a576bce6b27d8cc0a5f",
+    "size": 8620,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/PluginOpportunisticEvolution.test.ts",
+    "sha": "beb08abaca91f1c2ac47a4abaa3bc3c1d761e57bbf0e7438d85fdd8008f7088a",
+    "size": 5519,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/PrimeSearchRouteEvidence.test.ts",
+    "sha": "8edcba5b2cf326888ec1924a68a160f05f6ef9b0c106ad8133d47cf35631bf77",
+    "size": 1793,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/ProjectContextBuildSession.test.ts",
+    "sha": "3e82b8bb54ce0a67d616c014ae5d432a49bc28cb61962c30a44d557317d8c4ae",
+    "size": 23699,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/ProjectContextRegion.test.ts",
+    "sha": "1e52bb32af7f0ebc3ae30dac0a578c5e7c8c3d3c34fcd6dbbf0ac4769e5c00bc",
+    "size": 8425,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/ProjectGraphIndexRelations.test.ts",
+    "sha": "23dd286e7d84f98cf930a67f904cd15c49945fad00e9227d9071f9cb6bb5a0ae",
+    "size": 11562,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/ProjectGraphTool.test.ts",
+    "sha": "eeb2629fd787d9be04fd3d91386da57c16b1f3a7e1c982824e9c1079084388a9",
+    "size": 59975,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/ProjectPaths.test.ts",
+    "sha": "3e4bb19ead70b606b49aa6f9066b09aa9fc53b4282187c625c34d80a0ead4f86",
+    "size": 1135,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/ProjectSkillDelivery.test.ts",
+    "sha": "1a74cd88b2269e62fd7c5ed4a8922d015f69551106e30ed8c44fbab06c328c24",
+    "size": 7335,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/ProjectSkillService.test.ts",
+    "sha": "2a3eacbd732d02293f0aae4e14749533227c9c01d8bc61e624801725a1c652cd",
+    "size": 16558,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/ProposalExecutor.test.ts",
+    "sha": "29770bb62d826be3c92347101b12d50ef6479cfe2293f18d5a6c6e6a714f4daf",
+    "size": 20023,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/ProposalGateway.test.ts",
+    "sha": "710723d634aaa03a383540bfd11707e9c39a43d324da2c4147622de90a0a113f",
+    "size": 11029,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/ProposalRepository.test.ts",
+    "sha": "54dab556aa688a30951814b77f9de6e8cf7093a5b661f72e0f33fa277278fe8a",
+    "size": 11631,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/PublicFiveToolReaderInventory.test.ts",
+    "sha": "5a0fbf97a0225aa6c484d68833b734b9721bb260db05018705e13ef0f689f34e",
+    "size": 2116,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/PublicOrphanVectorTruth.test.ts",
+    "sha": "bde5f94ceee0414fd547561f34a65425d1eb328580ec96f24c138d1df89500f6",
+    "size": 6561,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/ReadOnlyCodeGuardFingerprint.test.ts",
+    "sha": "52ec5a69afbd7d5b99f331257c625e3568f81ab382d148eb84d334361e9b7c2c",
+    "size": 12059,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/ReadOnlySearchFingerprint.test.ts",
+    "sha": "218be4dede96911885c2dfdd2efec8cc906097df80dcbdcee01b53d08175fef4",
+    "size": 7447,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/RecipeAuthoringFrontLoad.test.ts",
+    "sha": "20c359bbb853a620ae16bc7e57ec37a042d82b04888039b3b901a59f2d16c69d",
+    "size": 3278,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/RecipeDimension.test.ts",
+    "sha": "060eada1ce48f4129138e2f9577b0e3eca265ad97075872746493d4a3187c1fc",
+    "size": 1895,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/RecipeEmbeddingSimProvider.test.ts",
+    "sha": "0228a34d196dedfff9d53acc79824d6a01bcb41b1b98e3486e0a494461402bb7",
+    "size": 10357,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/RecipeGenerationImportBoundary.test.ts",
+    "sha": "9971f30fd4755078afac611d67a6e88e59a8fc9eed0d742fdc405a7bf57a605f",
+    "size": 2069,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/RecipeGenerationSkeleton.test.ts",
+    "sha": "1fd3e68267f15785bf28e57b89240e9b992f13bf6bcf2f5f769d2141c4d9c690",
+    "size": 6094,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/RecipeImpactPlanner.test.ts",
+    "sha": "3a75dda53db08b179210623c44c7bc2c71f4573d824f0b644748fbca2e0d6117",
+    "size": 15354,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/RecipeMapTool.test.ts",
+    "sha": "3e0f6bbe82676c57c334d3f15b3dad23b79a6caba3d892128167c1cc298f5e3e",
+    "size": 36896,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/RecipeRelationChainProvider.test.ts",
+    "sha": "0071e5c1560626e8ac325c2d3aa19c182525c7c6b8e718b6450c24a26ac8f7ca",
+    "size": 2172,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/RecipeRetrievalMaintenance.test.ts",
+    "sha": "a3c0b0e5adbfb243ca25aeb44e136584123ad94ba6d17fd317f4d5cbb7161361",
+    "size": 4983,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/RecipeVectorGenerationRuntime.test.ts",
+    "sha": "807f616a766e24a8df3ee1888fd38a1e77e1eee56edb368be05274273e2bad5b",
+    "size": 26520,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/RedundancyAnalyzer.test.ts",
+    "sha": "0b377ba54f84e0cf1c77e281cc5ef9f1000b18e170866667b781d75dadc5b1db",
+    "size": 5520,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/RescanCoverageModuleAxis.test.ts",
+    "sha": "56d935b9177304e84afb555f8eb548e695e47d1b3a02e7dced51086b7c3044da",
+    "size": 7130,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/RescanProjectScopeSelection.test.ts",
+    "sha": "8529e85273fce64e85089b5049e67ec93c34e70d65e441eba7ceae349aeb7043",
+    "size": 1887,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/RuntimePackFreshness.test.ts",
+    "sha": "ed74e42e9471ce0b5e8d4afc6fe1b9d5a65a5465a1dcebced815f02f0c7512ee",
+    "size": 5139,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/SearchEnginePublicRoute.test.ts",
+    "sha": "0d4cf4c3d1ae95e823bc971eedaca0fb3e91ca6971913fa1c79e37210e47ec97",
+    "size": 3199,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/SearchOutputDetach.test.ts",
+    "sha": "b10c525d2fb065d5bcdec25f5824bd451d64cd319ab9a1a999c694ed87296e8b",
+    "size": 4016,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/SearchPrimeCandidateParity.test.ts",
+    "sha": "91284320d80a6454c4cee5fd6aac115e2a9abb91ceec3c54abb2c88c6b3b288b",
+    "size": 4735,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/SemanticMemoryCompletionStep.test.ts",
+    "sha": "4e98708ee1c68b0ece8788107a9da9825522f28d5381eded474a639495d8e885",
+    "size": 3272,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/ServiceContainerRuntimeConfig.test.ts",
+    "sha": "1aad4ddd89652bbe65fc2ea73a44e627aa9400e33d1aac1484747e964e2bbe8a",
+    "size": 5130,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/ServiceContainerShutdown.test.ts",
+    "sha": "ff32c61c5779a552f21c8309085a1365f2ae435c9417e3fb266ff8a5852e18f9",
+    "size": 1648,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/SetupServiceProjectScopeGuard.test.ts",
+    "sha": "f88e21f8be7f416d925237193b40dde4b3a43dcbc1a893ad71135bc4a6fd03b1",
+    "size": 6413,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/SetupServiceVectorAvailability.test.ts",
+    "sha": "857c4f5165c96ddd2bcd5a69625399c67e64c5c5ea80b26fc23d38ca2bfd301a",
+    "size": 2901,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/SignalBus.test.ts",
+    "sha": "10e3850eccfcba08e3e74d7721f8ee5778b0c2bfe7f9fd61352f4496694a7267",
+    "size": 6095,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/SourcePresenceProbe.test.ts",
+    "sha": "0919e1c996245110c03ab77588694d1b36835a98514ce7a0d961e4b13af5b831",
+    "size": 2391,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/SourceRefReconciler-signal.test.ts",
+    "sha": "a7f133e3680b60614cea5cffa53732c5dc04ce82500dfc83054676da66957db1",
+    "size": 4824,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/SqliteDatabaseAccess.test.ts",
+    "sha": "63b415cdf64d7ddbbf3138dd93e6f68e1febb951ae95ceb6c798be9a239a186c",
+    "size": 4082,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/StagingAccessSweep.test.ts",
+    "sha": "4c26a4abdda5de110b492924221188275f6e52f2576b613c88bf2e4e9ab66da2",
+    "size": 17628,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/StrictPublicFiveToolCompatibility.test.ts",
+    "sha": "62d41cfa47a174ff71babd75c365be5a838c258f7abed78f467654b693c5dd56",
+    "size": 34930,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/StrictPublicKnowledgeResolver.test.ts",
+    "sha": "6b34cd4ce3d6f38f7305f4eb143d93402e0d6ed35f1a30eeaee6ca85079ad025",
+    "size": 17908,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/StrictPublicationErrorTransport.test.ts",
+    "sha": "9ea90ee07341f022e1ac5be102850029ba98827fe98ad2dafb4829c6c424c1ed",
+    "size": 15742,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/SubmitKnowledgeProposalRouter.test.ts",
+    "sha": "77ee154888b192cae1f094e8e614f969f7516d9e8b5252857fae745fb2d3f7a8",
+    "size": 7788,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/SubmitKnowledgeRouter.test.ts",
+    "sha": "e4954f3c6d66faa4acf727a3384f7f4eb5d0da04a4b53b96ca8396eb1a800d2d",
+    "size": 38159,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/SupersedeSelectionConsume.test.ts",
+    "sha": "15a55f64d285be71f63ee0d0b282bd26b1701c427c226819dc32e31483836365",
+    "size": 4507,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/SyncCoordinator.test.ts",
+    "sha": "76ebb44f301fc44d7608c9585c8f4565b58339fd4af623fa6f5e115dd8f5f118",
+    "size": 15237,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/TaskLifecyclePolicy.test.ts",
+    "sha": "207bebe38ddd6354e1e28481f59a0bb9673a4c0b8a69c9d07f0a78f15d754288",
+    "size": 3470,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/TestMode.test.ts",
+    "sha": "089569bc7470a32f457fc2f3256adec675a21fcb29c0f0f728f472b5077cf658",
+    "size": 8326,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/UncertaintyCollector.test.ts",
+    "sha": "9674f732799adb729d7562c0f0cf47145d0aee7c53df6270c0c9f0635491a3e2",
+    "size": 5290,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/VectorPipeline.test.ts",
+    "sha": "f3bbb7492c3d069896f0be3e3461e402549c7c402b8ba68926086119dec4b571",
+    "size": 9745,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/VectorService.test.ts",
+    "sha": "f312469a73f37faba4df46654e24fe54c0f0f90f5168220da1647d5418c15691",
+    "size": 19894,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/WorkflowCompletionFinalizer.test.ts",
+    "sha": "7f6dcdce181f754680dab1f2fc4b9749ea7784d6ae85718daedf6a81fec45931",
+    "size": 3097,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/WorkflowSkillCompletionCapability.test.ts",
+    "sha": "25524e4c7dac6983f94c785dafe5714344d2b3f5dd7bc2ac0b5b2b3d4d0c3469",
+    "size": 4066,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/WorkflowTypes.test.ts",
+    "sha": "b2a66811f2619437653870907707d35e106ead483cb130f66606633655db404b",
+    "size": 670,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/WorkspaceResolver.test.ts",
+    "sha": "439f8f9f511101ea0b3c8a77cef73a755b1af4f624821bee7ef01808b97fc691",
+    "size": 7493,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/__snapshots__/recipe-gate-drift-tripwire.test.ts.snap",
+    "sha": "6b24f13dd2829f09fb6f1083e7d4674675c04e3c51e9a834e4c472a00e9b13e8",
+    "size": 1346,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/__snapshots__/recipe-gate-golden-corpus.test.ts.snap",
+    "sha": "1bb869ac1b8ec55d99f5da8827ddbc06283db345bd7866d0e2fe5de9d9ba965a",
+    "size": 11163,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/content-patcher.test.ts",
+    "sha": "9b6e0f99bdab97daad1e21524f9689496055b8dcfb57adb12769de280c435626",
+    "size": 14983,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/folder-names.test.ts",
+    "sha": "98d64cc8de289019ab90d103bc8e0569c9d588313277d325623fae8d57f3917f",
+    "size": 2488,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/lifecycle-supervisor.test.ts",
+    "sha": "b77f0691fed9914b50009a3d583ee9b2ab179733743c22858a89e4cc3b92cca7",
+    "size": 12740,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/mcp-hang-guards.test.ts",
+    "sha": "df7e6638fc30810fcfc3c7c258891635ba0ce3fb929a49fb31538ac01e9462cc",
+    "size": 3641,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/production-gateway.test.ts",
+    "sha": "63b48e7ad5938062f5ff27175f7e0e378cd3afcc17d278447378e2e2c6e442da",
+    "size": 20231,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/recipe-gate-drift-tripwire.test.ts",
+    "sha": "7f6e9f048010cd4bbfed8aa2f100b4c36af5ed5e123365d244cc653047fb5421",
+    "size": 13001,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/recipe-gate-golden-corpus.test.ts",
+    "sha": "dba5bb369f685e555f1df56e378a43e1103fec47a97b1167a13753542a5fbf35",
+    "size": 11248,
+    "kind": "测试"
+  },
+  {
+    "path": "test/unit/resolveProjectRoot.test.ts",
+    "sha": "5f45c4cf25c818c9b8b16f011e902d1722fa46a4046a3e37026d147ec36b8206",
+    "size": 1358,
+    "kind": "测试"
+  },
+  {
+    "path": "tsconfig.json",
+    "sha": "96462b6b1019865998f26733c52515362c6b00106659ea0b33292eecfdc55f4f",
+    "size": 1076,
+    "kind": "仓库"
+  },
+  {
+    "path": "vitest.config.ts",
+    "sha": "534c0348e6e4dd807ce2165408e51a03a3e0e655232f0bad607c947e404480eb",
+    "size": 1604,
+    "kind": "仓库"
+  },
+  {
+    "path": "vitest.unit.config.ts",
+    "sha": "e030e63b4a2dea9cfcf2d91ef29de2de6e2da59d1d6d595418a7379310454ba9",
+    "size": 613,
+    "kind": "仓库"
+  }
+]
