@@ -18,6 +18,8 @@ import {
   short,
 } from './model';
 
+import { roundtrip } from './roundtrip';
+
 const elk = new ELK({ workerUrl: './elk-worker.min.js' });
 const roles = [
   '宿主运行时',
@@ -70,7 +72,7 @@ export function graphShell(d: Doc, file: boolean) {
  <div class="plot"><svg class="canvas" role="group" aria-label="${file ? '箭头从导入文件指向依赖，类型引用没有运行时调用含义。' : '选择交接关系或使用左右键逐步阅读。'}"></svg><div class="hint"></div></div>
  <div class="legend"></div><div class="inspect" aria-live="polite"></div></section>
  <h2 id="relations">关系与证据</h2>
- <p class="muted">${file ? '上游指直接引用选中文件的文件，下游指该文件直接引用的依赖。全图展开专题入口的直接依赖，含类型、日志和外部包。L 后是使用行。' : '按编号定位图中的关系。左右键逐步阅读，实线表示此图注明的关系，条件分支见交接说明。'}</p>
+ <p class="muted">${file ? '上游指直接引用选中文件的文件，下游指该文件直接引用的依赖。全图展开专题入口的直接依赖，含类型、日志和外部包。L 后是使用行。' : '编号可以定位图中关系。左右键按讲解顺序浏览，条件分支不一定在同一次请求中执行。展开路径可看源码行。直接断言检查指定行为，间接断言只覆盖关联结果。'}</p>
  <div class="relations"></div>`;
 }
 export function mountGraph(d: Doc, file: boolean, deep = '') {
@@ -126,7 +128,10 @@ export function mountGraph(d: Doc, file: boolean, deep = '') {
         : '';
       return `<div class="mono">${esc(e.from)}:${e.line} → ${esc(e.to)}</div><p><b>${e.kind}</b> · ${esc(e.spec)}<br>${esc(member(e) || '整模块引用，未绑定具名成员')}</p><a href="#/index?path=${encodeURIComponent(e.from)}&line=${e.line}">查看导入位置与文件索引 ↗</a>${excerpts}`;
     }
-    return `<small>${e.level}</small><p>${esc(e.why)}</p>${e.branch ? `<p><b>后续分支</b>　${esc(e.branch)}</p>` : ''}${proof(e.ref!)}`;
+    const bound = e.check
+      ? `<div class="bound"><strong>${esc(e.level)}</strong> ${esc(e.scope)}${proof(e.check)}</div>`
+      : '';
+    return `<p>${esc(e.why)}</p>${e.branch ? `<p><b>其他情况</b>　${esc(e.branch)}</p>` : ''}${proof(e.ref!)}${(e.related || []).map(proof).join('')}${bound || `<small>${esc(e.level)}</small>`}`;
   }
   function hint(text: string) {
     q('.hint').textContent = text;
@@ -160,7 +165,7 @@ export function mountGraph(d: Doc, file: boolean, deep = '') {
       );
       center((a.x + b.x) / 2, (a.y + b.y) / 2, Math.max(0.61, k));
     }
-    side.innerHTML = `<div class="row"><b>${esc(short(e.from))} → ${esc(short(e.to))}</b><span class="badge">${e.id}</span></div>${info(e)}<button class="txt" data-act="evidence">在证据表定位 ↓</button>`;
+    side.innerHTML = `<div class="row"><b>${esc(file ? short(e.from) : e.from)} → ${esc(file ? short(e.to) : e.to)}</b><span class="badge">${e.id}</span></div>${info(e)}<button class="txt" data-act="evidence">在证据表定位 ↓</button>`;
     q('[data-act=evidence]', side).onclick = () => q(`#${edge}`).scrollIntoView({ block: 'center' });
     all('.rel', rows).forEach((a) => a.classList.toggle('active', a.id === edge));
     if (!file) {
@@ -191,7 +196,7 @@ export function mountGraph(d: Doc, file: boolean, deep = '') {
     rows.innerHTML = current
       .map(
         (e) =>
-          `<div class="rel" id="${e.id}"><button class="txt" title="定位到图中" data-edge="${e.id}">${icon('Scan')}${e.id}</button><div><b>${esc(short(e.from))} → ${esc(short(e.to))}</b>　${esc(e.label)}${info(e)}</div></div>`,
+          `<div class="rel" id="${e.id}"><button class="txt" title="定位到图中" data-edge="${e.id}">${icon('Scan')}${e.id}</button><div><b>${esc(file ? short(e.from) : e.from)} → ${esc(file ? short(e.to) : e.to)}</b>　${esc(e.label)}${info(e)}</div></div>`,
       )
       .join('');
     all('[data-edge]', rows).forEach(
@@ -237,6 +242,8 @@ export function mountGraph(d: Doc, file: boolean, deep = '') {
     }
     hint('正在计算正交布局…');
     const column = plot.clientWidth < 565 !== vertical;
+    // 紧凑屏幕优先让整条往返关系同时出现。重新布局时仍可切换方向。
+    const paired = file ? undefined : roundtrip(current, nodes, plot.clientWidth < 869 !== vertical);
     const labels = nodes.map((n) => {
       // 最短无歧义后缀。两端的 bin/alembic-start.mjs 也要能区分。
       let name = short(n);
@@ -251,52 +258,58 @@ export function mountGraph(d: Doc, file: boolean, deep = '') {
       return split(file ? name : n, file ? 169 : 160);
     });
     const id = (p: string) => `v${nodes.indexOf(p)}`;
-    const result: ElkNode = await elk.layout({
-      id: 'root',
-      layoutOptions: {
-        'elk.algorithm': 'layered',
-        'elk.direction': column ? 'DOWN' : 'RIGHT',
-        'elk.edgeRouting': 'ORTHOGONAL',
-        'elk.spacing.nodeNode': '54',
-        'elk.layered.spacing.nodeNodeBetweenLayers': file ? '92' : '54',
-        'elk.layered.nodePlacement.strategy': 'NETWORK_SIMPLEX',
-        'elk.layered.spacing.edgeNodeBetweenLayers': '22',
-        'elk.spacing.edgeEdge': '16',
-      },
-      children: nodes.map((n, i) => ({
-        id: id(n),
-        width: file ? 192 : 182,
-        height: Math.max(64, labels[i].length * 19 + 18),
-      })),
-      edges: current.map((e) => ({
-        id: e.id,
-        sources: [id(e.from)],
-        targets: [id(e.to)],
-        labels: file
-          ? []
-          : [{ text: e.label!, width: Math.max(64, (e.label?.length || 1) * 13 + 12), height: 22 }],
-      })),
-    });
+    root.classList.toggle('horizontal-pair', !!paired && paired.width! > paired.height!);
+    const result: ElkNode =
+      paired ??
+      (await elk.layout({
+        id: 'root',
+        layoutOptions: {
+          'elk.algorithm': 'layered',
+          'elk.direction': column ? 'DOWN' : 'RIGHT',
+          'elk.edgeRouting': 'ORTHOGONAL',
+          'elk.spacing.nodeNode': '54',
+          'elk.layered.spacing.nodeNodeBetweenLayers': file ? '92' : '54',
+          'elk.layered.nodePlacement.strategy': 'NETWORK_SIMPLEX',
+          'elk.layered.spacing.edgeNodeBetweenLayers': '22',
+          'elk.spacing.edgeEdge': '16',
+        },
+        children: nodes.map((n, i) => ({
+          id: id(n),
+          width: file ? 192 : 182,
+          height: Math.max(64, labels[i].length * 19 + 18),
+        })),
+        edges: current.map((e) => ({
+          id: e.id,
+          sources: [id(e.from)],
+          targets: [id(e.to)],
+          labels: file
+            ? []
+            : [{ text: e.label!, width: Math.max(64, (e.label?.length || 1) * 13 + 12), height: 22 }],
+        })),
+      }));
     if (seq !== generation || !root.isConnected) {
       return;
     }
     W = result.width!;
     H = result.height!;
     centers = new Map();
+    // 布局器有权重排边和节点。显示内容、点击命中和证据编号必须按身份关联。
+    const byId = new Map(current.map((e) => [e.id, e]));
     const links = result
-      .edges!.map((p, i) => {
+      .edges!.map((p) => {
         const s = p.sections![0],
-          e = current[i],
+          e = byId.get(p.id)!,
           l = p.labels?.[0];
         const points = [s.startPoint, ...(s.bendPoints || []), s.endPoint]
           .map((a) => `${a.x},${a.y}`)
           .join(' ');
-        return `<g data-e="${e.id}" data-kind="${e.kind || 'flow'}" tabindex="0" role="button" aria-label="${esc(`${e.id} ${e.from} 到 ${e.to}`)}"><title>${esc(edgeText(e))}</title><polyline class="hit" points="${points}"/><polyline class="line" points="${points}" marker-end="url(#tip)"/>${l ? `<rect x="${l.x}" y="${l.y}" width="${l.width}" height="22" rx="4" fill="#131927"/><text x="${l.x! + l.width! / 2}" y="${l.y! + 15}">${esc(l.text)}</text>` : ''}</g>`;
+        return `<g data-e="${e.id}" data-from="${esc(e.from)}" data-to="${esc(e.to)}" data-kind="${e.kind || (paired ? e.role : 'flow') || 'flow'}" tabindex="0" role="button" aria-label="${esc(`${e.id} ${e.from} 到 ${e.to}`)}"><title>${esc(edgeText(e))}</title><polyline class="hit" points="${points}"/><polyline class="line" points="${points}" marker-end="url(#tip)"/>${l ? `<rect x="${l.x}" y="${l.y}" width="${l.width}" height="22" rx="4" fill="#131927"/><text x="${l.x! + l.width! / 2}" y="${l.y! + 15}">${esc(l.text)}</text>` : ''}</g>`;
       })
       .join('');
     const boxes = result
-      .children!.map((p, i) => {
-        const n = nodes[i],
+      .children!.map((p) => {
+        const i = Number(p.id.slice(1)),
+          n = nodes[i],
           w = p.width!,
           h = p.height!,
           x = p.x! + w / 2,
@@ -333,10 +346,13 @@ export function mountGraph(d: Doc, file: boolean, deep = '') {
           .map((k) => `<span><i style="background:${palette[roles.indexOf(k)]}"></i>${k}</span>`)
           .join('')
       : '<span>按 ← → 逐步读图 · 点击节点查看相连证据</span>';
+    if (paired) {
+      q('.legend').insertAdjacentHTML('beforeend', '<span class="replyMark">↩ 绿色虚线为返回</span>');
+    }
     if (file && current.some((e) => e.kind?.includes('type'))) {
       q('.legend').insertAdjacentHTML('beforeend', '<span>┄ 仅类型引用</span>');
     }
-    hint('拖动画布 · 点选查看依据');
+    hint(paired ? '点选箭头查证据' : '拖动画布 · 点选查看依据');
     fit(mode !== 1 || !!term);
     const target = current.find((e) => e.id === edge);
     if (target) {
@@ -344,8 +360,8 @@ export function mountGraph(d: Doc, file: boolean, deep = '') {
     } else if (selected && nodes.includes(selected)) {
       pick(selected);
     } else if (!file) {
-      q('.progress').textContent = `0 / ${universe.length}`;
-      side.innerHTML = `<b>从 ${esc(current[0].from)} 开始</b>　选择「下一步」跟随主路径。`;
+      q('.progress').textContent = `共 ${universe.length} 条`;
+      side.innerHTML = `<b>从 ${esc(current[0].from)} 开始</b>　${paired ? '实线是请求，绿色虚线是返回。' : '可按左右键切换关系，也可以点选感兴趣的分支。'}`;
     }
     root.dataset.ready = '1';
   }
@@ -409,9 +425,20 @@ export function mountGraph(d: Doc, file: boolean, deep = '') {
       go(e.key === 'ArrowRight' ? 1 : -1);
     }
   };
+  let compact = plot.clientWidth < 869;
   const resize = new ResizeObserver(() => {
+    if (!file && d.id === '01' && compact !== plot.clientWidth < 869) {
+      compact = plot.clientWidth < 869;
+      void render();
+      return;
+    }
     if (W && root.dataset.ready === '1') {
-      fit(mode !== 1 || !!term);
+      const chosen = current.find((e) => e.id === edge);
+      if (chosen) {
+        choose(chosen);
+      } else {
+        fit(mode !== 1 || !!term);
+      }
     }
   });
   resize.observe(plot);

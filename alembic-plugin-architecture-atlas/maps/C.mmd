@@ -1,25 +1,27 @@
 sequenceDiagram
-    %% 重构后的知识维护|假设超时逻辑迁到共享客户端。更新旧知识和处理新候选歧义是两条条件路径。
+    %% 重构后的知识维护|假设超时逻辑已经迁移到共享客户端。更新旧规则与裁决新候选的歧义是两个可独立选择的动作。
     participant P0 as 开发者
-    participant P1 as 宿主
-    participant P2 as 流程
-    participant P3 as 演化网关
-    participant P4 as 生产网关
-    %% change|确定旧规则指向哪些版本的源码。|这是外部触发，未假设插件持续监听。|可只做单条有效性判断。|skillDoc:47
+    participant P1 as 宿主智能体
+    participant P2 as 生成流程
+    participant P3 as 演化与合并工具
+    participant P4 as 提交工具
+    %% change|先确认哪些目录、符号和调用方式发生变化。|这是外部提出的维护请求，未假设插件会在文件变化时持续监听。|只需复核单条规则时可以单独调用 evolve。|skillDoc:47
     P0->>P1: 说明变更
-    %% plan|使用与增量阶段匹配的 planSelection。|重扫门禁校验当前范围。|缺少有效选择先 draft 和 confirm。|17-scan
-    P1->>P2: 选择重扫范围
-    %% brief|宿主要对比旧来源和当前文件。|需要工作时交回分析材料。|无工作按实际响应结束。|knowledge-rescan:142
+    %% plan|选择匹配重扫范围的计划。|本例只看网络模块，明确给出顶层 generationStage=moduleMining 与对应的 planSelection。|省略顶层阶段且 moduleScope 为空会默认 deepMining，可能在校验时被拒绝。|knowledge-rescan:1360
+    P1->>P2: 发起模块重扫
+    %% brief|宿主要比对旧引用和当前文件。|简报提供范围、现有条目及缺口。内联内容可能经过裁剪。|如有 meta.fullBriefingRef，按需读取完整材料。|17-brief
     P2->>P1: 返回范围与缺口
-    %% decision|判断旧约定是否仍然有效。|可提议更新、确认废弃或跳过。|证据不足保留不确定性。|evolve:139
-    P1->>P3: 按条目裁决
-    %% proposal|将更新决定与应用结果分开。|提案、错误和刷新结果有独立字段。|查看 errors，观察期状态需要后续证据。|evolve:102
-    P3->>P1: 检查网关回应
-    %% fill|只提交独立且有实据的新知识。|生产结果有新增计数及阻塞项。|没有缺口不调用提交。|15-count
+    %% retained|检查是否还有待产出的分析任务。|noActionableHostAgentWork 可与受保护的 session.id 同时出现。|若确实无任务，在此结束。以下步骤展示仍有任务的分支。|17-retained
+    P1->>P1: 检查停止条件
+    %% decision|旧约定可能仍有效，只是实现位置移动了。|按条目选择更新、确认废弃或跳过。|证据不足时保留不确定性，不用仍然有效的理由代替。|17-decide
+    P1->>P3: 另发演化决定
+    %% proposal|将动作计数和真实生效分开。|废弃数增加可能仅表示提出申请。继续核对 errors、刷新结果和条目状态。|提案等待应用时，不要再次发起相同决定。|17-deferred
+    P3->>P1: 返回分项结果
+    %% fill|确实存在独立且有实据的缺口时才新增知识。|提交结果可能有新增计数、拒绝与阻塞明细。|没有缺口时跳过提交与后续语义裁决。|15-count
     P1->>P4: 按需补缺
-    %% pending|存在歧义时需要语义判断。|nextAction 提示可能需要 Consolidate。|无待审项跳过，目标不全先核对。|17-ask
+    %% pending|新条目与旧内容重叠时才需要进一步判断。|nextAction 提示可能需要 Consolidate。|无歧义时跳过。若 nextActionBlocked，先取得可靠的条目 ID。|17-ask
     P4->>P1: 指出重叠项
-    %% merge|决定保留、合并或拒绝。|merge 先更新目标再处理新条目。|核对两个条目的真实状态与错误。|17-merge
+    %% merge|宿主选择保留、合并或拒绝。|merge 要求目标 ID。工具先请求更新目标，未报错才请求废弃新条目。|分别核对两个条目的状态，不由 merged 单独判断完成。|17-merge
     P1->>P3: 按需合并
-    %% finish|有维度会话时才申请维度完成。|按本轮完成门禁返回进度。|刷新失败单独复查。|16-verify
-    P1->>P2: 核对进度
+    %% finish|有维度会话并满足证据要求时才申请收尾。|实际进度要读完成工具返回的字段。|质量失败时先检查已完成的动作。|16-verify
+    P1->>P2: 核对维度进度

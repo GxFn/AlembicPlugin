@@ -1,23 +1,23 @@
-01|外部边界|先查根包 dependencies 和体系说明。插件工作流没有把 @alembic/agent 注册成运行时依赖。独立主应用及 Dashboard 的实现未在本图谱内审计。|pkg:125,README_CN:175,host-managed-boundary:81|boundary
-02|进程身份|两个入口锁定同一包名与版本。对等测试比较 runtimePackage、runtimeBin 和同项目的状态，无法证明两个桌面宿主在同一次会话中连接成功。|codexBin:34,ccBin:34,RuntimeContext:59|c1,c2,bin
-03|授权边界|内置技能可引导宿主选择工具。项目导出检查授权、受管目标和源路径。插件和根目录不能按文件总数直接比对。|skillDoc:62,ProjectSkillDelivery:279,skill:85|skills
-04|实际与预期|宿主环境的补值与形态选择分别发生。显式声明不被覆盖。用 expectedPluginHost 和 pluginHost 对照诊断，避免把环境字符串当作文件证据。|RuntimeContext:44,RuntimeContext:69,ClaudeCodeHostAdapter:37|cc,cod
-05|回执结构|createMcpStructuredToolResult 保留结构化结果。未预期错误也要走失败投影。看门狗、服务端和执行器都有退出责任。|output-contract:387,HostMcpServer:216,host-mcp:38|call
-06|参数校验点|本地控制走手工分发。公开读取自行解析输入。通用写入进入 wrapHandler，调用者应比较最终目录字段与实际接受的字段。|PluginToolSurfaceCatalog:276,errorHandler:129,read-only-search-executor:51|merge,schema
-07|隔离的粒度|顶层服务器按规范路径选择子服务器。内嵌容器的复用还核对 projectRoot、projectScopeId 和 currentFolderId，换键时释放旧实例。这并不证明并发请求的所有全局状态都已隔离。|ProjectRootResolver:203,ProjectRootResolver:209,embedded-executor:222,embedded-executor:230|reject,scope
-08|恢复证据|记录落盘使用临时文件和重命名。消失的进程不会因为查询状态而重启。启动参数有误与工作流执行后失败有不同的记录时点。|PluginJobStore:151,HostMcpServer:829,HostMcpServer:905|gate,read,done
-09|查找消费者|知识、检索和演化工厂在 ServiceContainer 初始化时登记，业务服务由消费者按名取出。类型导入不能证明执行了网关。|ServiceContainer:259,KnowledgeModule:21,KnowledgeEvolutionModule:194|read
-10|从结构到规则|未建库的 Graph 使用受限临时目录，首选目录不可信时转到进程私有目录。Recipe Map 可走有限预算投影。|read-only-graph-executor:46,structure:250,recipe-map:147|graph,page,mount,temp
-11|检索端口的两位消费者|PrimeSearchPipeline 调用注入的搜索对象，把 kind 为 rule 的条目与其他知识分组。普通 Search 读取相同类型的引擎，按实际元数据标记使用路径。|PrimeSearchPipeline:84,PrimeSearchPipeline:91,search:69,read-only-search-executor:87|engine,result
-12|作用范围|文件检查与内联检查在不同方法结束。observe-only 限制活库写回。Prime 对齐是一项观察，不能单独推翻文件审计。|read-only-code-guard-executor:78,agent-public-tools:634,guard:204,publicOut:1125|scope,verify,snapshot
-13|防止误重建|已有可用知识时，冷启动检查 rebuild。先评估是否应该走增量维护。确认选择要满足 Schema 的条件分支。|cold-start:1160,plan-generation-gate:122,mcp-tools:1020|choice,check
-14|内容与证据|内容结构、来源证据和会话范围分步核对。简报可能按预算投影，阅读完整材料与报告提交是两件不同的事。|tool-router:193,recipe-evidence-gate:269,cold-start:283|full,inc,quality
-15|结果层次|内部 success 判定依赖新增数。公开投影还会处理状态和白名单。质量检查失败、被阻塞和已建提案须分别复查。|tool-router:598,tool-router:604,tool-router:631,coreOut:374|style,pending,fresh
-16|进度与最终结果|维度完成后可仍为 1/2。最终收尾才调用刷新逻辑。数量例外不跳过对实际候选归属的核验。|recipe-evidence-gate:429,recipe-evidence-gate:474,lib/recipe-pipeline/generate/dimension-completion.ts:721|missing,waive,mark,skill
-17|两次写入之间|merge 第二次提交的返回值不单独取出检查。只有在网关未抛异常的前提下计数才会继续。要判断真实效果，读回两个条目和相关提案。|consolidate:117,consolidate:131,evolve:102,KnowledgeEvolutionModule:194|keep,gone,ask
-18|有限恢复|捕获稳定快照与重放写请求的安全条件不同。取消信号可中断配合的工作，无法凭它认定外部写入已经撤销。|read-only-search-snapshot:20,tool-call-deadline:82,HostMcpServer:306|deadline,report
-19|写路径的附带维护|部分请求在执行处理器前触发访问时清扫，时限、每轮上限与失败隔离均由专用模块负责。权限与数据安全仍需结合宿主配置审计。|staging-access-sweep:3,staging-access-sweep:8,staging-access-sweep:13,HostMcpServer:751|redact,wire
-20|读取流水线|工作流检出子模块和同级 Core。发布检查锁定独立运行包目录，根包发布命令会被拒绝。漂移门禁另有跨仓和跨壳检查路径。|release:29,release:108,verify-release-package-boundary:13,run-shared-asset-drift-gate:28|publish
-21|缓存和打包|先检查固定点和分发配置，再对照安装后的内容。Core 通过打包脚本进入运行包。该事实由打包逻辑和安装样本支持，不能推广为每个版本。|prepare-codex-runtime-package:151,codexBin:204,codexBin:256|hit,miss,install
-22|工具清单|同一个 lifecycle 名称在两份产物中都能找到。旧安装目录的可见性仍受层级限制。构建清单、安装采样和会话快照见台账。|tools:347,PluginToolSurfaceCatalog:252,knowledge:42|source,gate
-23|验证层级|测试材料可以说明预期行为。打包样本、stdio 会话、工作树和桌面加载各自需要自己的回执。这里列出检查入口，不将历史结果计入本次验收。|smoke-codex-plugin:443,smoke-codex-plugin:461,ci:1|dry
+01|这里为什么没有独立智能体|模块扫描返回文件列表时就可以声明宿主负责分析，载荷里同时有空的 recipes。这个例子帮助识别职责，也说明扫描完成与知识生成是两项不同的事实。|ModuleService:620,ModuleService:625,host-managed-boundary:81,pkg:125,README_CN:175
+02|比较两个入口|先比对启动参数如何展开，再比对两份脚本锁定的包与命令。对等测试能检查这两个字段，但无法证明两个桌面客户端已同时连接。|codexBin:34,ccBin:34,RuntimeContext:59
+03|导出结果在哪里|导出服务有自己的状态字段。MCP 只暴露白名单内的内容。单独导出时查 receipt.runtimeExport，创建或更新并导出时查 deliveryReceipt.runtimeExport。|ProjectSkillService:331,ProjectSkillDelivery:509,coreOut:559,coreOut:270
+04|两处宿主判断|适配器按磁盘形态选择。生成宿主指引文件时还会读取运行环境里的宿主名。两者冲突时，分别核对技能目录和指引文件名。|RuntimeContext:44,RuntimeContext:68,ProjectSkillService:1041,ProjectSkillService:1054
+05|何时算作有回执|SDK 连接、请求回调、返回对象是三个观察点。结构化结果可能在处理器内已经构造好，外层会区分完整结果和普通载荷。|output-contract:387,output-contract:407,output-contract:411,HostMcpServer:216,host-mcp:38
+06|哪一层检查参数|本地控制由分发器解释参数，公开读取有各自的解析点。通用嵌入工具经 wrapHandler 取 Schema，再把解析结果交给处理器。|PluginToolSurfaceCatalog:276,local-tool-dispatcher:30,errorHandler:129,read-only-search-executor:51
+07|同一项目还有几个范围|顶层服务器按规范路径区分根。嵌入容器的复用还核对 projectRoot、projectScopeId 和 currentFolderId。换键时先释放旧实例。顺序隔离测试不能推出并发请求的全部行为。|ProjectRootResolver:75,ProjectRootResolver:203,ProjectRootResolver:209,embedded-executor:222,embedded-executor:230
+08|先确认记录写到了哪一步|参数校验不通过可以完全没有作业。工作流启动后再拒绝可以留下 failed 记录。job.result 正常经过工作流输出投影，投影抛错时容错路径会保留剔除项目上下文的业务数据。|PluginJobStore:151,HostMcpServer:829,HostMcpServer:905,HostMcpServer:1185,HostMcpServer:1191
+09|从消费者反查工厂|从处理器取服务的名字，回查在哪个容器登记。只读连接和可写容器可以有相同的服务名，生命周期和可用能力却不同。|ServiceContainer:259,KnowledgeModule:21,KnowledgeEvolutionModule:194,read-only-search-executor:137
+10|首次查询与继续读取|公开 Recipe Map 的首次请求携带执行上下文，实际选择 bounded 分支。Graph 还要分辨渐进式会话和普通分页。续页沿用已建立的引用。|read-only-graph-executor:46,structure:250,structure:266,read-only-recipe-map-executor:68,recipe-map:147
+11|从查询结果追到具体条目|Prime 把规则与其他候选分组。普通 Search 给每条命中生成 detailRefs，sources 在该返回点是空数组。要读详细内容，使用返回的引用继续 get 或 expand。|PrimeSearchPipeline:84,PrimeSearchPipeline:91,search:145,search:148,search:186
+12|谁判定检查结果|finish 的建议不会启动另一次工具调用。Guard 的外层状态描述执行情况，guard.verdict 描述规则结论。候选规则、已应用规则与 Prime 对齐信息的用途不同。|agent-public-tools:176,agent-public-tools:1480,agent-public-tools:593,agent-public-tools:827,guard:644,read-only-code-guard-executor:78
+13|确认后怎样继续|确认不会自动执行 nextActions。coldStart 和重扫分别核对阶段。发起模块重扫时还须核对顶层 generationStage，避免只传选择对象导致默认阶段不匹配。|plan-tool:257,plan-confirm:480,knowledge-rescan:1360,plan-generation-gate:219
+14|拿到简报以后|生成流程先判断是否允许重建和是否有分析目标，再组织任务简报。大简报可能只有部分内容内联。宿主需要核对完整材料的位置。|cold-start:134,cold-start:1160,project-context-analysis:105,briefing-budget:107,plan-generation-gate:570
+15|就绪与发布分开看|集成测试中生产网关报告条目已就绪，读回数据库却是 pending。前置拒绝与全拒另有输出结构，不能要求每次都出现 count、ids 或 finality。|tool-router:598,tool-router:631,coreOut:362,SubmitKnowledgeProduction.test:82,SubmitKnowledgeProduction.test:109
+16|一次失败之后|先记录维度，再读取质量报告。测试中 session.isComplete 已为真，工具仍因质量失败返回错误。修正后的一次更新仍可能承担首次同步。|lib/recipe-pipeline/generate/dimension-completion.ts:633,lib/recipe-pipeline/generate/dimension-completion.ts:640,FixFollowupPipelineAutoSyncQualityRetry.test:104,FixFollowupPipelineAutoSyncQualityRetry.test:116
+17|计数之外还要查什么|演化路径的废弃计数可能包括已创建提案。合并先更新目标再申请废弃新条目。第二次调用的返回对象没有单独检查 error，核对两条记录后再判断实际状态。|evolve:282,evolve:293,consolidate:117,consolidate:131,KnowledgeEvolutionModule:194
+18|哪些读取收到取消信号|Graph 和 Recipe Map 的公开入口接收 signal。Search、Prime 与 Guard 在这一层的调用未显式转交该信号。不能由外层超时推断这些工作已经停止。|embedded-executor:86,embedded-executor:91,embedded-executor:97,embedded-executor:103,embedded-executor:108,tool-call-deadline:82
+19|为什么错误看起来不同|普通缺库与严格发布无活动路径共享一个内部不可用结果，各工具再按自己的词表投影。续页与严格发布异常有专用分类，先于一般取消判断。|search-output:109,recipe-map-output:126,publicOut:1064,publicOut:1089,embedded-executor:158,embedded-executor:168,staging-access-sweep:147
+20|标签之外的身份|发布工作流另检出同级 Core，未在该步骤写死 ref。要确认到底消费了哪个内核提交，查 postbuild 记下的 coreCommit。发布工作流上传的资产子集也不能代替两套完整插件。|release:31,postbuild:44,postbuild:56,release:123,release:141,verify-codex-runtime-package-boundary:39,smoke-codex-plugin:211,run-shared-asset-drift-gate:28
+21|先选目录，再找包|目录选择与包探测是两次判断。启动器选定第一个可用根后就检查该根里的包，未命中不会把所有备用目录再搜索一遍。|codexBin:386,codexBin:420,codexBin:159,codexBin:473,codexBin:480,codexBin:489
+22|判断工具是否可见|安装样本保留了层级判断的片段。源码的静态目录允许发现该工具，实际生命周期处理器仍限制可用动作。打开台账可查看完整的采样名称集合。|artifactLog:96,artifactLog:106,artifactLog:121,observedLog:4,knowledge:42
+23|先读测试报告的具体字段|启动器探针会写出临时主程序。stdio 样本直接运行解包后的入口，且可以被禁用。读报告时分别核对 install、stdio 和 stdioCodeGraph。|probe-codex-plugin-startup-runtime:376,smoke-codex-plugin:21,smoke-codex-plugin:136,smoke-codex-plugin:160,smoke-codex-plugin:443,smoke-codex-plugin:461,verify-codex-runtime-package-boundary:130,verify-codex-runtime-package-boundary:156,verify-codex-runtime-package-boundary:226

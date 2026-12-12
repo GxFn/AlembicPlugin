@@ -183,6 +183,82 @@ try {
           await button('mode0');
           await ready();
         }
+        // 几何方向与图源逐边比对。箭头首尾必须落在对应节点的边界上。
+        const arrows = await page.locator('.canvas [data-e]').evaluateAll((elements) => {
+          const bounds = new Map(
+            [...document.querySelectorAll('.canvas [data-node]')].map((n) => [
+              n.dataset.node,
+              n.querySelector('rect').getBoundingClientRect(),
+            ]),
+          );
+          const distance = (r, p) =>
+            Math.max(
+              r.left - p.x,
+              p.x - r.right,
+              r.top - p.y,
+              p.y - r.bottom,
+              Math.min(...[r.left - p.x, p.x - r.right, r.top - p.y, p.y - r.bottom].map(Math.abs)),
+            );
+          return elements.map((node) => {
+            const line = node.querySelector('.line'),
+              pts = line.points;
+            const start = pts.getItem(0).matrixTransform(line.getScreenCTM());
+            const end = pts.getItem(pts.numberOfItems - 1).matrixTransform(line.getScreenCTM());
+            const { e, from, to } = node.dataset;
+            return [
+              e,
+              from,
+              to,
+              Math.max(distance(bounds.get(from), start), distance(bounds.get(to), end)),
+            ];
+          });
+        });
+        const sources = new Map(
+          (r === 'flow' ? d.flow : db.edges.filter((e) => d.edgeIds.includes(e.id))).map((e) => [
+            e.id,
+            e,
+          ]),
+        );
+        let mismatched = 0;
+        for (const [edge, from, to, distance] of arrows) {
+          const datum = sources.get(edge);
+          if (!datum || datum.from !== from || datum.to !== to || distance > 2) {
+            mismatched++;
+          }
+        }
+        actual.mismatched = mismatched;
+        if (mismatched) {
+          errors.push([key, r, d.id, '端点不符', mismatched]);
+        }
+        if (r === 'flow') {
+          const linked = d.flow.filter((e) => e.check);
+          const actualRows = await page
+            .locator('.relations .rel')
+            .evaluateAll((rows) =>
+              rows.map((row) => [
+                row.id,
+                row.querySelector('.bound')?.innerText || '',
+                row.querySelector('.bound summary')?.textContent || '',
+              ]),
+            );
+          for (const e of linked) {
+            const row = actualRows.find((a) => a[0] === e.id);
+            assert(
+              row?.[1].includes(e.scope) && row[2].includes(`${e.check.path}:${e.check.line}`),
+              `${e.id} 断言定位错误`,
+            );
+          }
+          actual.linked = linked.length;
+        }
+        if (d.id === '01' && r === 'flow' && [1440, 390].includes(width)) {
+          await screen('ownership');
+        }
+        if (width === 1440 && d.id === '19' && r === 'flow') {
+          await page.locator('[data-edge="R-19-wire"]').click();
+          await page.locator('.inspect summary').first().click();
+          await page.locator('.inspect').evaluate((e) => e.scrollIntoView({ block: 'center' }));
+          await screen('evidence');
+        }
         if (width === 1440 && d.id === '02' && r === 'files') {
           await screen('imports');
         }
@@ -212,7 +288,10 @@ try {
           j.items[(i + 1) % j.items.length].label,
         );
         assert.equal(await page.locator('.seqbox .now').count(), 1);
-        if (j.id === 'B' && i === 4 && (width === 390 || width === 1440)) {
+        if (
+          j.items[(i + 1) % j.items.length].id === 'J-B-answer' &&
+          (width === 390 || width === 1440)
+        ) {
           await screen('journey');
         }
       }
@@ -221,12 +300,16 @@ try {
     }
     for (const t of db.tools) {
       await goto(`tools/${t.name}`);
+      const facts = await page.locator('.facts').innerText();
+      for (const h of t.handlers) {
+        assert(facts.includes(h.symbol), `缺少处理器 ${h.symbol}`);
+      }
     }
     for (const c of db.cases) {
       await goto(`cases/${c.id}`);
     }
     await goto('tools');
-    await page.locator('[data-key=host]').selectOption({ label: '本轮 Codex 可见' });
+    await page.locator('[data-key=host]').selectOption({ label: 'Codex 名称快照' });
     assert.equal(await page.locator('#matches a').count(), db.observed.names.length);
     await page.locator('[data-key=q]').fill('alembic_search');
     assert.equal(await page.locator('#matches a').count(), 1);
@@ -255,11 +338,25 @@ try {
     await page.locator('[data-group="架构基础"]').click();
     assert.equal(await page.locator('.cards a:visible').count(), 6);
     await button('search');
+    await page.locator('dialog input').fill('J-B-answer');
+    assert((await page.locator('dialog .results').innerText()).includes('交回检索结果'));
     await page.locator('dialog input').fill('executeReadOnlySearch');
     assert(
       (await page.locator('dialog .results').innerText()).includes('read-only-search-executor.ts'),
     );
     await page.keyboard.press('Escape');
+    await goto('flow/01?edge=R-01-core');
+    await ready();
+    assert.equal(
+      await page.locator('.inspect .proof .anchorLine').first().getAttribute('class'),
+      'codeLine anchorLine',
+    );
+    assert(
+      (await page.locator('.inspect .proof summary').first().textContent()).includes(
+        'handlers/search.ts:67',
+      ),
+    );
+    assert.equal(await page.locator('.canvas [data-kind="返回"]').count(), 3);
     await goto('topic/02');
     await button('save');
     await button('saved');
@@ -298,8 +395,15 @@ try {
     await goto('flow/11?edge=R-11-engine');
     await ready();
     assert((await page.locator('.inspect').innerText()).includes('R-11-engine'));
-    await page.locator('.inspect summary').click();
-    assert((await page.locator('.inspect pre').innerText()).includes('engine.search'));
+    await page.locator('.inspect summary').first().click();
+    assert((await page.locator('.inspect pre').first().innerText()).includes('engine.search'));
+    await page.locator('.inspect .bound summary').click();
+    assert((await page.locator('.inspect .bound pre').innerText()).includes('searchEngine.search'));
+    await page.locator('.inspect .bound a').click();
+    await page.waitForSelector('pre.match');
+    await page.locator('article a[href*="R-11-engine"]').first().click();
+    await ready();
+    assert((await page.locator('.inspect').innerText()).includes('R-11-engine'));
     await goto('files/02');
     await ready();
     await page.locator('[data-node="bin/host-mcp.ts"]').first().press('Enter');
@@ -330,7 +434,7 @@ try {
       await button('close');
     }
     report.actions.push(
-      `${key} · 旅程逐步前进 / 筛选与返回 / 收藏 / 主题 / 专注 / 搜索 / 图表互定位 / 三向邻接 / 全量 / 深链接 / 布局与全屏`,
+      `${key} · 旅程逐步前进 / 筛选与返回 / 收藏 / 主题 / 专注 / 搜索 / 图表互定位 / 三向邻接 / 全量 / 所有默认图的箭头端点 / 断言回跳 / 深链接 / 布局与全屏`,
     );
     console.log(key, run.diagrams.length, 'graphs', run.pages, 'pages', errors.length, 'findings');
     await context.close();

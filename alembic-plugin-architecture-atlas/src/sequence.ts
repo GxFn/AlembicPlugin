@@ -6,7 +6,7 @@ export function shell(j: Journey) {
  <div class="seqbox"></div><div class="handoff"></div><div class="steps"></div></section>`;
 }
 export function sequence(j: Journey) {
-  const actors = [...new Set(j.items.flatMap((i) => [i.from, i.to]))],
+  const actors = j.actors,
     root = q('.sequence'),
     box = q('.seqbox');
   const initial = new URLSearchParams(location.hash.split('?')[1]).get('step');
@@ -49,7 +49,7 @@ export function sequence(j: Journey) {
       );
     }
     q('.handoff').innerHTML =
-      `<small>${current.id}　·　${current.from} → ${current.to}</small><h3>${current.label}</h3><p>${current.why}</p><p><strong>可确认</strong>　${current.fact}</p><p><strong>后续分支</strong>　${current.branch}</p>${proof(current.ref)}${current.edge ? `<a href="#/flow/${current.edge.split('-')[1]}?edge=${current.edge}">打开关联图 ${current.edge} ↗</a>` : ''}`;
+      `<small>${current.id}　·　${current.from} → ${current.to}</small><h3>${current.label}</h3><p>${current.why}</p><p><strong>可确认</strong>　${current.fact}</p><p><strong>后续分支</strong>　${current.branch}</p>${proof(current.ref)}${current.check ? `<details class="proof"><summary>${current.level} · 能证明哪一步？</summary><p>${current.scope}</p>${proof(current.check)}</details>` : ''}${current.edge ? `<a href="#/flow/${current.edge.split('-')[1]}?edge=${current.edge}">打开关联图 ${current.edge} ↗</a>` : ''}`;
     const steps = q('.steps');
     steps.innerHTML = j.items
       .map(

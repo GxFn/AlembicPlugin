@@ -1,6 +1,6 @@
 # AlembicPlugin Architecture Atlas
 
-给第一次接触 AlembicPlugin 的开发者、宿主适配维护者和发布审阅者使用。以「网络请求应设置超时」为教学案例，沿着一个问题，从双宿主入口找到实际代码、可观察结果和测试边界。
+给第一次接触 AlembicPlugin 的开发者、宿主适配维护者和发布审阅者使用。以「退款请求应设置超时」为教学案例，沿着一个问题，从双宿主入口找到实际代码、可观察结果和测试边界。
 
 本图谱是独立的、本地运行的静态阅读器。源码基线为 2026-12-12 复核的 AlembicPlugin 0.3.0，提交 `7bcae635c20ff18cce41d462e2f472e429bb2e01`。Atlas 自身后续提交不会改变产品基线。
 
@@ -17,9 +17,9 @@ npm run dev
 
 ## 三种读法
 
-- 初读用[项目总览](http://127.0.0.1:55537/#/guide/start)、[业务主线](http://127.0.0.1:55537/#/guide/journey)、[核心对象](http://127.0.0.1:55537/#/guide/objects)、[设计原则](http://127.0.0.1:55537/#/guide/principles)。时序图可按左右键逐步读，绿色标示当前双方和交接，手机也能在下方选择步骤。
-- 调试先看[双宿主启动](http://127.0.0.1:55537/#/topic/02)和[Search 调用](http://127.0.0.1:55537/#/flow/11?edge=R-11-engine)。再切到[文件图](http://127.0.0.1:55537/#/files/11?edge=I-90a6374627)，用源码编号在图和表之间跳转。箭头从导入方指向被引用方。每个专题的全图展开入口文件全部直接引用，未递归拉入整个依赖闭包。点文件可查上游、下游和更多使用位置。
-- 维护用[合同地图](http://127.0.0.1:55537/#/tools)、[情境对照](http://127.0.0.1:55537/#/cases)、[文件索引](http://127.0.0.1:55537/#/index)和[审阅台账](http://127.0.0.1:55537/#/ledger)。Codex 与 Claude Code 使用同一份源目录，宿主筛选还可选择本轮会话实见名称。
+- 先从[检索往返图](http://127.0.0.1:55537/#/flow/01)看一次请求与返回。初读用[项目总览](http://127.0.0.1:55537/#/guide/start)、[业务主线](http://127.0.0.1:55537/#/guide/journey)、[核心对象](http://127.0.0.1:55537/#/guide/objects)、[设计原则](http://127.0.0.1:55537/#/guide/principles)。时序图可按左右键逐步读，绿色标示当前双方和交接，手机也能在下方选择步骤。
+- 调试先看[双宿主启动](http://127.0.0.1:55537/#/topic/02)和[Search 调用](http://127.0.0.1:55537/#/flow/11?edge=R-11-engine)。再切到[文件图](http://127.0.0.1:55537/#/files/11?edge=I-90a6374627)，用源码编号在图和表之间跳转。箭头从导入方指向被引用方。文件图的全图展开专题入口文件的全部直接引用，未递归拉入整个依赖闭包。点文件可查上游、下游和更多使用位置。
+- 维护用[合同地图](http://127.0.0.1:55537/#/tools)、[情境对照](http://127.0.0.1:55537/#/cases)、[文件索引](http://127.0.0.1:55537/#/index)和[审阅台账](http://127.0.0.1:55537/#/ledger)。Codex 与 Claude Code 使用同一份源目录，宿主筛选还可选择基线采样时的会话可见名称。
 - 全局搜索使用 / 或 ⌘/Ctrl K，支持符号、工具、相对路径及证据编号。点选关系后复制页面链接会包含关系或步骤。拖动平移，⌘/Ctrl 加滚轮缩放。全图用于看整体，阅读模式优先保留字号。主题与收藏只保存在当前浏览器。
 
 ## 工程与核验入口
@@ -32,7 +32,7 @@ npm run dev
 |npm run check:diagrams|比对图源、读者代码、全图关系数、渲染几何、四组回执和截图散列|
 |npm run build|esbuild 构建静态站，打入脱敏的选定源码行与静态索引|
 |npm run check|类型、来源、结构、已保存的浏览器回执和独立构建|
-|npm run browser|另启隔离站和临时浏览器，实际执行四尺寸验收并生成回执|
+|npm run browser|另启隔离站和临时浏览器，实际执行四尺寸验收，核对箭头两端和源码往返链接|
 |npm run browser -- --probe|仅将试验截图与回执写入忽略的 .tmp|
 |node scripts/gallery.mjs|构建后生成三类图的分组缩览，供人工查看|
 |npm run review|在产品源码与 AST 一致时，为复核过的内容生成台账|
@@ -48,4 +48,4 @@ npm run dev
 
 ## 资料入口
 
-[专题规划](plans/PLAN.md) · [内容格式与证据](plans/method.md) · [源码库存](plans/inventory.json) · [逐文件索引](plans/file-index.json) · [静态依赖](plans/static.json) · [工具合同](plans/contracts.json) · [逐文档进度](plans/progress.md) · [逐图审阅](plans/review.md) · [浏览器回执](plans/browser.json) · [源码问题](plans/issues.md) · [交付说明](plans/delivery.md)
+[专题规划](plans/PLAN.md) · [内容格式与证据](plans/method.md) · [源码库存](plans/inventory.json) · [逐文件索引](plans/file-index.json) · [静态依赖](plans/static.json) · [工具合同](plans/contracts.json) · [逐文档进度](plans/progress.md) · [按关系复核断言](plans/assertions.md) · [逐图审阅](plans/review.md) · [浏览器回执](plans/browser.json) · [源码问题](plans/issues.md) · [交付说明](plans/delivery.md)

@@ -7,7 +7,6 @@
     "documents": [
       "03-article",
       "03-flow",
-      "03-files",
       "guide-start",
       "guide-journey",
       "case-export"
@@ -25,11 +24,7 @@
     "definitions": 0,
     "imports": [],
     "importedBy": [],
-    "documents": [
-      "23-article",
-      "23-flow",
-      "23-files"
-    ]
+    "documents": []
   },
   {
     "path": ".github/workflows/release.yml",
@@ -39,7 +34,6 @@
     "documents": [
       "20-article",
       "20-flow",
-      "20-files",
       "case-drift"
     ]
   },
@@ -128,8 +122,8 @@
     "documents": [
       "01-article",
       "01-flow",
-      "01-files",
       "guide-start",
+      "guide-journey",
       "guide-principles"
     ]
   },
@@ -151,17 +145,19 @@
     ],
     "importedBy": [],
     "documents": [
-      "01-article",
       "02-article",
+      "04-article",
       "05-article",
-      "01-flow",
-      "01-files",
       "02-flow",
       "02-files",
+      "04-flow",
+      "04-files",
       "05-flow",
       "05-files",
       "guide-start",
-      "guide-principles"
+      "guide-objects",
+      "guide-principles",
+      "case-shape"
     ]
   },
   {
@@ -261,26 +257,42 @@
       "I-a28e11e478"
     ],
     "documents": [
+      "03-article",
+      "06-article",
       "09-article",
       "13-article",
+      "14-article",
       "15-article",
       "17-article",
       "19-article",
+      "03-flow",
+      "03-files",
+      "06-flow",
+      "06-files",
       "09-flow",
       "09-files",
       "13-flow",
       "13-files",
+      "14-flow",
+      "14-files",
       "15-flow",
       "15-files",
       "17-flow",
       "17-files",
       "19-flow",
       "19-files",
+      "guide-start",
       "guide-journey",
       "guide-objects",
       "guide-principles",
+      "case-discover",
       "case-new",
-      "case-repeat"
+      "case-repeat",
+      "case-export",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -345,7 +357,8 @@
       "case-discover",
       "case-brief",
       "case-fallback",
-      "case-interrupted"
+      "case-interrupted",
+      "case-strict"
     ]
   },
   {
@@ -371,15 +384,19 @@
     ],
     "documents": [
       "02-article",
+      "04-article",
       "07-article",
       "02-flow",
       "02-files",
+      "04-flow",
+      "04-files",
       "07-flow",
       "07-files",
       "guide-start",
       "guide-journey",
       "guide-objects",
       "guide-principles",
+      "case-shape",
       "case-roots",
       "case-bad-root"
     ]
@@ -398,15 +415,19 @@
     ],
     "documents": [
       "02-article",
+      "04-article",
       "07-article",
       "02-flow",
       "02-files",
+      "04-flow",
+      "04-files",
       "07-flow",
       "07-files",
       "guide-start",
       "guide-journey",
       "guide-objects",
       "guide-principles",
+      "case-shape",
       "case-roots",
       "case-bad-root"
     ]
@@ -435,37 +456,43 @@
       "I-0a2b86acd9"
     ],
     "documents": [
+      "01-article",
       "02-article",
+      "03-article",
       "04-article",
+      "06-article",
       "07-article",
       "08-article",
       "09-article",
-      "10-article",
       "11-article",
-      "12-article",
       "13-article",
+      "14-article",
       "15-article",
       "17-article",
       "18-article",
       "19-article",
+      "01-flow",
+      "01-files",
       "02-flow",
       "02-files",
+      "03-flow",
+      "03-files",
       "04-flow",
       "04-files",
+      "06-flow",
+      "06-files",
       "07-flow",
       "07-files",
       "08-flow",
       "08-files",
       "09-flow",
       "09-files",
-      "10-flow",
-      "10-files",
       "11-flow",
       "11-files",
-      "12-flow",
-      "12-files",
       "13-flow",
       "13-files",
+      "14-flow",
+      "14-files",
       "15-flow",
       "15-files",
       "17-flow",
@@ -482,14 +509,18 @@
       "case-shape",
       "case-roots",
       "case-bad-root",
-      "case-no-init",
       "case-discover",
       "case-brief",
       "case-new",
       "case-repeat",
       "case-fallback",
-      "case-guard",
-      "case-interrupted"
+      "case-interrupted",
+      "case-export",
+      "case-strict",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -530,7 +561,6 @@
       "case-shape",
       "case-roots",
       "case-bad-root",
-      "case-discover",
       "case-brief"
     ]
   },
@@ -576,20 +606,32 @@
       "I-c56ea200b0"
     ],
     "documents": [
+      "01-article",
       "02-article",
+      "03-article",
+      "04-article",
+      "06-article",
       "07-article",
       "08-article",
       "09-article",
       "10-article",
       "11-article",
-      "12-article",
       "13-article",
+      "14-article",
       "15-article",
       "17-article",
       "18-article",
       "19-article",
+      "01-flow",
+      "01-files",
       "02-flow",
       "02-files",
+      "03-flow",
+      "03-files",
+      "04-flow",
+      "04-files",
+      "06-flow",
+      "06-files",
       "07-flow",
       "07-files",
       "08-flow",
@@ -600,10 +642,10 @@
       "10-files",
       "11-flow",
       "11-files",
-      "12-flow",
-      "12-files",
       "13-flow",
       "13-files",
+      "14-flow",
+      "14-files",
       "15-flow",
       "15-files",
       "17-flow",
@@ -616,6 +658,7 @@
       "guide-journey",
       "guide-objects",
       "guide-principles",
+      "case-shape",
       "case-roots",
       "case-bad-root",
       "case-no-init",
@@ -624,8 +667,13 @@
       "case-new",
       "case-repeat",
       "case-fallback",
-      "case-guard",
-      "case-interrupted"
+      "case-interrupted",
+      "case-export",
+      "case-strict",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -675,7 +723,8 @@
       "case-roots",
       "case-bad-root",
       "case-guard",
-      "case-export"
+      "case-export",
+      "case-rule-failed"
     ]
   },
   {
@@ -719,7 +768,8 @@
       "case-bad-root",
       "case-no-init",
       "case-fallback",
-      "case-interrupted"
+      "case-interrupted",
+      "case-strict"
     ]
   },
   {
@@ -736,34 +786,36 @@
       "I-09b8c2144a"
     ],
     "documents": [
+      "01-article",
+      "06-article",
       "08-article",
       "09-article",
-      "10-article",
       "11-article",
-      "12-article",
       "18-article",
+      "19-article",
+      "01-flow",
+      "01-files",
+      "06-flow",
+      "06-files",
       "08-flow",
       "08-files",
       "09-flow",
       "09-files",
-      "10-flow",
-      "10-files",
       "11-flow",
       "11-files",
-      "12-flow",
-      "12-files",
       "18-flow",
       "18-files",
+      "19-flow",
+      "19-files",
       "guide-start",
       "guide-journey",
       "guide-objects",
       "guide-principles",
-      "case-no-init",
       "case-discover",
       "case-brief",
       "case-fallback",
-      "case-guard",
-      "case-interrupted"
+      "case-interrupted",
+      "case-strict"
     ]
   },
   {
@@ -780,15 +832,19 @@
     ],
     "documents": [
       "02-article",
+      "04-article",
       "07-article",
       "02-flow",
       "02-files",
+      "04-flow",
+      "04-files",
       "07-flow",
       "07-files",
       "guide-start",
       "guide-journey",
       "guide-objects",
       "guide-principles",
+      "case-shape",
       "case-roots",
       "case-bad-root"
     ]
@@ -982,6 +1038,7 @@
     "documents": [
       "01-article",
       "02-article",
+      "04-article",
       "05-article",
       "06-article",
       "07-article",
@@ -993,6 +1050,8 @@
       "01-files",
       "02-flow",
       "02-files",
+      "04-flow",
+      "04-files",
       "05-flow",
       "05-files",
       "06-flow",
@@ -1011,12 +1070,14 @@
       "guide-journey",
       "guide-objects",
       "guide-principles",
+      "case-shape",
       "case-roots",
       "case-bad-root",
       "case-discover",
       "case-brief",
       "case-fallback",
-      "case-interrupted"
+      "case-interrupted",
+      "case-strict"
     ]
   },
   {
@@ -1074,7 +1135,8 @@
       "case-discover",
       "case-brief",
       "case-fallback",
-      "case-interrupted"
+      "case-interrupted",
+      "case-strict"
     ]
   },
   {
@@ -1125,7 +1187,8 @@
       "case-discover",
       "case-brief",
       "case-fallback",
-      "case-interrupted"
+      "case-interrupted",
+      "case-strict"
     ]
   },
   {
@@ -1182,6 +1245,7 @@
     "documents": [
       "01-article",
       "02-article",
+      "04-article",
       "05-article",
       "06-article",
       "07-article",
@@ -1193,6 +1257,8 @@
       "01-files",
       "02-flow",
       "02-files",
+      "04-flow",
+      "04-files",
       "05-flow",
       "05-files",
       "06-flow",
@@ -1231,12 +1297,14 @@
       "alembic_consolidate",
       "alembic_dimension_complete",
       "alembic_knowledge_lifecycle",
+      "case-shape",
       "case-roots",
       "case-bad-root",
       "case-discover",
       "case-brief",
       "case-fallback",
-      "case-interrupted"
+      "case-interrupted",
+      "case-strict"
     ]
   },
   {
@@ -1275,28 +1343,34 @@
       "I-c5ee0f0375"
     ],
     "documents": [
+      "01-article",
+      "03-article",
+      "06-article",
       "08-article",
       "09-article",
-      "10-article",
       "11-article",
-      "12-article",
       "13-article",
+      "14-article",
       "15-article",
       "17-article",
       "18-article",
       "19-article",
+      "01-flow",
+      "01-files",
+      "03-flow",
+      "03-files",
+      "06-flow",
+      "06-files",
       "08-flow",
       "08-files",
       "09-flow",
       "09-files",
-      "10-flow",
-      "10-files",
       "11-flow",
       "11-files",
-      "12-flow",
-      "12-files",
       "13-flow",
       "13-files",
+      "14-flow",
+      "14-files",
       "15-flow",
       "15-files",
       "17-flow",
@@ -1319,14 +1393,18 @@
       "alembic_consolidate",
       "alembic_dimension_complete",
       "alembic_knowledge_lifecycle",
-      "case-no-init",
       "case-discover",
       "case-brief",
       "case-new",
       "case-repeat",
       "case-fallback",
-      "case-guard",
-      "case-interrupted"
+      "case-interrupted",
+      "case-export",
+      "case-strict",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -1372,7 +1450,9 @@
       "alembic_consolidate",
       "alembic_dimension_complete",
       "alembic_knowledge_lifecycle",
-      "case-version"
+      "case-discover",
+      "case-version",
+      "case-stale"
     ]
   },
   {
@@ -1385,23 +1465,27 @@
     "documents": [
       "03-article",
       "13-article",
-      "14-article",
       "15-article",
+      "17-article",
       "03-flow",
       "03-files",
       "13-flow",
       "13-files",
-      "14-flow",
-      "14-files",
       "15-flow",
       "15-files",
+      "17-flow",
+      "17-files",
       "guide-start",
       "guide-journey",
       "guide-objects",
       "guide-principles",
       "case-new",
       "case-repeat",
-      "case-export"
+      "case-export",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -1432,6 +1516,7 @@
     "documents": [
       "01-article",
       "02-article",
+      "03-article",
       "05-article",
       "06-article",
       "07-article",
@@ -1445,6 +1530,7 @@
       "01-files",
       "02-flow",
       "02-files",
+      "03-flow",
       "05-flow",
       "05-files",
       "06-flow",
@@ -1456,7 +1542,6 @@
       "11-flow",
       "11-files",
       "15-flow",
-      "15-files",
       "18-flow",
       "18-files",
       "19-flow",
@@ -1484,7 +1569,12 @@
       "case-repeat",
       "case-fallback",
       "case-interrupted",
-      "case-version"
+      "case-export",
+      "case-version",
+      "case-strict",
+      "case-still-pending",
+      "case-missing-target",
+      "case-stale"
     ]
   },
   {
@@ -1504,20 +1594,20 @@
     ],
     "documents": [
       "03-article",
+      "09-article",
       "12-article",
       "13-article",
-      "14-article",
       "15-article",
       "16-article",
       "17-article",
       "03-flow",
       "03-files",
+      "09-flow",
+      "09-files",
       "12-flow",
       "12-files",
       "13-flow",
       "13-files",
-      "14-flow",
-      "14-files",
       "15-flow",
       "15-files",
       "16-flow",
@@ -1532,7 +1622,13 @@
       "case-repeat",
       "case-guard",
       "case-floor",
-      "case-export"
+      "case-export",
+      "case-rule-failed",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retry",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -1549,23 +1645,37 @@
       "I-49cd0409d7"
     ],
     "documents": [
+      "01-article",
       "05-article",
       "06-article",
+      "08-article",
       "11-article",
+      "12-article",
       "19-article",
+      "01-flow",
+      "01-files",
       "05-flow",
       "05-files",
       "06-flow",
       "06-files",
+      "08-flow",
+      "08-files",
       "11-flow",
       "11-files",
+      "12-flow",
+      "12-files",
       "19-flow",
       "19-files",
       "guide-start",
       "guide-journey",
       "guide-objects",
       "guide-principles",
-      "case-fallback"
+      "case-discover",
+      "case-brief",
+      "case-fallback",
+      "case-guard",
+      "case-strict",
+      "case-rule-failed"
     ]
   },
   {
@@ -1590,15 +1700,15 @@
     "documents": [
       "01-article",
       "02-article",
+      "03-article",
       "05-article",
       "06-article",
       "07-article",
       "08-article",
       "09-article",
-      "10-article",
       "11-article",
-      "12-article",
       "13-article",
+      "14-article",
       "15-article",
       "17-article",
       "18-article",
@@ -1607,6 +1717,8 @@
       "01-files",
       "02-flow",
       "02-files",
+      "03-flow",
+      "03-files",
       "05-flow",
       "05-files",
       "06-flow",
@@ -1617,14 +1729,12 @@
       "08-files",
       "09-flow",
       "09-files",
-      "10-flow",
-      "10-files",
       "11-flow",
       "11-files",
-      "12-flow",
-      "12-files",
       "13-flow",
       "13-files",
+      "14-flow",
+      "14-files",
       "15-flow",
       "15-files",
       "17-flow",
@@ -1639,14 +1749,18 @@
       "guide-principles",
       "case-roots",
       "case-bad-root",
-      "case-no-init",
       "case-discover",
       "case-brief",
       "case-new",
       "case-repeat",
       "case-fallback",
-      "case-guard",
-      "case-interrupted"
+      "case-interrupted",
+      "case-export",
+      "case-strict",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -1671,18 +1785,30 @@
       "I-2a0cf34d39"
     ],
     "documents": [
+      "03-article",
+      "06-article",
       "09-article",
+      "11-article",
       "12-article",
       "13-article",
+      "14-article",
       "15-article",
       "17-article",
       "19-article",
+      "03-flow",
+      "03-files",
+      "06-flow",
+      "06-files",
       "09-flow",
       "09-files",
+      "11-flow",
+      "11-files",
       "12-flow",
       "12-files",
       "13-flow",
       "13-files",
+      "14-flow",
+      "14-files",
       "15-flow",
       "15-files",
       "17-flow",
@@ -1697,9 +1823,18 @@
       "alembic_prime",
       "alembic_work",
       "alembic_code_guard",
+      "case-discover",
       "case-new",
       "case-repeat",
-      "case-guard"
+      "case-fallback",
+      "case-guard",
+      "case-export",
+      "case-strict",
+      "case-rule-failed",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -1726,15 +1861,24 @@
       "I-887ba38fcb"
     ],
     "documents": [
+      "03-article",
+      "06-article",
       "09-article",
       "13-article",
+      "14-article",
       "15-article",
       "17-article",
       "19-article",
+      "03-flow",
+      "03-files",
+      "06-flow",
+      "06-files",
       "09-flow",
       "09-files",
       "13-flow",
       "13-files",
+      "14-flow",
+      "14-files",
       "15-flow",
       "15-files",
       "17-flow",
@@ -1742,12 +1886,19 @@
       "19-flow",
       "19-files",
       "C",
+      "guide-start",
       "guide-journey",
       "guide-objects",
       "guide-principles",
       "alembic_consolidate",
+      "case-discover",
       "case-new",
-      "case-repeat"
+      "case-repeat",
+      "case-export",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -1775,11 +1926,14 @@
       "12-article",
       "12-flow",
       "12-files",
+      "B",
       "guide-start",
       "guide-journey",
       "guide-objects",
       "guide-principles",
-      "case-guard"
+      "alembic_code_guard",
+      "case-guard",
+      "case-rule-failed"
     ]
   },
   {
@@ -1794,16 +1948,25 @@
       "I-767bb29031"
     ],
     "documents": [
+      "03-article",
+      "06-article",
       "09-article",
       "13-article",
+      "14-article",
       "15-article",
       "16-article",
       "17-article",
       "19-article",
+      "03-flow",
+      "03-files",
+      "06-flow",
+      "06-files",
       "09-flow",
       "09-files",
       "13-flow",
       "13-files",
+      "14-flow",
+      "14-files",
       "15-flow",
       "15-files",
       "16-flow",
@@ -1812,13 +1975,21 @@
       "17-files",
       "19-flow",
       "19-files",
+      "guide-start",
       "guide-journey",
       "guide-objects",
       "guide-principles",
       "alembic_dimension_complete",
+      "case-discover",
       "case-new",
       "case-repeat",
-      "case-floor"
+      "case-floor",
+      "case-export",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retry",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -1838,15 +2009,24 @@
       "I-901b14777e"
     ],
     "documents": [
+      "03-article",
+      "06-article",
       "09-article",
       "13-article",
+      "14-article",
       "15-article",
       "17-article",
       "19-article",
+      "03-flow",
+      "03-files",
+      "06-flow",
+      "06-files",
       "09-flow",
       "09-files",
       "13-flow",
       "13-files",
+      "14-flow",
+      "14-files",
       "15-flow",
       "15-files",
       "17-flow",
@@ -1854,12 +2034,19 @@
       "19-flow",
       "19-files",
       "C",
+      "guide-start",
       "guide-journey",
       "guide-objects",
       "guide-principles",
       "alembic_evolve",
+      "case-discover",
       "case-new",
-      "case-repeat"
+      "case-repeat",
+      "case-export",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -1874,12 +2061,18 @@
       "I-9e431753be"
     ],
     "documents": [
+      "03-article",
+      "06-article",
       "09-article",
       "13-article",
       "14-article",
       "15-article",
       "17-article",
       "19-article",
+      "03-flow",
+      "03-files",
+      "06-flow",
+      "06-files",
       "09-flow",
       "09-files",
       "13-flow",
@@ -1892,11 +2085,18 @@
       "17-files",
       "19-flow",
       "19-files",
+      "guide-start",
       "guide-journey",
       "guide-objects",
       "guide-principles",
+      "case-discover",
       "case-new",
-      "case-repeat"
+      "case-repeat",
+      "case-export",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -1910,26 +2110,42 @@
       "I-428f13affa"
     ],
     "documents": [
+      "03-article",
+      "06-article",
       "09-article",
       "13-article",
+      "14-article",
       "15-article",
       "17-article",
       "19-article",
+      "03-flow",
+      "03-files",
+      "06-flow",
+      "06-files",
       "09-flow",
       "09-files",
       "13-flow",
       "13-files",
+      "14-flow",
+      "14-files",
       "15-flow",
       "15-files",
       "17-flow",
       "17-files",
       "19-flow",
       "19-files",
+      "guide-start",
       "guide-journey",
       "guide-objects",
       "guide-principles",
+      "case-discover",
       "case-new",
-      "case-repeat"
+      "case-repeat",
+      "case-export",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -1944,16 +2160,25 @@
       "I-a250119706"
     ],
     "documents": [
+      "03-article",
+      "06-article",
       "09-article",
       "13-article",
+      "14-article",
       "15-article",
       "17-article",
       "19-article",
       "22-article",
+      "03-flow",
+      "03-files",
+      "06-flow",
+      "06-files",
       "09-flow",
       "09-files",
       "13-flow",
       "13-files",
+      "14-flow",
+      "14-files",
       "15-flow",
       "15-files",
       "17-flow",
@@ -1961,14 +2186,21 @@
       "19-flow",
       "19-files",
       "22-flow",
-      "22-files",
+      "guide-start",
       "guide-journey",
       "guide-objects",
       "guide-principles",
       "alembic_knowledge_lifecycle",
+      "case-discover",
       "case-new",
       "case-repeat",
-      "case-version"
+      "case-export",
+      "case-version",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retained",
+      "case-wrong-stage",
+      "case-stale"
     ]
   },
   {
@@ -1985,23 +2217,27 @@
     "documents": [
       "03-article",
       "13-article",
-      "14-article",
       "15-article",
+      "17-article",
       "03-flow",
       "03-files",
       "13-flow",
       "13-files",
-      "14-flow",
-      "14-files",
       "15-flow",
       "15-files",
+      "17-flow",
+      "17-files",
       "guide-start",
       "guide-journey",
       "guide-objects",
       "guide-principles",
       "case-new",
       "case-repeat",
-      "case-export"
+      "case-export",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -2024,18 +2260,18 @@
       "03-article",
       "10-article",
       "13-article",
-      "14-article",
       "15-article",
+      "17-article",
       "03-flow",
       "03-files",
       "10-flow",
       "10-files",
       "13-flow",
       "13-files",
-      "14-flow",
-      "14-files",
       "15-flow",
       "15-files",
+      "17-flow",
+      "17-files",
       "guide-start",
       "guide-journey",
       "guide-objects",
@@ -2044,7 +2280,11 @@
       "case-no-init",
       "case-new",
       "case-repeat",
-      "case-export"
+      "case-export",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -2061,13 +2301,16 @@
       "I-e594c8d11b"
     ],
     "documents": [
+      "01-article",
       "03-article",
       "09-article",
       "11-article",
       "13-article",
-      "14-article",
       "15-article",
+      "17-article",
       "18-article",
+      "01-flow",
+      "01-files",
       "03-flow",
       "03-files",
       "09-flow",
@@ -2076,10 +2319,10 @@
       "11-files",
       "13-flow",
       "13-files",
-      "14-flow",
-      "14-files",
       "15-flow",
       "15-files",
+      "17-flow",
+      "17-files",
       "18-flow",
       "18-files",
       "B",
@@ -2092,7 +2335,12 @@
       "case-repeat",
       "case-fallback",
       "case-interrupted",
-      "case-export"
+      "case-export",
+      "case-strict",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -2112,16 +2360,16 @@
     "documents": [
       "03-article",
       "13-article",
-      "14-article",
       "15-article",
+      "17-article",
       "03-flow",
       "03-files",
       "13-flow",
       "13-files",
-      "14-flow",
-      "14-files",
       "15-flow",
       "15-files",
+      "17-flow",
+      "17-files",
       "guide-start",
       "guide-journey",
       "guide-objects",
@@ -2129,7 +2377,11 @@
       "alembic_project_skill",
       "case-new",
       "case-repeat",
-      "case-export"
+      "case-export",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -2154,18 +2406,18 @@
       "03-article",
       "10-article",
       "13-article",
-      "14-article",
       "15-article",
+      "17-article",
       "03-flow",
       "03-files",
       "10-flow",
       "10-files",
       "13-flow",
       "13-files",
-      "14-flow",
-      "14-files",
       "15-flow",
       "15-files",
+      "17-flow",
+      "17-files",
       "guide-start",
       "guide-journey",
       "guide-objects",
@@ -2174,7 +2426,11 @@
       "case-no-init",
       "case-new",
       "case-repeat",
-      "case-export"
+      "case-export",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -2189,26 +2445,42 @@
       "I-ed744bc4a4"
     ],
     "documents": [
+      "03-article",
+      "06-article",
       "09-article",
       "13-article",
+      "14-article",
       "15-article",
       "17-article",
       "19-article",
+      "03-flow",
+      "03-files",
+      "06-flow",
+      "06-files",
       "09-flow",
       "09-files",
       "13-flow",
       "13-files",
+      "14-flow",
+      "14-files",
       "15-flow",
       "15-files",
       "17-flow",
       "17-files",
       "19-flow",
       "19-files",
+      "guide-start",
       "guide-journey",
       "guide-objects",
       "guide-principles",
+      "case-discover",
       "case-new",
-      "case-repeat"
+      "case-repeat",
+      "case-export",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -2256,6 +2528,7 @@
     ],
     "documents": [
       "03-article",
+      "06-article",
       "09-article",
       "13-article",
       "14-article",
@@ -2264,6 +2537,8 @@
       "19-article",
       "03-flow",
       "03-files",
+      "06-flow",
+      "06-files",
       "09-flow",
       "09-files",
       "13-flow",
@@ -2283,9 +2558,14 @@
       "guide-objects",
       "guide-principles",
       "alembic_submit_knowledge",
+      "case-discover",
       "case-new",
       "case-repeat",
-      "case-export"
+      "case-export",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -2340,7 +2620,9 @@
       "I-6c694418cd"
     ],
     "documents": [
+      "01-article",
       "03-article",
+      "06-article",
       "08-article",
       "09-article",
       "10-article",
@@ -2353,8 +2635,12 @@
       "17-article",
       "18-article",
       "19-article",
+      "01-flow",
+      "01-files",
       "03-flow",
       "03-files",
+      "06-flow",
+      "06-files",
       "08-flow",
       "08-files",
       "09-flow",
@@ -2392,7 +2678,14 @@
       "case-guard",
       "case-floor",
       "case-interrupted",
-      "case-export"
+      "case-export",
+      "case-strict",
+      "case-rule-failed",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retry",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -2472,7 +2765,6 @@
       "18-files",
       "19-flow",
       "19-files",
-      "B",
       "guide-start",
       "guide-journey",
       "guide-objects",
@@ -2489,7 +2781,9 @@
       "case-brief",
       "case-fallback",
       "case-guard",
-      "case-interrupted"
+      "case-interrupted",
+      "case-strict",
+      "case-rule-failed"
     ]
   },
   {
@@ -2530,16 +2824,19 @@
       "18-files",
       "19-flow",
       "19-files",
+      "B",
       "guide-start",
       "guide-journey",
       "guide-objects",
       "guide-principles",
+      "alembic_prime",
       "case-roots",
       "case-bad-root",
       "case-discover",
       "case-brief",
       "case-fallback",
-      "case-interrupted"
+      "case-interrupted",
+      "case-strict"
     ]
   },
   {
@@ -2562,11 +2859,14 @@
       "I-dd5ad8aa63"
     ],
     "documents": [
+      "01-article",
       "09-article",
       "10-article",
       "11-article",
       "12-article",
       "18-article",
+      "01-flow",
+      "01-files",
       "09-flow",
       "09-files",
       "10-flow",
@@ -2584,7 +2884,9 @@
       "case-no-init",
       "case-fallback",
       "case-guard",
-      "case-interrupted"
+      "case-interrupted",
+      "case-strict",
+      "case-rule-failed"
     ]
   },
   {
@@ -2602,11 +2904,14 @@
     "documents": [
       "05-article",
       "06-article",
+      "08-article",
       "22-article",
       "05-flow",
       "05-files",
       "06-flow",
       "06-files",
+      "08-flow",
+      "08-files",
       "22-flow",
       "22-files",
       "guide-start",
@@ -2616,7 +2921,10 @@
       "alembic_init",
       "alembic_job",
       "alembic_runtime",
-      "case-version"
+      "case-discover",
+      "case-brief",
+      "case-version",
+      "case-stale"
     ]
   },
   {
@@ -2654,7 +2962,6 @@
       "18-files",
       "19-flow",
       "19-files",
-      "A",
       "guide-start",
       "guide-journey",
       "guide-objects",
@@ -2668,7 +2975,8 @@
       "case-discover",
       "case-brief",
       "case-fallback",
-      "case-interrupted"
+      "case-interrupted",
+      "case-strict"
     ]
   },
   {
@@ -2681,34 +2989,36 @@
       "I-262aa75feb"
     ],
     "documents": [
+      "01-article",
+      "06-article",
       "08-article",
       "09-article",
-      "10-article",
       "11-article",
-      "12-article",
       "18-article",
+      "19-article",
+      "01-flow",
+      "01-files",
+      "06-flow",
+      "06-files",
       "08-flow",
       "08-files",
       "09-flow",
       "09-files",
-      "10-flow",
-      "10-files",
       "11-flow",
       "11-files",
-      "12-flow",
-      "12-files",
       "18-flow",
       "18-files",
+      "19-flow",
+      "19-files",
       "guide-start",
       "guide-journey",
       "guide-objects",
       "guide-principles",
-      "case-no-init",
       "case-discover",
       "case-brief",
       "case-fallback",
-      "case-guard",
-      "case-interrupted"
+      "case-interrupted",
+      "case-strict"
     ]
   },
   {
@@ -2728,11 +3038,14 @@
       "I-d0967921c2"
     ],
     "documents": [
+      "01-article",
       "09-article",
       "10-article",
       "11-article",
       "12-article",
       "18-article",
+      "01-flow",
+      "01-files",
       "09-flow",
       "09-files",
       "10-flow",
@@ -2750,7 +3063,9 @@
       "case-no-init",
       "case-fallback",
       "case-guard",
-      "case-interrupted"
+      "case-interrupted",
+      "case-strict",
+      "case-rule-failed"
     ]
   },
   {
@@ -2776,35 +3091,42 @@
       "I-027ee9b11d"
     ],
     "documents": [
+      "01-article",
+      "06-article",
       "08-article",
       "09-article",
-      "10-article",
       "11-article",
       "12-article",
       "18-article",
+      "19-article",
+      "01-flow",
+      "01-files",
+      "06-flow",
+      "06-files",
       "08-flow",
       "08-files",
       "09-flow",
       "09-files",
-      "10-flow",
-      "10-files",
       "11-flow",
       "11-files",
       "12-flow",
       "12-files",
       "18-flow",
       "18-files",
+      "19-flow",
+      "19-files",
       "guide-start",
       "guide-journey",
       "guide-objects",
       "guide-principles",
       "alembic_code_guard",
-      "case-no-init",
       "case-discover",
       "case-brief",
       "case-fallback",
       "case-guard",
-      "case-interrupted"
+      "case-interrupted",
+      "case-strict",
+      "case-rule-failed"
     ]
   },
   {
@@ -2829,12 +3151,18 @@
       "I-8a27d53b47"
     ],
     "documents": [
+      "01-article",
+      "06-article",
       "08-article",
       "09-article",
       "10-article",
       "11-article",
-      "12-article",
       "18-article",
+      "19-article",
+      "01-flow",
+      "01-files",
+      "06-flow",
+      "06-files",
       "08-flow",
       "08-files",
       "09-flow",
@@ -2843,10 +3171,10 @@
       "10-files",
       "11-flow",
       "11-files",
-      "12-flow",
-      "12-files",
       "18-flow",
       "18-files",
+      "19-flow",
+      "19-files",
       "B",
       "guide-start",
       "guide-journey",
@@ -2857,8 +3185,8 @@
       "case-discover",
       "case-brief",
       "case-fallback",
-      "case-guard",
-      "case-interrupted"
+      "case-interrupted",
+      "case-strict"
     ]
   },
   {
@@ -2871,9 +3199,12 @@
       "I-a28cc275f6"
     ],
     "documents": [
+      "01-article",
       "09-article",
       "11-article",
       "18-article",
+      "01-flow",
+      "01-files",
       "09-flow",
       "09-files",
       "11-flow",
@@ -2885,7 +3216,8 @@
       "guide-objects",
       "guide-principles",
       "case-fallback",
-      "case-interrupted"
+      "case-interrupted",
+      "case-strict"
     ]
   },
   {
@@ -2901,9 +3233,12 @@
       "I-4c5ab4de54"
     ],
     "documents": [
+      "01-article",
       "09-article",
       "11-article",
       "18-article",
+      "01-flow",
+      "01-files",
       "09-flow",
       "09-files",
       "11-flow",
@@ -2915,7 +3250,8 @@
       "guide-objects",
       "guide-principles",
       "case-fallback",
-      "case-interrupted"
+      "case-interrupted",
+      "case-strict"
     ]
   },
   {
@@ -2940,36 +3276,38 @@
       "I-f5462ddd09"
     ],
     "documents": [
+      "01-article",
+      "06-article",
       "08-article",
       "09-article",
-      "10-article",
       "11-article",
-      "12-article",
       "18-article",
+      "19-article",
+      "01-flow",
+      "01-files",
+      "06-flow",
+      "06-files",
       "08-flow",
       "08-files",
       "09-flow",
       "09-files",
-      "10-flow",
-      "10-files",
       "11-flow",
       "11-files",
-      "12-flow",
-      "12-files",
       "18-flow",
       "18-files",
+      "19-flow",
+      "19-files",
       "B",
       "guide-start",
       "guide-journey",
       "guide-objects",
       "guide-principles",
       "alembic_prime",
-      "case-no-init",
       "case-discover",
       "case-brief",
       "case-fallback",
-      "case-guard",
-      "case-interrupted"
+      "case-interrupted",
+      "case-strict"
     ]
   },
   {
@@ -2992,12 +3330,18 @@
       "I-d678c32516"
     ],
     "documents": [
+      "01-article",
+      "06-article",
       "08-article",
       "09-article",
       "10-article",
       "11-article",
-      "12-article",
       "18-article",
+      "19-article",
+      "01-flow",
+      "01-files",
+      "06-flow",
+      "06-files",
       "08-flow",
       "08-files",
       "09-flow",
@@ -3006,10 +3350,10 @@
       "10-files",
       "11-flow",
       "11-files",
-      "12-flow",
-      "12-files",
       "18-flow",
       "18-files",
+      "19-flow",
+      "19-files",
       "guide-start",
       "guide-journey",
       "guide-objects",
@@ -3019,8 +3363,8 @@
       "case-discover",
       "case-brief",
       "case-fallback",
-      "case-guard",
-      "case-interrupted"
+      "case-interrupted",
+      "case-strict"
     ]
   },
   {
@@ -3051,38 +3395,37 @@
       "I-af55a26d90"
     ],
     "documents": [
+      "01-article",
       "06-article",
       "08-article",
       "09-article",
-      "10-article",
       "11-article",
-      "12-article",
       "18-article",
+      "19-article",
+      "01-flow",
+      "01-files",
       "06-flow",
       "06-files",
       "08-flow",
       "08-files",
       "09-flow",
       "09-files",
-      "10-flow",
-      "10-files",
       "11-flow",
       "11-files",
-      "12-flow",
-      "12-files",
       "18-flow",
       "18-files",
+      "19-flow",
+      "19-files",
       "guide-start",
       "guide-journey",
       "guide-objects",
       "guide-principles",
       "alembic_search",
-      "case-no-init",
       "case-discover",
       "case-brief",
       "case-fallback",
-      "case-guard",
-      "case-interrupted"
+      "case-interrupted",
+      "case-strict"
     ]
   },
   {
@@ -3104,11 +3447,14 @@
       "I-54ae09ea31"
     ],
     "documents": [
+      "01-article",
       "09-article",
       "10-article",
       "11-article",
       "12-article",
       "18-article",
+      "01-flow",
+      "01-files",
       "09-flow",
       "09-files",
       "10-flow",
@@ -3126,7 +3472,9 @@
       "case-no-init",
       "case-fallback",
       "case-guard",
-      "case-interrupted"
+      "case-interrupted",
+      "case-strict",
+      "case-rule-failed"
     ]
   },
   {
@@ -3156,9 +3504,7 @@
       "07-article",
       "08-article",
       "09-article",
-      "10-article",
       "11-article",
-      "12-article",
       "18-article",
       "19-article",
       "01-flow",
@@ -3175,12 +3521,8 @@
       "08-files",
       "09-flow",
       "09-files",
-      "10-flow",
-      "10-files",
       "11-flow",
       "11-files",
-      "12-flow",
-      "12-files",
       "18-flow",
       "18-files",
       "19-flow",
@@ -3191,12 +3533,11 @@
       "guide-principles",
       "case-roots",
       "case-bad-root",
-      "case-no-init",
       "case-discover",
       "case-brief",
       "case-fallback",
-      "case-guard",
-      "case-interrupted"
+      "case-interrupted",
+      "case-strict"
     ]
   },
   {
@@ -3212,23 +3553,23 @@
       "I-1a536516c2"
     ],
     "documents": [
+      "01-article",
+      "06-article",
       "08-article",
       "09-article",
-      "10-article",
       "11-article",
-      "12-article",
       "18-article",
       "19-article",
+      "01-flow",
+      "01-files",
+      "06-flow",
+      "06-files",
       "08-flow",
       "08-files",
       "09-flow",
       "09-files",
-      "10-flow",
-      "10-files",
       "11-flow",
       "11-files",
-      "12-flow",
-      "12-files",
       "18-flow",
       "18-files",
       "19-flow",
@@ -3237,12 +3578,11 @@
       "guide-journey",
       "guide-objects",
       "guide-principles",
-      "case-no-init",
       "case-discover",
       "case-brief",
       "case-fallback",
-      "case-guard",
-      "case-interrupted"
+      "case-interrupted",
+      "case-strict"
     ]
   },
   {
@@ -3320,7 +3660,9 @@
       "case-brief",
       "case-fallback",
       "case-interrupted",
-      "case-version"
+      "case-version",
+      "case-strict",
+      "case-stale"
     ]
   },
   {
@@ -3350,7 +3692,9 @@
       "guide-objects",
       "guide-principles",
       "alembic_graph",
-      "case-version"
+      "case-discover",
+      "case-version",
+      "case-stale"
     ]
   },
   {
@@ -3370,7 +3714,9 @@
       "22-files",
       "guide-objects",
       "guide-principles",
-      "case-version"
+      "case-discover",
+      "case-version",
+      "case-stale"
     ]
   },
   {
@@ -3392,15 +3738,24 @@
     ],
     "documents": [
       "06-article",
+      "10-article",
+      "19-article",
       "22-article",
       "06-flow",
       "06-files",
+      "10-flow",
+      "19-flow",
       "22-flow",
       "22-files",
+      "guide-start",
+      "guide-journey",
       "guide-objects",
       "guide-principles",
       "alembic_recipe_map",
-      "case-version"
+      "case-no-init",
+      "case-discover",
+      "case-version",
+      "case-stale"
     ]
   },
   {
@@ -3422,15 +3777,25 @@
     ],
     "documents": [
       "06-article",
+      "11-article",
+      "19-article",
       "22-article",
       "06-flow",
       "06-files",
+      "11-flow",
+      "19-flow",
       "22-flow",
       "22-files",
+      "guide-start",
+      "guide-journey",
       "guide-objects",
       "guide-principles",
       "alembic_search",
-      "case-version"
+      "case-discover",
+      "case-fallback",
+      "case-version",
+      "case-strict",
+      "case-stale"
     ]
   },
   {
@@ -3498,7 +3863,9 @@
       "case-brief",
       "case-fallback",
       "case-interrupted",
-      "case-version"
+      "case-version",
+      "case-strict",
+      "case-stale"
     ]
   },
   {
@@ -3652,7 +4019,15 @@
       "case-interrupted",
       "case-export",
       "case-drift",
-      "case-version"
+      "case-version",
+      "case-strict",
+      "case-rule-failed",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retry",
+      "case-retained",
+      "case-wrong-stage",
+      "case-stale"
     ]
   },
   {
@@ -3667,23 +4042,33 @@
       "I-4665166bff"
     ],
     "documents": [
+      "01-article",
       "05-article",
       "06-article",
       "11-article",
+      "12-article",
       "19-article",
+      "01-flow",
+      "01-files",
       "05-flow",
       "05-files",
       "06-flow",
       "06-files",
       "11-flow",
       "11-files",
+      "12-flow",
+      "12-files",
       "19-flow",
       "19-files",
       "guide-start",
       "guide-journey",
       "guide-objects",
       "guide-principles",
-      "case-fallback"
+      "case-discover",
+      "case-fallback",
+      "case-guard",
+      "case-strict",
+      "case-rule-failed"
     ]
   },
   {
@@ -3697,7 +4082,17 @@
       "I-214066d917",
       "I-7b1d5efce0"
     ],
-    "documents": []
+    "documents": [
+      "12-article",
+      "12-flow",
+      "12-files",
+      "guide-start",
+      "guide-journey",
+      "guide-objects",
+      "guide-principles",
+      "case-guard",
+      "case-rule-failed"
+    ]
   },
   {
     "path": "lib/host-runtime/mcp/public-tools/descriptions.ts",
@@ -3712,14 +4107,23 @@
     ],
     "documents": [
       "06-article",
+      "12-article",
       "22-article",
       "06-flow",
       "06-files",
+      "12-flow",
+      "12-files",
       "22-flow",
       "22-files",
+      "guide-start",
+      "guide-journey",
       "guide-objects",
       "guide-principles",
-      "case-version"
+      "case-discover",
+      "case-guard",
+      "case-version",
+      "case-rule-failed",
+      "case-stale"
     ]
   },
   {
@@ -3742,7 +4146,8 @@
       "guide-journey",
       "guide-objects",
       "guide-principles",
-      "case-guard"
+      "case-guard",
+      "case-rule-failed"
     ]
   },
   {
@@ -3772,11 +4177,13 @@
     "documents": [
       "06-article",
       "12-article",
+      "19-article",
       "22-article",
       "06-flow",
       "06-files",
       "12-flow",
       "12-files",
+      "19-flow",
       "22-flow",
       "22-files",
       "guide-start",
@@ -3786,8 +4193,11 @@
       "alembic_prime",
       "alembic_work",
       "alembic_code_guard",
+      "case-discover",
       "case-guard",
-      "case-version"
+      "case-version",
+      "case-rule-failed",
+      "case-stale"
     ]
   },
   {
@@ -3803,6 +4213,7 @@
     "documents": [
       "01-article",
       "02-article",
+      "03-article",
       "05-article",
       "06-article",
       "07-article",
@@ -3810,6 +4221,7 @@
       "09-article",
       "11-article",
       "13-article",
+      "14-article",
       "15-article",
       "17-article",
       "18-article",
@@ -3818,6 +4230,8 @@
       "01-files",
       "02-flow",
       "02-files",
+      "03-flow",
+      "03-files",
       "05-flow",
       "05-files",
       "06-flow",
@@ -3832,6 +4246,8 @@
       "11-files",
       "13-flow",
       "13-files",
+      "14-flow",
+      "14-files",
       "15-flow",
       "15-files",
       "17-flow",
@@ -3851,7 +4267,13 @@
       "case-new",
       "case-repeat",
       "case-fallback",
-      "case-interrupted"
+      "case-interrupted",
+      "case-export",
+      "case-strict",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -3866,6 +4288,7 @@
     "documents": [
       "01-article",
       "02-article",
+      "03-article",
       "05-article",
       "06-article",
       "07-article",
@@ -3873,6 +4296,7 @@
       "09-article",
       "11-article",
       "13-article",
+      "14-article",
       "15-article",
       "17-article",
       "18-article",
@@ -3881,6 +4305,8 @@
       "01-files",
       "02-flow",
       "02-files",
+      "03-flow",
+      "03-files",
       "05-flow",
       "05-files",
       "06-flow",
@@ -3895,6 +4321,8 @@
       "11-files",
       "13-flow",
       "13-files",
+      "14-flow",
+      "14-files",
       "15-flow",
       "15-files",
       "17-flow",
@@ -3914,7 +4342,13 @@
       "case-new",
       "case-repeat",
       "case-fallback",
-      "case-interrupted"
+      "case-interrupted",
+      "case-export",
+      "case-strict",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -3948,19 +4382,24 @@
       "I-f1e97ee357"
     ],
     "documents": [
+      "01-article",
+      "03-article",
       "05-article",
       "06-article",
       "08-article",
       "09-article",
-      "10-article",
       "11-article",
-      "12-article",
       "13-article",
+      "14-article",
       "15-article",
       "17-article",
       "18-article",
       "19-article",
       "22-article",
+      "01-flow",
+      "01-files",
+      "03-flow",
+      "03-files",
       "05-flow",
       "05-files",
       "06-flow",
@@ -3969,14 +4408,12 @@
       "08-files",
       "09-flow",
       "09-files",
-      "10-flow",
-      "10-files",
       "11-flow",
       "11-files",
-      "12-flow",
-      "12-files",
       "13-flow",
       "13-files",
+      "14-flow",
+      "14-files",
       "15-flow",
       "15-files",
       "17-flow",
@@ -4007,15 +4444,20 @@
       "alembic_consolidate",
       "alembic_dimension_complete",
       "alembic_knowledge_lifecycle",
-      "case-no-init",
       "case-discover",
       "case-brief",
       "case-new",
       "case-repeat",
       "case-fallback",
-      "case-guard",
       "case-interrupted",
-      "case-version"
+      "case-export",
+      "case-version",
+      "case-strict",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retained",
+      "case-wrong-stage",
+      "case-stale"
     ]
   },
   {
@@ -4032,15 +4474,21 @@
       "I-aaf9dcb36b"
     ],
     "documents": [
+      "01-article",
       "05-article",
       "06-article",
+      "08-article",
       "11-article",
       "19-article",
       "22-article",
+      "01-flow",
+      "01-files",
       "05-flow",
       "05-files",
       "06-flow",
       "06-files",
+      "08-flow",
+      "08-files",
       "11-flow",
       "11-files",
       "19-flow",
@@ -4051,8 +4499,12 @@
       "guide-journey",
       "guide-objects",
       "guide-principles",
+      "case-discover",
+      "case-brief",
       "case-fallback",
-      "case-version"
+      "case-version",
+      "case-strict",
+      "case-stale"
     ]
   },
   {
@@ -4078,7 +4530,8 @@
       "14-flow",
       "14-files",
       "guide-journey",
-      "guide-objects"
+      "guide-objects",
+      "case-wrong-stage"
     ]
   },
   {
@@ -4110,7 +4563,12 @@
       "I-24b481650f",
       "I-c77887e448"
     ],
-    "documents": []
+    "documents": [
+      "09-article",
+      "09-flow",
+      "09-files",
+      "guide-principles"
+    ]
   },
   {
     "path": "lib/infrastructure/audit/AuditStore.ts",
@@ -4129,7 +4587,12 @@
       "I-5172323f31",
       "I-97eeb4f474"
     ],
-    "documents": []
+    "documents": [
+      "09-article",
+      "09-flow",
+      "09-files",
+      "guide-principles"
+    ]
   },
   {
     "path": "lib/infrastructure/config/AppConfigLoader.ts",
@@ -4145,14 +4608,18 @@
       "I-ebe5f75927"
     ],
     "documents": [
+      "09-article",
       "12-article",
+      "09-flow",
+      "09-files",
       "12-flow",
       "12-files",
       "guide-start",
       "guide-journey",
       "guide-objects",
       "guide-principles",
-      "case-guard"
+      "case-guard",
+      "case-rule-failed"
     ]
   },
   {
@@ -4234,11 +4701,12 @@
       "I-f93e40fcff"
     ],
     "documents": [
+      "01-article",
+      "03-article",
+      "06-article",
       "08-article",
       "09-article",
-      "10-article",
       "11-article",
-      "12-article",
       "13-article",
       "14-article",
       "15-article",
@@ -4246,16 +4714,18 @@
       "17-article",
       "18-article",
       "19-article",
+      "01-flow",
+      "01-files",
+      "03-flow",
+      "03-files",
+      "06-flow",
+      "06-files",
       "08-flow",
       "08-files",
       "09-flow",
       "09-files",
-      "10-flow",
-      "10-files",
       "11-flow",
       "11-files",
-      "12-flow",
-      "12-files",
       "13-flow",
       "13-files",
       "14-flow",
@@ -4274,15 +4744,20 @@
       "guide-journey",
       "guide-objects",
       "guide-principles",
-      "case-no-init",
       "case-discover",
       "case-brief",
       "case-new",
       "case-repeat",
       "case-fallback",
-      "case-guard",
       "case-floor",
-      "case-interrupted"
+      "case-interrupted",
+      "case-export",
+      "case-strict",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retry",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -4445,7 +4920,8 @@
       "guide-journey",
       "guide-principles",
       "alembic_evolve",
-      "alembic_consolidate"
+      "alembic_consolidate",
+      "case-retained"
     ]
   },
   {
@@ -4590,7 +5066,8 @@
       "13-article",
       "13-flow",
       "13-files",
-      "guide-journey"
+      "guide-journey",
+      "case-wrong-stage"
     ]
   },
   {
@@ -4621,15 +5098,13 @@
       "I-3a74f56675"
     ],
     "documents": [
-      "01-article",
       "03-article",
       "10-article",
       "13-article",
       "14-article",
       "15-article",
       "16-article",
-      "01-flow",
-      "01-files",
+      "17-article",
       "03-flow",
       "03-files",
       "10-flow",
@@ -4642,6 +5117,8 @@
       "15-files",
       "16-flow",
       "16-files",
+      "17-flow",
+      "17-files",
       "guide-start",
       "guide-journey",
       "guide-objects",
@@ -4650,7 +5127,12 @@
       "case-new",
       "case-repeat",
       "case-floor",
-      "case-export"
+      "case-export",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retry",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -4671,23 +5153,27 @@
     "documents": [
       "03-article",
       "13-article",
-      "14-article",
       "15-article",
+      "17-article",
       "03-flow",
       "03-files",
       "13-flow",
       "13-files",
-      "14-flow",
-      "14-files",
       "15-flow",
       "15-files",
+      "17-flow",
+      "17-files",
       "guide-start",
       "guide-journey",
       "guide-objects",
       "guide-principles",
       "case-new",
       "case-repeat",
-      "case-export"
+      "case-export",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -4731,25 +5217,34 @@
       "14-article",
       "15-article",
       "16-article",
+      "17-article",
       "03-flow",
       "03-files",
       "13-flow",
       "13-files",
       "14-flow",
-      "14-files",
       "15-flow",
       "15-files",
       "16-flow",
       "16-files",
+      "17-flow",
+      "17-files",
+      "A",
       "guide-start",
       "guide-journey",
       "guide-objects",
       "guide-principles",
+      "alembic_submit_knowledge",
       "alembic_dimension_complete",
       "case-new",
       "case-repeat",
       "case-floor",
-      "case-export"
+      "case-export",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retry",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -4782,7 +5277,11 @@
       "17-files",
       "guide-journey",
       "guide-objects",
-      "case-floor"
+      "guide-principles",
+      "case-floor",
+      "case-retry",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -4808,7 +5307,9 @@
       "17-flow",
       "17-files",
       "guide-journey",
-      "guide-objects"
+      "guide-objects",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -4861,7 +5362,9 @@
       "A",
       "guide-journey",
       "guide-objects",
-      "alembic_bootstrap"
+      "alembic_bootstrap",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -4887,7 +5390,10 @@
       "16-files",
       "guide-journey",
       "guide-objects",
-      "case-floor"
+      "guide-principles",
+      "case-floor",
+      "case-retry",
+      "case-wrong-stage"
     ]
   },
   {
@@ -4906,7 +5412,9 @@
       "16-files",
       "guide-journey",
       "guide-objects",
-      "case-floor"
+      "guide-principles",
+      "case-floor",
+      "case-retry"
     ]
   },
   {
@@ -4929,7 +5437,9 @@
       "16-files",
       "guide-journey",
       "guide-objects",
-      "case-floor"
+      "guide-principles",
+      "case-floor",
+      "case-retry"
     ]
   },
   {
@@ -4948,7 +5458,9 @@
       "16-files",
       "guide-journey",
       "guide-objects",
-      "case-floor"
+      "guide-principles",
+      "case-floor",
+      "case-retry"
     ]
   },
   {
@@ -4963,9 +5475,12 @@
       "I-f85b7342d0"
     ],
     "documents": [
+      "13-article",
       "14-article",
       "16-article",
       "17-article",
+      "13-flow",
+      "13-files",
       "14-flow",
       "14-files",
       "16-flow",
@@ -4974,7 +5489,11 @@
       "17-files",
       "guide-journey",
       "guide-objects",
-      "case-floor"
+      "guide-principles",
+      "case-floor",
+      "case-retry",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -4986,9 +5505,12 @@
       "I-36c894ef0d"
     ],
     "documents": [
+      "13-article",
       "14-article",
       "16-article",
       "17-article",
+      "13-flow",
+      "13-files",
       "14-flow",
       "14-files",
       "16-flow",
@@ -4997,7 +5519,11 @@
       "17-files",
       "guide-journey",
       "guide-objects",
-      "case-floor"
+      "guide-principles",
+      "case-floor",
+      "case-retry",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -5038,8 +5564,10 @@
       "C",
       "guide-journey",
       "guide-objects",
+      "guide-principles",
       "alembic_dimension_complete",
-      "case-floor"
+      "case-floor",
+      "case-retry"
     ]
   },
   {
@@ -5071,7 +5599,9 @@
       "guide-journey",
       "guide-objects",
       "alembic_bootstrap",
-      "alembic_rescan"
+      "alembic_rescan",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -5089,14 +5619,19 @@
       "I-f45bb0e1af"
     ],
     "documents": [
+      "13-article",
       "14-article",
       "17-article",
+      "13-flow",
+      "13-files",
       "14-flow",
       "14-files",
       "17-flow",
       "17-files",
       "guide-journey",
-      "guide-objects"
+      "guide-objects",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -5139,8 +5674,11 @@
       "I-d1c70185e3"
     ],
     "documents": [
+      "13-article",
       "14-article",
       "17-article",
+      "13-flow",
+      "13-files",
       "14-flow",
       "14-files",
       "17-flow",
@@ -5148,7 +5686,9 @@
       "C",
       "guide-journey",
       "guide-objects",
-      "alembic_rescan"
+      "alembic_rescan",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -5188,7 +5728,11 @@
       "17-files",
       "guide-journey",
       "guide-objects",
-      "case-floor"
+      "guide-principles",
+      "case-floor",
+      "case-retry",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -5219,14 +5763,19 @@
       "I-4b844d1b18"
     ],
     "documents": [
+      "13-article",
       "14-article",
       "17-article",
+      "13-flow",
+      "13-files",
       "14-flow",
       "14-files",
       "17-flow",
       "17-files",
       "guide-journey",
-      "guide-objects"
+      "guide-objects",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -5244,7 +5793,9 @@
       "16-files",
       "guide-journey",
       "guide-objects",
-      "case-floor"
+      "guide-principles",
+      "case-floor",
+      "case-retry"
     ]
   },
   {
@@ -5280,7 +5831,9 @@
       "16-files",
       "guide-journey",
       "guide-objects",
-      "case-floor"
+      "guide-principles",
+      "case-floor",
+      "case-retry"
     ]
   },
   {
@@ -5321,7 +5874,8 @@
       "13-files",
       "A",
       "guide-journey",
-      "alembic_plan"
+      "alembic_plan",
+      "case-wrong-stage"
     ]
   },
   {
@@ -5354,7 +5908,10 @@
       "17-flow",
       "17-files",
       "guide-journey",
-      "guide-objects"
+      "guide-objects",
+      "alembic_rescan",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -5383,16 +5940,16 @@
     "documents": [
       "03-article",
       "13-article",
-      "14-article",
       "15-article",
+      "17-article",
       "03-flow",
       "03-files",
       "13-flow",
       "13-files",
-      "14-flow",
-      "14-files",
       "15-flow",
       "15-files",
+      "17-flow",
+      "17-files",
       "A",
       "guide-start",
       "guide-journey",
@@ -5401,7 +5958,11 @@
       "alembic_plan",
       "case-new",
       "case-repeat",
-      "case-export"
+      "case-export",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -5438,7 +5999,11 @@
       "guide-principles",
       "case-new",
       "case-repeat",
-      "case-export"
+      "case-export",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -5457,14 +6022,19 @@
       "I-0f123f2416"
     ],
     "documents": [
+      "13-article",
       "14-article",
       "17-article",
+      "13-flow",
+      "13-files",
       "14-flow",
       "14-files",
       "17-flow",
       "17-files",
       "guide-journey",
-      "guide-objects"
+      "guide-objects",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -5479,14 +6049,19 @@
       "I-ba9ccdad43"
     ],
     "documents": [
+      "13-article",
       "14-article",
       "17-article",
+      "13-flow",
+      "13-files",
       "14-flow",
       "14-files",
       "17-flow",
       "17-files",
       "guide-journey",
-      "guide-objects"
+      "guide-objects",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -5505,7 +6080,6 @@
       "03-article",
       "09-article",
       "13-article",
-      "14-article",
       "15-article",
       "17-article",
       "03-flow",
@@ -5514,8 +6088,6 @@
       "09-files",
       "13-flow",
       "13-files",
-      "14-flow",
-      "14-files",
       "15-flow",
       "15-files",
       "17-flow",
@@ -5526,7 +6098,11 @@
       "guide-principles",
       "case-new",
       "case-repeat",
-      "case-export"
+      "case-export",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -5543,14 +6119,19 @@
       "I-039413e5ee"
     ],
     "documents": [
+      "13-article",
       "14-article",
       "17-article",
+      "13-flow",
+      "13-files",
       "14-flow",
       "14-files",
       "17-flow",
       "17-files",
       "guide-journey",
-      "guide-objects"
+      "guide-objects",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -5564,7 +6145,13 @@
       "I-89dd521da7",
       "I-6e6a90e347"
     ],
-    "documents": []
+    "documents": [
+      "17-article",
+      "17-flow",
+      "17-files",
+      "guide-journey",
+      "case-retained"
+    ]
   },
   {
     "path": "lib/recipe-pipeline/sustain/git-diff-checkpoint/GitDiffCheckpointService.ts",
@@ -5614,14 +6201,19 @@
       "I-ccfe33c143"
     ],
     "documents": [
+      "13-article",
       "14-article",
       "17-article",
+      "13-flow",
+      "13-files",
       "14-flow",
       "14-files",
       "17-flow",
       "17-files",
       "guide-journey",
-      "guide-objects"
+      "guide-objects",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -5681,9 +6273,12 @@
       "I-ee7924807e"
     ],
     "documents": [
+      "01-article",
       "09-article",
       "11-article",
       "18-article",
+      "01-flow",
+      "01-files",
       "09-flow",
       "09-files",
       "11-flow",
@@ -5695,7 +6290,8 @@
       "guide-objects",
       "guide-principles",
       "case-fallback",
-      "case-interrupted"
+      "case-interrupted",
+      "case-strict"
     ]
   },
   {
@@ -5710,7 +6306,13 @@
       "I-3065f987cb",
       "I-6251e0676b"
     ],
-    "documents": []
+    "documents": [
+      "17-article",
+      "17-flow",
+      "17-files",
+      "guide-journey",
+      "case-retained"
+    ]
   },
   {
     "path": "lib/recipe-pipeline/vector/recipe-vector-generation-runtime.ts",
@@ -5748,7 +6350,8 @@
       "guide-journey",
       "guide-objects",
       "guide-principles",
-      "case-guard"
+      "case-guard",
+      "case-rule-failed"
     ]
   },
   {
@@ -5781,11 +6384,17 @@
     ],
     "documents": [
       "10-article",
+      "11-article",
       "10-flow",
       "10-files",
+      "11-flow",
+      "11-files",
       "guide-start",
+      "guide-journey",
       "guide-objects",
-      "case-no-init"
+      "case-no-init",
+      "case-fallback",
+      "case-strict"
     ]
   },
   {
@@ -5799,9 +6408,12 @@
       "I-7610597689"
     ],
     "documents": [
+      "01-article",
       "09-article",
       "11-article",
       "18-article",
+      "01-flow",
+      "01-files",
       "09-flow",
       "09-files",
       "11-flow",
@@ -5813,7 +6425,8 @@
       "guide-objects",
       "guide-principles",
       "case-fallback",
-      "case-interrupted"
+      "case-interrupted",
+      "case-strict"
     ]
   },
   {
@@ -5876,7 +6489,9 @@
       "17-flow",
       "17-files",
       "guide-journey",
-      "guide-objects"
+      "guide-objects",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -5900,11 +6515,14 @@
     ],
     "documents": [
       "02-article",
+      "04-article",
       "07-article",
       "13-article",
       "14-article",
       "02-flow",
       "02-files",
+      "04-flow",
+      "04-files",
       "07-flow",
       "07-files",
       "13-flow",
@@ -5915,8 +6533,10 @@
       "guide-journey",
       "guide-objects",
       "guide-principles",
+      "case-shape",
       "case-roots",
-      "case-bad-root"
+      "case-bad-root",
+      "case-wrong-stage"
     ]
   },
   {
@@ -5947,7 +6567,6 @@
       "10-article",
       "12-article",
       "01-flow",
-      "01-files",
       "10-flow",
       "10-files",
       "12-flow",
@@ -5957,7 +6576,8 @@
       "guide-objects",
       "guide-principles",
       "case-no-init",
-      "case-guard"
+      "case-guard",
+      "case-rule-failed"
     ]
   },
   {
@@ -5971,8 +6591,8 @@
     "documents": [
       "01-article",
       "01-flow",
-      "01-files",
       "guide-start",
+      "guide-journey",
       "guide-principles"
     ]
   },
@@ -5993,7 +6613,16 @@
       "I-0d237df9eb",
       "I-13d94f6021"
     ],
-    "documents": []
+    "documents": [
+      "11-article",
+      "11-flow",
+      "11-files",
+      "guide-start",
+      "guide-journey",
+      "guide-objects",
+      "case-fallback",
+      "case-strict"
+    ]
   },
   {
     "path": "lib/service/project-knowledge-context/contracts/AlembicRecipeMapOutput.ts",
@@ -6011,7 +6640,16 @@
       "I-77c66ab999",
       "I-a0b70901c3"
     ],
-    "documents": []
+    "documents": [
+      "11-article",
+      "11-flow",
+      "11-files",
+      "guide-start",
+      "guide-journey",
+      "guide-objects",
+      "case-fallback",
+      "case-strict"
+    ]
   },
   {
     "path": "lib/service/project-knowledge-context/contracts/AlembicSearchOutput.ts",
@@ -6024,7 +6662,21 @@
       "I-7d1036a481",
       "I-d876823a15"
     ],
-    "documents": []
+    "documents": [
+      "01-article",
+      "11-article",
+      "01-flow",
+      "11-flow",
+      "11-files",
+      "B",
+      "guide-start",
+      "guide-journey",
+      "guide-objects",
+      "guide-principles",
+      "alembic_search",
+      "case-fallback",
+      "case-strict"
+    ]
   },
   {
     "path": "lib/service/project-knowledge-context/contracts/KnowledgeContextBaseInput.ts",
@@ -6038,7 +6690,16 @@
     "importedBy": [
       "I-ec731fca93"
     ],
-    "documents": []
+    "documents": [
+      "11-article",
+      "11-flow",
+      "11-files",
+      "guide-start",
+      "guide-journey",
+      "guide-objects",
+      "case-fallback",
+      "case-strict"
+    ]
   },
   {
     "path": "lib/service/project-knowledge-context/contracts/KnowledgeContextRefs.ts",
@@ -6051,7 +6712,16 @@
       "I-44674e5f2b",
       "I-10dee4fdb6"
     ],
-    "documents": []
+    "documents": [
+      "11-article",
+      "11-flow",
+      "11-files",
+      "guide-start",
+      "guide-journey",
+      "guide-objects",
+      "case-fallback",
+      "case-strict"
+    ]
   },
   {
     "path": "lib/service/project-knowledge-context/contracts/KnowledgeContextStatus.ts",
@@ -6064,7 +6734,16 @@
       "I-8f3d934ad1",
       "I-8e1f146ba0"
     ],
-    "documents": []
+    "documents": [
+      "11-article",
+      "11-flow",
+      "11-files",
+      "guide-start",
+      "guide-journey",
+      "guide-objects",
+      "case-fallback",
+      "case-strict"
+    ]
   },
   {
     "path": "lib/service/project-knowledge-context/contracts/ProjectContextRegion.ts",
@@ -6078,7 +6757,16 @@
       "I-8efb77bd1d",
       "I-735fefb351"
     ],
-    "documents": []
+    "documents": [
+      "11-article",
+      "11-flow",
+      "11-files",
+      "guide-start",
+      "guide-journey",
+      "guide-objects",
+      "case-fallback",
+      "case-strict"
+    ]
   },
   {
     "path": "lib/service/project-knowledge-context/contracts/ToolOutputPrimitives.ts",
@@ -6093,14 +6781,20 @@
       "I-d9d3ef1f96"
     ],
     "documents": [
+      "11-article",
       "12-article",
+      "11-flow",
+      "11-files",
       "12-flow",
       "12-files",
       "guide-start",
       "guide-journey",
       "guide-objects",
       "guide-principles",
-      "case-guard"
+      "case-fallback",
+      "case-guard",
+      "case-strict",
+      "case-rule-failed"
     ]
   },
   {
@@ -6128,11 +6822,17 @@
     ],
     "documents": [
       "10-article",
+      "11-article",
       "10-flow",
       "10-files",
+      "11-flow",
+      "11-files",
       "guide-start",
+      "guide-journey",
       "guide-objects",
-      "case-no-init"
+      "case-no-init",
+      "case-fallback",
+      "case-strict"
     ]
   },
   {
@@ -6153,8 +6853,11 @@
       "I-607bae0504"
     ],
     "documents": [
+      "01-article",
       "10-article",
       "11-article",
+      "01-flow",
+      "01-files",
       "10-flow",
       "10-files",
       "11-flow",
@@ -6162,8 +6865,10 @@
       "guide-start",
       "guide-journey",
       "guide-objects",
+      "guide-principles",
       "case-no-init",
-      "case-fallback"
+      "case-fallback",
+      "case-strict"
     ]
   },
   {
@@ -6181,6 +6886,7 @@
       "10-flow",
       "10-files",
       "guide-start",
+      "guide-journey",
       "guide-objects",
       "case-no-init"
     ]
@@ -6216,6 +6922,7 @@
       "10-flow",
       "10-files",
       "guide-start",
+      "guide-journey",
       "guide-objects",
       "alembic_graph",
       "case-no-init"
@@ -6231,7 +6938,15 @@
     "importedBy": [
       "I-37b490c839"
     ],
-    "documents": []
+    "documents": [
+      "10-article",
+      "10-flow",
+      "10-files",
+      "guide-start",
+      "guide-journey",
+      "guide-objects",
+      "case-no-init"
+    ]
   },
   {
     "path": "lib/service/project-knowledge-context/project/ProjectIndexRelations.ts",
@@ -6254,6 +6969,7 @@
       "10-flow",
       "10-files",
       "guide-start",
+      "guide-journey",
       "guide-objects",
       "case-no-init"
     ]
@@ -6265,7 +6981,15 @@
     "importedBy": [
       "I-52068a54ba"
     ],
-    "documents": []
+    "documents": [
+      "10-article",
+      "10-flow",
+      "10-files",
+      "guide-start",
+      "guide-journey",
+      "guide-objects",
+      "case-no-init"
+    ]
   },
   {
     "path": "lib/service/project-knowledge-context/project/index.ts",
@@ -6279,7 +7003,20 @@
     "importedBy": [
       "I-9889dd776a"
     ],
-    "documents": []
+    "documents": [
+      "10-article",
+      "11-article",
+      "10-flow",
+      "10-files",
+      "11-flow",
+      "11-files",
+      "guide-start",
+      "guide-journey",
+      "guide-objects",
+      "case-no-init",
+      "case-fallback",
+      "case-strict"
+    ]
   },
   {
     "path": "lib/service/project-knowledge-context/recipe-map/RecipeMapProvider.ts",
@@ -6297,8 +7034,8 @@
       "10-flow",
       "10-files",
       "guide-start",
+      "guide-journey",
       "guide-objects",
-      "alembic_recipe_map",
       "case-no-init"
     ]
   },
@@ -6318,6 +7055,7 @@
       "10-flow",
       "10-files",
       "guide-start",
+      "guide-journey",
       "guide-objects",
       "case-no-init"
     ]
@@ -6337,6 +7075,7 @@
       "10-flow",
       "10-files",
       "guide-start",
+      "guide-journey",
       "guide-objects",
       "case-no-init"
     ]
@@ -6435,7 +7174,20 @@
     "importedBy": [
       "I-ca7ca78284"
     ],
-    "documents": []
+    "documents": [
+      "10-article",
+      "11-article",
+      "10-flow",
+      "10-files",
+      "11-flow",
+      "11-files",
+      "guide-start",
+      "guide-journey",
+      "guide-objects",
+      "case-no-init",
+      "case-fallback",
+      "case-strict"
+    ]
   },
   {
     "path": "lib/service/project-knowledge-context/session/ProjectContextBuildSessionManager.ts",
@@ -6461,12 +7213,18 @@
       "I-e8b0382498"
     ],
     "documents": [
+      "01-article",
+      "06-article",
       "08-article",
       "09-article",
       "10-article",
       "11-article",
-      "12-article",
       "18-article",
+      "19-article",
+      "01-flow",
+      "01-files",
+      "06-flow",
+      "06-files",
       "08-flow",
       "08-files",
       "09-flow",
@@ -6475,10 +7233,10 @@
       "10-files",
       "11-flow",
       "11-files",
-      "12-flow",
-      "12-files",
       "18-flow",
       "18-files",
+      "19-flow",
+      "19-files",
       "guide-start",
       "guide-journey",
       "guide-objects",
@@ -6487,8 +7245,8 @@
       "case-discover",
       "case-brief",
       "case-fallback",
-      "case-guard",
-      "case-interrupted"
+      "case-interrupted",
+      "case-strict"
     ]
   },
   {
@@ -6557,11 +7315,17 @@
     ],
     "documents": [
       "10-article",
+      "11-article",
       "10-flow",
       "10-files",
+      "11-flow",
+      "11-files",
       "guide-start",
+      "guide-journey",
       "guide-objects",
-      "case-no-init"
+      "case-no-init",
+      "case-fallback",
+      "case-strict"
     ]
   },
   {
@@ -6639,17 +7403,22 @@
     ],
     "documents": [
       "03-article",
+      "04-article",
       "16-article",
       "03-flow",
       "03-files",
+      "04-flow",
       "16-flow",
       "16-files",
       "guide-start",
       "guide-journey",
       "guide-objects",
+      "guide-principles",
       "alembic_project_skill",
+      "case-shape",
       "case-floor",
-      "case-export"
+      "case-export",
+      "case-retry"
     ]
   },
   {
@@ -6669,7 +7438,12 @@
       "I-a3cc43f40a",
       "I-8f329b2671"
     ],
-    "documents": []
+    "documents": [
+      "09-article",
+      "09-flow",
+      "09-files",
+      "guide-principles"
+    ]
   },
   {
     "path": "lib/service/skills/types.ts",
@@ -6697,7 +7471,8 @@
       "guide-journey",
       "guide-objects",
       "guide-principles",
-      "case-guard"
+      "case-guard",
+      "case-rule-failed"
     ]
   },
   {
@@ -6731,7 +7506,9 @@
       "guide-principles",
       "alembic_prime",
       "case-fallback",
-      "case-guard"
+      "case-guard",
+      "case-strict",
+      "case-rule-failed"
     ]
   },
   {
@@ -6752,7 +7529,8 @@
       "guide-journey",
       "guide-objects",
       "guide-principles",
-      "case-guard"
+      "case-guard",
+      "case-rule-failed"
     ]
   },
   {
@@ -6769,15 +7547,16 @@
     "documents": [
       "01-article",
       "02-article",
+      "03-article",
       "05-article",
       "06-article",
       "07-article",
       "08-article",
       "09-article",
-      "10-article",
       "11-article",
       "12-article",
       "13-article",
+      "14-article",
       "15-article",
       "17-article",
       "18-article",
@@ -6786,6 +7565,8 @@
       "01-files",
       "02-flow",
       "02-files",
+      "03-flow",
+      "03-files",
       "05-flow",
       "05-files",
       "06-flow",
@@ -6796,14 +7577,14 @@
       "08-files",
       "09-flow",
       "09-files",
-      "10-flow",
-      "10-files",
       "11-flow",
       "11-files",
       "12-flow",
       "12-files",
       "13-flow",
       "13-files",
+      "14-flow",
+      "14-files",
       "15-flow",
       "15-files",
       "17-flow",
@@ -6818,14 +7599,20 @@
       "guide-principles",
       "case-roots",
       "case-bad-root",
-      "case-no-init",
       "case-discover",
       "case-brief",
       "case-new",
       "case-repeat",
       "case-fallback",
       "case-guard",
-      "case-interrupted"
+      "case-interrupted",
+      "case-export",
+      "case-strict",
+      "case-rule-failed",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -6857,6 +7644,7 @@
       "06-article",
       "07-article",
       "08-article",
+      "09-article",
       "11-article",
       "18-article",
       "19-article",
@@ -6876,6 +7664,8 @@
       "07-files",
       "08-flow",
       "08-files",
+      "09-flow",
+      "09-files",
       "11-flow",
       "11-files",
       "18-flow",
@@ -6893,7 +7683,8 @@
       "case-brief",
       "case-fallback",
       "case-interrupted",
-      "case-export"
+      "case-export",
+      "case-strict"
     ]
   },
   {
@@ -6921,12 +7712,18 @@
     "documents": [
       "07-article",
       "08-article",
+      "09-article",
+      "13-article",
       "14-article",
       "17-article",
       "07-flow",
       "07-files",
       "08-flow",
       "08-files",
+      "09-flow",
+      "09-files",
+      "13-flow",
+      "13-files",
       "14-flow",
       "14-files",
       "17-flow",
@@ -6938,8 +7735,9 @@
       "alembic_status",
       "case-roots",
       "case-bad-root",
-      "case-discover",
-      "case-brief"
+      "case-brief",
+      "case-retained",
+      "case-wrong-stage"
     ]
   },
   {
@@ -7104,7 +7902,15 @@
       "case-interrupted",
       "case-export",
       "case-drift",
-      "case-version"
+      "case-version",
+      "case-strict",
+      "case-rule-failed",
+      "case-still-pending",
+      "case-missing-target",
+      "case-retry",
+      "case-retained",
+      "case-wrong-stage",
+      "case-stale"
     ]
   },
   {
@@ -7152,9 +7958,31 @@
       "20-article",
       "01-flow",
       "01-files",
+      "02-files",
+      "03-files",
+      "04-files",
+      "05-files",
+      "06-files",
+      "07-files",
+      "08-files",
+      "09-files",
+      "10-files",
+      "11-files",
+      "12-files",
+      "13-files",
+      "14-files",
+      "15-files",
+      "16-files",
+      "17-files",
+      "18-files",
+      "19-files",
       "20-flow",
       "20-files",
+      "21-files",
+      "22-files",
+      "23-files",
       "guide-start",
+      "guide-journey",
       "guide-principles",
       "case-drift"
     ]
@@ -7174,7 +8002,6 @@
     "documents": [
       "02-article",
       "02-flow",
-      "02-files",
       "guide-start",
       "guide-principles"
     ]
@@ -7195,9 +8022,7 @@
       "02-article",
       "03-article",
       "02-flow",
-      "02-files",
       "03-flow",
-      "03-files",
       "guide-start",
       "guide-journey",
       "guide-principles",
@@ -7254,7 +8079,6 @@
       "02-article",
       "21-article",
       "02-flow",
-      "02-files",
       "21-flow",
       "21-files",
       "guide-start",
@@ -7330,11 +8154,13 @@
     "imports": [],
     "importedBy": [],
     "documents": [
+      "02-article",
       "03-article",
+      "02-flow",
       "03-flow",
-      "03-files",
       "guide-start",
       "guide-journey",
+      "guide-principles",
       "case-export"
     ]
   },
@@ -7360,7 +8186,6 @@
     "documents": [
       "02-article",
       "02-flow",
-      "02-files",
       "guide-start",
       "guide-principles"
     ]
@@ -7436,7 +8261,6 @@
       "02-article",
       "21-article",
       "02-flow",
-      "02-files",
       "21-flow",
       "21-files",
       "guide-start",
@@ -7485,16 +8309,15 @@
     "importedBy": [],
     "documents": [
       "01-article",
-      "03-article",
+      "14-article",
       "01-flow",
-      "01-files",
-      "03-flow",
-      "03-files",
+      "14-flow",
       "A",
       "B",
       "C",
       "guide-start",
       "guide-journey",
+      "guide-objects",
       "guide-principles",
       "alembic_status",
       "alembic_init",
@@ -7514,8 +8337,7 @@
       "alembic_evolve",
       "alembic_consolidate",
       "alembic_dimension_complete",
-      "alembic_knowledge_lifecycle",
-      "case-export"
+      "alembic_knowledge_lifecycle"
     ]
   },
   {
@@ -7598,7 +8420,6 @@
     "documents": [
       "20-article",
       "20-flow",
-      "20-files",
       "case-drift"
     ]
   },
@@ -7618,7 +8439,8 @@
       "22-flow",
       "22-files",
       "guide-principles",
-      "case-version"
+      "case-version",
+      "case-stale"
     ]
   },
   {
@@ -7746,7 +8568,8 @@
       "22-files",
       "guide-principles",
       "case-drift",
-      "case-version"
+      "case-version",
+      "case-stale"
     ]
   },
   {
@@ -7837,15 +8660,19 @@
       "20-article",
       "21-article",
       "22-article",
+      "23-article",
       "20-flow",
       "20-files",
       "21-flow",
       "21-files",
       "22-flow",
       "22-files",
+      "23-flow",
+      "23-files",
       "guide-principles",
       "case-drift",
-      "case-version"
+      "case-version",
+      "case-stale"
     ]
   },
   {
@@ -7900,7 +8727,8 @@
       "22-files",
       "guide-principles",
       "case-drift",
-      "case-version"
+      "case-version",
+      "case-stale"
     ]
   },
   {
@@ -7913,7 +8741,17 @@
       "I-cb3b1e825d"
     ],
     "importedBy": [],
-    "documents": []
+    "documents": [
+      "02-article",
+      "21-article",
+      "23-article",
+      "02-flow",
+      "21-flow",
+      "23-flow",
+      "23-files",
+      "guide-start",
+      "guide-principles"
+    ]
   },
   {
     "path": "scripts/probe-mcp-error-taxonomy.mjs",
@@ -7998,7 +8836,6 @@
     "documents": [
       "20-article",
       "20-flow",
-      "20-files",
       "case-drift"
     ]
   },
@@ -8016,9 +8853,12 @@
     ],
     "importedBy": [],
     "documents": [
+      "20-article",
       "23-article",
+      "20-flow",
       "23-flow",
-      "23-files"
+      "23-files",
+      "case-drift"
     ]
   },
   {
@@ -8075,8 +8915,11 @@
     "importedBy": [],
     "documents": [
       "20-article",
+      "23-article",
       "20-flow",
       "20-files",
+      "23-flow",
+      "23-files",
       "case-drift"
     ]
   },
@@ -8658,7 +9501,18 @@
       "I-5b07d4bf9a"
     ],
     "importedBy": [],
-    "documents": []
+    "documents": [
+      "15-article",
+      "15-flow",
+      "15-files",
+      "A",
+      "C",
+      "guide-journey",
+      "guide-objects",
+      "guide-principles",
+      "alembic_submit_knowledge",
+      "case-still-pending"
+    ]
   },
   {
     "path": "test/integration/WrapHandler.test.ts",
@@ -8804,7 +9658,14 @@
       "I-a652281815"
     ],
     "importedBy": [],
-    "documents": []
+    "documents": [
+      "14-article",
+      "14-flow",
+      "14-files",
+      "A",
+      "guide-journey",
+      "guide-objects"
+    ]
   },
   {
     "path": "test/unit/CanonicalModuleAxis.test.ts",
@@ -8828,9 +9689,14 @@
     ],
     "importedBy": [],
     "documents": [
+      "03-article",
       "04-article",
+      "03-flow",
+      "03-files",
       "04-flow",
       "04-files",
+      "guide-start",
+      "guide-journey",
       "guide-objects",
       "guide-principles",
       "case-shape"
@@ -8853,21 +9719,17 @@
     "documents": [
       "02-article",
       "04-article",
-      "07-article",
       "21-article",
       "23-article",
       "02-flow",
       "02-files",
       "04-flow",
       "04-files",
-      "07-flow",
-      "07-files",
       "21-flow",
       "21-files",
       "23-flow",
       "23-files",
       "guide-start",
-      "guide-journey",
       "guide-objects",
       "guide-principles",
       "alembic_status"
@@ -8939,17 +9801,16 @@
     ],
     "importedBy": [],
     "documents": [
-      "03-article",
+      "02-article",
       "21-article",
       "23-article",
-      "03-flow",
-      "03-files",
+      "02-flow",
+      "02-files",
       "21-flow",
       "21-files",
       "23-flow",
       "23-files",
       "guide-start",
-      "guide-journey",
       "guide-principles"
     ]
   },
@@ -8999,6 +9860,7 @@
       "01-files",
       "03-flow",
       "03-files",
+      "B",
       "guide-start",
       "guide-journey",
       "guide-principles",
@@ -9112,7 +9974,14 @@
       "I-0173dd1a55"
     ],
     "importedBy": [],
-    "documents": []
+    "documents": [
+      "14-article",
+      "14-flow",
+      "14-files",
+      "A",
+      "guide-journey",
+      "guide-objects"
+    ]
   },
   {
     "path": "test/unit/DecayDetector.test.ts",
@@ -9137,7 +10006,24 @@
       "I-2a1c759109"
     ],
     "importedBy": [],
-    "documents": []
+    "documents": [
+      "02-article",
+      "05-article",
+      "06-article",
+      "07-article",
+      "02-flow",
+      "02-files",
+      "05-flow",
+      "05-files",
+      "06-flow",
+      "06-files",
+      "07-flow",
+      "07-files",
+      "guide-start",
+      "guide-journey",
+      "guide-objects",
+      "guide-principles"
+    ]
   },
   {
     "path": "test/unit/Errors.test.ts",
@@ -9208,16 +10094,7 @@
       "I-dec064529f"
     ],
     "importedBy": [],
-    "documents": [
-      "16-article",
-      "16-flow",
-      "16-files",
-      "A",
-      "C",
-      "guide-journey",
-      "guide-objects",
-      "alembic_dimension_complete"
-    ]
+    "documents": []
   },
   {
     "path": "test/unit/FixErrorProjectionAgentPublic.test.ts",
@@ -9337,7 +10214,13 @@
       "I-d22ae4c16a"
     ],
     "importedBy": [],
-    "documents": []
+    "documents": [
+      "08-article",
+      "08-flow",
+      "08-files",
+      "guide-objects",
+      "guide-principles"
+    ]
   },
   {
     "path": "test/unit/FixFollowupHostJobSuccess.test.ts",
@@ -9357,8 +10240,11 @@
     "importedBy": [],
     "documents": [
       "08-article",
+      "23-article",
       "08-flow",
       "08-files",
+      "23-flow",
+      "23-files",
       "guide-objects",
       "guide-principles",
       "alembic_init",
@@ -9448,7 +10334,18 @@
       "I-ede1a7e855"
     ],
     "importedBy": [],
-    "documents": []
+    "documents": [
+      "16-article",
+      "16-flow",
+      "16-files",
+      "A",
+      "C",
+      "guide-journey",
+      "guide-objects",
+      "guide-principles",
+      "alembic_dimension_complete",
+      "case-retry"
+    ]
   },
   {
     "path": "test/unit/FixFollowupPipelineNoWorkRetainedSession.test.ts",
@@ -9471,7 +10368,15 @@
       "I-e1ee4ddf29"
     ],
     "importedBy": [],
-    "documents": []
+    "documents": [
+      "17-article",
+      "17-flow",
+      "17-files",
+      "C",
+      "guide-journey",
+      "alembic_rescan",
+      "case-retained"
+    ]
   },
   {
     "path": "test/unit/FixHostShellExplicitProjectRoot.test.ts",
@@ -9531,9 +10436,13 @@
     ],
     "importedBy": [],
     "documents": [
+      "05-article",
       "08-article",
+      "05-flow",
+      "05-files",
       "08-flow",
       "08-files",
+      "guide-start",
       "guide-objects",
       "guide-principles"
     ]
@@ -9554,7 +10463,12 @@
       "I-ab3e663368"
     ],
     "importedBy": [],
-    "documents": []
+    "documents": [
+      "19-article",
+      "19-flow",
+      "19-files",
+      "guide-journey"
+    ]
   },
   {
     "path": "test/unit/FixHostShellUninitializedProject.test.ts",
@@ -9574,14 +10488,21 @@
     ],
     "importedBy": [],
     "documents": [
+      "06-article",
       "08-article",
+      "09-article",
       "10-article",
+      "06-flow",
+      "06-files",
       "08-flow",
       "08-files",
+      "09-flow",
+      "09-files",
       "10-flow",
       "10-files",
       "B",
       "guide-start",
+      "guide-journey",
       "guide-objects",
       "guide-principles",
       "case-no-init",
@@ -9603,7 +10524,13 @@
       "I-80dc3083cb"
     ],
     "importedBy": [],
-    "documents": []
+    "documents": [
+      "13-article",
+      "13-flow",
+      "13-files",
+      "A",
+      "guide-journey"
+    ]
   },
   {
     "path": "test/unit/FixPlanRescanContractInlineBudget.test.ts",
@@ -9642,7 +10569,19 @@
       "I-ad14aa2630"
     ],
     "importedBy": [],
-    "documents": []
+    "documents": [
+      "13-article",
+      "16-article",
+      "13-flow",
+      "13-files",
+      "16-flow",
+      "16-files",
+      "A",
+      "C",
+      "guide-journey",
+      "guide-objects",
+      "guide-principles"
+    ]
   },
   {
     "path": "test/unit/FixReleaseBoundaryWorkflowPublish.test.ts",
@@ -9685,7 +10624,18 @@
       "I-18748bb67e"
     ],
     "importedBy": [],
-    "documents": []
+    "documents": [
+      "11-article",
+      "19-article",
+      "11-flow",
+      "11-files",
+      "19-flow",
+      "19-files",
+      "B",
+      "guide-start",
+      "guide-journey",
+      "guide-objects"
+    ]
   },
   {
     "path": "test/unit/FixResidualToolGuidance.test.ts",
@@ -9796,7 +10746,18 @@
       "I-856d944a33"
     ],
     "importedBy": [],
-    "documents": []
+    "documents": [
+      "14-article",
+      "17-article",
+      "14-flow",
+      "14-files",
+      "17-flow",
+      "17-files",
+      "A",
+      "C",
+      "guide-journey",
+      "guide-objects"
+    ]
   },
   {
     "path": "test/unit/FixWatchdogInspector.test.ts",
@@ -9809,7 +10770,13 @@
       "I-6ed01ada91"
     ],
     "importedBy": [],
-    "documents": []
+    "documents": [
+      "18-article",
+      "18-flow",
+      "18-files",
+      "guide-journey",
+      "guide-principles"
+    ]
   },
   {
     "path": "test/unit/FixWatchdogSuspendSafety.test.ts",
@@ -9833,7 +10800,13 @@
       "I-b794dba8ed"
     ],
     "importedBy": [],
-    "documents": []
+    "documents": [
+      "18-article",
+      "18-flow",
+      "18-files",
+      "guide-journey",
+      "guide-principles"
+    ]
   },
   {
     "path": "test/unit/GenerateDedup.test.ts",
@@ -9879,7 +10852,16 @@
       "I-58d3a05db2"
     ],
     "importedBy": [],
-    "documents": []
+    "documents": [
+      "12-article",
+      "12-flow",
+      "12-files",
+      "B",
+      "guide-start",
+      "guide-journey",
+      "guide-objects",
+      "guide-principles"
+    ]
   },
   {
     "path": "test/unit/GuardModuleFileFirst.test.ts",
@@ -9910,14 +10892,6 @@
     ],
     "importedBy": [],
     "documents": [
-      "12-article",
-      "12-flow",
-      "12-files",
-      "B",
-      "guide-start",
-      "guide-journey",
-      "guide-objects",
-      "guide-principles",
       "case-guard"
     ]
   },
@@ -9955,7 +10929,8 @@
       "A",
       "C",
       "guide-journey",
-      "guide-objects"
+      "guide-objects",
+      "guide-principles"
     ]
   },
   {
@@ -10061,6 +11036,7 @@
       "C",
       "guide-journey",
       "guide-objects",
+      "guide-principles",
       "case-floor"
     ]
   },
@@ -10082,10 +11058,15 @@
     ],
     "importedBy": [],
     "documents": [
+      "17-article",
       "18-article",
+      "17-flow",
+      "17-files",
       "18-flow",
       "18-files",
-      "guide-journey"
+      "C",
+      "guide-journey",
+      "guide-principles"
     ]
   },
   {
@@ -10095,13 +11076,7 @@
       "I-fad9d9769a"
     ],
     "importedBy": [],
-    "documents": [
-      "01-article",
-      "01-flow",
-      "01-files",
-      "guide-start",
-      "guide-principles"
-    ]
+    "documents": []
   },
   {
     "path": "test/unit/HostMcpServerPlanSelectionJobForwarding.test.ts",
@@ -10116,7 +11091,13 @@
       "I-860824587f"
     ],
     "importedBy": [],
-    "documents": []
+    "documents": [
+      "08-article",
+      "08-flow",
+      "08-files",
+      "guide-objects",
+      "guide-principles"
+    ]
   },
   {
     "path": "test/unit/HostNeutralMcpErrors.test.ts",
@@ -10142,7 +11123,8 @@
       "18-article",
       "18-flow",
       "18-files",
-      "guide-journey"
+      "guide-journey",
+      "guide-principles"
     ]
   },
   {
@@ -10161,9 +11143,18 @@
     ],
     "importedBy": [],
     "documents": [
+      "06-article",
+      "07-article",
       "22-article",
+      "06-flow",
+      "06-files",
+      "07-flow",
+      "07-files",
       "22-flow",
       "22-files",
+      "guide-start",
+      "guide-journey",
+      "guide-objects",
       "guide-principles",
       "case-roots",
       "case-version"
@@ -10183,7 +11174,8 @@
     "documents": [
       "19-article",
       "19-flow",
-      "19-files"
+      "19-files",
+      "guide-journey"
     ]
   },
   {
@@ -10403,16 +11395,13 @@
     "importedBy": [],
     "documents": [
       "05-article",
-      "06-article",
       "19-article",
       "05-flow",
       "05-files",
-      "06-flow",
-      "06-files",
       "19-flow",
       "19-files",
       "guide-start",
-      "guide-objects",
+      "guide-journey",
       "guide-principles"
     ]
   },
@@ -10526,7 +11515,15 @@
       "I-0d6aedb21d"
     ],
     "importedBy": [],
-    "documents": []
+    "documents": [
+      "01-article",
+      "01-flow",
+      "01-files",
+      "B",
+      "guide-start",
+      "guide-journey",
+      "guide-principles"
+    ]
   },
   {
     "path": "test/unit/MultiLanguageParsers.test.ts",
@@ -10645,7 +11642,7 @@
       "13-files",
       "A",
       "guide-journey",
-      "alembic_rescan"
+      "case-wrong-stage"
     ]
   },
   {
@@ -10752,7 +11749,15 @@
       "I-7262598c0e"
     ],
     "importedBy": [],
-    "documents": []
+    "documents": [
+      "10-article",
+      "10-flow",
+      "10-files",
+      "B",
+      "guide-start",
+      "guide-journey",
+      "guide-objects"
+    ]
   },
   {
     "path": "test/unit/ProjectContextRegion.test.ts",
@@ -10814,6 +11819,7 @@
       "10-files",
       "B",
       "guide-start",
+      "guide-journey",
       "guide-objects",
       "alembic_graph"
     ]
@@ -10843,6 +11849,11 @@
     ],
     "importedBy": [],
     "documents": [
+      "03-article",
+      "03-flow",
+      "03-files",
+      "guide-start",
+      "guide-journey",
       "alembic_project_skill",
       "case-export"
     ]
@@ -10863,7 +11874,13 @@
       "I-106cc66bb5"
     ],
     "importedBy": [],
-    "documents": []
+    "documents": [
+      "03-article",
+      "03-flow",
+      "03-files",
+      "guide-start",
+      "guide-journey"
+    ]
   },
   {
     "path": "test/unit/ProposalExecutor.test.ts",
@@ -10908,7 +11925,12 @@
       "I-39b4369941"
     ],
     "importedBy": [],
-    "documents": []
+    "documents": [
+      "09-article",
+      "09-flow",
+      "09-files",
+      "guide-principles"
+    ]
   },
   {
     "path": "test/unit/PublicOrphanVectorTruth.test.ts",
@@ -10951,7 +11973,8 @@
       "guide-journey",
       "guide-objects",
       "guide-principles",
-      "alembic_code_guard"
+      "alembic_code_guard",
+      "case-rule-failed"
     ]
   },
   {
@@ -10971,9 +11994,12 @@
     ],
     "importedBy": [],
     "documents": [
+      "01-article",
       "09-article",
       "11-article",
       "23-article",
+      "01-flow",
+      "01-files",
       "09-flow",
       "09-files",
       "11-flow",
@@ -11087,6 +12113,7 @@
       "10-files",
       "B",
       "guide-start",
+      "guide-journey",
       "guide-objects",
       "alembic_recipe_map"
     ]
@@ -11180,7 +12207,8 @@
       "20-files",
       "22-flow",
       "22-files",
-      "guide-principles"
+      "guide-principles",
+      "case-stale"
     ]
   },
   {
@@ -11194,8 +12222,11 @@
     ],
     "importedBy": [],
     "documents": [
+      "01-article",
       "11-article",
       "19-article",
+      "01-flow",
+      "01-files",
       "11-flow",
       "11-files",
       "19-flow",
@@ -11204,6 +12235,7 @@
       "guide-start",
       "guide-journey",
       "guide-objects",
+      "guide-principles",
       "case-fallback"
     ]
   },
@@ -11219,7 +12251,19 @@
       "I-d876823a15"
     ],
     "importedBy": [],
-    "documents": []
+    "documents": [
+      "01-article",
+      "11-article",
+      "01-flow",
+      "01-files",
+      "11-flow",
+      "11-files",
+      "B",
+      "guide-start",
+      "guide-journey",
+      "guide-objects",
+      "guide-principles"
+    ]
   },
   {
     "path": "test/unit/SearchPrimeCandidateParity.test.ts",
@@ -11229,7 +12273,15 @@
       "I-821234bfb6"
     ],
     "importedBy": [],
-    "documents": []
+    "documents": [
+      "11-article",
+      "11-flow",
+      "11-files",
+      "B",
+      "guide-start",
+      "guide-journey",
+      "guide-objects"
+    ]
   },
   {
     "path": "test/unit/SemanticMemoryCompletionStep.test.ts",
@@ -11356,7 +12408,12 @@
       "I-1a536516c2"
     ],
     "importedBy": [],
-    "documents": []
+    "documents": [
+      "19-article",
+      "19-flow",
+      "19-files",
+      "guide-journey"
+    ]
   },
   {
     "path": "test/unit/StrictPublicFiveToolCompatibility.test.ts",
@@ -11379,7 +12436,20 @@
       "I-c06f597417"
     ],
     "importedBy": [],
-    "documents": []
+    "documents": [
+      "09-article",
+      "11-article",
+      "09-flow",
+      "09-files",
+      "11-flow",
+      "11-files",
+      "B",
+      "guide-start",
+      "guide-journey",
+      "guide-objects",
+      "guide-principles",
+      "case-strict"
+    ]
   },
   {
     "path": "test/unit/StrictPublicKnowledgeResolver.test.ts",
@@ -11464,8 +12534,8 @@
       "guide-journey",
       "guide-objects",
       "guide-principles",
-      "alembic_submit_knowledge",
-      "alembic_consolidate"
+      "alembic_consolidate",
+      "case-missing-target"
     ]
   },
   {
@@ -11498,6 +12568,14 @@
     ],
     "importedBy": [],
     "documents": [
+      "12-article",
+      "12-flow",
+      "12-files",
+      "B",
+      "guide-start",
+      "guide-journey",
+      "guide-objects",
+      "guide-principles",
       "alembic_work"
     ]
   },
@@ -11654,6 +12732,7 @@
       "18-flow",
       "18-files",
       "guide-journey",
+      "guide-principles",
       "case-interrupted"
     ]
   },

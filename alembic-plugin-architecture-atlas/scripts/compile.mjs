@@ -5,7 +5,15 @@ export const files = JSON.parse(read('plans/inventory.json')),
   ast = JSON.parse(read('plans/static.json')),
   baseline = JSON.parse(read('plans/baseline.json'));
 export const { edges, defs, tests, registry } = ast;
+// 只引用已经脱敏的历史记录，独立计入图谱指纹，不扩大产品文件库存。
+export const samples = ['artifacts', 'observed'].map((key) => {
+  const file = `plans/${key}.json`;
+  return { path: `alembic-plugin-architecture-atlas/${file}`, sha: sha(read(file)) };
+});
 const aliases = {
+  artifactLog: samples[0].path,
+  observedLog: samples[1].path,
+  claudeSkill: 'plugins/alembic-claude-code/skills/alembic/SKILL.md',
   README_CN: 'README_CN.md',
   indexHost: 'lib/host-runtime/index.ts',
   ccConfig: 'plugins/alembic-claude-code/.claude-plugin/plugin.json',
@@ -23,7 +31,7 @@ const aliases = {
   coreOut: 'lib/host-runtime/mcp/core-tools/output.ts',
   localOut: 'lib/host-runtime/mcp/local-tools/output.ts',
 };
-const hashes = new Map(files.map((f) => [f.path, f.sha]));
+const hashes = new Map([...files, ...samples].map((f) => [f.path, f.sha]));
 const names = new Set(edges.map((e) => e.to));
 const stems = new Map();
 for (const f of files) {
@@ -54,13 +62,28 @@ function lines(path) {
   }
   return cache.get(path);
 }
-export function cite(key, needle) {
+export function cite(key, needle, strict = false) {
   const path = pathOf(key),
     ls = lines(path);
-  const line =
-    typeof needle === 'number'
-      ? needle
-      : ls.findIndex((s) => s.includes(needle) && !/^\s*(\/\/|\*)/.test(s)) + 1;
+  const anchored = typeof needle === 'string' && /^(\d+)@(.+)$/.exec(needle);
+  let line = Number(needle);
+  if (anchored) {
+    line = Number(anchored[1]);
+    assert(ls[line - 1]?.includes(anchored[2]), `${key} 行号与源码片段不符 ${needle}`);
+  } else if (typeof needle === 'string') {
+    const matches = ls.flatMap((s, i) =>
+      s.includes(needle) && !/^\s*(\/\/|\*)/.test(s) ? [i + 1] : [],
+    );
+    assert(matches.length, `${key} 缺少 ${needle}`);
+    if (strict) {
+      assert.equal(
+        matches.length,
+        1,
+        `${key} 存在重复定位串 ${needle}，请指定 行号@片段，匹配行 ${matches.join(',')}`,
+      );
+    }
+    line = matches[0];
+  }
   assert(line && ls[line - 1]?.trim(), `${key} 缺少 ${needle}`);
   const def = defs[path]?.filter((d) => d[1] <= line && line <= d[2]).at(-1);
   return {
@@ -80,8 +103,9 @@ export function assertion(s) {
 }
 export function meta(id, viewType, truthKind, paths, testPaths, more = []) {
   const sourcePaths = [...new Set(paths.filter((p) => hashes.has(p) && !p.startsWith('test/')))];
+  const referencedTests = [...new Set([...testPaths, ...paths.filter((p) => p.startsWith('test/'))])];
   const schemaPaths = [...new Set([pathOf('mcp-tools'), pathOf('output-contract'), ...more])];
-  const inputs = [...new Set([...sourcePaths, ...schemaPaths, ...testPaths])].sort();
+  const inputs = [...new Set([...sourcePaths, ...schemaPaths, ...referencedTests])].sort();
   assert(
     inputs.every((p) => hashes.has(p)),
     `未知来源 ${id}`,
@@ -95,9 +119,51 @@ export function meta(id, viewType, truthKind, paths, testPaths, more = []) {
     baselineCommit: baseline.commit,
     sourcePaths,
     schemaPaths,
-    testPaths: [...new Set(testPaths)],
+    testPaths: referencedTests,
     refreshTriggers: ['入口、合同、消费者或断言变更', '宿主资产或包身份变化'],
     sourceFingerprint: sha(inputs.map((p) => `${p}=${hashes.get(p)}`).join('\n')),
+  };
+}
+// 测试证据按边绑定。不能只因为同一专题引用过某个测试，就声称它覆盖图中的每一条边。
+function keyedRows(file, width) {
+  const rows = read(`maps/${file}.txt`)
+    .trim()
+    .split('\n')
+    .map((row) => row.split('|'));
+  assert(
+    rows.every((r) => r.length === width),
+    `${file} 的列数与合同不符`,
+  );
+  const map = new Map(rows.map(([key, ...values]) => [key, values]));
+  assert.equal(map.size, rows.length, `${file} 含重复键`);
+  return map;
+}
+const anchors = keyedRows('anchors', 6);
+const notes = keyedRows('notes', 4);
+const reading = keyedRows('reading', 3);
+for (const table of [notes, reading]) {
+  assert.deepEqual(
+    [...table.keys()],
+    topics.map((t) => t.id),
+  );
+}
+function citeLocation(pair) {
+  const [name, n] = pair.split(':');
+  return cite(name, Number(n));
+}
+function relationProof(key) {
+  const mapped = anchors.get(key);
+  if (!mapped) {
+    return { level: '源码定位 · 未绑定专项断言' };
+  }
+  const [role, grade, test, scope, links] = mapped;
+  assert(['直接', '间接'].includes(grade) && scope && role, `缺少断言说明 ${key}`);
+  return {
+    role,
+    level: `${grade}断言`,
+    scope,
+    check: assertion(test),
+    related: links.split(',').filter(Boolean).map(citeLocation),
   };
 }
 export function documentFor(topic) {
@@ -105,54 +171,57 @@ export function documentFor(topic) {
   const raw = read(`maps/${id}.md`).trim();
   const [spec, ...content] = raw.split('\n\n');
   const [header, ...rows] = spec.split('\n').slice(1, -1);
-  const [, noteTitle, note, more, targets] = read('maps/notes.txt')
-    .trim()
-    .split('\n')
-    .map((r) => r.split('|'))
-    .find((r) => r[0] === id);
-  const evidence = more.split(',').map((r) => {
-    const [name, n] = r.split(':');
-    return cite(name, Number(n));
-  });
+  const [noteTitle, note, more] = notes.get(id);
+  const [filesIntro, flowIntro] = reading.get(id);
+  const evidence = more.split(',').map(citeLocation);
   const [type, question, focus, coverage] = header.slice(1).split('|');
   const checks = coverage.split(' ').flatMap((test) => {
     const [key, nums] = test.split(':');
     return nums.split(',').map((n) => assertion(`${key}:${n}`));
   });
   const flow = rows.map((r) => {
-    const [code, from, to, label, key, snippet, why, branch] = r.split('|');
+    const fields = r.split('|');
+    assert(fields.length === 7 || fields.length === 8, `关系字段数错误 ${r}`);
+    const [code, from, to, label, key, snippet, why, branch] = fields;
     assert(code && from && to && label && why, r);
     return {
-      level: targets.split(',').includes(code) ? '相关断言见本专题' : '仅源码定位，未绑定专项断言',
+      ...relationProof(`${id}-${code}`),
       id: `R-${id}-${code}`,
       from,
       to,
       label,
       why,
       branch,
-      ref: cite(key, snippet),
+      ref: cite(key, snippet, true),
     };
   });
   const main = focus.split(' ').map(pathOf);
   const local = edges.filter((e) => main.includes(e.from) && main.includes(e.to));
   assert(local.length, `无直接依赖 ${id}`);
   const full = edges.filter((e) => main.includes(e.from));
-  for (const code of targets.split(',')) {
-    assert(
-      flow.some((e) => e.id === `R-${id}-${code}`),
-      `无匹配边 ${code}`,
-    );
+  for (const e of flow) {
+    if (e.check && !checks.some((c) => c.line === e.check.line && c.path === e.check.path)) {
+      checks.push(e.check);
+    }
+  }
+  for (const key of anchors.keys()) {
+    if (key.startsWith(`${id}-`)) {
+      assert(
+        flow.some((e) => e.id === `R-${key}`),
+        `失效的关系锚点 ${key}`,
+      );
+    }
   }
   const paths = [
     ...main,
     ...evidence.map((e) => e.path),
-    ...flow.map((r) => r.ref.path),
+    ...flow.flatMap((r) => [r.ref, ...(r.related || [])].map((c) => c.path)),
     ...full.map((e) => e.to),
   ];
   const metadata = meta(
     `${id}-flow`,
     type,
-    '源码交接',
+    id === '22' ? '源码与历史采样' : '源码交接',
     paths,
     checks.map((c) => c.path),
   );
@@ -160,12 +229,14 @@ export function documentFor(topic) {
     `${id}-files`,
     '文件依赖',
     'AST',
-    paths,
+    [...main, ...full.map((e) => e.to), 'package.json'],
     checks.map((c) => c.path),
   );
   const body = content.join('\n\n');
   return {
     ...topic,
+    filesIntro,
+    flowIntro,
     body,
     note,
     noteTitle,

@@ -10,12 +10,32 @@
     "title": "确认当前项目与知识可用性",
     "effect": "只读",
     "skill": "alembic 总入口",
-    "input": "无必填。aspect 省略返回概览，knowledge 看知识存在性，runtime 看诊断。",
-    "handler": "HostMcpServer:buildStatus",
+    "input": "无必填项。省略 aspect 看当前项目，knowledge 看知识存在性，runtime 看运行诊断。projectRoot 为空串按省略处理。",
+    "handler": "HostMcpServer:buildStatus,HostMcpServer:buildDiagnostics,HostMcpServer:buildColdStartKnowledgeStatus",
+    "handlers": [
+      {
+        "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+        "line": 434,
+        "symbol": "buildStatus",
+        "snippet": "\n  async buildStatus(): Promise<Record<string, unknown>> {\n    const location = projectLocationService.resolve(this.projectRoot);\n    return {"
+      },
+      {
+        "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+        "line": 497,
+        "symbol": "buildDiagnostics",
+        "snippet": "\n  async buildDiagnostics(): Promise<Record<string, unknown>> {\n    const runtime = this.#hostAdapter.resolveRuntimeContext();\n    const location = projectLocationService.resolve(this.projectRoot);"
+      },
+      {
+        "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+        "line": 483,
+        "symbol": "buildColdStartKnowledgeStatus",
+        "snippet": "\n  async buildColdStartKnowledgeStatus(): Promise<Record<string, unknown>> {\n    const status = await this.buildStatus();\n    const statusData = status.data as { knowledge?: Record<string, unknown> } | undefined;"
+      }
+    ],
     "service": "ProjectLocationService 与只读诊断",
     "core": "@alembic/core/workspace",
-    "success": "按 project、initialized、databaseExists 判断。能读状态不等于已建库。",
-    "failure": "根被拒时提供可信绝对路径，再核对项目 ID 和数据根。",
+    "success": "比较 projectRoot、projectId、dataRoot 和 databasePath。initialized 取决于数据库是否存在，查询到位置并不说明知识一定可读。",
+    "failure": "没有可信默认根或异根校验失败时，给出正确的项目绝对路径。缺少数据库可以是正常的首次状态。",
     "host": "runtime 视图按两套清单解释宿主。",
     "level": "直接",
     "refs": [
@@ -42,6 +62,36 @@
         "line": 434,
         "symbol": "buildStatus",
         "snippet": "\n  async buildStatus(): Promise<Record<string, unknown>> {\n    const location = projectLocationService.resolve(this.projectRoot);\n    return {"
+      },
+      {
+        "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+        "line": 497,
+        "symbol": "buildDiagnostics",
+        "snippet": "\n  async buildDiagnostics(): Promise<Record<string, unknown>> {\n    const runtime = this.#hostAdapter.resolveRuntimeContext();\n    const location = projectLocationService.resolve(this.projectRoot);"
+      },
+      {
+        "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+        "line": 483,
+        "symbol": "buildColdStartKnowledgeStatus",
+        "snippet": "\n  async buildColdStartKnowledgeStatus(): Promise<Record<string, unknown>> {\n    const status = await this.buildStatus();\n    const statusData = status.data as { knowledge?: Record<string, unknown> } | undefined;"
+      },
+      {
+        "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+        "line": 435,
+        "symbol": "buildStatus",
+        "snippet": "  async buildStatus(): Promise<Record<string, unknown>> {\n    const location = projectLocationService.resolve(this.projectRoot);\n    return {\n      success: true,"
+      },
+      {
+        "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+        "line": 445,
+        "symbol": "buildStatus",
+        "snippet": "          registered: location.registered,\n          ghost: location.ghost,\n          dataRoot: location.dataRoot,\n          databasePath: location.databasePath,"
+      },
+      {
+        "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+        "line": 451,
+        "symbol": "buildStatus",
+        "snippet": "        knowledge: {\n          available: location.databaseExists,\n          initialized: location.databaseExists,\n          status: location.databaseExists ? 'available' : 'unavailable',"
       },
       {
         "path": "lib/host-runtime/context/ProjectLocationService.ts",
@@ -73,6 +123,22 @@
         "symbol": "",
         "snippet": "} from '@alembic/core/shared';\nimport { WorkspaceResolver } from '@alembic/core/workspace';\n\nexport interface ProjectScopeRuntime {"
       }
+    ],
+    "labels": [
+      "声明位置",
+      "声明位置",
+      "分发条件",
+      "处理器定义",
+      "处理器定义",
+      "处理器定义",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "输入 Schema",
+      "输出投影",
+      "Core 导入"
     ],
     "schema": "export const StatusInput = z.object({\n  aspect: z.enum(['runtime', 'knowledge']).optional(),\n});",
     "sample": {
@@ -132,9 +198,17 @@
     "skill": "alembic 首次配置",
     "input": "无必填。首次默认 Ghost，standard=true 请求标准模式，force、seed 缺省为 false。",
     "handler": "HostMcpServer:initializeWorkspace",
+    "handlers": [
+      {
+        "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+        "line": 515,
+        "symbol": "initializeWorkspace",
+        "snippet": "\n  async initializeWorkspace(args: Record<string, unknown>): Promise<Record<string, unknown>> {\n    const standardExplicit = Object.hasOwn(args, 'standard');\n    const requestedMode = standardExplicit ? (args.standard === true ? 'standard' : 'ghost') : null;"
+      }
+    ],
     "service": "SetupService、工作区标记和状态回读",
     "core": "@alembic/core/workspace",
-    "success": "检查所有步骤、状态与标记一致性。成功只覆盖工作区初始化。",
+    "success": "公开结果核对 ok、results 与 statusSnapshot.initialized。初始化还要确认项目、数据根与标记一致，不能只看目录是否已经出现。",
     "failure": "已有模式冲突时不会自动切换。回读失败时先核实现有产物。",
     "host": "共用初始化 profile，适配器负责标记。",
     "level": "直接",
@@ -170,6 +244,18 @@
         "snippet": "    try {\n      const service = new SetupService({\n        projectRoot: this.projectRoot,\n        force: input.force,"
       },
       {
+        "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+        "line": 996,
+        "symbol": "verifyPostInitConsistency",
+        "snippet": "  }\n  if (!sameResolvedPath(marker.dataRoot, markerReadback.dataRoot)) {\n    return { ok: false, reason: 'marker readback resolved a different data root' };\n  }"
+      },
+      {
+        "path": "lib/host-runtime/mcp/local-tools/output.ts",
+        "line": 318,
+        "symbol": "normalizeBusinessValue",
+        "snippet": "  if (toolName === 'alembic_init' && 'status' in out) {\n    out.statusSnapshot = out.status;\n    delete out.status;\n  }"
+      },
+      {
         "path": "lib/cli/SetupService.ts",
         "line": 63,
         "symbol": "",
@@ -187,6 +273,18 @@
         "symbol": "",
         "snippet": "import type { VectorAvailability } from '@alembic/core/vector';\nimport {\n  DEFAULT_KNOWLEDGE_BASE_DIR,\n  DEFAULT_SUB_REPO_DIR,"
       }
+    ],
+    "labels": [
+      "声明位置",
+      "分发条件",
+      "处理器定义",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "输出投影",
+      "Core 导入"
     ],
     "schema": "inputSchema({\n      force: { type: 'boolean' },\n      seed: { type: 'boolean' },\n      standard: { type: 'boolean' },\n    })",
     "sample": {
@@ -208,8 +306,8 @@
         "lib/host-runtime/mcp/host/local-tool-catalog.ts",
         "lib/host-runtime/mcp/host/local-tool-dispatcher.ts",
         "lib/host-runtime/mcp/HostMcpServer.ts",
-        "lib/cli/SetupService.ts",
         "lib/host-runtime/mcp/local-tools/output.ts",
+        "lib/cli/SetupService.ts",
         "lib/host-runtime/mcp/host/tool-catalog.ts",
         "lib/host-runtime/mcp/PluginToolSurfaceCatalog.ts",
         "plugins/alembic-codex/skills/alembic/SKILL.md"
@@ -241,12 +339,26 @@
     "title": "运行生成作业或检查本地记录",
     "effect": "读写",
     "skill": "总入口的长任务",
-    "input": "op 省略走 status，列表默认 20。可按 jobId 或 kind、status 读取。bootstrap 与 rescan 要传对应 planSelection。",
-    "handler": "HostMcpServer:enqueueJob",
+    "input": "op 省略走 status，列表默认 20。job 转发 rescan 未给 reason 时会补 host-rescan。可按 jobId 或 kind、status 读取。bootstrap 与 rescan 要传对应 planSelection。",
+    "handler": "HostMcpServer:enqueueJob,HostMcpServer:readJob",
+    "handlers": [
+      {
+        "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+        "line": 771,
+        "symbol": "enqueueJob",
+        "snippet": "   */\n  async enqueueJob(\n    kind: 'bootstrap' | 'rescan',\n    args: Record<string, unknown>,"
+      },
+      {
+        "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+        "line": 871,
+        "symbol": "readJob",
+        "snippet": "\n  async readJob(args: Record<string, unknown>): Promise<Record<string, unknown>> {\n    const projectRuntime = buildProjectRuntimeContext({\n      projectRoot: this.projectRoot,"
+      }
+    ],
     "service": "PluginJobStore 创建与更新 JSON，readJob 查询",
     "core": "间接 · 生成流程使用 host-agent-workflows",
-    "success": "看 job.status 与 result 和实际 workflowTool。completed 可以只代表简报已生成。",
-    "failure": "启动缺库先 init，选择无效先修计划。NOT_FOUND 要复查当前项目和 ID。",
+    "success": "运行操作需要等工作流返回才写终态。看 job.status、job.result 和 jobRoute.workflowTool。completed 可能只表示已经生成简报。查询既能返回单条也能返回列表。",
+    "failure": "启动前会检查知识库与选择参数，执行后业务拒绝可留下 failed。若返回 NOT_FOUND，先核对请求根与 jobId。",
     "host": "按请求根隔离，不依赖某个客户端后台进程。",
     "level": "直接",
     "refs": [
@@ -275,6 +387,54 @@
         "snippet": "\n  async readJob(args: Record<string, unknown>): Promise<Record<string, unknown>> {\n    const projectRuntime = buildProjectRuntimeContext({\n      projectRoot: this.projectRoot,"
       },
       {
+        "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+        "line": 815,
+        "symbol": "enqueueJob",
+        "snippet": "      // 沿用旧 job 路由的默认触发原因，保证 rescan 报告里能区分 job 入口。\n      workflowArgs.reason = 'host-rescan';\n    }\n"
+      },
+      {
+        "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+        "line": 825,
+        "symbol": "enqueueJob",
+        "snippet": "    });\n    store.markRunning(job.id);\n    try {\n      // 走 EmbeddedToolExecutor.execute：与 alembic_bootstrap / alembic_rescan 共用插件自有"
+      },
+      {
+        "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+        "line": 829,
+        "symbol": "enqueueJob",
+        "snippet": "      // embedded McpServer（容器、actor、signal、hostTurnMeta 与 wrapHandler 错误归一）。\n      const raw = await this.embeddedToolExecutor().execute(\n        workflowTool,\n        workflowArgs,"
+      },
+      {
+        "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+        "line": 843,
+        "symbol": "enqueueJob",
+        "snippet": "        );\n        const failedJob = store.fail(job.id, new Error(outcome.message), outcome.result);\n        return failureResult(toolName, outcome.message, {\n          code: outcome.errorCode,"
+      },
+      {
+        "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+        "line": 854,
+        "symbol": "enqueueJob",
+        "snippet": "      }\n      const completedJob = store.complete(job.id, outcome.result);\n      return attachProjectRuntimeContext(\n        { success: true, data: { job: completedJob, jobRoute } },"
+      },
+      {
+        "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+        "line": 901,
+        "symbol": "readJob",
+        "snippet": "        : undefined;\n    const limit = typeof args.limit === 'number' && Number.isFinite(args.limit) ? args.limit : 20;\n    return {\n      success: true,"
+      },
+      {
+        "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+        "line": 1185,
+        "symbol": "projectJobWorkflowResult",
+        "snippet": "  try {\n    return projectCoreToolOutput(record, workflowTool);\n  } catch (err: unknown) {\n    Logger.getInstance().warn("
+      },
+      {
+        "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+        "line": 1191,
+        "symbol": "projectJobWorkflowResult",
+        "snippet": "    );\n    return businessData;\n  }\n}"
+      },
+      {
         "path": "lib/host-runtime/jobs/PluginJobStore.ts",
         "line": 152,
         "symbol": "write",
@@ -286,6 +446,22 @@
         "symbol": "LOCAL_CLEAN_OUTPUT_TOOL_NAMES",
         "snippet": "  'alembic_init',\n  'alembic_job',\n  'alembic_runtime',\n] as const;"
       }
+    ],
+    "labels": [
+      "声明位置",
+      "分发条件",
+      "处理器定义",
+      "处理器定义",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "输出投影"
     ],
     "schema": "inputSchema({\n      ...buildJobWorkflowProperties(),\n      op: { type: 'string', enum: ['bootstrap', 'rescan', 'status'] },\n      jobId: { type: 'string', description: 'op=status: read one job by id.' },\n      kind: {\n        type: 'string',\n        enum: ['bootstrap', 'rescan'],\n        description: 'op=status: filter jobs by kind.',\n      },\n      // 保持历史的自由字符串（不加 enum），避免已有调用方被客户端侧校验拒绝；未知值在 readJob 中忽略。\n      status: {\n        type: 'string',\n        description:\n          'op=status: filter jobs by status (queued | running | completed | failed | cancelled).',\n      },\n      limit: { type: 'number', description: 'op=status: maximum jobs to list (default 20).' },\n    })",
     "sample": {
@@ -342,10 +518,18 @@
     "skill": "总入口的 Cleanup",
     "input": "必填 action=cleanup。confirm 省略或非 true 只预览。",
     "handler": "HostMcpServer:cleanupRuntime",
+    "handlers": [
+      {
+        "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+        "line": 729,
+        "symbol": "cleanupRuntime",
+        "snippet": "\n  async cleanupRuntime(args: Record<string, unknown>): Promise<Record<string, unknown>> {\n    const location = projectLocationService.resolve(this.projectRoot);\n    const projectRuntime = buildProjectRuntimeContext({ projectRoot: location.projectRoot });"
+      }
+    ],
     "service": "ProjectLocationService 与文件系统",
     "core": "无直接业务调用",
     "success": "dryRun=true 只报告 targets，确认才递归删除 jobsDir。",
-    "failure": "其他动作返回 CODEX_RUNTIME_ACTION_REQUIRED。删除前核对项目、目标和必要备份。",
+    "failure": "清理参数不全时先确认公开 Schema 和错误码。删除后不会恢复作业。技能说明中提到的日志和锁，不在这个分支的删除目标内。",
     "host": "清理范围限定在当前项目，不等于卸载插件。",
     "level": "间接 · 仅校验投影，未证明删除",
     "refs": [
@@ -380,11 +564,26 @@
         "snippet": "\n    rmSync(targets.jobsDir, { force: true, recursive: true });\n    return {\n      success: true,"
       },
       {
+        "path": "plugins/alembic-codex/skills/alembic/SKILL.md",
+        "line": 76,
+        "symbol": "",
+        "snippet": "\nPlugin uninstall never removes user data. Use `alembic_runtime` for explicit cleanup. The default call is a dry run; `confirm=true` only removes Plugin runtime state, logs, locks, and job files.\n\n## Related Skills"
+      },
+      {
         "path": "lib/host-runtime/mcp/local-tools/output.ts",
         "line": 14,
         "symbol": "LOCAL_CLEAN_OUTPUT_TOOL_NAMES",
         "snippet": "  'alembic_job',\n  'alembic_runtime',\n] as const;\n"
       }
+    ],
+    "labels": [
+      "声明位置",
+      "分发条件",
+      "处理器定义",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "输出投影"
     ],
     "schema": "{\n      ...inputSchema({\n        action: { type: 'string', enum: ['cleanup'] },\n        confirm: { type: 'boolean' },\n      }),\n      required: ['action'],\n    }",
     "sample": {
@@ -406,10 +605,10 @@
         "lib/host-runtime/mcp/host/local-tool-catalog.ts",
         "lib/host-runtime/mcp/host/local-tool-dispatcher.ts",
         "lib/host-runtime/mcp/HostMcpServer.ts",
+        "plugins/alembic-codex/skills/alembic/SKILL.md",
         "lib/host-runtime/mcp/local-tools/output.ts",
         "lib/host-runtime/mcp/host/tool-catalog.ts",
-        "lib/host-runtime/mcp/PluginToolSurfaceCatalog.ts",
-        "plugins/alembic-codex/skills/alembic/SKILL.md"
+        "lib/host-runtime/mcp/PluginToolSurfaceCatalog.ts"
       ],
       "schemaPaths": [
         "lib/shared/schemas/mcp-tools.ts",
@@ -440,10 +639,18 @@
     "skill": "alembic、alembic-recipes",
     "input": "允许空对象。query、context、limit 与过滤字段可选，检索管线的 limit 缺省 10，如给定为 1 至 100。",
     "handler": "agent-public-tools:primeHandler",
+    "handlers": [
+      {
+        "path": "lib/host-runtime/mcp/handlers/agent-public-tools.ts",
+        "line": 189,
+        "symbol": "primeHandler",
+        "snippet": "\nexport async function primeHandler(ctx: McpContext, args: AgentPrimeArgs) {\n  const intake = buildPrimeToolContext(args);\n  const detailRefs = buildBaseDetailRefs('alembic_prime', intake.sourceRefs);"
+      }
+    ],
     "service": "PrimeSearchPipeline 和只读知识服务",
     "core": "@alembic/core/search",
-    "success": "看 primePackage、候选 ID 与 detailRefs。primeRef 用于后续对齐，不能证明已采用规则。",
-    "failure": "无库时 degraded。补齐库或修复发布路由，旧 intentRef 被严格拒绝。",
+    "success": "先看实际材料 primeKnowledgeMaterial、候选与 detailRefs。primeRef 记录材料交付。若还有推荐查询或详情引用，按初始化指引检索后再判断完整规则。",
+    "failure": "普通缺库和严格发布没有活动路由都可能是 degraded。前者 ok 为真，后者为假。旧 intentRef 会被严格校验拒绝。",
     "host": "宿主决定怎样使用上下文。",
     "level": "直接",
     "refs": [
@@ -485,9 +692,33 @@
       },
       {
         "path": "lib/service/task/PrimeSearchPipeline.ts",
+        "line": 91,
+        "symbol": "search",
+        "snippet": "    const items = ((response.items || []) as SearchResultItem[]).map(projectPrimeCandidate);\n    const knowledge = items.filter((r) => r.kind !== 'rule').slice(0, limit);\n    const rules = items.filter((r) => r.kind === 'rule').slice(0, limit);\n    return {"
+      },
+      {
+        "path": "lib/service/task/PrimeSearchPipeline.ts",
         "line": 166,
         "symbol": "boundedLimit",
         "snippet": "function boundedLimit(value: unknown): number {\n  return typeof value === 'number' && Number.isInteger(value) && value > 0\n    ? Math.min(100, value)\n    : 10;"
+      },
+      {
+        "path": "lib/host-runtime/mcp/public-tools/output.ts",
+        "line": 1089,
+        "symbol": "projectKnownUnavailableAgentOutput",
+        "snippet": "    nextActions: input.nextActions,\n    ok: !input.strictRouteUnavailable,\n    result,\n    toolName,"
+      },
+      {
+        "path": "plugins/alembic-codex/skills/alembic/SKILL.md",
+        "line": 28,
+        "symbol": "",
+        "snippet": "2. Treat an empty Prime result as a truthful no-match result, not as a readiness or trust failure.\n3. Immediately after a prime result, make a developer-visible receipt shout in your own words from `primeKnowledgeMaterial`: briefly and actively shout as the host agent or \"I\" which Recipe constraints, Guard rules, patterns, or judgment basis you accepted, or say you received no usable project knowledge because the result was empty or degraded. This must be the next visible response before any search, code reading, edit, Guard check, or final summary. Keep evidence refs in the payload for later verification or user-requested citations; do not dump paths or line numbers by default. Do not make \"Alembic prime\", prime, or any tool/process the speaker or subject of the visible receipt.\n4. Use `alembic_work` when the user has asked for concrete implementation, fix, refactor, review, or other evidence-producing work.\n5. Use `alembic_recipe_map`, `alembic_search`, or `alembic_graph` when more project context is needed."
+      },
+      {
+        "path": "lib/host-runtime/mcp/host/guidance.ts",
+        "line": 104,
+        "symbol": "buildConsumptionLoopPlaybookLine",
+        "snippet": "  if (hasPrime && hasSearch) {\n    return 'Project knowledge consumption: after `alembic_prime` returns recommendedQueries or detailRefs, call `alembic_search` first for exact Recipe detail, project standards, conventions, or prior decisions before treating guidance as consumed.';\n  }\n  if (hasSearch) {"
       },
       {
         "path": "lib/shared/schemas/mcp-tools.ts",
@@ -507,6 +738,22 @@
         "symbol": "",
         "snippet": "import type { SearchResultItem, SlimSearchResult } from '@alembic/core/search';\nimport { slimSearchResult } from '@alembic/core/search';\n\n// ── Types ───────────────────────────────────────────"
       }
+    ],
+    "labels": [
+      "声明位置",
+      "分发条件",
+      "处理器定义",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "输入 Schema",
+      "输出投影",
+      "Core 导入"
     ],
     "schema": "export const PrimeInput = z\n  .object({\n    projectRoot: z\n      .string()\n      .min(1)\n      .max(1200)\n      .optional()\n      .describe('Absolute target project root supplied by the host runtime'),\n    query: z.string().min(1).max(1200).optional().describe('Optional knowledge query'),\n    context: z.string().min(1).max(1200).optional().describe('Optional request context'),\n    limit: z\n      .number()\n      .int()\n      .min(1)\n      .max(100)\n      .optional()\n      .describe('Bounded canonical candidate count shared with Search'),\n    language: z.string().min(1).max(120).optional(),\n    module: z.string().min(1).max(240).optional(),\n    kind: z.enum(['all', 'rule', 'pattern', 'fact', 'guide', 'decision', 'standard']).optional(),\n    category: z.string().min(1).max(240).optional(),\n    dimensionId: z.string().min(1).max(240).optional(),\n    knowledgeType: z.string().min(1).max(240).optional(),\n    scope: z.string().min(1).max(240).optional(),\n    tags: z.array(z.string().min(1).max(120)).max(20).optional(),\n  })\n  .strict()\n  .describe('Request-scoped Alembic Recipe and Guard priming. All fields are optional.');",
     "sample": {
@@ -530,12 +777,13 @@
         "lib/host-runtime/mcp/handlers/agent-public-tools.ts",
         "lib/host-runtime/mcp/host/read-only-prime-executor.ts",
         "lib/service/task/PrimeSearchPipeline.ts",
-        "lib/shared/schemas/mcp-tools.ts",
         "lib/host-runtime/mcp/public-tools/output.ts",
+        "plugins/alembic-codex/skills/alembic/SKILL.md",
+        "lib/host-runtime/mcp/host/guidance.ts",
+        "lib/shared/schemas/mcp-tools.ts",
         "lib/host-runtime/mcp/host/tool-catalog.ts",
         "lib/host-runtime/mcp/HostMcpServer.ts",
-        "lib/host-runtime/mcp/PluginToolSurfaceCatalog.ts",
-        "plugins/alembic-codex/skills/alembic/SKILL.md"
+        "lib/host-runtime/mcp/PluginToolSurfaceCatalog.ts"
       ],
       "schemaPaths": [
         "lib/shared/schemas/mcp-tools.ts",
@@ -550,7 +798,7 @@
         "入口、合同、消费者或断言变更",
         "宿主资产或包身份变化"
       ],
-      "sourceFingerprint": "4e98bb75d1fe1fdedda930a2388d8935cfe54ae0e4467a3a58f093428d51599f"
+      "sourceFingerprint": "4248a436a3f7863284fdca81e87e273ed2e537397dc80a2d2c4bee54431b19b2"
     }
   },
   {
@@ -566,10 +814,18 @@
     "skill": "alembic-recipes",
     "input": "默认 operation=search、mode=auto、kind=all、limit=10、detailLevel=summary。需要 query、keywords 或明确过滤条件之一。get/expand 要 refId、id 或 detailRefId。",
     "handler": "search:search",
+    "handlers": [
+      {
+        "path": "lib/host-runtime/mcp/handlers/search.ts",
+        "line": 29,
+        "symbol": "search",
+        "snippet": "\nexport async function search(ctx: McpContext, args: SearchArgs = {}) {\n  const operation = normalizeOperation(args.operation);\n  const identity = requestIdentity(ctx);"
+      }
+    ],
     "service": "只读快照、SearchEngine 和 KnowledgeRetrievalPolicy",
     "core": "@alembic/core/search",
-    "success": "看 items、actualMode 与 diagnostics。详情路径看 found，零命中不必然失败。",
-    "failure": "语义不可用可退到关键词。缺库、严格发布不可用和详情缺失有不同提示。",
+    "success": "普通检索比较 result.requestedMode 与 actualMode，再读 items、detailRefs 和 diagnostics。详情操作看 result.found。处理器返回的顶层 sources 是空数组，可用 knowledge: 引用继续取详情。",
+    "failure": "语义不可用可降为关键词。普通缺库返回 ok=true、degraded。严格发布无活动路由返回 ok=false、blocked。详情未命中有 search-detail-not-found。",
     "host": "共用检索策略，输入文本由宿主组织。",
     "level": "直接",
     "refs": [
@@ -610,6 +866,42 @@
         "snippet": "    const engine = ctx.container.get('searchEngine') as SearchEngineLike;\n    const response = await engine.search(query, searchOptions(args, requestedMode, limit));\n    items = Array.isArray(response.items) ? response.items.slice(0, limit) : [];\n    const route = publicSearchRoute("
       },
       {
+        "path": "lib/host-runtime/mcp/handlers/search.ts",
+        "line": 145,
+        "symbol": "search",
+        "snippet": "    detailRefs: items.map((item) => ({\n      id: `knowledge:${String(item.id ?? 'unknown')}`,\n      kind: 'knowledge-detail',\n    })),"
+      },
+      {
+        "path": "lib/host-runtime/mcp/handlers/search.ts",
+        "line": 148,
+        "symbol": "search",
+        "snippet": "    })),\n    sources: [],\n    diagnostics,\n    nextActions: [],"
+      },
+      {
+        "path": "lib/host-runtime/mcp/handlers/search.ts",
+        "line": 186,
+        "symbol": "normalizeRefId",
+        "snippet": "  }\n  return value.trim().replace(/^knowledge(?:-detail)?:/, '');\n}\n"
+      },
+      {
+        "path": "lib/service/project-knowledge-context/contracts/AlembicSearchOutput.ts",
+        "line": 121,
+        "symbol": "createAlembicSearchMcpResult",
+        "snippet": "export function createAlembicSearchMcpResult(output: AlembicSearchOutput): CallToolResult {\n  const structuredContent = AlembicSearchOutputSchema.parse(output);\n  return AlembicSearchMcpResultSchema.parse({\n    content: [{ type: 'text', text: structuredContent.summary }],"
+      },
+      {
+        "path": "lib/host-runtime/mcp/output-contract.ts",
+        "line": 408,
+        "symbol": "serializeMcpToolResult",
+        "snippet": "  if (isMcpCallToolResult(value)) {\n    return reprojectNonConformingErrorToolResult(toolName, value);\n  }\n  const { payload, transportMeta } = splitMcpTransportMetadata(value);"
+      },
+      {
+        "path": "lib/host-runtime/mcp/knowledge-context-tools/search-output.ts",
+        "line": 109,
+        "symbol": "buildAlembicSearchUnavailableOutput",
+        "snippet": "    ok: !unavailable.strictRouteUnavailable,\n    status: unavailable.strictRouteUnavailable ? 'blocked' : 'degraded',\n    tool: 'alembic_search',\n    toolName: 'alembic_search',"
+      },
+      {
         "path": "lib/shared/schemas/mcp-tools.ts",
         "line": 398,
         "symbol": "SearchInput",
@@ -627,6 +919,23 @@
         "symbol": "",
         "snippet": "import { resolve } from 'node:path';\nimport {\n  HybridCandidateRetriever,\n  KnowledgeRetrievalPolicy,"
       }
+    ],
+    "labels": [
+      "声明位置",
+      "分发条件",
+      "处理器定义",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "输入 Schema",
+      "输出投影",
+      "Core 导入"
     ],
     "schema": "export const SearchInput = z\n  .object({\n    operation: z\n      .enum(['search', 'get', 'expand'])\n      .default('search')\n      .describe('search=检索候选 | get=按 ref/id 获取详情 | expand=按 ref/id 展开上下文'),\n    query: z.string().min(1).max(4000).optional().describe('Explicit search query text.'),\n    keywords: z\n      .array(z.string().min(1).max(120))\n      .max(40)\n      .optional()\n      .describe('Optional keyword hints for recipe/knowledge search.'),\n    mode: z\n      .enum(['auto', 'keyword', 'semantic'])\n      .default('auto')\n      .describe('auto=自动选策略 | keyword=精确匹配 | semantic=向量语义'),\n    kind: SearchKindInput.default('all').describe(\n      '过滤知识类型: all/rule/pattern/fact/guide/decision/standard'\n    ),\n    category: z.string().min(1).max(160).optional(),\n    dimensionId: z.string().min(1).max(160).optional(),\n    knowledgeType: z.string().min(1).max(160).optional(),\n    scope: z.string().min(1).max(160).optional(),\n    tags: z.array(z.string().min(1).max(120)).max(40).optional(),\n    refId: z.string().min(1).max(240).optional().describe('get/expand 的知识 refId'),\n    id: z.string().min(1).max(240).optional().describe('get/expand 的知识 id 别名'),\n    detailRefId: z.string().min(1).max(240).optional().describe('get/expand 的 detailRefId'),\n    limit: z.number().int().min(1).max(100).default(10),\n    language: z.string().optional().describe('按编程语言过滤，如 swift/typescript'),\n    activeFile: z\n      .string()\n      .min(1)\n      .max(2000)\n      .optional()\n      .describe('Optional active file hint for ProjectContext follow-up guidance.'),\n    module: z\n      .string()\n      .min(1)\n      .max(240)\n      .optional()\n      .describe('Optional module hint for ProjectContext follow-up guidance.'),\n    projectRoot: z.string().min(1).max(2000).optional(),\n    detailLevel: z.enum(['summary', 'standard', 'detailed']).default('summary'),\n    budget: SearchBudgetInput.optional(),\n    freshnessPolicy: KnowledgeContextFreshnessInput.optional(),\n  })\n  .passthrough()\n  .superRefine((input, ctx) => {\n    const ref = input.refId ?? input.id ?? input.detailRefId;\n    if (input.operation === 'search') {\n      const hasQuery = typeof input.query === 'string' && input.query.length > 0;\n      const hasKeywords = (input.keywords?.length ?? 0) > 0;\n      const hasExplicitFilter =\n        input.kind !== 'all' ||\n        typeof input.category === 'string' ||\n        typeof input.dimensionId === 'string' ||\n        typeof input.knowledgeType === 'string' ||\n        typeof input.scope === 'string' ||\n        typeof input.language === 'string' ||\n        (input.tags?.length ?? 0) > 0;\n      if (!hasQuery && !hasKeywords && !hasExplicitFilter) {\n        ctx.addIssue({\n          code: 'custom',\n          message: 'query, keywords, or explicit Recipe metadata filters are required for search',\n          path: ['query'],\n        });\n      }\n      return;\n    }\n    if (!ref) {\n      ctx.addIssue({\n        code: 'custom',\n        message: 'refId, id, or detailRefId is required for get/expand operations',\n        path: ['refId'],\n      });\n    }\n  });",
     "sample": {
@@ -649,8 +958,10 @@
         "lib/host-runtime/mcp/host/embedded-executor.ts",
         "lib/host-runtime/mcp/handlers/search.ts",
         "lib/host-runtime/mcp/host/read-only-search-executor.ts",
-        "lib/shared/schemas/mcp-tools.ts",
+        "lib/service/project-knowledge-context/contracts/AlembicSearchOutput.ts",
+        "lib/host-runtime/mcp/output-contract.ts",
         "lib/host-runtime/mcp/knowledge-context-tools/search-output.ts",
+        "lib/shared/schemas/mcp-tools.ts",
         "lib/host-runtime/mcp/host/tool-catalog.ts",
         "lib/host-runtime/mcp/HostMcpServer.ts",
         "lib/host-runtime/mcp/PluginToolSurfaceCatalog.ts",
@@ -669,7 +980,7 @@
         "入口、合同、消费者或断言变更",
         "宿主资产或包身份变化"
       ],
-      "sourceFingerprint": "282aa26bb0b5de991151e179f1ebf63468bbfb66a9aed014cf9aa6eccfce4d34"
+      "sourceFingerprint": "d1be495082a9c4f94f2f957ad304b8bdb6606f28ca257226482bf7d54339c54a"
     }
   },
   {
@@ -685,10 +996,18 @@
     "skill": "alembic-structure",
     "input": "无统一必填。默认 queryKind=map、direction=both、maxDepth=2、detailLevel=summary。path 需要起终点引用，具体操作还要锚点。",
     "handler": "structure:graph",
+    "handlers": [
+      {
+        "path": "lib/host-runtime/mcp/handlers/structure.ts",
+        "line": 202,
+        "symbol": "graph",
+        "snippet": "\nexport async function graph(ctx: McpContext, args: GraphArgs = {}) {\n  const execution = ctx.projectContextExecution;\n  if (args.cursor || args.cancelCursor) {"
+      }
+    ],
     "service": "ProjectGraphProvider 与 ProjectContextBuildSessionManager",
     "core": "@alembic/core/project-context",
-    "success": "核对返回节点、关系和续页。未建知识库时仍可在临时区维护索引。",
-    "failure": "无效锚点先取地图，再使用同一项目的引用。中断时核对续页是否仍有效。",
+    "success": "检查节点、关系和 continuation，确认是否还有下一页。运行索引与业务知识库各有位置，临时区存在本身不能证明项目已初始化。",
+    "failure": "锚点无效时先取地图。有游标就沿原项目续页，出现 PROJECT_CONTEXT_FACTS_CHANGED 时应开始新查询。",
     "host": "共用项目事实，宿主提供的工作区候选可不同。",
     "level": "直接",
     "refs": [
@@ -712,9 +1031,21 @@
       },
       {
         "path": "lib/host-runtime/mcp/host/read-only-graph-executor.ts",
+        "line": 46,
+        "symbol": "executeReadOnlyGraph",
+        "snippet": "    ? projectRuntime\n    : withUninitializedGraphDataRoot(projectRuntime, projectRoot);\n  const dataRoot = resolve(requireIdentityPath(graphRuntime.identity.dataRoot, 'dataRoot'));\n  const container: McpServiceContainer = {"
+      },
+      {
+        "path": "lib/host-runtime/mcp/host/read-only-graph-executor.ts",
         "line": 64,
         "symbol": "executeReadOnlyGraph",
         "snippet": "  const ctx: McpContext = { container, projectRuntime: graphRuntime, projectContextExecution };\n  return graph(ctx, args);\n}\n"
+      },
+      {
+        "path": "lib/host-runtime/mcp/handlers/structure.ts",
+        "line": 224,
+        "symbol": "graph",
+        "snippet": "    }\n    const page = await execution.buildSessions.readContinuation<GraphPageEntry>({\n      cursor,\n      projectRoot,"
       },
       {
         "path": "lib/host-runtime/mcp/handlers/structure.ts",
@@ -724,9 +1055,21 @@
       },
       {
         "path": "lib/host-runtime/mcp/handlers/structure.ts",
+        "line": 250,
+        "symbol": "graph",
+        "snippet": "    if (progressive) {\n      const page = await execution.buildSessions.publishLiveContinuation({\n        context: graphContinuationBase,\n        itemKey: graphPageEntryKey,"
+      },
+      {
+        "path": "lib/host-runtime/mcp/handlers/structure.ts",
         "line": 261,
         "symbol": "graph",
         "snippet": "  }\n  const output = await defaultProjectGraphProvider.resolveAlembicGraph(input, providerOptions);\n  const factSessionRef = output.meta.projectContext?.factSessionRef;\n  if (!execution || !factSessionRef) {"
+      },
+      {
+        "path": "lib/host-runtime/mcp/handlers/structure.ts",
+        "line": 266,
+        "symbol": "graph",
+        "snippet": "  }\n  const page = await execution.buildSessions.publishContinuation({\n    context: graphContinuationBase(output),\n    factSessionRef,"
       },
       {
         "path": "lib/service/project-knowledge-context/project/ProjectGraphProvider.ts",
@@ -752,6 +1095,22 @@
         "symbol": "",
         "snippet": "} from '@alembic/core/project-context';\nimport {\n  EXTENSION_PARSER_LANGUAGE,\n  getCodeGraphProjectContextIdentity,"
       }
+    ],
+    "labels": [
+      "声明位置",
+      "分发条件",
+      "处理器定义",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "输入 Schema",
+      "输出投影",
+      "Core 导入"
     ],
     "schema": "export const GraphInput = z\n  .object({\n    queryKind: z\n      .enum(GRAPH_QUERY_KINDS)\n      .optional()\n      .describe(\n        'ProjectContext graph query class (defaults to map). ProjectContext kinds: space|repo|map|module|module-layers|file-flow|file-symbols|source-slice|anchor-range. Derived traversals over ProjectContext refs/relations: path|impact|neighborhood|stats.'\n      ),\n    refId: z\n      .string()\n      .min(1)\n      .max(240)\n      .optional()\n      .describe('ProjectContext ref/node id anchor for module/file/anchor/impact/neighborhood.'),\n    fromRefId: z\n      .string()\n      .min(1)\n      .max(240)\n      .optional()\n      .describe('path queryKind source ProjectContext ref/node id.'),\n    toRefId: z\n      .string()\n      .min(1)\n      .max(240)\n      .optional()\n      .describe('path queryKind target ProjectContext ref/node id.'),\n    filePath: z\n      .string()\n      .min(1)\n      .max(2000)\n      .optional()\n      .describe('Target file for file-flow/file-symbols/source-slice/anchor-range.'),\n    symbolName: z.string().min(1).max(240).optional(),\n    line: z\n      .number()\n      .int()\n      .min(1)\n      .max(1_000_000)\n      .optional()\n      .describe('Anchor line for source-slice/anchor-range.'),\n    radius: z\n      .object({\n        maxDepth: z.number().int().min(1).max(10).optional(),\n        beforeLines: z.number().int().min(0).max(400).optional(),\n        afterLines: z.number().int().min(0).max(400).optional(),\n        relationHops: z.number().int().min(0).max(10).optional(),\n      })\n      .strict()\n      .optional()\n      .describe('Bounded traversal/source radius for derived and anchor queryKinds.'),\n    relationType: z\n      .enum([\n        'partOf',\n        'dependsOn',\n        'imports',\n        'exports',\n        'definesSymbol',\n        'referencesSymbol',\n        'calls',\n        'calledBy',\n        'ownsFile',\n        'entrypointFor',\n      ])\n      .optional(),\n    query: z.string().min(1).max(4000).optional(),\n    activeFile: z.string().min(1).max(2000).optional(),\n    hostDeclaredIntent: HostDeclaredIntentInput.optional().describe(\n      'Optional host-declared intent frame; query is used when query is omitted.'\n    ),\n    sourceRefs: z\n      .array(z.string().min(1).max(240))\n      .max(80)\n      .optional()\n      .describe('Optional non-private ProjectContext source refs.'),\n    sourceEvidenceRefs: z.array(z.string().min(1).max(240)).max(80).optional(),\n    projectRoot: z.string().min(1).max(2000).optional(),\n    cursor: z.string().min(1).max(240).optional(),\n    cancelCursor: z.string().min(1).max(240).optional(),\n    pageSize: z.number().int().min(1).max(200).optional(),\n    detailLevel: z.literal('summary').default('summary'),\n    budget: GraphBudgetInput.optional(),\n    // ── Deprecated stale-input aliases (handler-boundary normalization only) ──\n    // Not the public contract; retained so cached host arguments still parse and\n    // normalize onto queryKind without a second behavior branch.\n    operation: z\n      .enum(['query', 'impact', 'path', 'stats', 'neighborhood'])\n      .optional()\n      .describe('Deprecated: legacy operation; normalized onto queryKind.'),\n    nodeId: z.string().min(1).max(240).optional(),\n    nodeType: GraphNodeTypeEnum.optional(),\n    fromId: z.string().optional(),\n    toId: z.string().optional(),\n    fromType: GraphNodeTypeEnum.optional(),\n    toType: GraphNodeTypeEnum.optional(),\n    direction: z.enum(['out', 'in', 'both']).default('both'),\n    maxDepth: z.number().int().min(1).max(10).default(2),\n  })\n  .strict();",
     "sample": {
@@ -809,12 +1168,20 @@
     "title": "把 Recipe 放到项目结构上",
     "effect": "只读",
     "skill": "alembic-structure、alembic-recipes",
-    "input": "focus 默认顶层 space。显式 focus 要 kind。includeRecipes 与 includeRollups 的声明默认 true，detailLevel 为 summary。",
+    "input": "focus 默认顶层 space。传入 focus 时 kind 必填。includeRecipes 和 includeRollups 默认 true。挂载上限默认 50、节点上限 60，分页还受字节预算限制。",
     "handler": "recipe-map:recipeMap",
-    "service": "RecipeMapProvider、挂载与聚合",
-    "core": "@alembic/core/service/planFacts",
-    "success": "看 recipeMounts 和 recipeRollups，区分直接挂载与后代汇总。",
-    "failure": "缺库会降级。若只想看结构可独立使用 graph。",
+    "handlers": [
+      {
+        "path": "lib/host-runtime/mcp/handlers/recipe-map.ts",
+        "line": 106,
+        "symbol": "recipeMap",
+        "snippet": "\nexport async function recipeMap(ctx: McpContext, args: RecipeMapArgs = {}) {\n  const identity = requireRequestProjectRuntime(ctx).identity;\n  const projectRoot = acceptedRecipeMapControlRoot(identity);"
+      }
+    ],
+    "service": "RecipeMapProvider.resolveBoundedRecipeMap 读取结构区域、来源引用与条目，计算挂载和汇总。",
+    "core": "@alembic/core/recipe-context-capabilities",
+    "success": "比较 recipeMounts、recipeRollups 与 conservation。共同祖先上的挂载、子级汇总与当前页展示量不能相互替代。",
+    "failure": "普通缺库时 degraded，严格发布没有活动路由时 failed。只需要结构时可以单独使用 Graph。",
     "host": "两端共用挂载结构。",
     "level": "直接",
     "refs": [
@@ -844,15 +1211,51 @@
       },
       {
         "path": "lib/host-runtime/mcp/handlers/recipe-map.ts",
-        "line": 148,
+        "line": 147,
         "symbol": "recipeMap",
-        "snippet": "    ? await defaultRecipeMapProvider.resolveBoundedRecipeMap(request, deps)\n    : await defaultRecipeMapProvider.resolveRecipeMap(request, deps);\n  const factSessionRef = output.meta.factSessionRef;\n  if (!execution || !factSessionRef) {"
+        "snippet": "  const output = execution\n    ? await defaultRecipeMapProvider.resolveBoundedRecipeMap(request, deps)\n    : await defaultRecipeMapProvider.resolveRecipeMap(request, deps);\n  const factSessionRef = output.meta.factSessionRef;"
       },
       {
-        "path": "lib/service/project-knowledge-context/recipe-map/RecipeMapProvider.ts",
-        "line": 9,
-        "symbol": "",
-        "snippet": "\nimport { jsonByteLength } from '@alembic/core/service/planFacts';\nimport {\n  ALEMBIC_RECIPE_MAP_OUTPUT_CONTRACT_VERSION,"
+        "path": "lib/host-runtime/mcp/handlers/recipe-map.ts",
+        "line": 159,
+        "symbol": "recipeMap",
+        "snippet": "    items,\n    pageSize: recipeMapContinuationPageSize(context, items, args.pageSize ?? 100),\n    projectRoot,\n  });"
+      },
+      {
+        "path": "lib/host-runtime/mcp/handlers/recipe-map.ts",
+        "line": 538,
+        "symbol": "normalizeRecipeMapRequest",
+        "snippet": "    includeRecipes: args.includeRecipes !== false,\n    includeRollups: args.includeRollups !== false,\n    recipeMountLimit: clampInt(args.recipeMountLimit, 50, 0, 200),\n    nodeLimit: clampInt(args.nodeLimit, 60, 1, 500),"
+      },
+      {
+        "path": "lib/host-runtime/mcp/handlers/recipe-map.ts",
+        "line": 590,
+        "symbol": "buildRecipeMapDeps",
+        "snippet": "  const resolveRegion: RecipeMapDeps['resolveRegion'] = (focus, projectRoot, radius, nodeLimit) =>\n    defaultProjectGraphProvider.resolveProjectContextRegion(\n      { focus, projectRoot, radius, ...(nodeLimit === undefined ? {} : { nodeLimit }) },\n      graphExecution"
+      },
+      {
+        "path": "lib/host-runtime/mcp/handlers/recipe-map.ts",
+        "line": 638,
+        "symbol": "buildRecipeMapDeps",
+        "snippet": "    querySourceRefs: async (query) => {\n      const envelope = await recipeContext.execute({\n        kind: 'source-refs',\n        payload: query.pathPrefix ? { pathPrefix: query.pathPrefix } : {},"
+      },
+      {
+        "path": "lib/host-runtime/mcp/handlers/recipe-map.ts",
+        "line": 661,
+        "symbol": "buildRecipeMapDeps",
+        "snippet": "      for (let page = 1; page <= 10_000; page += 1) {\n        const envelope = await recipeContext.execute({\n          kind: 'list',\n          payload: { filter: {}, page, pageSize },"
+      },
+      {
+        "path": "lib/host-runtime/mcp/handlers/recipe-map.ts",
+        "line": 732,
+        "symbol": "buildRecipeContextService",
+        "snippet": "  try {\n    return createRecipeContextServiceFromCore({\n      knowledge: knowledge as Parameters<typeof createRecipeContextServiceFromCore>[0]['knowledge'],\n      sourceRefRepository: sourceRefRepository as Parameters<"
+      },
+      {
+        "path": "lib/host-runtime/mcp/knowledge-context-tools/recipe-map-output.ts",
+        "line": 126,
+        "symbol": "buildAlembicRecipeMapUnavailableOutput",
+        "snippet": "    projectRoot: unavailable.projectRoot,\n    status: strict ? 'failed' : 'degraded',\n    summary,\n  });"
       },
       {
         "path": "lib/shared/schemas/mcp-tools.ts",
@@ -867,11 +1270,28 @@
         "snippet": "\nexport const RECIPE_MAP_CLEAN_OUTPUT_TOOL_NAMES = ['alembic_recipe_map'] as const;\n\nconst AlembicRecipeMapCleanOutputSchema = AlembicRecipeMapOutputSchema.extend({"
       },
       {
-        "path": "lib/service/project-knowledge-context/recipe-map/RecipeMapProvider.ts",
+        "path": "lib/host-runtime/mcp/handlers/recipe-map.ts",
         "line": 9,
         "symbol": "",
-        "snippet": "\nimport { jsonByteLength } from '@alembic/core/service/planFacts';\nimport {\n  ALEMBIC_RECIPE_MAP_OUTPUT_CONTRACT_VERSION,"
+        "snippet": " */\nimport {\n  createRecipeContextServiceFromCore,\n  type RecipeContextEnvelope,"
       }
+    ],
+    "labels": [
+      "声明位置",
+      "分发条件",
+      "处理器定义",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "输入 Schema",
+      "输出投影",
+      "Core 导入"
     ],
     "schema": "export const RecipeMapInput = z\n  .object({\n    focus: z\n      .object({\n        kind: z.enum(['space', 'repo', 'map', 'module', 'file', 'symbol', 'anchor']),\n        refId: z.string().min(1).max(240).optional(),\n        nodeId: z.string().min(1).max(240).optional(),\n        filePath: z.string().min(1).max(2000).optional(),\n        line: z.number().int().min(1).max(1_000_000).optional(),\n        sourceRef: z.string().min(1).max(400).optional(),\n        moduleName: z.string().min(1).max(240).optional(),\n        repoId: z.string().min(1).max(240).optional(),\n      })\n      .strict()\n      .optional()\n      .describe(\n        'ProjectContext focus; defaults to space (top-level). Shares ref ids with alembic_graph.'\n      ),\n    radius: z\n      .object({\n        upLevels: z.number().int().min(0).max(10).optional(),\n        downLevels: z.number().int().min(0).max(10).optional(),\n        relationHops: z.number().int().min(0).max(10).optional(),\n        beforeLines: z.number().int().min(0).max(400).optional(),\n        afterLines: z.number().int().min(0).max(400).optional(),\n      })\n      .strict()\n      .optional(),\n    projectRoot: z.string().min(1).max(2000).optional(),\n    cursor: z.string().min(1).max(240).optional(),\n    cancelCursor: z.string().min(1).max(240).optional(),\n    pageSize: z.number().int().min(1).max(200).optional(),\n    detailLevel: z.literal('summary').default('summary'),\n    activeFile: z.string().min(1).max(2000).optional(),\n    includeRecipes: z.boolean().default(true),\n    includeRollups: z.boolean().default(true),\n    recipeMountLimit: z.number().int().min(0).max(200).optional(),\n    nodeLimit: z.number().int().min(1).max(500).optional(),\n    servingCoverageOffset: z.number().int().min(0).max(1_000_000).optional(),\n    servingCoverageLimit: z.number().int().min(1).max(50).optional(),\n  })\n  .strict();",
     "sample": {
@@ -894,9 +1314,8 @@
         "lib/host-runtime/mcp/host/embedded-executor.ts",
         "lib/host-runtime/mcp/handlers/recipe-map.ts",
         "lib/host-runtime/mcp/host/read-only-recipe-map-executor.ts",
-        "lib/service/project-knowledge-context/recipe-map/RecipeMapProvider.ts",
-        "lib/shared/schemas/mcp-tools.ts",
         "lib/host-runtime/mcp/knowledge-context-tools/recipe-map-output.ts",
+        "lib/shared/schemas/mcp-tools.ts",
         "lib/host-runtime/mcp/host/tool-catalog.ts",
         "lib/host-runtime/mcp/HostMcpServer.ts",
         "lib/host-runtime/mcp/PluginToolSurfaceCatalog.ts",
@@ -915,7 +1334,7 @@
         "入口、合同、消费者或断言变更",
         "宿主资产或包身份变化"
       ],
-      "sourceFingerprint": "1dcd49c19c82ce537d8f81d0f63f0c2d04be58e41c26750d86f147e32458257a"
+      "sourceFingerprint": "f927bec0f9ccc4fc8f2cef9c798e9fe12ea05b2a40646af3e3ecd6d75f80535b"
     }
   },
   {
@@ -930,11 +1349,25 @@
     "effect": "会话",
     "skill": "alembic 编码流程",
     "input": "phase 必填。start 需可识别的工作范围，finish 需有效 workRef，outcome 默认 completed。changedFiles、evidenceRefs 可选。",
-    "handler": "agent-public-tools:workStartHandler",
+    "handler": "agent-public-tools:workStartHandler,agent-public-tools:workFinishHandler",
+    "handlers": [
+      {
+        "path": "lib/host-runtime/mcp/handlers/agent-public-tools.ts",
+        "line": 418,
+        "symbol": "workStartHandler",
+        "snippet": "\nexport async function workStartHandler(ctx: McpContext, args: AgentWorkStartArgs) {\n  const intake = buildAgentToolContext(args);\n  const detailRefs = buildBaseDetailRefs("
+      },
+      {
+        "path": "lib/host-runtime/mcp/handlers/agent-public-tools.ts",
+        "line": 506,
+        "symbol": "workFinishHandler",
+        "snippet": "\nexport async function workFinishHandler(ctx: McpContext, args: AgentWorkFinishArgs) {\n  const intake = buildAgentToolContext(args);\n  const detailRefs = buildBaseDetailRefs("
+      }
+    ],
     "service": "进程内 WORK_RECORDS 与 TaskLifecyclePolicy",
     "core": "不经独立 Core 工作引擎",
-    "success": "start 获得 workRef，finish 返回结束引用与 Guard 建议。未执行文件修改或 Guard。",
-    "failure": "纯状态输入可能 skipped。缺少记录时 blocked，核对同一工作引用和进程。",
+    "success": "start 返回 workRef。finish 合并变更范围，返回结束引用及 guardRecommendation。建议 run 时查看 input.files。结束不会在这一行调用 Guard，也不会立即删除工作记录。",
+    "failure": "只有状态询问时可能 skipped。finish 找不到记录时 blocked。记录按进程保留且有数量上限，跨进程不可依赖旧引用。",
     "host": "宿主元数据可不同，文件由宿主报告。",
     "level": "间接 · 只覆盖任务策略",
     "refs": [
@@ -958,21 +1391,51 @@
       },
       {
         "path": "lib/host-runtime/mcp/handlers/agent-public-tools.ts",
-        "line": 161,
-        "symbol": "WORK_RECORDS",
-        "snippet": "let guardCounter = 0;\nconst WORK_RECORDS = new Map<string, WorkRecord>();\n\n/**"
-      },
-      {
-        "path": "lib/host-runtime/mcp/handlers/agent-public-tools.ts",
         "line": 506,
         "symbol": "workFinishHandler",
         "snippet": "\nexport async function workFinishHandler(ctx: McpContext, args: AgentWorkFinishArgs) {\n  const intake = buildAgentToolContext(args);\n  const detailRefs = buildBaseDetailRefs("
       },
       {
         "path": "lib/host-runtime/mcp/handlers/agent-public-tools.ts",
+        "line": 161,
+        "symbol": "WORK_RECORDS",
+        "snippet": "let guardCounter = 0;\nconst WORK_RECORDS = new Map<string, WorkRecord>();\n\n/**"
+      },
+      {
+        "path": "lib/host-runtime/mcp/handlers/agent-public-tools.ts",
+        "line": 517,
+        "symbol": "workFinishHandler",
+        "snippet": "  const record = typeof args.workRef === 'string' ? WORK_RECORDS.get(args.workRef) : undefined;\n  if (!args.workRef || !record) {\n    const result = createAgentPublicToolResultEnvelope({\n      actionKind: 'work',"
+      },
+      {
+        "path": "lib/host-runtime/mcp/handlers/agent-public-tools.ts",
+        "line": 516,
+        "symbol": "workFinishHandler",
+        "snippet": "  );\n  const record = typeof args.workRef === 'string' ? WORK_RECORDS.get(args.workRef) : undefined;\n  if (!args.workRef || !record) {\n    const result = createAgentPublicToolResultEnvelope({"
+      },
+      {
+        "path": "lib/host-runtime/mcp/handlers/agent-public-tools.ts",
+        "line": 544,
+        "symbol": "workFinishHandler",
+        "snippet": "  });\n  record.scopeFiles = uniqueStrings([...record.scopeFiles, ...changedFiles]);\n  const guardDecision = decideGuardTrigger({\n    changedFiles,"
+      },
+      {
+        "path": "lib/host-runtime/mcp/handlers/agent-public-tools.ts",
         "line": 593,
         "symbol": "workFinishHandler",
         "snippet": "    finishRef,\n    guardRecommendation: buildGuardRecommendation(guardDecision, {\n      sourceEvidenceRefs: record.sourceEvidenceRefs,\n      validationPlan: args.validationPlan,"
+      },
+      {
+        "path": "lib/host-runtime/mcp/handlers/agent-public-tools.ts",
+        "line": 1302,
+        "symbol": "buildGuardRecommendation",
+        "snippet": "      action: 'run',\n      input: { files: decision.taskScopedFiles },\n      reasonCode: decision.reasonCode,\n      ...guardEvidence,"
+      },
+      {
+        "path": "lib/host-runtime/mcp/handlers/agent-public-tools.ts",
+        "line": 1480,
+        "symbol": "rememberWorkRecord",
+        "snippet": "  WORK_RECORDS.set(record.workRef, record);\n  if (WORK_RECORDS.size <= 100) {\n    return;\n  }"
       },
       {
         "path": "lib/shared/schemas/mcp-tools.ts",
@@ -986,6 +1449,21 @@
         "symbol": "AgentWorkOutputSchema",
         "snippet": "  sourceEvidenceRefs: z.array(z.string()).max(80).optional(),\n  toolName: z.literal('alembic_work'),\n  workRef: z.string().min(1).max(240).optional(),\n});"
       }
+    ],
+    "labels": [
+      "声明位置",
+      "分发条件",
+      "处理器定义",
+      "处理器定义",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "输入 Schema",
+      "输出投影"
     ],
     "schema": "export const WorkInput = AgentPublicToolBaseInput.extend({\n  phase: z\n    .enum(['start', 'finish'])\n    .describe('Work lifecycle phase: start creates a workRef; finish closes an existing workRef.'),\n  primeRef: AgentRefIdInput.optional().describe('primeRef returned by alembic_prime'),\n  title: z.string().min(1).max(240).optional().describe('phase=start: short work title'),\n  workScope: z\n    .object({\n      goal: z.string().min(1).max(800).optional(),\n      files: AgentSourceFileRefsInput,\n      summary: z.string().min(1).max(1200).optional(),\n    })\n    .optional()\n    .describe(\n      'phase=start: host-declared concrete work scope; used only as evidence, not as hidden policy.'\n    ),\n  workRef: AgentRefIdInput.optional().describe(\n    'phase=finish: workRef returned by an earlier alembic_work phase=start'\n  ),\n  outcome: z\n    .enum(['completed', 'blocked', 'abandoned'])\n    .default('completed')\n    .optional()\n    .describe('phase=finish: host-declared work outcome'),\n  summary: z\n    .string()\n    .min(1)\n    .max(1600)\n    .optional()\n    .describe('phase=finish: concise completion summary'),\n  changedFiles: AgentSourceFileRefsInput.describe(\n    'phase=finish: task-scoped files changed by this work; used to recommend alembic_code_guard with explicit files.'\n  ),\n  evidenceRefs: AgentSourceFileRefsInput.describe(\n    'phase=finish: non-private evidence refs from build/test/logs'\n  ),\n  validationPlan: z\n    .record(z.string(), z.unknown())\n    .optional()\n    .describe(\n      'phase=finish: optional compact validation advisory supplied by the host. Buckets are advisory and do not replace Guard, repository tests, controller acceptance, or Test-window validation.'\n    ),\n  reason: z\n    .string()\n    .min(1)\n    .max(1200)\n    .optional()\n    .describe('phase=finish: blocked or abandoned reason'),\n}).describe(\n  'Agent-facing work lifecycle. phase=start creates a workRef for concrete implementation/fix/refactor/review work; phase=finish returns finishRef, detailRefs, and scoped Guard recommendation metadata. Does not load knowledge, run Guard, or call legacy task operations.'\n);",
     "sample": {
@@ -1043,10 +1521,18 @@
     "skill": "alembic-guard",
     "input": "files 或 code 二选一，也可用可恢复范围的 workRef。操作按范围走 review 或 check，可给语言、路径与 primeRef。",
     "handler": "agent-public-tools:codeGuardHandler",
+    "handlers": [
+      {
+        "path": "lib/host-runtime/mcp/handlers/agent-public-tools.ts",
+        "line": 608,
+        "symbol": "codeGuardHandler",
+        "snippet": "\nexport async function codeGuardHandler(ctx: McpContext, args: AgentCodeGuardArgs) {\n  const intake = buildAgentToolContext(args);\n  const detailRefs = buildBaseDetailRefs("
+      }
+    ],
     "service": "guardCheck、guardReview 与快照规则仓库",
     "core": "@alembic/core/guard",
-    "success": "检查 coverage、violations 和适用规则。公开执行为 observe-only，不把结果写回活库。",
-    "failure": "无库 skipped 不表示通过。空范围要补目标，部分覆盖要展开失败项。",
+    "success": "先确认是否真正运行。文件审查需要同时读 guard.verdict、coverage 和 violations。status=ready 时 verdict 仍可能是 failed。候选规范与执行规则不能相加。内联检查单看代码片段的结果。",
+    "failure": "普通缺库 skipped 没有通过含义。严格发布缺路由时 ok=false。路径越界会被阻止，缺失或不可读文件须检查覆盖缺口。",
     "host": "宿主负责提供文件、修改和验证。",
     "level": "直接",
     "refs": [
@@ -1076,6 +1562,12 @@
       },
       {
         "path": "lib/host-runtime/mcp/handlers/agent-public-tools.ts",
+        "line": 638,
+        "symbol": "resolveCodeGuardScope",
+        "snippet": "    !hasCode && explicitFiles.length === 0 && workRecord\n      ? normalizeTaskLifecycleFileRefs(workRecord.scopeFiles, { projectRoot: effectiveProjectRoot })\n      : [];\n  return {"
+      },
+      {
+        "path": "lib/host-runtime/mcp/handlers/agent-public-tools.ts",
         "line": 802,
         "symbol": "executeScopedCodeGuard",
         "snippet": "  if (scope.hasCode) {\n    return guardHandlers.guardCheck(ctx, {\n      code: args.code,\n      filePath: args.filePath,"
@@ -1085,6 +1577,30 @@
         "line": 808,
         "symbol": "executeScopedCodeGuard",
         "snippet": "  }\n  return guardHandlers.guardReview(ctx, { files: scope.files });\n}\n"
+      },
+      {
+        "path": "lib/host-runtime/mcp/handlers/agent-public-tools.ts",
+        "line": 827,
+        "symbol": "buildCodeGuardReadyOutput",
+        "snippet": "  const baseStatus =\n    verdict === 'blocked' ? 'blocked' : verdict === 'incomplete' ? 'degraded' : 'ready';\n  // prime→guard step1（2026-07-06，observe-only）：primeRef 显式传入或从 workRef\n  // 记录继承，命中本会话 PRIME_RECORDS 时报告\"prime 交付知识与被检文件的重叠\"。"
+      },
+      {
+        "path": "lib/host-runtime/mcp/handlers/agent-public-tools.ts",
+        "line": 832,
+        "symbol": "buildCodeGuardReadyOutput",
+        "snippet": "  const effectivePrimeRef = args.primeRef ?? scope.workRecord?.primeRef;\n  const feedbackPersistenceEnabled = ctx.container.singletons?._guardEffectMode !== 'observe-only';\n  const primeAlignment = effectivePrimeRef\n    ? buildGuardPrimeAlignment(effectivePrimeRef, scope.files, guardResult, {"
+      },
+      {
+        "path": "lib/host-runtime/mcp/handlers/guard.ts",
+        "line": 644,
+        "symbol": "guardReview",
+        "snippet": "    accountingMode: 'separate-execution-modes' as const,\n    countsAreAdditive: false,\n    enumeratedEngineRules: appliedRules?.total ?? 0,\n    additionalEngineChecks: 'not-enumerated' as const,"
+      },
+      {
+        "path": "lib/host-runtime/mcp/public-tools/output.ts",
+        "line": 1064,
+        "symbol": "projectKnownUnavailableAgentOutput",
+        "snippet": "  };\n  if (toolName === 'alembic_code_guard' && !input.strictRouteUnavailable) {\n    return projectGuardSkippedForUninitializedProject(input, diagnostic);\n  }"
       },
       {
         "path": "lib/shared/schemas/mcp-tools.ts",
@@ -1099,11 +1615,27 @@
         "snippet": "    taskScopedFiles: PublicStringArraySchema,\n    tool: z.literal('alembic_code_guard'),\n    validationPlan: z\n      .object({"
       },
       {
-        "path": "lib/host-runtime/mcp/host/read-only-code-guard-executor.ts",
-        "line": 3,
-        "symbol": "",
-        "snippet": "import { resolve } from 'node:path';\nimport { GuardCheckEngine } from '@alembic/core/guard';\nimport Database from 'better-sqlite3';\nimport ConfigLoader from '../../../infrastructure/config/AppConfigLoader.js';"
+        "path": "lib/host-runtime/mcp/handlers/guard.ts",
+        "line": 183,
+        "symbol": "guardCheck",
+        "snippet": "export async function guardCheck(ctx: McpContext, args: GuardCheckArgs) {\n  const { GuardCheckEngine, detectLanguage } = await import('@alembic/core/guard');\n\n  // 输入校验：空代码直接返回"
       }
+    ],
+    "labels": [
+      "声明位置",
+      "分发条件",
+      "处理器定义",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "输入 Schema",
+      "输出投影",
+      "Core 导入"
     ],
     "schema": "export const CodeGuardInput = AgentPublicToolBaseInput.extend({\n  primeRef: AgentRefIdInput.optional().describe(\n    'Observe-only (step1, 2026-07-06): primeRef returned by alembic_prime in this session. Guard reports delivered-knowledge overlap with the checked files (primeAlignment); it never changes the guard verdict. Falls back to the workRef record primeRef when omitted.'\n  ),\n  workRef: AgentRefIdInput.optional().describe(\n    'workRef returned by alembic_work phase=start. When files/code are omitted, the current session work record supplies scoped files; missing or unscoped work returns a structured blocker/skip.'\n  ),\n  files: AgentSourceFileRefsInput.describe(\n    'Explicit files to check. This is the preferred scope. Empty or omitted scope returns a structured blocker/skip instead of falling back to whole-diff review.'\n  ),\n  code: z.string().min(1).max(200000).optional().describe('Inline code to check'),\n  filePath: z\n    .string()\n    .min(1)\n    .max(1200)\n    .optional()\n    .describe('Path hint for inline code language detection'),\n  language: z.string().min(1).max(80).optional().describe('Language hint for inline code'),\n  operation: z\n    .enum(['check', 'review'])\n    .optional()\n    .describe('Explicit guard operation. check requires code; review requires files.'),\n})\n  .superRefine((value, ctx) => {\n    const hasCode = typeof value.code === 'string' && value.code.trim().length > 0;\n    const hasFiles = Array.isArray(value.files) && value.files.length > 0;\n    if (hasCode && hasFiles) {\n      ctx.addIssue({\n        code: 'custom',\n        path: ['operation'],\n        message: 'alembic_code_guard accepts inline code or files, not both.',\n      });\n    }\n    if (value.operation === 'check' && (!hasCode || hasFiles)) {\n      ctx.addIssue({\n        code: 'custom',\n        path: ['operation'],\n        message: 'operation=check requires inline code and rejects files.',\n      });\n    }\n    if (value.operation === 'review' && (hasCode || (!hasFiles && !value.workRef))) {\n      ctx.addIssue({\n        code: 'custom',\n        path: ['operation'],\n        message: 'operation=review requires explicit files or a scoped workRef and rejects code.',\n      });\n    }\n  })\n  .describe(\n    'Agent-facing scoped code guard. Supported public scopes are explicit files, inline code, or workRef-derived scoped files; primeRef is the supported session receipt for delivered/applied/violated Guard evidence. diffRef, acceptedGuards, and applicableRecipe are intentionally not public. No-args whole-diff behavior is intentionally blocked.'\n  );",
     "sample": {
@@ -1126,8 +1658,9 @@
         "lib/host-runtime/mcp/host/embedded-executor.ts",
         "lib/host-runtime/mcp/handlers/agent-public-tools.ts",
         "lib/host-runtime/mcp/host/read-only-code-guard-executor.ts",
-        "lib/shared/schemas/mcp-tools.ts",
+        "lib/host-runtime/mcp/handlers/guard.ts",
         "lib/host-runtime/mcp/public-tools/output.ts",
+        "lib/shared/schemas/mcp-tools.ts",
         "lib/host-runtime/mcp/host/tool-catalog.ts",
         "lib/host-runtime/mcp/HostMcpServer.ts",
         "lib/host-runtime/mcp/PluginToolSurfaceCatalog.ts",
@@ -1146,7 +1679,7 @@
         "入口、合同、消费者或断言变更",
         "宿主资产或包身份变化"
       ],
-      "sourceFingerprint": "c59278e2ee92c39c1f87a6fe5e5d4fe40fad9d70cad3b3285703bd98f8bebbc8"
+      "sourceFingerprint": "7cb6912c6d4e11c75d6b751706df626d31a5bfc3e376ecd4540de6b076da1f66"
     }
   },
   {
@@ -1162,9 +1695,17 @@
     "skill": "alembic 首次规划",
     "input": "operation 必填。draft 收集事实。confirm 需 generationStage、projectProfile、selectedDimensions、scale、moduleBindings、plannedNextActions、evidenceRefs、rationale。",
     "handler": "plan-tool:routePlanTool",
+    "handlers": [
+      {
+        "path": "lib/recipe-pipeline/plan/plan-tool.ts",
+        "line": 180,
+        "symbol": "routePlanTool",
+        "snippet": "\nexport async function routePlanTool(\n  ctx: PlanToolContext,\n  args: PlanArgs"
+      }
+    ],
     "service": "draftPlan、confirmPlan 与范围校验",
     "core": "@alembic/core/plans",
-    "success": "核验 planSelection 的阶段、维度、预算和绑定。确认路径可写延后覆盖记录。",
+    "success": "confirm 成功时核对 operation、ok 和 planSelection，不要求公开 status 等于 confirmed。计划选择不依赖 planId 回读，确认仍可能写入延后覆盖记录。",
     "failure": "get 虽在枚举中，路由已拒绝。预算、维度理由或绑定不全时修正后再确认。",
     "host": "宿主提出选择，插件验证。",
     "level": "直接",
@@ -1188,6 +1729,18 @@
         "snippet": "\nexport async function routePlanTool(\n  ctx: PlanToolContext,\n  args: PlanArgs"
       },
       {
+        "path": "lib/recipe-pipeline/plan/plan-tool.ts",
+        "line": 189,
+        "symbol": "routePlanTool",
+        "snippet": "    case 'confirm':\n      return confirmPlan(ctx, args);\n    case 'get':\n      return blocked("
+      },
+      {
+        "path": "lib/recipe-pipeline/plan/plan-tool.ts",
+        "line": 257,
+        "symbol": "collectCertifiedPlanProjectContext",
+        "snippet": "    carrier = captured.carrier;\n    session = manager.createSession({\n      dimensions: baseDimensions,\n      projectContext: {"
+      },
+      {
         "path": "lib/recipe-pipeline/plan/plan-confirm.ts",
         "line": 69,
         "symbol": "confirmPlan",
@@ -1198,6 +1751,18 @@
         "line": 71,
         "symbol": "confirmPlan",
         "snippet": "  }\n  return confirmedPlanResponse(projectRoot, intent, buildPlanSelection(intent));\n}\n"
+      },
+      {
+        "path": "lib/recipe-pipeline/plan/plan-confirm.ts",
+        "line": 480,
+        "symbol": "confirmedPlanResponse",
+        "snippet": "          reason: 'Pass this stateless planSelection directly to the generation tool.',\n          args: { planSelection, projectRoot },\n        },\n      ],"
+      },
+      {
+        "path": "lib/host-runtime/mcp/core-tools/output.ts",
+        "line": 250,
+        "symbol": "CORE_TOOL_ALLOWED_BUSINESS_FIELD_NAMES",
+        "snippet": "    'planDiagnostics',\n    'planSelection',\n    'projectInfoTree',\n    'projectRoot',"
       },
       {
         "path": "lib/shared/schemas/mcp-tools.ts",
@@ -1217,6 +1782,20 @@
         "symbol": "",
         "snippet": "import { getOrCreateSessionManager } from '@alembic/core/host-agent-workflows';\nimport {\n  normalizeConfirmedPlanIntent,\n  type PlanIntent,"
       }
+    ],
+    "labels": [
+      "声明位置",
+      "分发条件",
+      "处理器定义",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "输入 Schema",
+      "输出投影",
+      "Core 导入"
     ],
     "schema": "export const PlanInput = z\n  .object({\n    operation: z\n      .enum(['draft', 'confirm', 'get'])\n      .describe(\n        'draft=collect real ProjectContext and Core fact reports | confirm=validate a stateless Agent-authored planSelection | get=removed compatibility route'\n      ),\n    projectRoot: z.string().min(1).max(2000).optional(),\n    generationStage: PlanStageIdInput.optional(),\n    hints: z\n      .object({\n        focusModules: z.array(z.string().min(1).max(2000)).max(40).optional(),\n        goal: z.string().min(1).max(2000).optional(),\n        maxBudget: z.number().int().min(1).max(500).optional(),\n      })\n      .strict()\n      .optional()\n      .describe(\n        'draft-only optional planning hints; real ProjectContext and Core fact reports remain authoritative.'\n      ),\n    projectProfile: PlanProjectProfileInput.optional(),\n    selectedDimensions: z.array(PlanSelectedDimensionInput).max(80).optional(),\n    scale: PlanScaleInput.optional(),\n    moduleBindings: z.array(PlanModuleBindingInput).max(80).optional(),\n    plannedNextActions: z.array(PlanNextActionInput).max(80).optional(),\n    evidenceRefs: z.array(PlanEvidenceRefInput).max(80).optional(),\n    rationale: z\n      .union([z.string().min(1).max(4000), z.array(z.string().min(1).max(1000))])\n      .optional(),\n  })\n  .strict()\n  .superRefine((value, ctx) => {\n    if (value.operation !== 'confirm') {\n      return;\n    }\n\n    if (!value.generationStage) {\n      addPlanConfirmIssue(ctx, ['generationStage'], 'confirm requires generationStage');\n    }\n\n    if (!value.projectProfile) {\n      addPlanConfirmIssue(ctx, ['projectProfile'], 'confirm requires projectProfile from draft');\n    }\n\n    const selectedDimensions = value.selectedDimensions?.filter(\n      (dimension) => dimension.decided !== false\n    );\n    if (!selectedDimensions?.length) {\n      addPlanConfirmIssue(\n        ctx,\n        ['selectedDimensions'],\n        'confirm requires non-empty selectedDimensions'\n      );\n    } else {\n      selectedDimensions.forEach((dimension, index) => {\n        if (!(dimension.dimensionId ?? dimension.id)) {\n          addPlanConfirmIssue(\n            ctx,\n            ['selectedDimensions', index, 'dimensionId'],\n            'confirm selectedDimensions require dimensionId or id'\n          );\n        }\n        if (!(dimension.reason ?? dimension.rationale)) {\n          addPlanConfirmIssue(\n            ctx,\n            ['selectedDimensions', index, 'rationale'],\n            'confirm selectedDimensions require rationale or reason'\n          );\n        }\n        if (!dimension.targetRecipes || dimension.targetRecipes <= 0) {\n          addPlanConfirmIssue(\n            ctx,\n            ['selectedDimensions', index, 'targetRecipes'],\n            'confirm selectedDimensions require targetRecipes > 0'\n          );\n        }\n      });\n    }\n\n    if (!value.scale) {\n      addPlanConfirmIssue(ctx, ['scale'], 'confirm requires scale');\n    } else {\n      if (!value.scale.totalRecipeBudget || value.scale.totalRecipeBudget <= 0) {\n        addPlanConfirmIssue(\n          ctx,\n          ['scale', 'totalRecipeBudget'],\n          'confirm scale requires totalRecipeBudget > 0'\n        );\n      }\n      if (!value.scale.depthLevels?.length) {\n        addPlanConfirmIssue(\n          ctx,\n          ['scale', 'depthLevels'],\n          'confirm scale requires non-empty depthLevels'\n        );\n      }\n    }\n\n    if (!value.moduleBindings?.length) {\n      addPlanConfirmIssue(ctx, ['moduleBindings'], 'confirm requires non-empty moduleBindings');\n    } else {\n      value.moduleBindings.forEach((binding, index) => {\n        if (!binding.dimensions?.length) {\n          addPlanConfirmIssue(\n            ctx,\n            ['moduleBindings', index, 'dimensions'],\n            'confirm moduleBindings require dimensions'\n          );\n        }\n        if (!binding.targetRecipes || binding.targetRecipes <= 0) {\n          addPlanConfirmIssue(\n            ctx,\n            ['moduleBindings', index, 'targetRecipes'],\n            'confirm moduleBindings require targetRecipes > 0'\n          );\n        }\n      });\n    }\n\n    if (!value.plannedNextActions?.length) {\n      addPlanConfirmIssue(\n        ctx,\n        ['plannedNextActions'],\n        'confirm requires non-empty plannedNextActions'\n      );\n    }\n\n    if (!value.evidenceRefs?.length) {\n      addPlanConfirmIssue(ctx, ['evidenceRefs'], 'confirm requires non-empty evidenceRefs');\n    }\n\n    const rationale = value.rationale;\n    if (\n      !rationale ||\n      (Array.isArray(rationale) && rationale.length === 0) ||\n      (typeof rationale === 'string' && rationale.trim().length === 0)\n    ) {\n      addPlanConfirmIssue(ctx, ['rationale'], 'confirm requires rationale');\n    }\n  });",
     "sample": {
@@ -1239,8 +1818,8 @@
         "lib/host-runtime/mcp/McpServer.ts",
         "lib/recipe-pipeline/plan/plan-tool.ts",
         "lib/recipe-pipeline/plan/plan-confirm.ts",
-        "lib/shared/schemas/mcp-tools.ts",
         "lib/host-runtime/mcp/core-tools/output.ts",
+        "lib/shared/schemas/mcp-tools.ts",
         "lib/host-runtime/mcp/host/tool-catalog.ts",
         "lib/host-runtime/mcp/HostMcpServer.ts",
         "lib/host-runtime/mcp/PluginToolSurfaceCatalog.ts",
@@ -1275,10 +1854,18 @@
     "skill": "alembic 冷启动",
     "input": "必填 planSelection，阶段 coldStart。rebuild、testMode、范围限制可选，不自动调用 confirm。",
     "handler": "generate-workflow:runHostAgentColdStartWorkflow",
+    "handlers": [
+      {
+        "path": "lib/recipe-pipeline/generate/generate-workflow.ts",
+        "line": 44,
+        "symbol": "runHostAgentColdStartWorkflow",
+        "snippet": "\nexport function runHostAgentColdStartWorkflow(ctx: FullContext, args?: GenerateInput) {\n  return runGenerateWorkflow(ctx, args, { mode: 'full' });\n}"
+      }
+    ],
     "service": "runHostAgentGenerateFullWorkflow 与项目分析会话",
     "core": "@alembic/core/host-agent-workflows",
-    "success": "检查 bootstrapState、执行计划与当前维度。获得简报后由宿主读源和提交。",
-    "failure": "没有数据库先初始化，计划不匹配要重新确认。重建前检查已有数据与授权。",
+    "success": "检查 bootstrapState、executionPlan、hostAgentContract 与当前维度。大简报另查 meta.fullBriefingRef。由宿主继续读源、提交候选、逐个维度收尾。",
+    "failure": "缺库先确认初始化。已有可用知识时，优先判断能否重扫。只有明确允许重建才传 rebuild=true，并核对受影响的历史数据。",
     "host": "两种宿主自行执行分析。",
     "level": "直接 · 经 job 转发",
     "refs": [
@@ -1313,6 +1900,18 @@
         "snippet": "): Promise<Record<string, unknown> & { message?: string }> {\n  const session = createProjectContextHostAgentSession({\n    container: ctx.container,\n    dimensions: input.briefingDimensions,"
       },
       {
+        "path": "lib/recipe-pipeline/generate/cold-start.ts",
+        "line": 1160,
+        "symbol": "buildGenerateRebuildConfirmationBlock",
+        "snippet": "): Record<string, unknown> | null {\n  if (!knowledge.usable || args?.rebuild === true) {\n    return null;\n  }"
+      },
+      {
+        "path": "lib/host-runtime/mcp/core-tools/output.ts",
+        "line": 123,
+        "symbol": "CORE_TOOL_ALLOWED_BUSINESS_FIELD_NAMES",
+        "snippet": "    'guardAudit',\n    'hostAgentContract',\n    'hostAgentAnalysis',\n    'ideAgentAnalysis',"
+      },
+      {
         "path": "lib/shared/schemas/mcp-tools.ts",
         "line": 1168,
         "symbol": "GenerateInput",
@@ -1330,6 +1929,18 @@
         "symbol": "",
         "snippet": "\nimport {\n  buildColdStartWorkflowPlan,\n  buildHostAgentAnalysisPacketFromProjectContext,"
       }
+    ],
+    "labels": [
+      "声明位置",
+      "分发条件",
+      "处理器定义",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "输入 Schema",
+      "输出投影",
+      "Core 导入"
     ],
     "schema": "export const GenerateInput = z.object({\n  projectRoot: z.string().min(1).max(2000).optional(),\n  // MT1 P1 数据丢失门禁：可用知识库存在时，bootstrap 会把全部现有知识\n  // 移入 .asd/.trash/<ts>/ 并从零重建，必须显式 rebuild:true 确认。\n  rebuild: z\n    .boolean()\n    .optional()\n    .describe(\n      'Required confirmation when a usable knowledge base already exists: pass true to archive ALL existing knowledge to .asd/.trash/<timestamp>/ and rebuild from zero. Without it, bootstrap refuses and recommends alembic_rescan instead.'\n    ),\n  generationStage: z\n    .literal('coldStart')\n    .optional()\n    .describe(\n      'Bootstrap 生成阶段恒为 coldStart（首次全量冷启动）。bootstrap briefing 响应按 ~18KB 内联预算化：' +\n        '超预算时完整 briefing 落 transient transport、meta.fullBriefingRef 指向它，并内联回退压缩版（compact+trim 阶梯）。'\n    ),\n  planSelection: ColdStartPlanSelectionInput.describe(\n    'Required planSelection returned by alembic_plan confirm for the just-planned coldStart run.'\n  ),\n  testMode: z\n    .boolean()\n    .optional()\n    .describe(\n      'Bounded test mode over the provided planSelection. Skips fullReset and returns a small scoped Mission Briefing.'\n    ),\n  dimensions: z\n    .array(z.string().min(1).max(120))\n    .max(60)\n    .optional()\n    .describe('Optional testMode-only execution slice from planSelection dimensions.'),\n  scaleOverride: GenerationScaleOverrideInput.optional().describe(\n    'Optional testMode-only bounded scan/generation budget override after planSelection confirmation; ignored for non-test execution.'\n  ),\n  rescanId: z\n    .string()\n    .min(1)\n    .max(240)\n    .optional()\n    .describe('Optional idempotency key for the Plan-driven generation lease.'),\n});",
     "sample": {
@@ -1352,8 +1963,8 @@
         "lib/host-runtime/mcp/McpServer.ts",
         "lib/recipe-pipeline/generate/generate-workflow.ts",
         "lib/recipe-pipeline/generate/cold-start.ts",
-        "lib/shared/schemas/mcp-tools.ts",
         "lib/host-runtime/mcp/core-tools/output.ts",
+        "lib/shared/schemas/mcp-tools.ts",
         "lib/host-runtime/mcp/host/tool-catalog.ts",
         "lib/host-runtime/mcp/HostMcpServer.ts",
         "lib/host-runtime/mcp/PluginToolSurfaceCatalog.ts",
@@ -1386,14 +1997,22 @@
     "title": "核验证据并提交一批知识",
     "effect": "写入",
     "skill": "alembic-create",
-    "input": "必填非空 items。每条还须满足内容、来源和质量合同。skipConsolidation 默认 false，生成中核对 sessionId 与 dimensionId。",
+    "input": "必填非空 items。skipConsolidation 默认 false。内容与结构有独立检查。指定维度、存在会话等情形还会触发会话证据检查。独立提交不必伪造 sessionId。",
     "handler": "tool-router:routeSubmitKnowledgeTool",
+    "handlers": [
+      {
+        "path": "lib/host-runtime/mcp/handlers/tool-router.ts",
+        "line": 181,
+        "symbol": "routeSubmitKnowledgeTool",
+        "snippet": " */\nexport async function routeSubmitKnowledgeTool(ctx: McpContext, args: Record<string, unknown>) {\n  const itemsResult = resolveSubmitKnowledgeItems(args);\n  if (!itemsResult.ok) {"
+      }
+    ],
     "service": "质量检查、证据门禁与 RecipeProductionGateway",
     "core": "@alembic/core/knowledge",
-    "success": "对照 count、total 和各类明细，区分 created、阻塞与提案。看 finality 与刷新提示。",
-    "failure": "证据不符修正引用。部分写入先对账，待语义复核按建议裁决。",
+    "success": "常规结果读 count、total、ids、readiness 与 finality。生产就绪和生命周期是两个判断，ready=true 时仍可为 pending。前置拒绝、全数拒绝不保证返回常规计数字段。",
+    "failure": "有新增也可能还有拒绝、阻塞、提案或未完成的刷新。读 rejectedItems、blockedItems、nextAction 或 nextActionBlocked，重试前核对已创建 ID。",
     "host": "证据内容来自宿主，质量规则共用。",
-    "level": "直接",
+    "level": "直接 · 集成样本读回持久化生命周期",
     "refs": [
       {
         "path": "lib/host-runtime/mcp/tools.ts",
@@ -1420,6 +2039,18 @@
         "snippet": "  preprocessSubmitKnowledgeItems(itemsResult.items, options);\n  const contentQualityGate = validateSubmitKnowledgeContentQuality(itemsResult.items);\n  if (!contentQualityGate.ok) {\n    // C-6 修正(审计缺陷②):软规则申辩接在本 stage-1 门——软违规(风格判断:祈使动词/"
       },
       {
+        "path": "lib/recipe-pipeline/curate/recipe-evidence-gate.ts",
+        "line": 104,
+        "symbol": "shouldRunRecipeEvidenceGate",
+        "snippet": "\nexport function shouldRunRecipeEvidenceGate({\n  args,\n  items,"
+      },
+      {
+        "path": "lib/host-runtime/mcp/handlers/tool-router.ts",
+        "line": 951,
+        "symbol": "buildSubmitKnowledgeEvidenceGateResponse",
+        "snippet": "  if (\n    !shouldRunRecipeEvidenceGate({\n      args,\n      items,"
+      },
+      {
         "path": "lib/host-runtime/mcp/handlers/tool-router.ts",
         "line": 370,
         "symbol": "createSubmitKnowledgeRecipes",
@@ -1427,9 +2058,33 @@
       },
       {
         "path": "lib/host-runtime/mcp/handlers/tool-router.ts",
+        "line": 389,
+        "symbol": "createSubmitKnowledgeRecipes",
+        "snippet": "      recipeId: created.id,\n      ...(await gateway.evaluateReadiness(created.id)),\n    }))\n  );"
+      },
+      {
+        "path": "lib/host-runtime/mcp/handlers/tool-router.ts",
+        "line": 598,
+        "symbol": "buildSubmitKnowledgeResponse",
+        "snippet": "\n  if (successCount === 0 && gatewayResult.rejected.length === items.length) {\n    return buildAllRejectedSubmitResponse(data, gatewayResult, items.length);\n  }"
+      },
+      {
+        "path": "lib/host-runtime/mcp/handlers/tool-router.ts",
         "line": 631,
         "symbol": "appendSubmitTruthfulnessData",
         "snippet": "  data.status = degraded ? 'degraded' : 'completed';\n  data.finality = degraded ? 'non-final' : 'final';\n  if (degraded) {\n    data.degraded = true;"
+      },
+      {
+        "path": "lib/host-runtime/mcp/core-tools/output.ts",
+        "line": 362,
+        "symbol": "CORE_TOOL_ALLOWED_BUSINESS_FIELD_NAMES",
+        "snippet": "    'evidenceGate',\n    'finality',\n    'freshness',\n    'hostAgentAnalysisLinkage',"
+      },
+      {
+        "path": "test/integration/SubmitKnowledgeProduction.test.ts",
+        "line": 82,
+        "symbol": "",
+        "snippet": "      });\n      expect(result.data.readiness).toEqual([\n        expect.objectContaining({\n          documentSetHash: expect.any(String),"
       },
       {
         "path": "lib/shared/schemas/mcp-tools.ts",
@@ -1450,14 +2105,31 @@
         "snippet": "} from '@alembic/core/knowledge';\nimport {\n  applyStyleWaiver,\n  getRequiredFieldsDescription,"
       }
     ],
+    "labels": [
+      "声明位置",
+      "分发条件",
+      "处理器定义",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "输入 Schema",
+      "输出投影",
+      "Core 导入"
+    ],
     "schema": "export const SubmitKnowledgeInput = z.object({\n  items: z\n    .array(z.record(z.string(), z.unknown()))\n    .min(1)\n    .describe(\n      '知识条目数组（1~N 条）。单条与批量统一处理，所有条目严格校验 + 融合分析。' +\n        '每条字段: title, language, content(对象), kind, doClause, dontClause, whenClause, category(业务/组件分类), trigger, description, headers, usageGuide, knowledgeType(知识类型), reasoning(对象), dimensionId(维度归属)。' +\n        '硬必填易漏项：content 对象必须含 markdown 与 rationale(设计原理说明)；headers 必填（无 import 时传 []）；reasoning 对象必须含 whyStandard 与 sources。' +\n        'coreCode 与 retrievalProfile 可选；coreCode 只允许传入有精确有界代码证据的片段，profile 语义与 readiness 由 Core 统一校验。' +\n        'doClause/dontClause 必须是英文动词开头的祈使句，content.markdown 必须含项目特写 ✅/❌ 对比。' +\n        '可选 unitId / analysisUnitIds / sourceRefs 用于 Host Agent analysis linkage；关系型声明应附 sourceGraphRefs/graphRefs；sourceRefs 可引用 package.json:1 等根文件；rule/pattern 的单文件正当例外请显式传 scope: \"narrow\" 或 \"file-local\"。'\n    ),\n  target_name: z.string().optional().describe('来源标识，如 network-module-scan'),\n  skipConsolidation: z\n    .boolean()\n    .default(false)\n    .describe('跳过融合分析（当确认需要独立新建时设为 true）'),\n  waiverJustification: z\n    .string()\n    .optional()\n    .describe(\n      'Style-rule appeal only: if the submit was rejected purely by soft style rules (imperative-verb whitelist, contrast example, title genericity, markdown length) and you have a legitimate reason to keep your wording, resubmit unchanged with a >=20-char justification. It passes with your reason attached (reasoning.styleWaiver) for human review. Never applicable to evidence/duplicate/required-structure rejections.'\n    ),\n  client_id: z.string().optional(),\n  dimensionId: z.string().optional().describe('冷启动/增量扫描关联维度 ID'),\n  sessionId: z\n    .string()\n    .optional()\n    .describe('alembic_bootstrap 返回的 bootstrap session id，用于把提交绑定到当前冷启动会话'),\n  bootstrapSessionRef: z\n    .string()\n    .optional()\n    .describe('可选：调用方持有的 bootstrap-session:<id> 引用；用于诊断和生产 session 绑定'),\n  requireProductionSession: z\n    .boolean()\n    .optional()\n    .describe(\n      '可选：要求本次提交绑定可用的 bootstrap/rescan produce session；ASQ/controller 生产证明应设置。'\n    ),\n  supersedes: z\n    .string()\n    .optional()\n    .describe(\n      '声明新 Recipe 替代旧 Recipe 的 ID。提交后系统将创建 supersede 提案，观察窗口内对比新旧表现后自动执行。'\n    ),\n});",
     "sample": {
-      "path": "test/unit/SubmitKnowledgeRouter.test.ts",
-      "line": 838,
+      "path": "test/integration/SubmitKnowledgeProduction.test.ts",
+      "line": 109,
       "symbol": "",
-      "snippet": "    expect(gatewayState.productionCalls).toHaveLength(1);\n    expect(result.data).toMatchObject({\n      status: 'degraded',\n      finality: 'non-final',",
-      "test": "keeps created Recipes visible as degraded and non-final when freshness is unavailable",
-      "assertion": "expect(result.data).toMatchObject({ status: 'degraded', finality: 'non-final', degraded: true, degradedReasons: expect.arrayContaining([ 'freshness:skipped', 'freshness:retrieval-may-be-stale', 'freshness:recipe-semantic-001:recipeFreshnessService-unavailable', ]), freshness: { status: 'skipped', retrievalMayBeStale: true, recipes: [ expect.objectC"
+      "snippet": "      expect(persisted?.retrievalProfile).toEqual(retrievalProfile);\n      expect(persisted?.lifecycle).toBe('pending');\n    } finally {\n      runtime.close();",
+      "test": "uses the real Core production port, persists a native profile, and stays pending",
+      "assertion": "expect(persisted?.lifecycle).toBe('pending');"
     },
     "metadata": {
       "diagramId": "alembic_submit_knowledge",
@@ -1470,8 +2142,9 @@
         "lib/host-runtime/mcp/tools.ts",
         "lib/host-runtime/mcp/McpServer.ts",
         "lib/host-runtime/mcp/handlers/tool-router.ts",
-        "lib/shared/schemas/mcp-tools.ts",
+        "lib/recipe-pipeline/curate/recipe-evidence-gate.ts",
         "lib/host-runtime/mcp/core-tools/output.ts",
+        "lib/shared/schemas/mcp-tools.ts",
         "lib/host-runtime/mcp/host/tool-catalog.ts",
         "lib/host-runtime/mcp/HostMcpServer.ts",
         "lib/host-runtime/mcp/PluginToolSurfaceCatalog.ts",
@@ -1484,13 +2157,13 @@
         "lib/host-runtime/mcp/core-tools/output.ts"
       ],
       "testPaths": [
-        "test/unit/SubmitKnowledgeRouter.test.ts"
+        "test/integration/SubmitKnowledgeProduction.test.ts"
       ],
       "refreshTriggers": [
         "入口、合同、消费者或断言变更",
         "宿主资产或包身份变化"
       ],
-      "sourceFingerprint": "6ed076583d681a6000889040ce9ea7535c75a9f8c483d01d0af37a85dfa8d70b"
+      "sourceFingerprint": "3cab5c4decbd105d69b76ac66e762d5658449b1a152b853007b8fad304cd529b"
     }
   },
   {
@@ -1504,12 +2177,20 @@
     "title": "管理来源并授权项目技能导出",
     "effect": "读写",
     "skill": "alembic 项目技能",
-    "input": "operation 必填。list、load、export、create、update、upsert、delete、refresh。写入按操作给名称和内容，导出可用回执。overwrite 与 authorizeProjectSkillExport 默认 false，createdBy 默认 host-agent。",
+    "input": "operation 必填。list、load、export、create、update、upsert、delete、refresh。写入需符合名称与内容约束。export 提供完整 receipt 或有效名称，只有 receiptId 不足以定位。overwrite 与导出授权默认 false。",
     "handler": "skill:projectSkill",
+    "handlers": [
+      {
+        "path": "lib/host-runtime/mcp/handlers/skill.ts",
+        "line": 73,
+        "symbol": "projectSkill",
+        "snippet": "\nexport function projectSkill(ctx: McpContext | null, args: ProjectSkillArgs) {\n  const service = createProjectSkillService(ctx);\n  const operation = args.operation || 'list';"
+      }
+    ],
     "service": "ProjectSkillService 与 ProjectSkillDelivery",
     "core": "@alembic/core/io",
-    "success": "区分来源写入、runtimeExportStatus 和实际宿主发现。检查 authorizationStatus 与冲突。",
-    "failure": "未授权或目标不归当前管理时可能 blocked。更新和 upsert 会设 overwrite，不能越过归属限制。",
+    "success": "区分写入源文件、导出到项目与宿主发现。export 查看 receipt.runtimeExport 内的 status、authorizationStatus、conflictStatus。upsert 可查 deliveryReceipt 与 runtimeExport。内部状态未必是公开顶层键。",
+    "failure": "没有可用收据或源文件时可能返回 PROJECT_SKILL_RECEIPT_NOT_FOUND。未授权或现有文件不受管理时导出会被阻止。",
     "host": "Codex 写 .agents/skills，Claude Code 写 .claude/skills。",
     "level": "直接 · 导出服务",
     "refs": [
@@ -1532,6 +2213,18 @@
         "snippet": "\nexport function projectSkill(ctx: McpContext | null, args: ProjectSkillArgs) {\n  const service = createProjectSkillService(ctx);\n  const operation = args.operation || 'list';"
       },
       {
+        "path": "lib/host-runtime/mcp/handlers/skill.ts",
+        "line": 84,
+        "symbol": "projectSkill",
+        "snippet": "    case 'load':\n      return service.load(normalizedArgs);\n    case 'export':\n      return service.export(normalizedArgs);"
+      },
+      {
+        "path": "lib/service/skills/ProjectSkillService.ts",
+        "line": 331,
+        "symbol": "export",
+        "snippet": "    }\n    const receipt =\n      normalizeReceiptInput(args.receipt) ??\n      (name ? this.readStoredReceipt(name) : null) ??"
+      },
+      {
         "path": "lib/service/skills/ProjectSkillService.ts",
         "line": 351,
         "symbol": "export",
@@ -1545,9 +2238,27 @@
       },
       {
         "path": "lib/service/skills/ProjectSkillDelivery.ts",
+        "line": 509,
+        "symbol": "finalizeReceipt",
+        "snippet": "    conflictStatus: outcome.conflictStatus,\n    runtimeExport: {\n      ...receipt.runtimeExport,\n      authorizationStatus: outcome.authorizationStatus,"
+      },
+      {
+        "path": "lib/service/skills/ProjectSkillDelivery.ts",
         "line": 13,
         "symbol": "",
         "snippet": "} from '@alembic/core/host-agent-workflows';\nimport { pathGuard } from '@alembic/core/io';\nimport Logger from '@alembic/core/logging';\nimport { HOST_AGENT_SOURCE } from '@alembic/core/shared';"
+      },
+      {
+        "path": "lib/host-runtime/mcp/core-tools/output.ts",
+        "line": 266,
+        "symbol": "CORE_TOOL_ALLOWED_BUSINESS_FIELD_NAMES",
+        "snippet": "    'operation',\n    'receipt',\n    'receiptId',\n    'runtimeExport',"
+      },
+      {
+        "path": "lib/host-runtime/mcp/core-tools/output.ts",
+        "line": 559,
+        "symbol": "sanitizeBusinessValue",
+        "snippet": "  for (const [key, child] of Object.entries(value)) {\n    if (CORE_FORBIDDEN_BUSINESS_OUTPUT_KEYS.has(key) || isSensitiveCoreOutputKey(key)) {\n      continue;\n    }"
       },
       {
         "path": "lib/shared/schemas/mcp-tools.ts",
@@ -1567,6 +2278,22 @@
         "symbol": "",
         "snippet": "} from '@alembic/core/host-agent-workflows';\nimport { pathGuard } from '@alembic/core/io';\nimport Logger from '@alembic/core/logging';\nimport { HOST_AGENT_SOURCE } from '@alembic/core/shared';"
       }
+    ],
+    "labels": [
+      "声明位置",
+      "分发条件",
+      "处理器定义",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "输入 Schema",
+      "输出投影",
+      "Core 导入"
     ],
     "schema": "export const ProjectSkillInput = z.object({\n  operation: z\n    .enum(['list', 'load', 'export', 'create', 'update', 'upsert', 'delete', 'refresh'])\n    .describe(\n      'list=列表 | load=从当前宿主 project skill runtime 或 source 加载 | upsert/create/update=写入 dataRoot source + receipt | refresh=有知识库时刷新知识 skill 并维护标准模式宿主上下文文件中的 Alembic 托管指针 | export=导出当前宿主 project skill symlink | delete=删除 Alembic-managed source/runtime'\n    ),\n  name: z.string().optional().describe('Project Skill 名称（kebab-case）'),\n  skillName: z.string().optional().describe('name 的别名，与 name 等价'),\n  receiptId: z.string().optional().describe('export 时可按 workflow report 中的 receipt id 查找'),\n  receipt: z\n    .record(z.string(), z.unknown())\n    .optional()\n    .describe('export 时可直接传入 ProjectSkillDeliveryReceipt'),\n  section: z.string().optional().describe('load 时过滤指定章节'),\n  description: z.string().optional().describe('create/update 时的简短描述'),\n  content: z.string().optional().describe('create/update 时的 Markdown 内容'),\n  overwrite: z.boolean().default(false).describe('只允许覆盖 managed marker 匹配的 runtime export'),\n  authorizeProjectSkillExport: z\n    .boolean()\n    .default(false)\n    .describe('显式项目级授权；true 时允许写入当前宿主的项目级 skill runtime'),\n  createdBy: z\n    .enum(['manual', 'user-ai', 'system-ai', 'external-ai', 'host-agent'])\n    .default('host-agent'),\n});",
     "sample": {
@@ -1590,8 +2317,8 @@
         "lib/host-runtime/mcp/handlers/skill.ts",
         "lib/service/skills/ProjectSkillService.ts",
         "lib/service/skills/ProjectSkillDelivery.ts",
-        "lib/shared/schemas/mcp-tools.ts",
         "lib/host-runtime/mcp/core-tools/output.ts",
+        "lib/shared/schemas/mcp-tools.ts",
         "lib/host-runtime/mcp/host/tool-catalog.ts",
         "lib/host-runtime/mcp/HostMcpServer.ts",
         "lib/host-runtime/mcp/PluginToolSurfaceCatalog.ts",
@@ -1624,14 +2351,22 @@
     "title": "规划增量分析与知识缺口",
     "effect": "写入",
     "skill": "alembic 重扫",
-    "input": "必填 planSelection，阶段 deepMining 或 moduleMining，按范围带模块绑定。reason、force、testMode 与 produceSession 可选。",
+    "input": "planSelection 必填，阶段为 deepMining 或 moduleMining。模块重扫建议明确传同名的顶层 generationStage。若该字段省略且 moduleScope 为空，阶段默认 deepMining。",
     "handler": "generate-workflow:runHostAgentKnowledgeRescanWorkflow",
+    "handlers": [
+      {
+        "path": "lib/recipe-pipeline/generate/generate-workflow.ts",
+        "line": 48,
+        "symbol": "runHostAgentKnowledgeRescanWorkflow",
+        "snippet": "\nexport function runHostAgentKnowledgeRescanWorkflow(ctx: IncrementalContext, args: RescanInput) {\n  return runGenerateWorkflow(ctx, args, { mode: 'incremental' });\n}"
+      }
+    ],
     "service": "runHostAgentGenerateIncrementalWorkflow",
     "core": "@alembic/core/host-agent-workflows",
-    "success": "检查简报、缺口、范围及会话。没有工作时不据此报告新增。",
-    "failure": "不接收冷启动选择，先核对阶段。恢复时检查会话租约、范围与授权。",
+    "success": "核对顶层 noActionableHostAgentWork、coverageAdvisory、submissionSchema 和 evidenceHints。保留 session.id 仍可能没有待产出任务。精简简报需沿 meta.fullBriefingRef 查完整内容。",
+    "failure": "不能使用冷启动选择。阶段不符先核对顶层与 planSelection，再核查模块范围。无工作时无需为已有会话补造候选。",
     "host": "两端自行评估旧规则的证据。",
-    "level": "直接 · 输入门禁",
+    "level": "直接 · 无可执行任务的工作流响应",
     "refs": [
       {
         "path": "lib/host-runtime/mcp/tools.ts",
@@ -1659,9 +2394,39 @@
       },
       {
         "path": "lib/recipe-pipeline/generate/knowledge-rescan.ts",
-        "line": 1523,
-        "symbol": "buildRescanBriefing",
-        "snippet": "  const projectContextAnalysis = state.projectContextAnalysis;\n  const session = createProjectContextHostAgentSession({\n    container: ctx.container,\n    dimensions: Array.isArray(dimensions) ? dimensions : [],"
+        "line": 1089,
+        "symbol": "releaseNoWorkRescanSession",
+        "snippet": "    }\n    data.noActionableHostAgentWork = {\n      generationStage: state.planGate.generationStage,\n      closedOpenRound: closedRounds.count > 0,"
+      },
+      {
+        "path": "lib/recipe-pipeline/generate/knowledge-rescan.ts",
+        "line": 1198,
+        "symbol": "buildRescanResponse",
+        "snippet": "  const planning = await buildRescanPlanning(ctx, state);\n  const briefingResult = buildRescanBriefing(ctx, state, planning);\n  const response = presentHostAgentKnowledgeRescanResponse({\n    recipeSnapshot: state.recipeSnapshot,"
+      },
+      {
+        "path": "lib/recipe-pipeline/generate/knowledge-rescan.ts",
+        "line": 1360,
+        "symbol": "resolveDefaultRescanGenerationStage",
+        "snippet": "function resolveDefaultRescanGenerationStage(args: RescanInput): 'deepMining' | 'moduleMining' {\n  if (args.generationStage === 'moduleMining' || (args.moduleScope?.length ?? 0) > 0) {\n    return 'moduleMining';\n  }"
+      },
+      {
+        "path": "lib/recipe-pipeline/plan/plan-generation-gate.ts",
+        "line": 219,
+        "symbol": "validatePlanSelection",
+        "snippet": "  }\n  if (selection.generationStage && selection.generationStage !== generationStage) {\n    return {\n      ok: false,"
+      },
+      {
+        "path": "lib/host-runtime/mcp/core-tools/output.ts",
+        "line": 305,
+        "symbol": "CORE_TOOL_ALLOWED_BUSINESS_FIELD_NAMES",
+        "snippet": "    // 终局 advisory 释放空 session 时的显式信号（session=null 与之配套）。\n    'noActionableHostAgentWork',\n    'pendingProposals',\n    'planGate',"
+      },
+      {
+        "path": "lib/host-runtime/mcp/core-tools/output.ts",
+        "line": 419,
+        "symbol": "projectCoreToolOutput",
+        "snippet": "  }\n  if (toolName === 'alembic_rescan' && hasTransientFullBriefingRef(cleanMeta)) {\n    compactOverBudgetRescanEvidenceHints(business);\n  }"
       },
       {
         "path": "lib/shared/schemas/mcp-tools.ts",
@@ -1682,14 +2447,29 @@
         "snippet": "\nimport {\n  adviseCoverageLedger,\n  auditRecipesForRescan,"
       }
     ],
+    "labels": [
+      "声明位置",
+      "分发条件",
+      "处理器定义",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "输入 Schema",
+      "输出投影",
+      "Core 导入"
+    ],
     "schema": "export const RescanInput = z.object({\n  projectRoot: z.string().min(1).max(2000).optional(),\n  dimensions: z\n    .array(z.string())\n    .optional()\n    .describe(\n      'Optional testMode-only execution slice from planSelection dimensions; non-test rescan uses planSelection.'\n    ),\n  reason: z.string().optional().describe('触发原因（记录到报告）'),\n  force: z\n    .boolean()\n    .optional()\n    .describe('强制全量重扫（清会话态缓存 + 全量 Phase 1-4，但保留增量快照）'),\n  produceSession: ProduceSessionRouteInput.optional().describe(\n    '保留字段（当前未接线，2026-07-06 核验：下游无消费者，不会产生独立 produce session 或回执）。' +\n      'rescan 成功后其自身的 generate 会话就是 alembic_submit_knowledge 的提交凭证——直接提交即可，无需此参数。'\n  ),\n  controllerAuthorizedGaps: z\n    .array(ProduceSessionGapInput)\n    .optional()\n    .describe('可选：produceSession.gaps 的兼容顶层别名'),\n  produceSessionDimensions: z\n    .array(z.string())\n    .optional()\n    .describe('可选：produceSession.dimensions 的兼容顶层别名'),\n  controllerAuthorized: z.boolean().optional().describe('可选：顶层 controller 授权标志'),\n  generationStage: z\n    .enum(['deepMining', 'moduleMining'])\n    .optional()\n    .describe(\n      'rescan 生成阶段：deepMining（全项目缺口挖掘）或 moduleMining（plan moduleScope 驱动每模块目标文件计数，' +\n        '来源 projectContext.sourceFileFacts）。rescan briefing 响应按 ~18KB 内联预算化：超预算时完整 briefing 落 ' +\n        'transient transport、meta.fullBriefingRef 指向它。'\n    ),\n  planSelection: RescanPlanSelectionInput.describe(\n    'Required planSelection returned by alembic_plan confirm for the just-planned deepMining or moduleMining run.'\n  ),\n  testMode: z\n    .boolean()\n    .optional()\n    .describe(\n      'Bounded test mode over the provided planSelection. Uses cleanupPolicy none and returns a small scoped Mission Briefing.'\n    ),\n  moduleScope: z\n    .array(z.string().min(1).max(2000))\n    .max(80)\n    .optional()\n    .describe(\n      'Optional testMode-only upper bound over planSelection module paths for moduleMining scoped ProjectContext analysis; never expands planSelection.'\n    ),\n  scaleOverride: GenerationScaleOverrideInput.optional().describe(\n    'Optional testMode-only bounded scan/generation budget override after planSelection confirmation; ignored for non-test execution.'\n  ),\n  rescanId: z\n    .string()\n    .min(1)\n    .max(240)\n    .optional()\n    .describe('Optional idempotency key for the Plan-driven rescan/moduleMining lease.'),\n});",
     "sample": {
-      "path": "test/unit/PlanSelectionGateStateless.test.ts",
-      "line": 21,
+      "path": "test/unit/FixFollowupPipelineNoWorkRetainedSession.test.ts",
+      "line": 103,
       "symbol": "",
-      "snippet": "    expect(GenerateInput.safeParse({}).success).toBe(false);\n    expect(RescanInput.safeParse({ reason: 'missing-planSelection' }).success).toBe(false);\n    expect(GenerateInput.safeParse({ planSelection: coldStartSelection() }).success).toBe(true);\n    expect(GenerateInput.safeParse({ planSelection: rescanSelection() }).success).toBe(false);",
-      "test": "executor schemas require planSelection on bootstrap and rescan",
-      "assertion": "expect(RescanInput.safeParse({ reason: 'missing-planSelection' }).success).toBe(false);"
+      "snippet": "\n    expect(readRecord(data.noActionableHostAgentWork)).toMatchObject({\n      releasedEmptySession: false,\n      retainedCertifiedSession: true,",
+      "test": "keeps the retained certified session id instead of reporting no session",
+      "assertion": "expect(readRecord(data.noActionableHostAgentWork)).toMatchObject({ releasedEmptySession: false, retainedCertifiedSession: true, sessionId: planSessionId, stopReason: 'no-produce-dimensions', });"
     },
     "metadata": {
       "diagramId": "alembic_rescan",
@@ -1703,8 +2483,9 @@
         "lib/host-runtime/mcp/McpServer.ts",
         "lib/recipe-pipeline/generate/generate-workflow.ts",
         "lib/recipe-pipeline/generate/knowledge-rescan.ts",
-        "lib/shared/schemas/mcp-tools.ts",
+        "lib/recipe-pipeline/plan/plan-generation-gate.ts",
         "lib/host-runtime/mcp/core-tools/output.ts",
+        "lib/shared/schemas/mcp-tools.ts",
         "lib/host-runtime/mcp/host/tool-catalog.ts",
         "lib/host-runtime/mcp/HostMcpServer.ts",
         "lib/host-runtime/mcp/PluginToolSurfaceCatalog.ts",
@@ -1717,13 +2498,13 @@
         "lib/host-runtime/mcp/core-tools/output.ts"
       ],
       "testPaths": [
-        "test/unit/PlanSelectionGateStateless.test.ts"
+        "test/unit/FixFollowupPipelineNoWorkRetainedSession.test.ts"
       ],
       "refreshTriggers": [
         "入口、合同、消费者或断言变更",
         "宿主资产或包身份变化"
       ],
-      "sourceFingerprint": "66fba0eea79b8d49e1d87f760e847d12b27f11d175b6fa86849b9a29af94d6f2"
+      "sourceFingerprint": "c4ac300a29b2e7f78bce11992e4e9a66026a544f2b0e99f8e84e21eb2d026e76"
     }
   },
   {
@@ -1739,10 +2520,18 @@
     "skill": "重扫简报或独立维护",
     "input": "decisions 非空。每项 recipeId、action 必填。提案给 evidence，废弃说明 reason，跳过给 skipReason。",
     "handler": "evolve:evolveForHostAgent",
+    "handlers": [
+      {
+        "path": "lib/host-runtime/mcp/handlers/host-agent/evolve.ts",
+        "line": 60,
+        "symbol": "evolveForHostAgent",
+        "snippet": "\nexport async function evolveForHostAgent(ctx: McpContext, args: EvolveInput) {\n  const t0 = Date.now();\n  const { decisions } = args;"
+      }
+    ],
     "service": "ProposalGateway 与 RecipeFreshnessRuntime",
     "core": "@alembic/core/evolution",
-    "success": "分别核对刷新、废弃、提案和 errors。完成批次可能带单项错误。",
-    "failure": "资料不足用 insufficient_info，仍有效用 still_valid。新鲜度降级另查刷新。",
+    "success": "逐项核对 errors、刷新结果与提案。deprecated 和 quotaChange.freed 在立即执行、仅创建提案两条分支都可能增加，不能据计数宣布废弃生效。",
+    "failure": "证据不足时用 insufficient_info，确认仍有效才用 still_valid。若只有提案或刷新降级，打开现有条目和提案记录再作判断。",
     "host": "语义判断在宿主，动作由网关处理。",
     "level": "直接",
     "refs": [
@@ -1766,9 +2555,27 @@
       },
       {
         "path": "lib/host-runtime/mcp/handlers/host-agent/evolve.ts",
+        "line": 102,
+        "symbol": "evolveForHostAgent",
+        "snippet": "  return envelope({\n    success: true,\n    data: result,\n    message:"
+      },
+      {
+        "path": "lib/host-runtime/mcp/handlers/host-agent/evolve.ts",
         "line": 139,
         "symbol": "processEvolveDecision",
         "snippet": "  try {\n    switch (decision.action) {\n      case 'propose_evolution':\n        await handleProposeEvolution(ctx, gateway, decision, result, freshness);"
+      },
+      {
+        "path": "lib/host-runtime/mcp/handlers/host-agent/evolve.ts",
+        "line": 282,
+        "symbol": "handleConfirmDeprecation",
+        "snippet": "\n  if (gatewayResult.outcome === 'immediately-executed') {\n    result.deprecated++;\n    result.quotaChange.freed++;"
+      },
+      {
+        "path": "lib/host-runtime/mcp/handlers/host-agent/evolve.ts",
+        "line": 291,
+        "symbol": "handleConfirmDeprecation",
+        "snippet": "  if (gatewayResult.outcome === 'proposal-created') {\n    result.deprecated++;\n    result.quotaChange.freed++;\n    freshness.skipped.push(skippedRecipe(decision.recipeId, 'proposal-only:proposal-created'));"
       },
       {
         "path": "lib/host-runtime/mcp/handlers/host-agent/evolve.ts",
@@ -1800,6 +2607,20 @@
         "symbol": "",
         "snippet": "import { readFileAtCommit } from '@alembic/core';\nimport {\n  ConsolidationAdvisor,\n  ContentPatcher,"
       }
+    ],
+    "labels": [
+      "声明位置",
+      "分发条件",
+      "处理器定义",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "输入 Schema",
+      "输出投影",
+      "Core 导入"
     ],
     "schema": "export const EvolveInput = z.object({\n  decisions: z\n    .array(EvolveDecisionSchema)\n    .min(1)\n    .describe('进化决策数组，每个元素对应一个 Recipe 的决策'),\n});",
     "sample": {
@@ -1858,9 +2679,17 @@
     "skill": "submit 返回的 nextAction",
     "input": "decisions 非空。每项 newRecipeId、action、reasoning 必填。merge 要 mergeTargetId，策略缺省 complement。",
     "handler": "consolidate:consolidateHandler",
+    "handlers": [
+      {
+        "path": "lib/host-runtime/mcp/handlers/consolidate.ts",
+        "line": 40,
+        "symbol": "consolidateHandler",
+        "snippet": "\nexport async function consolidateHandler(ctx: McpContext, args: ConsolidateInput) {\n  const t0 = Date.now();\n  const { decisions } = args;"
+      }
+    ],
     "service": "演化网关分步提交",
     "core": "@alembic/core/evolution",
-    "success": "检查 processed、kept、merged、rejected 与 errors。合并后分别读回两条记录。",
+    "success": "读 processed、kept、merged、rejected、errors。merge 在目标更新未报错后再请求废弃新条目，第二次返回对象的 error 未单独检查。两次效果要逐条回读。",
     "failure": "缺目标会形成单项错误。部分成功可能仍返回成功，重试前先查已发生的更新。",
     "host": "宿主决定语义是否相同。",
     "level": "间接 · 仅覆盖上游建议",
@@ -1926,6 +2755,18 @@
         "snippet": "import { readFileAtCommit } from '@alembic/core';\nimport {\n  ConsolidationAdvisor,\n  ContentPatcher,"
       }
     ],
+    "labels": [
+      "声明位置",
+      "分发条件",
+      "处理器定义",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "输入 Schema",
+      "输出投影",
+      "Core 导入"
+    ],
     "schema": "export const ConsolidateInput = z.object({\n  decisions: z\n    .array(ConsolidateDecisionSchema)\n    .min(1)\n    .describe('语义融合决策数组，每个元素对应一个 pendingSemanticReview 条目的决策'),\n});",
     "sample": {
       "path": "test/unit/SubmitKnowledgeRouter.test.ts",
@@ -1983,12 +2824,20 @@
     "skill": "生成简报及逐维度指引",
     "input": "dimensionId 与非空 analysisText 必填。按当前会话提供 submittedRecipeIds、引用、发现及进度说明。noPadding 需满足门槛。",
     "handler": "lib/host-runtime/mcp/handlers/host-agent/dimension-completion.ts:dimensionComplete",
+    "handlers": [
+      {
+        "path": "lib/host-runtime/mcp/handlers/host-agent/dimension-completion.ts",
+        "line": 15,
+        "symbol": "dimensionComplete",
+        "snippet": "\nexport async function dimensionComplete(ctx: McpContext, args: HostAgentDimensionCompleteArgs) {\n  return envelope(await runHostAgentDimensionCompletionWorkflow(ctx, args));\n}"
+      }
+    ],
     "service": "runHostAgentDimensionCompletionWorkflow、完成门禁和 Finalizer",
     "core": "@alembic/core/host-agent-workflows",
-    "success": "区分 updated、recipesBound、progress、isBootstrapComplete 与技能刷新状态。",
-    "failure": "缺会话先确认范围，门槛未达先补可核实材料。重试前读取已有完成状态。",
+    "success": "看 progress、remainingDimensions 和 isBootstrapComplete，再分别查 knowledgeSkillAutoSync 与 projectSkillDelivery。质量报告失败可能晚于会话标记，不能只看 isComplete。",
+    "failure": "未通过时先分辨失败时点。核对会话是否仍在、哪些条目已绑定、上次同步是否成功，再决定补材料或重试。",
     "host": "分析文本由宿主生成。",
-    "level": "直接",
+    "level": "直接 · 质量失败时的会话状态",
     "refs": [
       {
         "path": "lib/host-runtime/mcp/tools.ts",
@@ -2010,15 +2859,39 @@
       },
       {
         "path": "lib/recipe-pipeline/generate/dimension-completion.ts",
+        "line": 572,
+        "symbol": "applyDimensionCompletionSideEffects",
+        "snippet": "  });\n  const recipesBound = await bindSubmittedRecipes({\n    ctx,\n    session,"
+      },
+      {
+        "path": "lib/recipe-pipeline/generate/dimension-completion.ts",
         "line": 633,
         "symbol": "markDimensionCompleteOrFailure",
         "snippet": "  | { success: false; response: HostAgentDimensionCompletionResponse } {\n  const { updated, qualityReport } = session.markDimensionComplete(input.dimensionId, {\n    analysisText: input.analysisText,\n    keyFindings: input.keyFindings,"
+      },
+      {
+        "path": "lib/recipe-pipeline/generate/dimension-completion.ts",
+        "line": 640,
+        "symbol": "markDimensionCompleteOrFailure",
+        "snippet": "  });\n  if (qualityReport?.pass === false) {\n    return {\n      success: false,"
+      },
+      {
+        "path": "lib/recipe-pipeline/generate/dimension-completion.ts",
+        "line": 729,
+        "symbol": "persistAndBroadcastDimensionCompletion",
+        "snippet": "    });\n    knowledgeSkillAutoSync = await refreshKnowledgeSkillsAfterFinalCompletion({\n      ctx,\n      dependencies,"
       },
       {
         "path": "lib/recipe-pipeline/curate/recipe-evidence-gate.ts",
         "line": 429,
         "symbol": "validateDimensionCompletionEvidenceGate",
         "snippet": "    effectiveReferencedFiles.length >= 2;\n  if (verifiedCandidateCount < DIMENSION_COMPLETION_FLOOR.minCandidates && !honestExhaustedWaiver) {\n    violations.push({\n      code: 'DIMENSION_CANDIDATE_COUNT_INSUFFICIENT',"
+      },
+      {
+        "path": "lib/host-runtime/mcp/core-tools/output.ts",
+        "line": 174,
+        "symbol": "CORE_TOOL_ALLOWED_BUSINESS_FIELD_NAMES",
+        "snippet": "    // 末维度完成后的知识 Skill 自动同步摘要（成功/失败/跳过原因），失败时宿主需据此决定是否手动 refresh。\n    'knowledgeSkillAutoSync',\n    'nextActions',\n    'problem',"
       },
       {
         "path": "lib/shared/schemas/mcp-tools.ts",
@@ -2039,14 +2912,28 @@
         "snippet": "import path from 'node:path';\nimport { getOrCreateSessionManager } from '@alembic/core/host-agent-workflows';\nimport type {\n  RecipeAuthoringViolation,"
       }
     ],
+    "labels": [
+      "声明位置",
+      "分发条件",
+      "处理器定义",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "输入 Schema",
+      "输出投影",
+      "Core 导入"
+    ],
     "schema": "export const DimensionCompleteInput = z.object({\n  sessionId: z.string().optional(),\n  dimensionId: z.string().min(1, 'dimensionId is required'),\n  submittedRecipeIds: z.array(z.string()).optional(),\n  unitId: z\n    .string()\n    .optional()\n    .describe('单个 HostAgentAnalysisUnit id；兼容 analysisUnitIds 简写'),\n  analysisUnitIds: z\n    .array(z.string())\n    .optional()\n    .describe('本次完成覆盖的 HostAgentAnalysisUnit ids'),\n  skippedAnalysisUnitIds: z\n    .array(z.string())\n    .optional()\n    .describe('本次显式跳过的 HostAgentAnalysisUnit ids'),\n  rejectedAnalysisUnitIds: z\n    .array(z.string())\n    .optional()\n    .describe('本次拒绝或无法完成的 HostAgentAnalysisUnit ids'),\n  remainingAnalysisUnitIds: z\n    .array(z.string())\n    .optional()\n    .describe('宿主仍需继续处理的 HostAgentAnalysisUnit ids'),\n  deviationReason: z\n    .string()\n    .optional()\n    .describe('跳过、拒绝或偏离 Core completionContract 的原因'),\n  analysisText: z\n    .string()\n    .min(1, 'analysisText is required')\n    .describe(\n      '维度分析报告（Markdown）。写得越详细，生成的 Skill 质量越高；若过短，系统会自动从候选知识中合成。'\n    ),\n  referencedFiles: z.array(z.string()).optional(),\n  keyFindings: z.array(z.string()).optional(),\n  candidateCount: z.number().int().min(0).optional(),\n  noPadding: z\n    .boolean()\n    .optional()\n    .describe('若该维度已无更多真实核心 pattern，可设为 true，禁止为凑 target 生成虚假 Recipe'),\n  exhaustedReason: z\n    .string()\n    .optional()\n    .describe('noPadding=true 时说明已穷尽的真实项目证据与为什么不再补 Recipe'),\n  crossDimensionHints: z.record(z.string(), z.string()).optional(),\n});",
     "sample": {
-      "path": "test/unit/FixDimensionAutoSyncFirstCompletion.test.ts",
-      "line": 83,
+      "path": "test/unit/FixFollowupPipelineAutoSyncQualityRetry.test.ts",
+      "line": 104,
       "symbol": "",
-      "snippet": "    const firstData = first.data as Record<string, unknown>;\n    expect(firstData.isBootstrapComplete).toBe(true);\n    // Core 语义：首次完成不是覆盖，updated=false。\n    expect(firstData.updated).toBe(false);",
-      "test": "auto-syncs on the first final completion and skips only the re-completion",
-      "assertion": "expect(firstData.isBootstrapComplete).toBe(true);"
+      "snippet": "    // 前置事实：Core 已经把该维度视为完成。\n    expect(session.isComplete).toBe(true);\n\n    const retry = await runHostAgentDimensionCompletionWorkflow(",
+      "test": "runs the knowledge-skill auto-sync on the passing retry and skips only a later repeat",
+      "assertion": "expect(session.isComplete).toBe(true);"
     },
     "metadata": {
       "diagramId": "alembic_dimension_complete",
@@ -2061,8 +2948,8 @@
         "lib/host-runtime/mcp/handlers/host-agent/dimension-completion.ts",
         "lib/recipe-pipeline/generate/dimension-completion.ts",
         "lib/recipe-pipeline/curate/recipe-evidence-gate.ts",
-        "lib/shared/schemas/mcp-tools.ts",
         "lib/host-runtime/mcp/core-tools/output.ts",
+        "lib/shared/schemas/mcp-tools.ts",
         "lib/host-runtime/mcp/host/tool-catalog.ts",
         "lib/host-runtime/mcp/HostMcpServer.ts",
         "lib/host-runtime/mcp/PluginToolSurfaceCatalog.ts",
@@ -2075,13 +2962,13 @@
         "lib/host-runtime/mcp/core-tools/output.ts"
       ],
       "testPaths": [
-        "test/unit/FixDimensionAutoSyncFirstCompletion.test.ts"
+        "test/unit/FixFollowupPipelineAutoSyncQualityRetry.test.ts"
       ],
       "refreshTriggers": [
         "入口、合同、消费者或断言变更",
         "宿主资产或包身份变化"
       ],
-      "sourceFingerprint": "9a755086b60229d5b1e8bfbfa3749717088b8c76088e41584759ce4e4f2a883c"
+      "sourceFingerprint": "7b78b49b1c17cc36e4205c8cedcf06a254de0f4d91ceb46c17b415efe14496fb"
     }
   },
   {
@@ -2097,6 +2984,14 @@
     "skill": "显式维护调用方",
     "input": "必填 id 和 action=reactivate，reason 可选。没有发布或批准动作。",
     "handler": "knowledge:knowledgeLifecycle",
+    "handlers": [
+      {
+        "path": "lib/host-runtime/mcp/handlers/knowledge.ts",
+        "line": 24,
+        "symbol": "knowledgeLifecycle",
+        "snippet": "\nexport async function knowledgeLifecycle(\n  ctx: McpContext,\n  args: { id?: string; action?: string; [key: string]: unknown }"
+      }
+    ],
     "service": "knowledgeService.reactivate",
     "core": "@alembic/core/knowledge",
     "success": "核对返回条目和 lifecycle，再查持久化状态。恢复到待审不代表已发布。",
@@ -2158,6 +3053,17 @@
         "symbol": "",
         "snippet": "import { getFrameworkEnhancements as getEnhancementRegistry } from '@alembic/core/enhancement';\nimport {\n  ConfidenceRouter,\n  createFsSourceRefResolver,"
       }
+    ],
+    "labels": [
+      "声明位置",
+      "分发条件",
+      "处理器定义",
+      "执行与校验",
+      "执行与校验",
+      "执行与校验",
+      "输入 Schema",
+      "输出投影",
+      "Core 导入"
     ],
     "schema": "export const KnowledgeLifecycleInput = z.object({\n  id: IdField,\n  action: z\n    // Codex MCP 默认不开放 Recipe 发布 / 废弃权限；这些能力走 Dashboard 或明确 admin 路径。\n    .enum(['reactivate'])\n    .describe(\n      'reactivate=请求将 deprecated Recipe 恢复为 pending review；publish/deprecate/approve/fast_track 不对默认 Codex agent 开放，请走 Dashboard 或 admin 路径'\n    ),\n  reason: z\n    .string()\n    .optional()\n    .describe('reactivate 的原因；发布、废弃、审核操作不通过此 MCP 工具执行'),\n});",
     "sample": {

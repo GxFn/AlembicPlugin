@@ -4,78 +4,78 @@
 
 |路由|问题|默认 / 总关系|指纹前缀|相关测试文件|
 |---|---|---|---|---|
-|`#/flow/01`|谁分析代码，谁校验事实？|4 / 4|694fe04781ea|2|
-|`#/files/01`|产品与五仓边界 · 文件依赖|4 / 37|694fe04781ea|2|
-|`#/flow/02`|两个启动器怎样汇合？|8 / 8|23b22b438688|1|
-|`#/files/02`|双宿主启动 · 文件依赖|12 / 58|23b22b438688|1|
-|`#/flow/03`|安装资源怎样变成可用技能？|5 / 5|3ceb4ba50632|2|
-|`#/files/03`|插件资产与技能 · 文件依赖|6 / 47|3ceb4ba50632|2|
-|`#/flow/04`|如何选择适配器和项目技能根？|5 / 5|42a751a3ce76|2|
-|`#/files/04`|宿主适配器 · 文件依赖|10 / 29|42a751a3ce76|2|
-|`#/flow/05`|一次启动注册了哪两类回调？|7 / 7|6e7b9c41762d|1|
-|`#/files/05`|MCP 启动与通信 · 文件依赖|7 / 40|6e7b9c41762d|1|
-|`#/flow/06`|同名工具怎样登记，又怎样落到处理器？|6 / 6|0ded525890c1|2|
-|`#/files/06`|工具发现与调用 · 文件依赖|13 / 55|0ded525890c1|2|
-|`#/flow/07`|同一连接切换项目时，数据根如何确定？|6 / 6|b6509b806d44|2|
-|`#/files/07`|请求项目与隔离 · 文件依赖|9 / 53|b6509b806d44|2|
-|`#/flow/08`|一条本地 Job 何时算结束？|6 / 6|c7cd5af194eb|3|
-|`#/files/08`|运行时与本地任务 · 文件依赖|6 / 58|c7cd5af194eb|3|
-|`#/flow/09`|只读服务与可写容器在哪里分流？|6 / 6|6a8e137aefc1|2|
-|`#/files/09`|Core 接入与服务 · 文件依赖|12 / 94|6a8e137aefc1|2|
-|`#/flow/10`|要找调用者，还是找附在模块上的规则？|6 / 6|56d1496e90c9|3|
-|`#/files/10`|项目结构与知识地图 · 文件依赖|10 / 75|56d1496e90c9|3|
-|`#/flow/11`|一次普通 search 怎样抵达 Core？|11 / 11|e4806aba0c22|2|
-|`#/files/11`|Prime、Search 与 Graph · 文件依赖|8 / 77|e4806aba0c22|2|
-|`#/flow/12`|一次检查为何可能没有覆盖目标？|6 / 6|9bb4999afd02|2|
-|`#/files/12`|Guard 与规范消费 · 文件依赖|11 / 55|9bb4999afd02|2|
-|`#/flow/13`|草案如何变成可消费的选择？|6 / 6|9f22fabffcef|2|
-|`#/files/13`|Plan 与 Bootstrap · 文件依赖|8 / 82|9f22fabffcef|2|
-|`#/flow/14`|简报与源码证据在哪一步相遇？|6 / 6|e6ced2577b19|2|
-|`#/files/14`|Recipe 生成与甄选 · 文件依赖|17 / 68|e6ced2577b19|2|
-|`#/flow/15`|一批条目如何分出创建、拒绝和待裁决？|7 / 7|79d1d6f741ba|2|
-|`#/files/15`|提交与候选写入 · 文件依赖|12 / 53|79d1d6f741ba|2|
-|`#/flow/16`|什么时候可以称一个维度已完成？|7 / 7|6608736a3d68|3|
-|`#/files/16`|维度收尾与校验 · 文件依赖|5 / 32|6608736a3d68|3|
-|`#/flow/17`|更新旧规则和合并新条目分别由谁决定？|8 / 8|55820d6580e1|2|
-|`#/files/17`|重扫、演化与合并 · 文件依赖|9 / 65|55820d6580e1|2|
-|`#/flow/18`|取消、超时与重试分别改变什么？|6 / 6|8f2f74485fa6|3|
-|`#/files/18`|取消、超时与恢复 · 文件依赖|9 / 69|8f2f74485fa6|3|
-|`#/flow/19`|哪些东西能越过协议和写入边界？|6 / 6|676de3f751e1|3|
-|`#/files/19`|权限、隐私与错误 · 文件依赖|9 / 67|676de3f751e1|3|
-|`#/flow/20`|哪些检查约束插件发布？|6 / 6|3a2b18893b93|2|
-|`#/files/20`|构建与分发 · 文件依赖|6 / 25|3a2b18893b93|2|
-|`#/flow/21`|启动器怎样得到可执行的运行包？|7 / 7|731199cf88c1|2|
-|`#/files/21`|独立包与缓存 · 文件依赖|11 / 22|731199cf88c1|2|
-|`#/flow/22`|同版制品的身份怎样核对？|5 / 5|6a0a743ea3e2|2|
-|`#/files/22`|版本与工具漂移 · 文件依赖|7 / 41|6a0a743ea3e2|2|
-|`#/flow/23`|一次安装验收需要几种独立观察？|5 / 5|1a6b9f9069ff|3|
-|`#/files/23`|验收与证据 · 文件依赖|5 / 13|1a6b9f9069ff|3|
-|`#/journey/A`|第一次建立项目知识|10 / 10|3ddfa601f5ad|8|
-|`#/journey/B`|日常编码|11 / 11|6ed132767671|7|
-|`#/journey/C`|重构后的知识维护|9 / 9|4ea4525e93de|6|
+|`#/flow/01`|检索一条超时规范，谁负责哪一步？|6 / 6|eefc99275d81|5|
+|`#/files/01`|产品与五仓边界 · 文件依赖|7 / 71|7ca6d5c17b99|5|
+|`#/flow/02`|两个宿主怎样找到同一个 MCP 入口？|9 / 9|a64958358b33|3|
+|`#/files/02`|双宿主启动 · 文件依赖|12 / 58|1087dc744830|3|
+|`#/flow/03`|插件技能和项目技能各从哪里来？|11 / 11|45ea00200840|4|
+|`#/files/03`|插件资产与技能 · 文件依赖|8 / 75|fa4af220fffb|4|
+|`#/flow/04`|清单和环境声明冲突时，哪一个决定项目技能目录？|9 / 9|278f608aca6d|2|
+|`#/files/04`|宿主适配器 · 文件依赖|20 / 50|aad4a82d990c|2|
+|`#/flow/05`|宿主发出列表请求和工具调用时，服务器分别返回什么？|11 / 11|16467bfb30c3|3|
+|`#/files/05`|MCP 启动与通信 · 文件依赖|8 / 41|8e68f05490eb|3|
+|`#/flow/06`|目录中只有一个 status，实际由谁响应？|11 / 11|4ba84a2592e1|4|
+|`#/files/06`|工具发现与调用 · 文件依赖|24 / 106|8c6a35545229|4|
+|`#/flow/07`|同一连接先查甲、再查乙，省略根目录会回到哪里？|11 / 11|c4bf3a694c3e|3|
+|`#/files/07`|请求项目与隔离 · 文件依赖|9 / 53|066f47f471cf|3|
+|`#/flow/08`|作业在哪一步开始留痕，何时进入终态？|11 / 11|41d6478aa456|5|
+|`#/files/08`|运行时与本地任务 · 文件依赖|9 / 67|3827632b192b|5|
+|`#/flow/09`|同名服务在读写请求中从哪里来？|16 / 16|59781038c54e|5|
+|`#/files/09`|Core 接入与服务 · 文件依赖|13 / 101|dad623900167|5|
+|`#/flow/10`|怎样从一个文件找到调用线索和相关规范？|16 / 16|516739518339|4|
+|`#/files/10`|项目结构与知识地图 · 文件依赖|19 / 68|12f7bf4b6674|4|
+|`#/flow/11`|一次 Search 请求如何抵达 Core 并返回？|18 / 18|8ac7cdfce330|6|
+|`#/files/11`|Prime、Search 与 Graph · 文件依赖|19 / 106|f6e9e38179d4|6|
+|`#/flow/12`|谁决定要不要查，谁判断是否通过？|16 / 16|bb1e348ea01b|3|
+|`#/files/12`|Guard 与规范消费 · 文件依赖|14 / 48|67c1dc88978c|3|
+|`#/flow/13`|从计划草案到生成，谁决定下一步？|11 / 11|fe26e2d77730|4|
+|`#/files/13`|Plan 与 Bootstrap · 文件依赖|13 / 109|8a0f0f14bb56|4|
+|`#/flow/14`|拿到简报后，谁还要读源码？|12 / 12|683cf0ca79f2|5|
+|`#/files/14`|Recipe 生成与甄选 · 文件依赖|17 / 76|6b78172b4809|5|
+|`#/flow/15`|提交两条约定，怎样确认实际新增了几条？|13 / 13|737585b31fc6|3|
+|`#/files/15`|提交与候选写入 · 文件依赖|12 / 53|68b12fb1ef01|3|
+|`#/flow/16`|一次维度收尾失败后，哪些动作可能已发生？|13 / 13|61748261c988|4|
+|`#/files/16`|维度收尾与校验 · 文件依赖|6 / 37|96e64a05445e|4|
+|`#/flow/17`|重构后该更新旧规则，还是合并新候选？|16 / 16|666f88a157d6|5|
+|`#/files/17`|重扫、演化与合并 · 文件依赖|14 / 108|cdb83e23f2d5|5|
+|`#/flow/18`|调用中断了，哪些操作可以再试？|8 / 8|b7852a88eab5|5|
+|`#/files/18`|取消、超时与恢复 · 文件依赖|9 / 69|3abafbfdb679|5|
+|`#/flow/19`|工具失败时，回执中的错误从哪里来？|9 / 9|b0e5fe617329|6|
+|`#/files/19`|权限、隐私与错误 · 文件依赖|14 / 89|4f91076495b7|6|
+|`#/flow/20`|CI 通过后，为什么用户仍可能拿不到新版本？|9 / 9|8a30afa0c66d|2|
+|`#/files/20`|构建与分发 · 文件依赖|7 / 36|1063e634de70|2|
+|`#/flow/21`|缓存命中、离线与首次安装分别走哪条路？|11 / 11|1cd352eade3e|2|
+|`#/files/21`|独立包与缓存 · 文件依赖|11 / 22|e742f01f0191|2|
+|`#/flow/22`|同为 0.3.0，为什么工具清单相差一项？|9 / 9|b2ec36dba2bb|2|
+|`#/files/22`|版本与工具漂移 · 文件依赖|7 / 41|03aa2f8378af|2|
+|`#/flow/23`|哪些检查实际经过了 MCP 连接？|9 / 9|fbf888c0b33a|4|
+|`#/files/23`|验收与证据 · 文件依赖|7 / 22|5f770413751a|4|
+|`#/journey/A`|第一次建立项目知识|12 / 12|15e7f526ea53|14|
+|`#/journey/B`|日常编码|15 / 15|9c6476a57411|15|
+|`#/journey/C`|重构后的知识维护|10 / 10|5748f60fe455|11|
 
 ## 工具与断言
 
 |合同|实际处理器|抽查范围|断言位置|
 |---|---|---|---|
-|alembic_status|HostMcpServer:buildStatus|直接|test/unit/ClaudeCodeHostRuntime.test.ts:208|
+|alembic_status|HostMcpServer:buildStatus,HostMcpServer:buildDiagnostics,HostMcpServer:buildColdStartKnowledgeStatus|直接|test/unit/ClaudeCodeHostRuntime.test.ts:208|
 |alembic_init|HostMcpServer:initializeWorkspace|直接|test/unit/FixFollowupHostJobSuccess.test.ts:72|
-|alembic_job|HostMcpServer:enqueueJob|直接|test/unit/FixFollowupHostJobSuccess.test.ts:101|
+|alembic_job|HostMcpServer:enqueueJob,HostMcpServer:readJob|直接|test/unit/FixFollowupHostJobSuccess.test.ts:101|
 |alembic_runtime|HostMcpServer:cleanupRuntime|间接 · 仅校验投影，未证明删除|test/unit/McpCodexLocalToolsCleanOutputContract.test.ts:69|
 |alembic_prime|agent-public-tools:primeHandler|直接|test/unit/AgentPublicToolsContract.test.ts:162|
 |alembic_search|search:search|直接|test/unit/ReadOnlySearchFingerprint.test.ts:91|
 |alembic_graph|structure:graph|直接|test/unit/ProjectGraphTool.test.ts:203|
 |alembic_recipe_map|recipe-map:recipeMap|直接|test/unit/RecipeMapTool.test.ts:107|
-|alembic_work|agent-public-tools:workStartHandler|间接 · 只覆盖任务策略|test/unit/TaskLifecyclePolicy.test.ts:41|
+|alembic_work|agent-public-tools:workStartHandler,agent-public-tools:workFinishHandler|间接 · 只覆盖任务策略|test/unit/TaskLifecyclePolicy.test.ts:41|
 |alembic_code_guard|agent-public-tools:codeGuardHandler|直接|test/unit/ReadOnlyCodeGuardFingerprint.test.ts:41|
 |alembic_plan|plan-tool:routePlanTool|直接|test/unit/PlanConfirmStatelessSelection.test.ts:94|
 |alembic_bootstrap|generate-workflow:runHostAgentColdStartWorkflow|直接 · 经 job 转发|test/unit/FixFollowupHostJobSuccess.test.ts:106|
-|alembic_submit_knowledge|tool-router:routeSubmitKnowledgeTool|直接|test/unit/SubmitKnowledgeRouter.test.ts:838|
+|alembic_submit_knowledge|tool-router:routeSubmitKnowledgeTool|直接 · 集成样本读回持久化生命周期|test/integration/SubmitKnowledgeProduction.test.ts:109|
 |alembic_project_skill|skill:projectSkill|直接 · 导出服务|test/unit/ProjectSkillDelivery.test.ts:41|
-|alembic_rescan|generate-workflow:runHostAgentKnowledgeRescanWorkflow|直接 · 输入门禁|test/unit/PlanSelectionGateStateless.test.ts:21|
+|alembic_rescan|generate-workflow:runHostAgentKnowledgeRescanWorkflow|直接 · 无可执行任务的工作流响应|test/unit/FixFollowupPipelineNoWorkRetainedSession.test.ts:103|
 |alembic_evolve|evolve:evolveForHostAgent|直接|test/unit/EvolveFreshness.test.ts:58|
 |alembic_consolidate|consolidate:consolidateHandler|间接 · 仅覆盖上游建议|test/unit/SubmitKnowledgeRouter.test.ts:388|
-|alembic_dimension_complete|lib/host-runtime/mcp/handlers/host-agent/dimension-completion.ts:dimensionComplete|直接|test/unit/FixDimensionAutoSyncFirstCompletion.test.ts:83|
+|alembic_dimension_complete|lib/host-runtime/mcp/handlers/host-agent/dimension-completion.ts:dimensionComplete|直接 · 质量失败时的会话状态|test/unit/FixFollowupPipelineAutoSyncQualityRetry.test.ts:104|
 |alembic_knowledge_lifecycle|knowledge:knowledgeLifecycle|间接 · 服务拒绝分支|test/unit/KnowledgeService.test.ts:519|
 
 **未覆盖**　真实宿主启动、独立包下载、业务写入、跨进程恢复和外部代码改动。此处测试均指核对测试源码，未运行产品测试。浏览器结果见 [逐图回执](browser.json)。

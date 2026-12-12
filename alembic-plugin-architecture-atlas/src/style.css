@@ -1639,3 +1639,81 @@ td a {
   font: 13px / 1.6 var(--mono);
   border-bottom: 1px solid var(--line);
 }
+
+/* 仅将图源中明确标记为返回的边改成虚线。文件图的虚线仍单独表示类型依赖。 */
+.canvas [data-kind="返回"] .line {
+  stroke: #66d5c8;
+  stroke-dasharray: 7 4;
+}
+.canvas [data-kind="返回"] text {
+  fill: #96eadb;
+}
+.canvas [data-kind="拒绝"] text {
+  fill: #f6c58e;
+}
+.replyMark,
+.bound strong {
+  color: var(--c1);
+}
+.bound {
+  padding: 9px 13px;
+  background: color-mix(in srgb, var(--c1) 5%, var(--panel));
+  border-left: 2px solid var(--c1);
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--body);
+  border-radius: 0 7px 7px 0;
+}
+.bound strong {
+  margin-right: 0.55em;
+}
+.rel .proof {
+  margin-block: 5px;
+}
+.reader .rel > div .proof[open] summary {
+  margin-bottom: 7px;
+}
+.reader .lead a {
+  color: var(--accent);
+}
+.diagram.horizontal-pair:not(:fullscreen):not(.expanded) .plot {
+  height: clamp(245px, 36vh, 330px);
+  min-height: 0;
+}
+.proof a:not(.use) {
+  display: block;
+  margin: 5px 0;
+}
+.codeLine {
+  display: grid;
+  grid-template-columns: 4em 1fr;
+  color: #a2afc3;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 3px 0;
+}
+.codeLine > span {
+  color: #77869d;
+  text-align: right;
+  padding-right: 1em;
+  user-select: none;
+}
+.anchorLine,
+.anchorLine > span {
+  color: #93f0dd;
+}
+.anchorLine {
+  background: #54d2c01a;
+  border-left: 2px solid #54d2c0;
+}
+@media (max-width: 600px) {
+  .proof {
+    padding: 11px;
+  }
+  .proof pre {
+    padding: 9px;
+  }
+  .codeLine {
+    grid-template-columns: 3.6em 1fr;
+  }
+}

@@ -143,6 +143,10 @@ export type Ref = {
 };
 export type Edge = {
   level?: string;
+  role?: string;
+  scope?: string;
+  check?: Ref;
+  related?: Ref[];
   id: string;
   from: string;
   to: string;
@@ -170,6 +174,8 @@ export type Topic = { id: string; title: string; group: string; question: string
 export type Doc = Topic & {
   note: string;
   noteTitle: string;
+  filesIntro: string;
+  flowIntro: string;
   evidence: Ref[];
   body: string;
   type: string;
@@ -192,6 +198,8 @@ export type Tool = {
   skill: string;
   input: string;
   handler: string;
+  handlers: Ref[];
+  labels: string[];
   service: string;
   core: string;
   success: string;
@@ -221,7 +229,7 @@ export type Atlas = {
   baseline: { version: string; commit: string; date: string };
   tools: Tool[];
   cases: Case[];
-  observed: { names: string[]; prior: string };
+  observed: { date: string; names: string[]; prior: string };
   metrics: string;
 };
 export const db: Atlas & ExtraData = await fetch('./atlas.json').then((r) => r.json());
@@ -246,8 +254,20 @@ export const kind = (p: string) =>
                     ? '制品'
                     : '外部依赖';
 export const short = (p: string) => (p.startsWith('@') ? p : p.split('/').at(-1)!);
-export const proof = (r: Ref) =>
-  `<details class="proof"><summary><code>${esc(r.path)}:${r.line}</code> ${esc(r.symbol)}</summary>${r.test ? `<p>${esc(r.test)}</p>` : ''}<pre>${esc(r.assertion || r.snippet)}</pre><a href="#/index?path=${encodeURIComponent(r.path)}&line=${r.line}">查看文件引用 ↗</a></details>`;
+// 原文保留上下文，但把真正命中的一行和相邻行分开显示。测试只显示命中的断言。
+export function proof(r: Ref) {
+  const line = r.line === 1 ? 1 : r.line - 1;
+  const code = r.assertion
+    ? esc(r.assertion)
+    : r.snippet
+        .split('\n')
+        .map((s, i) => {
+          const n = line + i;
+          return `<span class="codeLine${n === r.line ? ' anchorLine' : ''}"><span aria-hidden="true">${n}</span>${esc(s)}</span>`;
+        })
+        .join('');
+  return `<details class="proof"><summary><code>${esc(r.path)}:${r.line}</code> ${esc(r.symbol)}</summary>${r.test ? `<p>${esc(r.test)}</p>` : ''}<pre>${code}</pre><a href="#/index?path=${encodeURIComponent(r.path)}&line=${r.line}">查看文件与关联关系 ↗</a></details>`;
+}
 export const member = (e: Edge) =>
   (e.members || [])
     .map(
@@ -259,7 +279,21 @@ export const member = (e: Edge) =>
     )
     .join(' / ');
 export const edgeText = (e: Edge) =>
-  [e.id, e.from, e.to, e.label, e.why, e.spec, e.ref?.symbol, member(e)].join(' ');
+  [
+    e.id,
+    e.from,
+    e.to,
+    e.label,
+    e.why,
+    e.branch,
+    e.spec,
+    e.ref?.symbol,
+    e.scope,
+    e.check?.path,
+    e.ref?.path,
+    ...(e.related || []).map((r) => `${r.path}:${r.line}`),
+    member(e),
+  ].join(' ');
 export const match = (text: string, term: string) =>
   term
     .toLowerCase()
@@ -273,6 +307,9 @@ export function notify(s: string) {
   setTimeout(() => t.classList.remove('on'), 2100);
 }
 export type Handoff = {
+  check?: Ref;
+  scope?: string;
+  level?: string;
   id: string;
   from: string;
   to: string;
@@ -283,7 +320,14 @@ export type Handoff = {
   ref: Ref;
   edge?: string;
 };
-export type Journey = { id: string; title: string; scope: string; items: Handoff[]; metadata: Meta };
+export type Journey = {
+  actors: string[];
+  id: string;
+  title: string;
+  scope: string;
+  items: Handoff[];
+  metadata: Meta;
+};
 export type Guide = { id: string; title: string; body: string; related: string[]; metadata: Meta };
 type Artifact = {
   version: string;

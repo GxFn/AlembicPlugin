@@ -60,14 +60,14 @@ export function library(r: string, id: string, p: URLSearchParams) {
     if (t) {
       return toolPage(t);
     }
-    return `<h1>MCP 工具地图</h1><p>按源码合并后的 ${db.tools.length} 个工具。先选任务目标，再核对输入、实际分发和结果。${a('topic/22', '为什么会话只列出 18 个？')}</p>${filterBar(
+    return `<h1>MCP 工具地图</h1><p>按源码合并后的 ${db.tools.length} 个工具。先选任务目标，再核对输入、实际分发和结果。${a('topic/22', '为什么保存的会话清单里只有 18 个？')}</p>${filterBar(
       '工具、功能、处理器或 Core 子路径',
       selectBox(
         'module',
         '全部模块',
         db.tools.map((t) => t.module),
       ) +
-        selectBox('host', '全部宿主', ['Codex', 'Claude Code', '本轮 Codex 可见']) +
+        selectBox('host', '全部宿主', ['Codex', 'Claude Code', 'Codex 名称快照']) +
         selectBox(
           'effect',
           '读写行为',
@@ -102,10 +102,10 @@ function journeyCards() {
   return `<div class="tiles">${db.journeys.map((j) => `<a href="#/journey/${j.id}"><b>${j.id}　${j.title}</b><p>${j.scope}</p><small>${j.items.length} 步　开始阅读 →</small></a>`).join('')}</div>`;
 }
 function toolCard(t: Tool) {
-  return `<a href="#/tools/${t.name}"><div class="row"><small>${t.module}</small><span class="badge">${t.effect}</span></div><h3>${esc(t.name)}</h3><p>${t.title}</p><small>${esc(t.handler.split(':').at(-1))} ↗</small></a>`;
+  return `<a href="#/tools/${t.name}"><div class="row"><small>${t.module}</small><span class="badge">${t.effect}</span></div><h3>${esc(t.name)}</h3><p>${t.title}</p><small>${esc(t.handlers.map((h) => h.symbol).join(' · '))} ↗</small></a>`;
 }
 function toolPage(t: Tool) {
-  const [file, fn] = t.handler.split(':');
+  const fn = t.handlers.map((h) => h.symbol).join(' / ');
   return `<div class="next">${a('tools', '← 工具地图')}${a(`topic/${t.topic}`, `${t.topic} 关联专题`)}${a(`files/${t.topic}`, '文件依赖图')}</div>
  <h1>${esc(t.name)}</h1><p>${t.title}　<span class="badge">${t.effect}</span></p>
  <div class="facts">${[
@@ -115,7 +115,7 @@ function toolPage(t: Tool) {
      '项目定位',
      `外层接受 projectRoot。省略时使用可信的宿主工作区。显式异根需独立通过检查。${['本地控制', '公开查询'].includes(t.module) ? '走专用分发分支。' : '进入嵌入容器前需要已有知识数据库。'}`,
    ],
-   ['实际处理器', `${file} → ${fn}`],
+   ['实际处理器', fn],
    ['内部服务', t.service],
    ['Core 边界', t.core],
    ['结果判据', t.success],
@@ -124,16 +124,17 @@ function toolPage(t: Tool) {
  ]
    .map(([k, v]) => `<div><b>${k}</b><div>${esc(v)}</div></div>`)
    .join('')}</div>
- <h2>输入合同</h2><details class="proof"><summary>展开原始声明和校验逻辑</summary><pre>${esc(t.schema)}</pre></details>
- <h2>从注册到返回</h2><p class="muted">依次核对登记处、路由、处理器、内部调用和合同。status 的两个登记点按名称合并。通用返回层另见 ${a('flow/19', '输出投影')}。</p>
- ${t.refs.map(proof).join('')}<h2>测试覆盖</h2><p>${t.level}。断言仅证明列出的条件，真实桌面执行未覆盖。</p>${proof(t.sample)}${stamp(t.metadata)}`;
+ <h2>输入合同</h2><p class="muted">这里列出输入定义。目录还会为每个工具提供可选的 projectRoot。处理器可能对某一操作增加限制。</p><details class="proof"><summary>展开输入定义</summary><pre>${esc(t.schema)}</pre></details>
+ <h2>从注册到返回</h2><p class="muted">每组给出实际文件和行号。${t.name === 'alembic_status' ? '两个声明按名称合并，执行时优先进入本地分发。' : ''}另见 ${a('flow/19', '返回结果如何进入 MCP')}。</p>
+ ${t.refs.map((r, i) => (t.labels[i] !== t.labels[i - 1] ? `<h3>${t.labels[i]}</h3>` : '') + proof(r)).join('')}<h2>测试覆盖</h2><p>${t.level}。断言仅证明列出的条件，没有在此运行桌面客户端。</p>${proof(t.sample)}${stamp(t.metadata)}`;
 }
 function caseCard(c: Case) {
   const e = db.docs.find((d) => d.id === c.topic)!.flow.find((e) => e.id === c.edge)!;
   return `<section class="case"><h2>${c.title}</h2><div class="row"><div><small>已知条件</small><p>${c.condition}</p></div>${icon('ArrowRight')}<div><small>可以得出的结论</small><p>${c.result}</p></div></div><div class="wrap">${a(`cases/${c.id}`, '单独查看 ↗')}${a(`flow/${c.topic}?edge=${e.id}`, `定位 ${e.id}`)}${a(`topic/${c.topic}`, `专题 ${c.topic}`)}${btn('casecopy', '复制情境链接', 'Link')}</div>${proof(e.ref!)}${proof(c.check)}</section>`;
 }
 function importRow(e: Edge, line: number) {
-  const d = db.docs.find((t) => t.allIds.includes(e.id));
+  const d =
+    db.docs.find((t) => t.edgeIds.includes(e.id)) ?? db.docs.find((t) => t.allIds.includes(e.id));
   const hit = e.line === line || e.members?.some((m) => m.uses.includes(line));
   return `<div class="rel ${hit ? 'match' : ''}"><div><code>${e.id}</code><br>${e.kind} · L${e.line}</div><div>${a(route(e.from, e.line), e.from)} → ${a(route(e.to), e.to)}<p>${esc(e.spec)}<br>${esc(member(e))}</p>${d ? a(`files/${d.id}?edge=${e.id}`, '在文件画布定位 ↗') : ''}</div></div>`;
 }
@@ -156,13 +157,29 @@ function filePage(path: string, line: number) {
     '</h1><div class="mono">' +
     esc(path) +
     '</div><p class="muted">' +
-    (f ? `${f.size} 字节 · SHA-256 ${f.sha}` : '外部包、内置模块或生成制品边界。仅列消费位置。') +
+    (f
+      ? `${f.size} 字节 · SHA-256 ${f.sha}`
+      : path.startsWith('alembic-plugin-architecture-atlas/plans/')
+        ? `图谱保存的历史采样。${a('ledger', '查看原始采样集合')}`
+        : '外部包、内置模块或生成制品边界。仅列消费位置。') +
     '</p>' +
     (line ? `<pre class="match">L${line}　${esc(text || '请按相对路径和行号回查源码')}</pre>` : '') +
+    (line
+      ? `<div class="wrap">${db.docs.flatMap((d) => d.flow.filter((e) => [e.ref, e.check, ...(e.related || [])].some((r) => r?.path === path && r.line === line)).map((e) => a(`flow/${d.id}?edge=${e.id}`, `${e.id} · ${e.label} ↗`))).join('')}</div>`
+      : '') +
     '<div class="next">' +
-    related.map((d) => a(`files/${d.id}`, `${d.id} ${d.title}`)).join('') +
+    related
+      .map((d) =>
+        a(
+          (d.allIds.some((id) => [...to, ...from].some((e) => e.id === id)) ? 'files/' : 'topic/') +
+            d.id,
+          `${d.id} ${d.title}`,
+        ),
+      )
+      .join('') +
     '</div>' +
-    '<h2>符号定义</h2><div class="wrap">' +
+    (db.defs[path]?.length ? '<h2>符号定义</h2>' : '') +
+    '<div class="wrap">' +
     (db.defs[path] || []).map(([s, n]) => a(route(path, n), `${s} · ${n}`)).join('') +
     '</div>' +
     '<h2>直接依赖 · ' +
@@ -177,14 +194,28 @@ function filePage(path: string, line: number) {
 }
 function ledger() {
   const a1 = db.artifacts;
-  return `<h1>证据与审阅台账</h1><p>基线 <code>${db.baseline.commit.slice(0, 10)}</code> · ${db.baseline.date}。受控文件与静态导入由 TypeScript AST 扫描。流程边由人工核对调用点，测试只引用已定位断言。业务测试没有在图谱中执行。</p>
- <h2>声明与可见性</h2><p>源码 ${db.tools.length} 项 · dist 声明 ${a1.dist.names.length} 项 · 安装目录声明 ${a1.cache.names.length} 项 · 会话可见 ${db.observed.names.length} 项。缺少 <code>${db.tools
+  const relations = db.docs.flatMap((d) => d.flow);
+  const direct = relations.filter((e) => e.level === '直接断言').length;
+  const indirect = relations.filter((e) => e.level === '间接断言').length;
+  return `<h1>证据与审阅台账</h1><p>基线 <code>${db.baseline.commit.slice(0, 10)}</code> · ${db.baseline.date}。Git 清单记录受控文件。TypeScript AST 提取导入、定义和使用位置。工具调用与条件分支逐项核对源码。这里展示测试断言，未运行产品测试。</p>
+ <h2>哪些关系有测试依据？</h2><p>共 ${relations.length} 条专题关系。${direct} 条链接到直接断言，${indirect} 条提供间接证据，另有 ${relations.length - direct - indirect} 条仅绑定源码。未绑定断言不能推导为仓库没有测试。</p>
+ <details class="proof"><summary>按专题定位断言与对应源码</summary>
+ ${db.docs
+   .map(
+     (d) =>
+       `<h3>${d.id}　${d.title}</h3>${d.flow
+         .filter((e) => e.check)
+         .map((e) => a(`flow/${d.id}?edge=${e.id}`, `${e.id} · ${e.level}　${e.scope}`))
+         .join('')}`,
+   )
+   .join('')}</details>
+ <h2>声明与可见性</h2><p>源码 ${db.tools.length} 项 · dist 声明 ${a1.dist.names.length} 项 · 安装目录声明 ${a1.cache.names.length} 项 · 会话快照可见 ${db.observed.names.length} 项。缺少 <code>${db.tools
    .filter((t) => !db.observed.names.includes(t.name))
    .map((t) => t.name)
    .join(', ')}</code>。</p>
- <p>${db.observed.prior} ${a('topic/22', '查看证据边界 ↗')}</p>
+ <p>名称采集日期为 ${db.observed.date}。这是保留的观察记录，刷新页面不会连接或激活插件。${a('topic/22', '查看证据边界 ↗')}</p>
  ${[
-   ['本轮会话名称', db.observed],
+   ['基线采样时的会话名称', db.observed],
    ['构建清单与采样', a1.dist],
    ['安装包与过滤条件', a1.cache],
  ]
@@ -231,7 +262,7 @@ export function mountLibrary(r: string, id: string, p: URLSearchParams) {
         .filter(
           (t) =>
             (!filters.host ||
-              (filters.host === '本轮 Codex 可见'
+              (filters.host === 'Codex 名称快照'
                 ? db.observed.names.includes(t.name)
                 : t.hosts.includes(filters.host))) &&
             (!filters.module || t.module === filters.module) &&

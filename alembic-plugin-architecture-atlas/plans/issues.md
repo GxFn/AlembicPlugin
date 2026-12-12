@@ -12,3 +12,8 @@
 |P06|mcp-tools.ts 的 PlanInput 枚举含 get，plan-tool.ts 第 190 行起明确返回旧入口已移除。|仅依据 Schema 生成调用器会碰到拒绝。建议维护方明确兼容期和调用建议。|
 |P07|handlers/consolidate.ts 第 99 至 131 行，merge 先判断 updateResult.error，随后等待废弃提交并增加 merged，未单独读取第二次返回对象中的 error。|待验证风险。若网关以返回值表达第二步失败，计数可能不足以证明两条记录已更新。建议补针对第二步失败的断言。此次未执行该写入。|
 |P08|AGENTS.md 所列 test:e2e 存在于 package.json，但本次受控库存没有 test/e2e 目录。|不要据脚本存在推断仓库已有可运行的端到端样本。需由维护方确认期望执行入口。|
+|P09|Claude Code 的 skills/alembic/SKILL.md 第 56、59 行将项目技能位置写为 .agents/skills。ClaudeCodeHostAdapter.ts 第 61 行返回 .claude/skills，ProjectSkillDelivery.ts 第 98 行向适配器取值。|文案与执行路径不同。排查“技能已经导出但宿主找不到”时，以目标根和回执为准，建议分别维护两端路径指引。|
+|P10|两端 skills/alembic/SKILL.md 第 76 行将运行状态、日志、锁和任务文件列为清理对象。HostMcpServer.ts 第 729 至 751 行的确认分支只递归删除 jobsDir。|请按真实范围描述清理命令。未执行删除，未验证外部卸载程序行为。|
+|P11|mcp-tools.ts 第 1137 行允许 export 按 receiptId 导出。ProjectSkillService.ts 第 331 至 338 行只读传入的 receipt 或按名称查找。ProjectSkillDelivery.ts 另有独立查找函数，不能证明这条路由用了它。|只传 ID 可能得到 PROJECT_SKILL_RECEIPT_NOT_FOUND。建议对齐说明、调用点与输入测试。|
+|P12|plan-confirm.ts 第 480 行建议转发 projectRoot 和 planSelection。knowledge-rescan.ts 第 1359 至 1363 行从顶层阶段或 moduleScope 推断阶段。plan-generation-gate.ts 第 219 行会拒绝与选择内部阶段不一致的请求。|模块重扫需要核对顶层 generationStage。建议在确认建议和真实重扫入口之间补一次参数原样转交的测试。此处是源码推断，未调用重扫。|
+|P13|嵌入工具的上下文在 embedded-executor.ts 第 150、151 行保留 codex 字面标签。项目技能的宿主指引文件另从 ProjectSkillService.ts 第 1041 至 1054 行读取环境。|这些字段具有不同用途。不能仅凭一个标签追认真实宿主。建议在诊断说明中明确标记的来源和使用范围。|

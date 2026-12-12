@@ -38,7 +38,8 @@ export function tools() {
       const name = `alembic_${stem}`,
         occ = registry[name];
       assert(occ, `未登记工具 ${name}`);
-      const decl = occ.at(-1);
+      // tool-catalog.ts 明确按 LOCAL_TOOLS → TOOLS 的顺序合并，不能把目录扫描顺序当作覆盖顺序。
+      const decl = occ.find((o) => o.file === pathOf('tools')) ?? occ[0];
       const isLocal = module === '本地控制',
         isRead = module === '公开查询';
       const route = isLocal ? 'local-tool-dispatcher' : isRead ? 'embedded-executor' : 'McpServer';
@@ -49,10 +50,11 @@ export function tools() {
           _EvolveSchema: 'EvolveInput',
           _ConsolidateSchema: 'ConsolidateInput',
         }[schemaName] || schemaName;
+      const handlers = handler.split(',').map(ref);
       const refs = [
         ...occ.map((o) => cite(o.file, o.line)),
-        cite(route, name),
-        ref(handler),
+        cite(route, isLocal ? `case '${name}'` : isRead ? `name === '${name}'` : `${name}: (ctx`, true),
+        ...handlers,
         ...sites.split(',').map(ref),
       ];
       let schema = decl.schema;
@@ -74,6 +76,30 @@ export function tools() {
             ? { search: 'search-output', recipe_map: 'recipe-map-output', graph: 'graph-output' }[stem]
             : 'coreOut';
       refs.push(cite(output, `'${name}'`));
+      // 目录上公布的合同、分支选择和 Handler 的实际输入要能分别定位。
+      const fields = occ.length;
+      const responsibilities = [
+        '声明位置',
+        '分发条件',
+        '处理器定义',
+        '执行与校验',
+        '输入 Schema',
+        '输出投影',
+        'Core 导入',
+      ];
+      const labels = refs.map((r, i) =>
+        i < fields
+          ? responsibilities[0]
+          : i === fields
+            ? responsibilities[1]
+            : i < fields + 1 + handlers.length
+              ? responsibilities[2]
+              : i === refs.length - 1
+                ? responsibilities[5]
+                : symbol && i === refs.length - 2
+                  ? responsibilities[4]
+                  : responsibilities[3],
+      );
       const corePath = core.match(/^[\w/-]+$/) ? `@alembic/core/${core}` : core;
       if (corePath.startsWith('@alembic/')) {
         const relevant = new Set(refs.map((r) => r.path));
@@ -82,6 +108,7 @@ export function tools() {
         );
         assert(candidate, `缺少 Core 入口 ${corePath}`);
         refs.push(cite(candidate.from, candidate.line));
+        labels.push(responsibilities[6]);
       }
       const metadata = meta(
         name,
@@ -108,6 +135,7 @@ export function tools() {
         skill,
         input,
         handler,
+        handlers,
         service,
         core: corePath,
         success,
@@ -115,6 +143,7 @@ export function tools() {
         host,
         level,
         refs,
+        labels,
         schema,
         sample,
         metadata,
@@ -174,7 +203,20 @@ export function extras() {
       const found = flow.find((e) => e.id === `R-${key}`);
       const r = found ? found.ref : ref(key);
       assert(from && to && why && branch && fact && step, `交接字段缺失 ${step}`);
-      return { id: `J-${id}-${step}`, from, to, label, why, fact, branch, ref: r, edge: found?.id };
+      return {
+        id: `J-${id}-${step}`,
+        from,
+        to,
+        label,
+        why,
+        fact,
+        branch,
+        ref: r,
+        edge: found?.id,
+        check: found?.check,
+        scope: found?.scope,
+        level: found?.level,
+      };
     });
     const checks = [
       ...new Set(
@@ -188,6 +230,7 @@ export function extras() {
       title,
       scope,
       items,
+      actors: [...actors.values()],
       metadata: meta(
         id,
         '交接时序',

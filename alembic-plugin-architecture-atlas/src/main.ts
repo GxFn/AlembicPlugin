@@ -119,16 +119,14 @@ function tabStrip(d: Doc, r: string) {
 function readDoc(d: Doc, r: string) {
   const file = r === 'files',
     isTopic = r === 'topic',
-    title = file ? `${d.title}的文件依赖` : isTopic ? d.title : d.questionGraph;
+    title = file ? `${d.title} · 文件依赖` : isTopic ? d.title : d.questionGraph;
   const intro = d.body.split('\n\n')[0];
   return (
     tabStrip(d, r) +
     '<h1>' +
     title +
     '</h1><p class="lead">' +
-    (file
-      ? '从入口文件沿箭头看它引用了什么。选中节点可追踪一跳依赖，点击编号回查导入与使用行。'
-      : intro) +
+    marked.parseInline(file ? d.filesIntro : isTopic ? intro : d.flowIntro, { async: false }) +
     '</p>' +
     (isTopic
       ? `${md(d.body.slice(intro.length))}<h2>继续追踪</h2><div class="next">${a(`flow/${d.id}`, icon('Workflow') + d.questionGraph)}${a(`files/${d.id}`, `${icon('Network')} 文件依赖与使用位置`)}</div>`
@@ -169,9 +167,23 @@ function find() {
   const list: [string, string, string][] = [
     ...db.guides.map((g) => [`guide/${g.id}`, g.title, g.body] as [string, string, string]),
     ...db.journeys.map((j) => [`journey/${j.id}`, j.title, j.scope] as [string, string, string]),
+    ...db.journeys.flatMap((j) =>
+      j.items.map(
+        (item) =>
+          [
+            `journey/${j.id}?step=${item.id}`,
+            `${item.id}　${item.label}`,
+            [item.why, item.fact, item.branch].join(' '),
+          ] as [string, string, string],
+      ),
+    ),
     ...db.docs.map(
       (d) =>
-        [`topic/${d.id}`, `${d.id}　${d.title}`, `${d.question} ${d.body}`] as [string, string, string],
+        [
+          `topic/${d.id}`,
+          `${d.id}　${d.title}`,
+          `${d.question} ${d.body} ${d.note} ${d.filesIntro} ${d.flowIntro}`,
+        ] as [string, string, string],
     ),
     ...(db.tools || []).map(
       (t) =>

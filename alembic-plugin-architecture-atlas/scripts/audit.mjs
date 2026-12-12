@@ -1,7 +1,7 @@
 // 正常校验永不写回基线。review 只允许在库存与 AST 重新验证后登记已经审阅的文档。
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { ast, baseline, defs, documents, edges, files, registry } from './compile.mjs';
+import { ast, baseline, defs, documents, edges, files, registry, samples } from './compile.mjs';
 import { extras } from './content.mjs';
 import { pageKey, readerHash, sizes } from './identity.mjs';
 import { git, inventory, read, save, sha, source, topics } from './inventory.mjs';
@@ -9,7 +9,7 @@ import { scan } from './scan.mjs';
 
 const action = process.argv[2] || 'all';
 assert(['review', 'current', 'structure', 'diagrams', 'all'].includes(action));
-const fileSet = new Set(files.map((f) => f.path));
+const fileSet = new Set([...files, ...samples].map((f) => f.path));
 const kit = JSON.parse(source('package.json'));
 const same = (a, b, key) =>
   assert.equal(sha(JSON.stringify(a)), sha(JSON.stringify(b)), `${key} 与核验记录不一致`);
@@ -120,6 +120,7 @@ const pages = [
     })),
   ),
 ];
+const flowIndex = new Map(docs.flatMap((d) => d.flow.map((e) => [e.id, e])));
 const known = new Set([
   ...pages.map((p) => p.route),
   'home',
@@ -129,7 +130,7 @@ const known = new Set([
   'index',
   'ledger',
 ]);
-const currentFiles = new Map(files.map((f) => [f.path, f.sha]));
+const currentFiles = new Map([...files, ...samples].map((f) => [f.path, f.sha]));
 function structure() {
   assert.equal(docs.length, topics.length);
   assert.equal(new Set(pages.map((p) => p.route)).size, pages.length);
@@ -175,7 +176,15 @@ function structure() {
       for (const [, link] of v.matchAll(/\]\(#\/([^)]+)\)/g)) {
         const [route, query] = link.split('?');
         assert(known.has(route), `未知页面 ${route}`);
-        const edge = new URLSearchParams(query).get('edge');
+        const params = new URLSearchParams(query);
+        const step = params.get('step');
+        if (step) {
+          assert(
+            journeys.some((j) => route === `journey/${j.id}` && j.items.some((s) => s.id === step)),
+            `时序步骤链接无效 ${step}`,
+          );
+        }
+        const edge = params.get('edge');
         if (edge) {
           assert(
             diagramRows.some((d) => d.route === route && d.ids.includes(edge)),
@@ -235,10 +244,17 @@ function structure() {
     }
     assert(t.refs.length >= 5 && t.sample.assertion && t.hosts.length === 2);
     assert(docs.some((d) => d.id === t.topic));
-    assert(
-      t.refs.some((r) => r.symbol === t.handler.split(':')[1]),
-      `${t.name} 未命中真实 handler`,
-    );
+    assert.equal(t.refs.length, t.labels.length, `${t.name} 角色索引`);
+    const locations = t.handler.split(',');
+    assert.equal(locations.length, t.handlers.length);
+    for (const [i, sourceKey] of locations.entries()) {
+      const handler = t.handlers[i];
+      assert(
+        handler.symbol === sourceKey.split(':')[1] &&
+          t.refs.some((r) => r.path === handler.path && r.line === handler.line),
+        `${t.name} 处理器定义不匹配`,
+      );
+    }
   }
   for (const d of docs) {
     assert(d.flow.every((e) => e.ref && e.id && e.why && e.from && e.to && e.label));
@@ -248,8 +264,31 @@ function structure() {
     );
     assert(d.allIds.every((id) => edges.some((e) => e.id === id && d.main.includes(e.from))));
     assert(d.body.includes('## ') && d.checks.length && d.evidence.length);
+    assert(
+      d.filesIntro && d.flowIntro && d.flow.some((e) => e.check),
+      `缺少本图说明或测试绑定 ${d.id}`,
+    );
+    for (const e of d.flow) {
+      if (e.check) {
+        assert(e.scope && e.role && ['直接断言', '间接断言'].includes(e.level));
+        assert(d.checks.some((c) => c.line === e.check.line && c.path === e.check.path));
+        assert(d.metadata.testPaths.includes(e.check.path));
+      }
+      for (const r of [e.ref, ...(e.related || [])]) {
+        assert(
+          [...d.metadata.sourcePaths, ...d.metadata.testPaths].includes(r.path),
+          `缺少路径指纹 ${r.path}`,
+        );
+      }
+    }
   }
   for (const journey of journeys) {
+    for (const item of journey.items) {
+      if (item.edge) {
+        assert.equal(item.ref, flowIndex.get(item.edge)?.ref);
+      }
+      assert(journey.actors.includes(item.from) && journey.actors.includes(item.to));
+    }
     assert(journey.items.every((e) => e.id && e.ref && e.fact && e.why && e.label && e.branch));
     assert.equal(new Set(journey.items.map((e) => e.id)).size, journey.items.length);
   }
@@ -274,6 +313,12 @@ const table = (labels, values) =>
 const record = {
   'plans/documents.json': catalog,
   'plans/contracts.json': tools,
+  'plans/assertions.md': `# 按图中关系复核断言\n\n直接与间接描述断言范围。本次仅阅读产品测试源代码。未列的关系只绑定源码。\n\n${table(
+    ['关系', '范围', '核对结论', '断言'],
+    [...flowIndex.values()]
+      .filter((e) => e.check)
+      .map((e) => [e.id, e.level, e.scope, `${e.check.path}:${e.check.line}`]),
+  )}`,
   'plans/relations.json': docs.flatMap((d) => d.flow).concat(journeys.flatMap((j) => j.items)),
   'plans/diagrams.json': diagramRows,
   'plans/review.md': `# 逐图审阅台账\n\n编号可用于站内检索。文件图使用同一 AST 索引。交接边只证明图注明的那类关系。直接、间接及未覆盖的范围须结合下方测试与各边说明阅读。\n\n${table(
@@ -355,7 +400,17 @@ if (action === 'all' || action === 'diagrams') {
         `${diagram.route} ${key}`,
       );
       if (r.nodes) {
-        assert(r.visible >= 1 && r.arrows === diagram.displayed);
+        assert(r.visible >= 1 && r.arrows === diagram.displayed && r.mismatched === 0);
+        if (diagram.route === 'flow/01') {
+          assert.equal(r.visible, r.nodes, '检索职责图需在初始位置显示全部角色');
+        }
+        if (diagram.route.startsWith('flow/')) {
+          assert.equal(
+            r.linked,
+            diagram.ids.filter((id) => flowIndex.get(id)?.check).length,
+            `断言未完整渲染 ${diagram.route}`,
+          );
+        }
         if (diagram.route.startsWith('files/')) {
           assert.equal(r.full, diagram.ids.length, `全图缺边 ${diagram.route}`);
         }
