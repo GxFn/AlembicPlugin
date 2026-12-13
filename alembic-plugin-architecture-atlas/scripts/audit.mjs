@@ -111,6 +111,7 @@ const pages = [
     title: d.title,
     meta: { ...d.metadata, diagramId: `${d.id}-article`, viewType: '专题解读' },
   })),
+  ...extra.walks.map((g) => ({ route: `flows/${g.id}`, title: g.title, meta: g.metadata })),
   ...diagramRows,
   ...[guides, tools, cases].flatMap((list, i) =>
     list.map((v) => ({
@@ -124,6 +125,13 @@ const flowIndex = new Map(docs.flatMap((d) => d.flow.map((e) => [e.id, e])));
 const known = new Set([
   ...pages.map((p) => p.route),
   'home',
+  'flows',
+  ...extra.walks.flatMap((g) =>
+    g.cases.flatMap((c) => [
+      `flows/${g.id}/${c.id}`,
+      ...c.steps.map((s) => `flows/${g.id}/${c.id}/${s.id}`),
+    ]),
+  ),
   'journeys',
   'topics',
   'tools',
@@ -331,6 +339,32 @@ const table = (labels, values) =>
   `${[`|${labels.join('|')}|`, `|${labels.map(() => '---').join('|')}|`, ...values.map((v) => `|${v.join('|')}|`)].join('\n')}\n`;
 const record = {
   'plans/documents.json': catalog,
+  'plans/walks.md': `# 业务推演核读清单
+
+产品基线 ${baseline.commit}。各组使用独立条件。步数按情境计，同一关系可在多个情境出现，不增加专题关系总数。仅核读下列断言源码，没有运行产品测试。浏览器检查范围另见 [运行记录](browser.json)。
+
+${extra.walks
+  .map(
+    (g) => `## ${g.title}
+
+${g.note}
+
+${table(
+  ['情境与操作', '关系 · 条件', '动作', '依据', '可核对的源码与用例', '证明范围'],
+  g.cases.flatMap((c) =>
+    c.steps.map((s) => [
+      `[${c.label}](../static/AlembicPlugin-Atlas.html#/flows/${g.id}/${c.id}/${s.id}?proof=test) · ${c.op}`,
+      `${s.id} · ${s.branch}`,
+      s.title,
+      s.level,
+      [...s.refs, ...s.checks].map((r) => `${r.path}:${r.line}`).join('<br>'),
+      s.scope || `无本步专项断言。${s.fact}`,
+    ]),
+  ),
+)}`,
+  )
+  .join('\n')}`,
+
   'plans/coverage.json': extra.coverage,
   'plans/paths.json': docs.map((d) => ({
     topic: d.id,
@@ -420,6 +454,12 @@ if (action === 'all' || action === 'diagrams') {
   assert.equal(receipt.baseline, baseline.commit);
   assert.equal(receipt.offline.hash, sha(readFileSync('static/AlembicPlugin-Atlas.html')));
   assert(receipt.offline.passed && receipt.offline.externalRequests === 0, '便携文件离线回跳未通过');
+  assert(
+    receipt.offline.walk?.reload &&
+      receipt.offline.walk?.graph &&
+      receipt.offline.walk?.operation &&
+      receipt.offline.walk?.evidence,
+  );
   same(receipt.coverage, extra.coverage, '浏览器与台账的证据统计');
   for (const [file, hash] of Object.entries(receipt.compare)) {
     assert(/^[a-z0-9_-]+\.png$/.test(file));
@@ -447,6 +487,22 @@ if (action === 'all' || action === 'diagrams') {
         assert(receipt.compare[`${state}-${label}-${key}.png`], `对照图缺失 ${label} ${key}`);
       }
     }
+    const scenarios = extra.walks.flatMap((g) =>
+      g.cases.map((c) => [g.id, c.id, c.op, c.steps.at(-1).id]),
+    );
+    assert.deepEqual(
+      run.walks.cases.map((c) => [c.group, c.id, c.op, c.last]),
+      scenarios,
+    );
+    assert.deepEqual(run.walks.themes, ['dark', 'light']);
+    assert.equal(
+      run.walks.comparisonPairs,
+      extra.walks.reduce((n, g) => n + g.cases.length * (g.cases.length - 1), 0),
+    );
+    assert.equal(run.walks.returns, scenarios.length * 3);
+    assert.equal(run.walks.steps, extra.walks.flatMap((g) => g.cases.flatMap((c) => c.steps)).length);
+    assert.equal(run.walks.search.length, 5);
+    assert(run.walks.copy);
     const checked = run.reading;
     assert.deepEqual(checked.modes, ['dark', 'light']);
     for (const trial of checked.ledger) {

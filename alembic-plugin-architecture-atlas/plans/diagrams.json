@@ -2254,8 +2254,8 @@
         "lib/host-runtime/mcp/handlers/search.ts",
         "lib/host-runtime/mcp/host/knowledge-unavailable-result.ts",
         "lib/host-runtime/mcp/knowledge-context-tools/search-output.ts",
-        "lib/host-runtime/mcp/HostMcpServer.ts",
         "lib/host-runtime/mcp/host/embedded-executor.ts",
+        "lib/host-runtime/mcp/HostMcpServer.ts",
         "lib/host-runtime/mcp/host/read-only-search-executor.ts",
         "lib/host-runtime/mcp/host/read-only-search-snapshot.ts",
         "lib/host-runtime/mcp/output-contract.ts",
@@ -2327,13 +2327,14 @@
         "test/unit/StrictPublicFiveToolCompatibility.test.ts",
         "test/unit/FixResidualReadOnlyValidation.test.ts",
         "test/unit/IndependentMcpProjectLocation.test.ts",
-        "test/unit/StrictPublicationErrorTransport.test.ts"
+        "test/unit/StrictPublicationErrorTransport.test.ts",
+        "test/unit/FixErrorProjectionCrossTool.test.ts"
       ],
       "refreshTriggers": [
         "入口、合同、消费者或断言变更",
         "宿主资产或包身份变化"
       ],
-      "sourceFingerprint": "d2488552bf50dca6711434c764c042816e2291b73d20ea778b35e6c69997ca42"
+      "sourceFingerprint": "a0c618e27ddeeb42b6c99d3bd83fdd646547fb0b1ca5be71840fe198a31650cc"
     },
     "ids": [
       "R-11-recv",
@@ -5012,6 +5013,7 @@
         "test/unit/FixResidualReadOnlyValidation.test.ts",
         "test/unit/IndependentMcpProjectLocation.test.ts",
         "test/unit/StrictPublicationErrorTransport.test.ts",
+        "test/unit/FixErrorProjectionCrossTool.test.ts",
         "test/unit/ModuleServiceHostManagedBoundary.test.ts",
         "test/unit/CodexSkillGuidance.test.ts",
         "test/unit/FixHostShellUninitializedProject.test.ts",
@@ -5026,7 +5028,7 @@
         "入口、合同、消费者或断言变更",
         "宿主资产或包身份变化"
       ],
-      "sourceFingerprint": "b6dc34177feb7d0972d6c6e58a26fffaba4989e6faa838938e43a48b3932cab0"
+      "sourceFingerprint": "1ee2408616bb6f1b0d1ae39a000b85b0dcaeabfa08c3f5e66c6d31d022c644f4"
     },
     "ids": [
       "J-B-intent",

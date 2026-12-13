@@ -1177,6 +1177,25 @@
           "R-11-project"
         ],
         "summary": "严格向量要求不满足时在装配中失败，保留发布错误，尚未进入处理器。"
+      },
+      {
+        "key": "error",
+        "label": "引擎抛出普通异常",
+        "ids": [
+          "R-11-recv",
+          "R-11-root",
+          "R-11-dispatch",
+          "R-11-embed",
+          "R-11-read",
+          "R-11-parse",
+          "R-11-open",
+          "R-11-bind",
+          "R-11-invoke",
+          "R-11-engine",
+          "R-11-ret",
+          "R-11-project"
+        ],
+        "summary": "已进入 search。引擎抛出普通 Error，释放快照后由执行器归类。跳过成功封装，按生产者失败投影。"
       }
     ],
     "entryIds": [
@@ -1352,6 +1371,48 @@
           "assertion": "expect(producer?.errorCode).toBe(code);"
         },
         "scope": "间接 · 传输测试核对原始错误代码保留。"
+      },
+      {
+        "branch": "error",
+        "edge": "R-11-engine",
+        "label": "已调用后抛错",
+        "why": "await engine.search 抛出普通 Error。跳过结果整理，执行只读入口的 finally。此处排除取消、校验和已分类的发布错误。",
+        "at": {
+          "path": "lib/host-runtime/mcp/host/embedded-executor.ts",
+          "line": 196,
+          "symbol": "execute",
+          "snippet": "        failureResult(name, `Plugin-owned tool execution failed: ${message}`, {\n          code: cancelled ? 'CANCELLED' : 'INTERNAL_ERROR',\n        }),\n        executionContext,"
+        },
+        "check": {
+          "path": "test/unit/FixErrorProjectionCrossTool.test.ts",
+          "line": 246,
+          "symbol": "",
+          "snippet": "      const error = asRecord(structured.error);\n      expect(error.code, name).toBe(code);\n      expect(error.retryable, name).toBe(retryable);\n      expect(error.reasonCode, name).toBe(reasonCode);",
+          "test": "%s keeps ${code} with an attached projectRuntime",
+          "assertion": "expect(error.code, name).toBe(code);"
+        },
+        "scope": "间接 · 用例从失败载荷开始，未注入引擎异常。"
+      },
+      {
+        "branch": "error",
+        "edge": "R-11-project",
+        "label": "返回 failed",
+        "why": "生产者失败保留 INTERNAL_ERROR。宿主收到 ok=false 和空 items，不能据此判断是否有匹配。",
+        "at": {
+          "path": "lib/host-runtime/mcp/knowledge-context-tools/search-output.ts",
+          "line": 55,
+          "symbol": "projectAlembicSearchCleanOutput",
+          "snippet": "    );\n    return buildAlembicSearchProducerFailure(failure);\n  }\n  return buildAlembicSearchProjectionFailure();"
+        },
+        "check": {
+          "path": "test/unit/FixErrorProjectionCrossTool.test.ts",
+          "line": 246,
+          "symbol": "",
+          "snippet": "      const error = asRecord(structured.error);\n      expect(error.code, name).toBe(code);\n      expect(error.retryable, name).toBe(retryable);\n      expect(error.reasonCode, name).toBe(reasonCode);",
+          "test": "%s keeps ${code} with an attached projectRuntime",
+          "assertion": "expect(error.code, name).toBe(code);"
+        },
+        "scope": "直接 · 参数化断言比对错误码，failed 由 Search 投影器决定。"
       }
     ]
   },
@@ -1782,6 +1843,15 @@
           "R-15-count"
         ],
         "summary": "不要求会话的独立条目仍受内容与内核校验约束。"
+      },
+      {
+        "key": "quality",
+        "label": "内容未通过",
+        "ids": [
+          "R-15-limit",
+          "R-15-style"
+        ],
+        "summary": "内容质量校验已拒绝，未调用生产网关，也没有新条目可评估。"
       },
       {
         "key": "mismatch",

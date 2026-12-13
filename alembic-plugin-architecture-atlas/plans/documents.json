@@ -682,8 +682,8 @@
       "lib/host-runtime/mcp/handlers/search.ts",
       "lib/host-runtime/mcp/host/knowledge-unavailable-result.ts",
       "lib/host-runtime/mcp/knowledge-context-tools/search-output.ts",
-      "lib/host-runtime/mcp/HostMcpServer.ts",
       "lib/host-runtime/mcp/host/embedded-executor.ts",
+      "lib/host-runtime/mcp/HostMcpServer.ts",
       "lib/host-runtime/mcp/host/read-only-search-executor.ts",
       "lib/host-runtime/mcp/host/read-only-search-snapshot.ts",
       "lib/host-runtime/mcp/output-contract.ts",
@@ -755,13 +755,14 @@
       "test/unit/StrictPublicFiveToolCompatibility.test.ts",
       "test/unit/FixResidualReadOnlyValidation.test.ts",
       "test/unit/IndependentMcpProjectLocation.test.ts",
-      "test/unit/StrictPublicationErrorTransport.test.ts"
+      "test/unit/StrictPublicationErrorTransport.test.ts",
+      "test/unit/FixErrorProjectionCrossTool.test.ts"
     ],
     "refreshTriggers": [
       "入口、合同、消费者或断言变更",
       "宿主资产或包身份变化"
     ],
-    "sourceFingerprint": "d2488552bf50dca6711434c764c042816e2291b73d20ea778b35e6c69997ca42"
+    "sourceFingerprint": "a0c618e27ddeeb42b6c99d3bd83fdd646547fb0b1ca5be71840fe198a31650cc"
   },
   {
     "route": "topic/12",
@@ -1458,6 +1459,192 @@
       "宿主资产或包身份变化"
     ],
     "sourceFingerprint": "fbf888c0b33aefcc651a80c824f8a106822dc459e82aba0004a792d99c05ea10"
+  },
+  {
+    "route": "flows/search",
+    "title": "同一条查询，检索引擎真的运行了吗？",
+    "diagramId": "flows-search",
+    "viewType": "业务推演",
+    "truthKind": "独立条件对照",
+    "reviewDepth": "L5",
+    "verifiedAt": "2026-12-12",
+    "baselineCommit": "7bcae635c20ff18cce41d462e2f472e429bb2e01",
+    "sourcePaths": [
+      "lib/host-runtime/mcp/handlers/search.ts",
+      "lib/shared/schemas/mcp-tools.ts",
+      "lib/host-runtime/mcp/host/read-only-search-executor.ts",
+      "lib/host-runtime/mcp/HostMcpServer.ts",
+      "lib/host-runtime/mcp/host/embedded-executor.ts",
+      "lib/host-runtime/mcp/output-contract.ts",
+      "lib/service/project-knowledge-context/contracts/AlembicSearchOutput.ts",
+      "lib/host-runtime/mcp/host/knowledge-unavailable-result.ts",
+      "lib/host-runtime/mcp/knowledge-context-tools/search-output.ts"
+    ],
+    "schemaPaths": [
+      "lib/shared/schemas/mcp-tools.ts",
+      "lib/host-runtime/mcp/output-contract.ts"
+    ],
+    "testPaths": [
+      "test/unit/ReadOnlySearchFingerprint.test.ts",
+      "test/unit/SearchEnginePublicRoute.test.ts",
+      "test/unit/SearchOutputDetach.test.ts",
+      "test/unit/StrictPublicFiveToolCompatibility.test.ts",
+      "test/unit/FixErrorProjectionCrossTool.test.ts",
+      "test/unit/IndependentMcpProjectLocation.test.ts",
+      "test/unit/StrictPublicationErrorTransport.test.ts"
+    ],
+    "refreshTriggers": [
+      "入口、合同、消费者或断言变更",
+      "宿主资产或包身份变化"
+    ],
+    "sourceFingerprint": "c5a0ef39080f0e096d7721ec341b6f996fa63b72031562e1963959e88fda743a"
+  },
+  {
+    "route": "flows/job",
+    "title": "查到 completed，是刚启动了一次重扫吗？",
+    "diagramId": "flows-job",
+    "viewType": "业务推演",
+    "truthKind": "独立条件对照",
+    "reviewDepth": "L5",
+    "verifiedAt": "2026-12-12",
+    "baselineCommit": "7bcae635c20ff18cce41d462e2f472e429bb2e01",
+    "sourcePaths": [
+      "lib/host-runtime/mcp/HostMcpServer.ts",
+      "lib/host-runtime/mcp/host/local-tool-dispatcher.ts",
+      "lib/host-runtime/jobs/PluginJobStore.ts",
+      "lib/host-runtime/mcp/host/local-tool-catalog.ts",
+      "lib/host-runtime/mcp/local-tools/output.ts",
+      "lib/recipe-pipeline/generate/knowledge-rescan.ts"
+    ],
+    "schemaPaths": [
+      "lib/shared/schemas/mcp-tools.ts",
+      "lib/host-runtime/mcp/output-contract.ts"
+    ],
+    "testPaths": [
+      "test/unit/FixHostShellUninitializedProject.test.ts",
+      "test/unit/FixFollowupHostJobSuccess.test.ts",
+      "test/unit/FixHostShellJobWorkflow.test.ts",
+      "test/unit/HostMcpServerPlanSelectionJobForwarding.test.ts",
+      "test/unit/FixErrorProjectionCrossTool.test.ts",
+      "test/unit/FixHostShellExplicitProjectRoot.test.ts"
+    ],
+    "refreshTriggers": [
+      "入口、合同、消费者或断言变更",
+      "宿主资产或包身份变化"
+    ],
+    "sourceFingerprint": "7fb0b3e2686fe13326a0938959b7f4097902bed4d7eb9edbb0e5081843052fc8"
+  },
+  {
+    "route": "flows/guard",
+    "title": "工具已 ready，为什么规则仍是 failed？",
+    "diagramId": "flows-guard",
+    "viewType": "业务推演",
+    "truthKind": "独立条件对照",
+    "reviewDepth": "L5",
+    "verifiedAt": "2026-12-12",
+    "baselineCommit": "7bcae635c20ff18cce41d462e2f472e429bb2e01",
+    "sourcePaths": [
+      "lib/host-runtime/mcp/handlers/agent-public-tools.ts",
+      "lib/shared/schemas/mcp-tools.ts",
+      "lib/host-runtime/mcp/handlers/guard.ts",
+      "lib/host-runtime/mcp/HostMcpServer.ts",
+      "lib/host-runtime/mcp/host/read-only-code-guard-executor.ts",
+      "lib/host-runtime/mcp/public-tools/output.ts"
+    ],
+    "schemaPaths": [
+      "lib/shared/schemas/mcp-tools.ts",
+      "lib/host-runtime/mcp/output-contract.ts"
+    ],
+    "testPaths": [
+      "test/unit/ReadOnlyCodeGuardFingerprint.test.ts",
+      "test/unit/FixErrorProjectionCrossTool.test.ts"
+    ],
+    "refreshTriggers": [
+      "入口、合同、消费者或断言变更",
+      "宿主资产或包身份变化"
+    ],
+    "sourceFingerprint": "b4faf31892bc7bcaa39ae3a5abce26537b15e51ab7b38a735194456af340c8ae"
+  },
+  {
+    "route": "flows/submit",
+    "title": "检索材料已就绪，条目就发布了吗？",
+    "diagramId": "flows-submit",
+    "viewType": "业务推演",
+    "truthKind": "独立条件对照",
+    "reviewDepth": "L5",
+    "verifiedAt": "2026-12-12",
+    "baselineCommit": "7bcae635c20ff18cce41d462e2f472e429bb2e01",
+    "sourcePaths": [
+      "lib/host-runtime/mcp/handlers/tool-router.ts",
+      "lib/host-runtime/mcp/core-tools/output.ts"
+    ],
+    "schemaPaths": [
+      "lib/shared/schemas/mcp-tools.ts",
+      "lib/host-runtime/mcp/output-contract.ts"
+    ],
+    "testPaths": [
+      "test/integration/SubmitKnowledgeProduction.test.ts",
+      "test/unit/SubmitKnowledgeRouter.test.ts"
+    ],
+    "refreshTriggers": [
+      "入口、合同、消费者或断言变更",
+      "宿主资产或包身份变化"
+    ],
+    "sourceFingerprint": "fb4987f93ed8de55859baa89a8d8e070c61521a7a6f9ff9df8bd0cc81ce5bbe9"
+  },
+  {
+    "route": "flows/dimension",
+    "title": "进度已经完成，为什么还要重试？",
+    "diagramId": "flows-dimension",
+    "viewType": "业务推演",
+    "truthKind": "独立条件对照",
+    "reviewDepth": "L5",
+    "verifiedAt": "2026-12-12",
+    "baselineCommit": "7bcae635c20ff18cce41d462e2f472e429bb2e01",
+    "sourcePaths": [
+      "lib/host-runtime/mcp/handlers/host-agent/dimension-completion.ts",
+      "lib/recipe-pipeline/generate/dimension-completion.ts",
+      "lib/host-runtime/mcp/core-tools/output.ts"
+    ],
+    "schemaPaths": [
+      "lib/shared/schemas/mcp-tools.ts",
+      "lib/host-runtime/mcp/output-contract.ts"
+    ],
+    "testPaths": [
+      "test/unit/FixFollowupPipelineAutoSyncQualityRetry.test.ts"
+    ],
+    "refreshTriggers": [
+      "入口、合同、消费者或断言变更",
+      "宿主资产或包身份变化"
+    ],
+    "sourceFingerprint": "edf5a1e8c050fa3e5815f83536b239d07ac3ce93ff0794091767f57190c534d5"
+  },
+  {
+    "route": "flows/evolve",
+    "title": "deprecated 加一，旧知识就失效了吗？",
+    "diagramId": "flows-evolve",
+    "viewType": "业务推演",
+    "truthKind": "独立条件对照",
+    "reviewDepth": "L5",
+    "verifiedAt": "2026-12-12",
+    "baselineCommit": "7bcae635c20ff18cce41d462e2f472e429bb2e01",
+    "sourcePaths": [
+      "lib/host-runtime/mcp/handlers/host-agent/evolve.ts",
+      "lib/recipe-pipeline/sustain/RecipeFreshnessRuntime.ts",
+      "lib/host-runtime/mcp/core-tools/output.ts"
+    ],
+    "schemaPaths": [
+      "lib/shared/schemas/mcp-tools.ts",
+      "lib/host-runtime/mcp/output-contract.ts"
+    ],
+    "testPaths": [
+      "test/unit/EvolveFreshness.test.ts"
+    ],
+    "refreshTriggers": [
+      "入口、合同、消费者或断言变更",
+      "宿主资产或包身份变化"
+    ],
+    "sourceFingerprint": "61f267ee28b3d7d86064b112fa99c72cbf7459c6dc5750379a2acadb9090a99a"
   },
   {
     "route": "flow/01",
@@ -2802,8 +2989,8 @@
       "lib/host-runtime/mcp/handlers/search.ts",
       "lib/host-runtime/mcp/host/knowledge-unavailable-result.ts",
       "lib/host-runtime/mcp/knowledge-context-tools/search-output.ts",
-      "lib/host-runtime/mcp/HostMcpServer.ts",
       "lib/host-runtime/mcp/host/embedded-executor.ts",
+      "lib/host-runtime/mcp/HostMcpServer.ts",
       "lib/host-runtime/mcp/host/read-only-search-executor.ts",
       "lib/host-runtime/mcp/host/read-only-search-snapshot.ts",
       "lib/host-runtime/mcp/output-contract.ts",
@@ -2875,13 +3062,14 @@
       "test/unit/StrictPublicFiveToolCompatibility.test.ts",
       "test/unit/FixResidualReadOnlyValidation.test.ts",
       "test/unit/IndependentMcpProjectLocation.test.ts",
-      "test/unit/StrictPublicationErrorTransport.test.ts"
+      "test/unit/StrictPublicationErrorTransport.test.ts",
+      "test/unit/FixErrorProjectionCrossTool.test.ts"
     ],
     "refreshTriggers": [
       "入口、合同、消费者或断言变更",
       "宿主资产或包身份变化"
     ],
-    "sourceFingerprint": "d2488552bf50dca6711434c764c042816e2291b73d20ea778b35e6c69997ca42"
+    "sourceFingerprint": "a0c618e27ddeeb42b6c99d3bd83fdd646547fb0b1ca5be71840fe198a31650cc"
   },
   {
     "route": "files/11",
@@ -4441,6 +4629,7 @@
       "test/unit/FixResidualReadOnlyValidation.test.ts",
       "test/unit/IndependentMcpProjectLocation.test.ts",
       "test/unit/StrictPublicationErrorTransport.test.ts",
+      "test/unit/FixErrorProjectionCrossTool.test.ts",
       "test/unit/ModuleServiceHostManagedBoundary.test.ts",
       "test/unit/CodexSkillGuidance.test.ts",
       "test/unit/FixHostShellUninitializedProject.test.ts",
@@ -4455,7 +4644,7 @@
       "入口、合同、消费者或断言变更",
       "宿主资产或包身份变化"
     ],
-    "sourceFingerprint": "b6dc34177feb7d0972d6c6e58a26fffaba4989e6faa838938e43a48b3932cab0"
+    "sourceFingerprint": "1ee2408616bb6f1b0d1ae39a000b85b0dcaeabfa08c3f5e66c6d31d022c644f4"
   },
   {
     "route": "journey/C",
@@ -4668,6 +4857,7 @@
       "test/unit/StrictPublicFiveToolCompatibility.test.ts",
       "test/unit/FixResidualReadOnlyValidation.test.ts",
       "test/unit/StrictPublicationErrorTransport.test.ts",
+      "test/unit/FixErrorProjectionCrossTool.test.ts",
       "test/unit/TaskLifecyclePolicy.test.ts",
       "test/unit/GuardAppliedRulesModes.test.ts",
       "test/unit/ReadOnlyCodeGuardFingerprint.test.ts"
@@ -4676,7 +4866,7 @@
       "入口、合同、消费者或断言变更",
       "宿主资产或包身份变化"
     ],
-    "sourceFingerprint": "4f8f36221ce563d7b2e8d03ac2e719d61db144d8fc48f42c30c3f1d5f1dd4523"
+    "sourceFingerprint": "0c7785299e559ce9a63e466dbd60a62ab6b4d37e227e81103062069927faa605"
   },
   {
     "route": "guide/journey",
@@ -4867,6 +5057,7 @@
       "test/unit/StrictPublicFiveToolCompatibility.test.ts",
       "test/unit/FixResidualReadOnlyValidation.test.ts",
       "test/unit/StrictPublicationErrorTransport.test.ts",
+      "test/unit/FixErrorProjectionCrossTool.test.ts",
       "test/unit/TaskLifecyclePolicy.test.ts",
       "test/unit/GuardAppliedRulesModes.test.ts",
       "test/unit/ReadOnlyCodeGuardFingerprint.test.ts",
@@ -4900,7 +5091,7 @@
       "入口、合同、消费者或断言变更",
       "宿主资产或包身份变化"
     ],
-    "sourceFingerprint": "ca90031d3bc42827a8e67a3b3891858ee6aab5923cc54f77c8e293c3173ecfa8"
+    "sourceFingerprint": "270c9f85a4edafe744c3bdd6b7cf62ff5bb43ca7e28c7ef3fe03e76613c93368"
   },
   {
     "route": "guide/objects",
@@ -5085,6 +5276,7 @@
       "test/unit/StrictPublicFiveToolCompatibility.test.ts",
       "test/unit/FixResidualReadOnlyValidation.test.ts",
       "test/unit/StrictPublicationErrorTransport.test.ts",
+      "test/unit/FixErrorProjectionCrossTool.test.ts",
       "test/unit/TaskLifecyclePolicy.test.ts",
       "test/unit/GuardAppliedRulesModes.test.ts",
       "test/unit/ReadOnlyCodeGuardFingerprint.test.ts",
@@ -5104,7 +5296,7 @@
       "入口、合同、消费者或断言变更",
       "宿主资产或包身份变化"
     ],
-    "sourceFingerprint": "9f3b396dfda1cc9dff3536851320d1125de68851d2bf1271da8e140aee6aeaff"
+    "sourceFingerprint": "f7a2266a0bc8d2a67f25014c616d47d4d436da0bc5c0e42cfffb0292be5a7189"
   },
   {
     "route": "guide/principles",
@@ -6496,8 +6688,8 @@
       "lib/host-runtime/mcp/handlers/search.ts",
       "lib/host-runtime/mcp/host/knowledge-unavailable-result.ts",
       "lib/host-runtime/mcp/knowledge-context-tools/search-output.ts",
-      "lib/host-runtime/mcp/HostMcpServer.ts",
       "lib/host-runtime/mcp/host/embedded-executor.ts",
+      "lib/host-runtime/mcp/HostMcpServer.ts",
       "lib/host-runtime/mcp/host/read-only-search-executor.ts",
       "lib/host-runtime/mcp/host/read-only-search-snapshot.ts",
       "lib/host-runtime/mcp/output-contract.ts",
@@ -6895,8 +7087,8 @@
       "lib/host-runtime/mcp/handlers/search.ts",
       "lib/host-runtime/mcp/host/knowledge-unavailable-result.ts",
       "lib/host-runtime/mcp/knowledge-context-tools/search-output.ts",
-      "lib/host-runtime/mcp/HostMcpServer.ts",
       "lib/host-runtime/mcp/host/embedded-executor.ts",
+      "lib/host-runtime/mcp/HostMcpServer.ts",
       "lib/host-runtime/mcp/host/read-only-search-executor.ts",
       "lib/host-runtime/mcp/host/read-only-search-snapshot.ts",
       "lib/host-runtime/mcp/output-contract.ts",

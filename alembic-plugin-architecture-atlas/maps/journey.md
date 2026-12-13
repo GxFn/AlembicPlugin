@@ -5,6 +5,7 @@
 
 |我手上的情况|先去哪条路径|看到什么再继续|
 |---|---|---|
+|拿到空列表，想知道工具执行到哪一步|[业务推演](#/flows/search)|对照可读、严格发布无路由和引擎抛错，逐步查实有没有进入处理器。|
 |要查已有超时规范|[选择检索操作](#/tools/alembic_search?operation=search) → [定位引擎调用](#/flow/11?branch=search&edge=R-11-engine)|看引擎实际收到的查询，再读回执中的 actualMode|
 |已经有知识引用|[按 ID 读取](#/tools/alembic_search?operation=get) 或[展开内容](#/tools/alembic_search?operation=expand)|检查 found 和条目的证据，不再发一遍关键词检索|
 |项目还没有数据库|[查看缺库分支](#/flow/11?branch=missing&edge=R-11-project)|普通缺库会跳过处理器。只有确认要积累知识时才考虑初始化|

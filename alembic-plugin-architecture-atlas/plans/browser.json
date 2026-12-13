@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-12",
-  "readerHash": "f7c0b79c7edd1a80614fd1cfbaf50aa57de424a384d31d3ad62c489e59cd4ccb",
+  "date": "2026-12-13",
+  "readerHash": "beabe6e7c8d5ee5ca841ed8c95838354186a7d94201bd76d554b5b4cf90a038f",
   "baseline": "7bcae635c20ff18cce41d462e2f472e429bb2e01",
   "browser": "Chromium 158.0.8127.109",
   "runs": [
@@ -783,7 +783,7 @@
           "broken": false
         }
       ],
-      "pages": 222,
+      "pages": 234,
       "reading": {
         "ledger": [
           {
@@ -804,7 +804,7 @@
           }
         ],
         "operations": 63,
-        "branches": 130,
+        "branches": 132,
         "returned": [
           {
             "target": "edge=R-01-ask",
@@ -1065,6 +1065,226 @@
           "dark",
           "light"
         ]
+      },
+      "walks": {
+        "themes": [
+          "dark",
+          "light"
+        ],
+        "cases": [
+          {
+            "group": "search",
+            "id": "search",
+            "other": "strict",
+            "first": "R-11-open",
+            "last": "R-11-pass",
+            "field": "actualMode=semantic",
+            "op": "search",
+            "evidence": "R-11-pass"
+          },
+          {
+            "group": "search",
+            "id": "strict",
+            "other": "search",
+            "first": "R-11-offline",
+            "last": "R-11-project",
+            "field": "strict-publication-route-unavailable",
+            "op": "search",
+            "evidence": "R-11-project"
+          },
+          {
+            "group": "search",
+            "id": "error",
+            "other": "search",
+            "first": "R-11-engine",
+            "last": "R-11-project",
+            "field": "INTERNAL_ERROR",
+            "op": "search",
+            "evidence": "R-11-project"
+          },
+          {
+            "group": "search",
+            "id": "missing",
+            "other": "search",
+            "first": "R-11-offline",
+            "last": "R-11-project",
+            "field": "knowledge-database-unavailable",
+            "op": "search",
+            "evidence": "R-11-project"
+          },
+          {
+            "group": "search",
+            "id": "vector",
+            "other": "search",
+            "first": "R-11-vector",
+            "last": "R-11-project",
+            "field": "STRICT_PUBLICATION_VECTOR_PROVIDER_UNAVAILABLE",
+            "op": "search",
+            "evidence": "R-11-project"
+          },
+          {
+            "group": "search",
+            "id": "get",
+            "other": "expand",
+            "first": "R-11-result",
+            "last": "R-11-pass",
+            "field": "无 expanded",
+            "op": "get",
+            "evidence": "R-11-pass"
+          },
+          {
+            "group": "search",
+            "id": "expand",
+            "other": "get",
+            "first": "R-11-result",
+            "last": "R-11-pass",
+            "field": "有 expanded",
+            "op": "expand",
+            "evidence": "R-11-pass"
+          },
+          {
+            "group": "job",
+            "id": "status",
+            "other": "rescan",
+            "first": "R-08-lookup",
+            "last": "R-08-read",
+            "field": "沿用旧值",
+            "op": "status",
+            "evidence": "R-08-read"
+          },
+          {
+            "group": "job",
+            "id": "rescan",
+            "other": "status",
+            "first": "R-08-start",
+            "last": "R-08-done",
+            "field": "alembic_rescan",
+            "op": "rescan",
+            "evidence": "R-08-done"
+          },
+          {
+            "group": "job",
+            "id": "uninitialized",
+            "other": "rescan",
+            "first": "R-08-gate",
+            "last": "R-08-gate",
+            "field": "PROJECT_NOT_INITIALIZED",
+            "op": "rescan",
+            "evidence": "R-08-gate"
+          },
+          {
+            "group": "job",
+            "id": "rejected",
+            "other": "rescan",
+            "first": "R-07-explicit",
+            "last": "R-07-reject",
+            "field": "PROJECT_ROOT_REQUIRED",
+            "op": "rescan",
+            "evidence": "R-07-reject"
+          },
+          {
+            "group": "guard",
+            "id": "failed",
+            "other": "passed",
+            "first": "R-12-verify",
+            "last": "R-12-status",
+            "field": "failed",
+            "op": "review",
+            "evidence": "R-12-status"
+          },
+          {
+            "group": "guard",
+            "id": "passed",
+            "other": "failed",
+            "first": "R-12-verify",
+            "last": "R-12-status",
+            "field": "passed",
+            "op": "review",
+            "evidence": "R-12-status"
+          },
+          {
+            "group": "guard",
+            "id": "missing",
+            "other": "failed",
+            "first": "R-12-snapshot",
+            "last": "R-12-snapshot",
+            "field": "skipped",
+            "op": "review",
+            "evidence": "R-12-snapshot"
+          },
+          {
+            "group": "submit",
+            "id": "pending",
+            "other": "quality",
+            "first": "R-15-style",
+            "last": "R-15-count",
+            "field": "pending",
+            "op": "standalone",
+            "evidence": "R-15-count"
+          },
+          {
+            "group": "submit",
+            "id": "quality",
+            "other": "pending",
+            "first": "R-15-style",
+            "last": "R-15-style",
+            "field": "QUALITY_GATE_FAILED",
+            "op": "standalone",
+            "evidence": "R-15-style"
+          },
+          {
+            "group": "dimension",
+            "id": "failed",
+            "other": "retry",
+            "first": "R-16-mark",
+            "last": "R-16-failed",
+            "field": "rebuild-required",
+            "op": "failed",
+            "evidence": "R-16-failed"
+          },
+          {
+            "group": "dimension",
+            "id": "retry",
+            "other": "failed",
+            "first": "R-16-mark",
+            "last": "R-16-skill",
+            "field": "attempted=true",
+            "op": "done",
+            "evidence": "R-16-skill"
+          },
+          {
+            "group": "evolve",
+            "id": "proposal",
+            "other": "executed",
+            "first": "R-17-gone",
+            "last": "R-17-deferred",
+            "field": "proposal-only:proposal-created",
+            "op": "confirm_deprecation",
+            "evidence": "R-17-deferred"
+          },
+          {
+            "group": "evolve",
+            "id": "executed",
+            "other": "proposal",
+            "first": "R-17-gone",
+            "last": "R-17-gone",
+            "field": "degraded",
+            "op": "confirm_deprecation",
+            "evidence": "R-17-gone"
+          }
+        ],
+        "steps": 95,
+        "swaps": 26,
+        "search": [
+          "INTERNAL_ERROR",
+          "guard.verdict",
+          "R-11-offline",
+          "仅创建提案",
+          "为什么还要重试"
+        ],
+        "returns": 60,
+        "comparisonPairs": 66,
+        "copy": true
       }
     },
     {
@@ -1846,7 +2066,7 @@
           "broken": false
         }
       ],
-      "pages": 222,
+      "pages": 234,
       "reading": {
         "ledger": [
           {
@@ -1867,7 +2087,7 @@
           }
         ],
         "operations": 63,
-        "branches": 130,
+        "branches": 132,
         "returned": [
           {
             "target": "edge=R-01-ask",
@@ -2128,6 +2348,226 @@
           "dark",
           "light"
         ]
+      },
+      "walks": {
+        "themes": [
+          "dark",
+          "light"
+        ],
+        "cases": [
+          {
+            "group": "search",
+            "id": "search",
+            "other": "strict",
+            "first": "R-11-open",
+            "last": "R-11-pass",
+            "field": "actualMode=semantic",
+            "op": "search",
+            "evidence": "R-11-pass"
+          },
+          {
+            "group": "search",
+            "id": "strict",
+            "other": "search",
+            "first": "R-11-offline",
+            "last": "R-11-project",
+            "field": "strict-publication-route-unavailable",
+            "op": "search",
+            "evidence": "R-11-project"
+          },
+          {
+            "group": "search",
+            "id": "error",
+            "other": "search",
+            "first": "R-11-engine",
+            "last": "R-11-project",
+            "field": "INTERNAL_ERROR",
+            "op": "search",
+            "evidence": "R-11-project"
+          },
+          {
+            "group": "search",
+            "id": "missing",
+            "other": "search",
+            "first": "R-11-offline",
+            "last": "R-11-project",
+            "field": "knowledge-database-unavailable",
+            "op": "search",
+            "evidence": "R-11-project"
+          },
+          {
+            "group": "search",
+            "id": "vector",
+            "other": "search",
+            "first": "R-11-vector",
+            "last": "R-11-project",
+            "field": "STRICT_PUBLICATION_VECTOR_PROVIDER_UNAVAILABLE",
+            "op": "search",
+            "evidence": "R-11-project"
+          },
+          {
+            "group": "search",
+            "id": "get",
+            "other": "expand",
+            "first": "R-11-result",
+            "last": "R-11-pass",
+            "field": "无 expanded",
+            "op": "get",
+            "evidence": "R-11-pass"
+          },
+          {
+            "group": "search",
+            "id": "expand",
+            "other": "get",
+            "first": "R-11-result",
+            "last": "R-11-pass",
+            "field": "有 expanded",
+            "op": "expand",
+            "evidence": "R-11-pass"
+          },
+          {
+            "group": "job",
+            "id": "status",
+            "other": "rescan",
+            "first": "R-08-lookup",
+            "last": "R-08-read",
+            "field": "沿用旧值",
+            "op": "status",
+            "evidence": "R-08-read"
+          },
+          {
+            "group": "job",
+            "id": "rescan",
+            "other": "status",
+            "first": "R-08-start",
+            "last": "R-08-done",
+            "field": "alembic_rescan",
+            "op": "rescan",
+            "evidence": "R-08-done"
+          },
+          {
+            "group": "job",
+            "id": "uninitialized",
+            "other": "rescan",
+            "first": "R-08-gate",
+            "last": "R-08-gate",
+            "field": "PROJECT_NOT_INITIALIZED",
+            "op": "rescan",
+            "evidence": "R-08-gate"
+          },
+          {
+            "group": "job",
+            "id": "rejected",
+            "other": "rescan",
+            "first": "R-07-explicit",
+            "last": "R-07-reject",
+            "field": "PROJECT_ROOT_REQUIRED",
+            "op": "rescan",
+            "evidence": "R-07-reject"
+          },
+          {
+            "group": "guard",
+            "id": "failed",
+            "other": "passed",
+            "first": "R-12-verify",
+            "last": "R-12-status",
+            "field": "failed",
+            "op": "review",
+            "evidence": "R-12-status"
+          },
+          {
+            "group": "guard",
+            "id": "passed",
+            "other": "failed",
+            "first": "R-12-verify",
+            "last": "R-12-status",
+            "field": "passed",
+            "op": "review",
+            "evidence": "R-12-status"
+          },
+          {
+            "group": "guard",
+            "id": "missing",
+            "other": "failed",
+            "first": "R-12-snapshot",
+            "last": "R-12-snapshot",
+            "field": "skipped",
+            "op": "review",
+            "evidence": "R-12-snapshot"
+          },
+          {
+            "group": "submit",
+            "id": "pending",
+            "other": "quality",
+            "first": "R-15-style",
+            "last": "R-15-count",
+            "field": "pending",
+            "op": "standalone",
+            "evidence": "R-15-count"
+          },
+          {
+            "group": "submit",
+            "id": "quality",
+            "other": "pending",
+            "first": "R-15-style",
+            "last": "R-15-style",
+            "field": "QUALITY_GATE_FAILED",
+            "op": "standalone",
+            "evidence": "R-15-style"
+          },
+          {
+            "group": "dimension",
+            "id": "failed",
+            "other": "retry",
+            "first": "R-16-mark",
+            "last": "R-16-failed",
+            "field": "rebuild-required",
+            "op": "failed",
+            "evidence": "R-16-failed"
+          },
+          {
+            "group": "dimension",
+            "id": "retry",
+            "other": "failed",
+            "first": "R-16-mark",
+            "last": "R-16-skill",
+            "field": "attempted=true",
+            "op": "done",
+            "evidence": "R-16-skill"
+          },
+          {
+            "group": "evolve",
+            "id": "proposal",
+            "other": "executed",
+            "first": "R-17-gone",
+            "last": "R-17-deferred",
+            "field": "proposal-only:proposal-created",
+            "op": "confirm_deprecation",
+            "evidence": "R-17-deferred"
+          },
+          {
+            "group": "evolve",
+            "id": "executed",
+            "other": "proposal",
+            "first": "R-17-gone",
+            "last": "R-17-gone",
+            "field": "degraded",
+            "op": "confirm_deprecation",
+            "evidence": "R-17-gone"
+          }
+        ],
+        "steps": 95,
+        "swaps": 26,
+        "search": [
+          "INTERNAL_ERROR",
+          "guard.verdict",
+          "R-11-offline",
+          "仅创建提案",
+          "为什么还要重试"
+        ],
+        "returns": 60,
+        "comparisonPairs": 66,
+        "copy": true
       }
     },
     {
@@ -2909,7 +3349,7 @@
           "broken": false
         }
       ],
-      "pages": 222,
+      "pages": 234,
       "reading": {
         "ledger": [
           {
@@ -2930,7 +3370,7 @@
           }
         ],
         "operations": 63,
-        "branches": 130,
+        "branches": 132,
         "returned": [
           {
             "target": "edge=R-01-ask",
@@ -3191,6 +3631,226 @@
           "dark",
           "light"
         ]
+      },
+      "walks": {
+        "themes": [
+          "dark",
+          "light"
+        ],
+        "cases": [
+          {
+            "group": "search",
+            "id": "search",
+            "other": "strict",
+            "first": "R-11-open",
+            "last": "R-11-pass",
+            "field": "actualMode=semantic",
+            "op": "search",
+            "evidence": "R-11-pass"
+          },
+          {
+            "group": "search",
+            "id": "strict",
+            "other": "search",
+            "first": "R-11-offline",
+            "last": "R-11-project",
+            "field": "strict-publication-route-unavailable",
+            "op": "search",
+            "evidence": "R-11-project"
+          },
+          {
+            "group": "search",
+            "id": "error",
+            "other": "search",
+            "first": "R-11-engine",
+            "last": "R-11-project",
+            "field": "INTERNAL_ERROR",
+            "op": "search",
+            "evidence": "R-11-project"
+          },
+          {
+            "group": "search",
+            "id": "missing",
+            "other": "search",
+            "first": "R-11-offline",
+            "last": "R-11-project",
+            "field": "knowledge-database-unavailable",
+            "op": "search",
+            "evidence": "R-11-project"
+          },
+          {
+            "group": "search",
+            "id": "vector",
+            "other": "search",
+            "first": "R-11-vector",
+            "last": "R-11-project",
+            "field": "STRICT_PUBLICATION_VECTOR_PROVIDER_UNAVAILABLE",
+            "op": "search",
+            "evidence": "R-11-project"
+          },
+          {
+            "group": "search",
+            "id": "get",
+            "other": "expand",
+            "first": "R-11-result",
+            "last": "R-11-pass",
+            "field": "无 expanded",
+            "op": "get",
+            "evidence": "R-11-pass"
+          },
+          {
+            "group": "search",
+            "id": "expand",
+            "other": "get",
+            "first": "R-11-result",
+            "last": "R-11-pass",
+            "field": "有 expanded",
+            "op": "expand",
+            "evidence": "R-11-pass"
+          },
+          {
+            "group": "job",
+            "id": "status",
+            "other": "rescan",
+            "first": "R-08-lookup",
+            "last": "R-08-read",
+            "field": "沿用旧值",
+            "op": "status",
+            "evidence": "R-08-read"
+          },
+          {
+            "group": "job",
+            "id": "rescan",
+            "other": "status",
+            "first": "R-08-start",
+            "last": "R-08-done",
+            "field": "alembic_rescan",
+            "op": "rescan",
+            "evidence": "R-08-done"
+          },
+          {
+            "group": "job",
+            "id": "uninitialized",
+            "other": "rescan",
+            "first": "R-08-gate",
+            "last": "R-08-gate",
+            "field": "PROJECT_NOT_INITIALIZED",
+            "op": "rescan",
+            "evidence": "R-08-gate"
+          },
+          {
+            "group": "job",
+            "id": "rejected",
+            "other": "rescan",
+            "first": "R-07-explicit",
+            "last": "R-07-reject",
+            "field": "PROJECT_ROOT_REQUIRED",
+            "op": "rescan",
+            "evidence": "R-07-reject"
+          },
+          {
+            "group": "guard",
+            "id": "failed",
+            "other": "passed",
+            "first": "R-12-verify",
+            "last": "R-12-status",
+            "field": "failed",
+            "op": "review",
+            "evidence": "R-12-status"
+          },
+          {
+            "group": "guard",
+            "id": "passed",
+            "other": "failed",
+            "first": "R-12-verify",
+            "last": "R-12-status",
+            "field": "passed",
+            "op": "review",
+            "evidence": "R-12-status"
+          },
+          {
+            "group": "guard",
+            "id": "missing",
+            "other": "failed",
+            "first": "R-12-snapshot",
+            "last": "R-12-snapshot",
+            "field": "skipped",
+            "op": "review",
+            "evidence": "R-12-snapshot"
+          },
+          {
+            "group": "submit",
+            "id": "pending",
+            "other": "quality",
+            "first": "R-15-style",
+            "last": "R-15-count",
+            "field": "pending",
+            "op": "standalone",
+            "evidence": "R-15-count"
+          },
+          {
+            "group": "submit",
+            "id": "quality",
+            "other": "pending",
+            "first": "R-15-style",
+            "last": "R-15-style",
+            "field": "QUALITY_GATE_FAILED",
+            "op": "standalone",
+            "evidence": "R-15-style"
+          },
+          {
+            "group": "dimension",
+            "id": "failed",
+            "other": "retry",
+            "first": "R-16-mark",
+            "last": "R-16-failed",
+            "field": "rebuild-required",
+            "op": "failed",
+            "evidence": "R-16-failed"
+          },
+          {
+            "group": "dimension",
+            "id": "retry",
+            "other": "failed",
+            "first": "R-16-mark",
+            "last": "R-16-skill",
+            "field": "attempted=true",
+            "op": "done",
+            "evidence": "R-16-skill"
+          },
+          {
+            "group": "evolve",
+            "id": "proposal",
+            "other": "executed",
+            "first": "R-17-gone",
+            "last": "R-17-deferred",
+            "field": "proposal-only:proposal-created",
+            "op": "confirm_deprecation",
+            "evidence": "R-17-deferred"
+          },
+          {
+            "group": "evolve",
+            "id": "executed",
+            "other": "proposal",
+            "first": "R-17-gone",
+            "last": "R-17-gone",
+            "field": "degraded",
+            "op": "confirm_deprecation",
+            "evidence": "R-17-gone"
+          }
+        ],
+        "steps": 95,
+        "swaps": 26,
+        "search": [
+          "INTERNAL_ERROR",
+          "guard.verdict",
+          "R-11-offline",
+          "仅创建提案",
+          "为什么还要重试"
+        ],
+        "returns": 60,
+        "comparisonPairs": 66,
+        "copy": true
       }
     },
     {
@@ -3972,7 +4632,7 @@
           "broken": false
         }
       ],
-      "pages": 222,
+      "pages": 234,
       "reading": {
         "ledger": [
           {
@@ -3993,7 +4653,7 @@
           }
         ],
         "operations": 63,
-        "branches": 130,
+        "branches": 132,
         "returned": [
           {
             "target": "edge=R-01-ask",
@@ -4254,33 +4914,267 @@
           "dark",
           "light"
         ]
+      },
+      "walks": {
+        "themes": [
+          "dark",
+          "light"
+        ],
+        "cases": [
+          {
+            "group": "search",
+            "id": "search",
+            "other": "strict",
+            "first": "R-11-open",
+            "last": "R-11-pass",
+            "field": "actualMode=semantic",
+            "op": "search",
+            "evidence": "R-11-pass"
+          },
+          {
+            "group": "search",
+            "id": "strict",
+            "other": "search",
+            "first": "R-11-offline",
+            "last": "R-11-project",
+            "field": "strict-publication-route-unavailable",
+            "op": "search",
+            "evidence": "R-11-project"
+          },
+          {
+            "group": "search",
+            "id": "error",
+            "other": "search",
+            "first": "R-11-engine",
+            "last": "R-11-project",
+            "field": "INTERNAL_ERROR",
+            "op": "search",
+            "evidence": "R-11-project"
+          },
+          {
+            "group": "search",
+            "id": "missing",
+            "other": "search",
+            "first": "R-11-offline",
+            "last": "R-11-project",
+            "field": "knowledge-database-unavailable",
+            "op": "search",
+            "evidence": "R-11-project"
+          },
+          {
+            "group": "search",
+            "id": "vector",
+            "other": "search",
+            "first": "R-11-vector",
+            "last": "R-11-project",
+            "field": "STRICT_PUBLICATION_VECTOR_PROVIDER_UNAVAILABLE",
+            "op": "search",
+            "evidence": "R-11-project"
+          },
+          {
+            "group": "search",
+            "id": "get",
+            "other": "expand",
+            "first": "R-11-result",
+            "last": "R-11-pass",
+            "field": "无 expanded",
+            "op": "get",
+            "evidence": "R-11-pass"
+          },
+          {
+            "group": "search",
+            "id": "expand",
+            "other": "get",
+            "first": "R-11-result",
+            "last": "R-11-pass",
+            "field": "有 expanded",
+            "op": "expand",
+            "evidence": "R-11-pass"
+          },
+          {
+            "group": "job",
+            "id": "status",
+            "other": "rescan",
+            "first": "R-08-lookup",
+            "last": "R-08-read",
+            "field": "沿用旧值",
+            "op": "status",
+            "evidence": "R-08-read"
+          },
+          {
+            "group": "job",
+            "id": "rescan",
+            "other": "status",
+            "first": "R-08-start",
+            "last": "R-08-done",
+            "field": "alembic_rescan",
+            "op": "rescan",
+            "evidence": "R-08-done"
+          },
+          {
+            "group": "job",
+            "id": "uninitialized",
+            "other": "rescan",
+            "first": "R-08-gate",
+            "last": "R-08-gate",
+            "field": "PROJECT_NOT_INITIALIZED",
+            "op": "rescan",
+            "evidence": "R-08-gate"
+          },
+          {
+            "group": "job",
+            "id": "rejected",
+            "other": "rescan",
+            "first": "R-07-explicit",
+            "last": "R-07-reject",
+            "field": "PROJECT_ROOT_REQUIRED",
+            "op": "rescan",
+            "evidence": "R-07-reject"
+          },
+          {
+            "group": "guard",
+            "id": "failed",
+            "other": "passed",
+            "first": "R-12-verify",
+            "last": "R-12-status",
+            "field": "failed",
+            "op": "review",
+            "evidence": "R-12-status"
+          },
+          {
+            "group": "guard",
+            "id": "passed",
+            "other": "failed",
+            "first": "R-12-verify",
+            "last": "R-12-status",
+            "field": "passed",
+            "op": "review",
+            "evidence": "R-12-status"
+          },
+          {
+            "group": "guard",
+            "id": "missing",
+            "other": "failed",
+            "first": "R-12-snapshot",
+            "last": "R-12-snapshot",
+            "field": "skipped",
+            "op": "review",
+            "evidence": "R-12-snapshot"
+          },
+          {
+            "group": "submit",
+            "id": "pending",
+            "other": "quality",
+            "first": "R-15-style",
+            "last": "R-15-count",
+            "field": "pending",
+            "op": "standalone",
+            "evidence": "R-15-count"
+          },
+          {
+            "group": "submit",
+            "id": "quality",
+            "other": "pending",
+            "first": "R-15-style",
+            "last": "R-15-style",
+            "field": "QUALITY_GATE_FAILED",
+            "op": "standalone",
+            "evidence": "R-15-style"
+          },
+          {
+            "group": "dimension",
+            "id": "failed",
+            "other": "retry",
+            "first": "R-16-mark",
+            "last": "R-16-failed",
+            "field": "rebuild-required",
+            "op": "failed",
+            "evidence": "R-16-failed"
+          },
+          {
+            "group": "dimension",
+            "id": "retry",
+            "other": "failed",
+            "first": "R-16-mark",
+            "last": "R-16-skill",
+            "field": "attempted=true",
+            "op": "done",
+            "evidence": "R-16-skill"
+          },
+          {
+            "group": "evolve",
+            "id": "proposal",
+            "other": "executed",
+            "first": "R-17-gone",
+            "last": "R-17-deferred",
+            "field": "proposal-only:proposal-created",
+            "op": "confirm_deprecation",
+            "evidence": "R-17-deferred"
+          },
+          {
+            "group": "evolve",
+            "id": "executed",
+            "other": "proposal",
+            "first": "R-17-gone",
+            "last": "R-17-gone",
+            "field": "degraded",
+            "op": "confirm_deprecation",
+            "evidence": "R-17-gone"
+          }
+        ],
+        "steps": 95,
+        "swaps": 26,
+        "search": [
+          "INTERNAL_ERROR",
+          "guard.verdict",
+          "R-11-offline",
+          "仅创建提案",
+          "为什么还要重试"
+        ],
+        "returns": 60,
+        "comparisonPairs": 66,
+        "copy": true
       }
     }
   ],
   "screens": {
-    "home-390x844.png": "77bf4ff92bce4d468442899ffa6ce75f8b889a7f9ed694c3bd51948a7553b3d9",
-    "home-865x900.png": "bce623203fb629df6ad331165131a6248ceb333ea1f8504e75beea07d92814b0",
+    "home-390x844.png": "64dc39c0dc8103172914d59ceb010c57262e8bc387c77c86fce1129d2993b816",
+    "home-865x900.png": "10ed73dcf9f0a12976e7b9438890f01f8abc24927eaafffadba7b91ba7fc8a30",
     "tools-865x900.png": "e8cfa3d1170d84bb3ae649cb9f3103cf74f5325e20439585b4e93f4062c248cb",
     "ownership-390x844.png": "4f988cfc21032cfbefbb47b085c0f274516f4c196786823acf9fd292c7db74ea",
     "files-390x844.png": "def834e48a4998de26a71105760c1a993c60ac669ea3b8fb23e7e68861586434",
-    "journey-390x844.png": "9b7a96f832b633529fc3ee11e4360beec117c5692d027b34a5576073c38e6941",
+    "journey-390x844.png": "0832e3acaf3d9979c61aee4ed58f1897ccf34ac248832e367cc14ceea6d505a3",
+    "walk-search-dark-390x844.png": "e7357cf8520a71b64d492a0af5b9697fa31b2d5d63eb5eeb8dfa36f7b3600c17",
+    "walk-job-dark-390x844.png": "a63ff7cd7065d3b0025a36b2484bb2493aed2b6c324d071d4578893c7234b440",
+    "walk-guard-dark-390x844.png": "46c3764ba6339b9031b7e04624ed64ba6a72d48a707a58af782855d8fdb72f70",
+    "walk-search-light-390x844.png": "e50ef14504f2873811f7139d1f615a13568b6c929ad37bee124f0cf91554558f",
+    "walk-guard-light-390x844.png": "ff7e39d9384e267db70ab24352ec571bf1536d88d8ccba81cb1a032b8f3f3447",
+    "walk-assertion-390x844.png": "26baf3ba7c1d1f7f6b2ab10d3a83cd0abbad5cb61b121949352be220fb16e125",
+    "walk-compare-390x844.png": "26238cf9d5516a85388093fb79edd603a353c3a498b1cf6483ebc8182f7e7720",
     "light-865x900.png": "0a616fef12cf88a91a6c17ee00788bd75e28e27cbd067508d7210745b05d555b",
-    "home-1440x900.png": "33d073c7f2c0e602a7bfa35a5be5a9a20e2d6549810df4e7f9d5801d021dc3ae",
-    "home-1280x720.png": "aec57445bf188af78e91f5dce710b9cbd56d6c313d6682c81262576c1f89ec85",
-    "guide-start-1440x900.png": "9cf99eefab9ab63d3b057a4c3728a1fec208d9e05216b5d9558c20ec3a121a41",
-    "ownership-1440x900.png": "da923990d8cb21a863d8b2f9f170d42be16bc9045a08775fd80e4b5d979f10e1",
-    "imports-1440x900.png": "3ff525dba3d69c834e2110c96391aa9dc922fceba0468d2307526f0c39ef13ee",
-    "adapters-1440x900.png": "91e14851f8b1bd97a29fbc0c84fde87ccbc81d1136b65c3dc0daebfb72a51f37",
-    "core-1440x900.png": "e0d4aefdaeca092c3fb57bab5681e87e0ea538f7e325ef737f2655a4542859a7",
-    "search-1280x720.png": "6ef28082f29c4f95489f194e925bbe3471baa85113036762e3d6baa6cbdd38e1",
-    "evidence-1440x900.png": "005ecca9344e2e6b3e1b551460b0e01a77fc7973d0f8ef6ad52f323fb9c1d573",
-    "journey-1440x900.png": "fafbab5f8972a51e1640d7b5f59a6b65851e538a69c7bddfa0c26697ebe505a1"
+    "home-1440x900.png": "f7c80bd7b6315e05d7cfee3a1a9899e3085e80feed329fbe3ab79bb5bfe700d8",
+    "home-1280x720.png": "4a03be42e9eba222bd554c37abc830552c6a3edfc18ed95d6c9fdd3c9a09dc35",
+    "guide-start-1440x900.png": "2a4c3d3dff697a17bb1b6ce17ad890276464ec3e650fb70bd8590f94f9a8dc4f",
+    "ownership-1440x900.png": "b7e3f0c8602fd386756a5dfb393ed77c3b343123a33bdfa2722a0273e96833c5",
+    "imports-1440x900.png": "53709865e52448c51013d025645d8a3c8635bd208eeffd0b985516320e2df530",
+    "adapters-1440x900.png": "420b0a1e4094fdca71c38866be74f215ebbc538b9e995108b5d119acd3a6eda8",
+    "search-1280x720.png": "4c5a303bd08da36844f2bd87cc07bf72e76e4de47c751ffe5d94dd9d9ab0006f",
+    "core-1440x900.png": "04b019d02e446d39245fa4f5a404fba302c57181a9457861b62d7413a011738a",
+    "evidence-1440x900.png": "6e18f374fb78f5a3d67f18eaf917af76090ec90ec667b8ab9c34ccdd2236cb13",
+    "journey-1440x900.png": "9b0fae6d5defc9245a7e20d37807a8a7bcd4c6287a75a2a847f39742a2e2bb3c",
+    "walk-search-dark-1440x900.png": "1c8132395ed19cdfbd416653708d941b9dcb5460f19c7d01726e016e41d3e841",
+    "walk-job-dark-1440x900.png": "1d79c6fc8ab65fa25454e979c3ba792a3cccce7af19760edc5d07aefeabff214",
+    "walk-guard-dark-1440x900.png": "4d046d4ac1897784d8571850118749e944752f8ca65843b3fd3008347c645576",
+    "walk-search-light-1440x900.png": "5bbf5d362c08ff488f1993ec3f712e1b33bbdedd88f4ae33efa094a0d90d910b",
+    "walk-guard-light-1440x900.png": "31892b027275591800fa5a01689fc20d864ab318df105ae542ee90d033d093ca",
+    "walk-assertion-1280x720.png": "eec47dfe83fb8a1457e9ccb941811aba34b9bd6ce73810b271fe1ad1cda0aaa5",
+    "walk-compare-1280x720.png": "9f8ab96687501d07b90c6f2a90980508251e8badcbb00f51fd9170a14d7160e6"
   },
   "actions": [
-    "390x844 · 旅程逐步前进 / 筛选与返回 / 收藏 / 主题 / 专注 / 搜索 / 图表互定位 / 三向邻接 / 全量 / 所有默认图的箭头端点 / 断言回跳 / 深链接 / 布局与全屏",
-    "865x900 · 旅程逐步前进 / 筛选与返回 / 收藏 / 主题 / 专注 / 搜索 / 图表互定位 / 三向邻接 / 全量 / 所有默认图的箭头端点 / 断言回跳 / 深链接 / 布局与全屏",
-    "1440x900 · 旅程逐步前进 / 筛选与返回 / 收藏 / 主题 / 专注 / 搜索 / 图表互定位 / 三向邻接 / 全量 / 所有默认图的箭头端点 / 断言回跳 / 深链接 / 布局与全屏",
-    "1280x720 · 旅程逐步前进 / 筛选与返回 / 收藏 / 主题 / 专注 / 搜索 / 图表互定位 / 三向邻接 / 全量 / 所有默认图的箭头端点 / 断言回跳 / 深链接 / 布局与全屏"
+    "390x844 · 旅程逐步前进 / 筛选与返回 / 收藏 / 主题 / 专注 / 搜索 / 图表互定位 / 三向邻接 / 全量 / 所有默认图的箭头端点 / 断言回跳 / 深链接 / 布局与全屏 / 推演逐步取证、双向比较、操作合同和条件原图往返",
+    "865x900 · 旅程逐步前进 / 筛选与返回 / 收藏 / 主题 / 专注 / 搜索 / 图表互定位 / 三向邻接 / 全量 / 所有默认图的箭头端点 / 断言回跳 / 深链接 / 布局与全屏 / 推演逐步取证、双向比较、操作合同和条件原图往返",
+    "1280x720 · 旅程逐步前进 / 筛选与返回 / 收藏 / 主题 / 专注 / 搜索 / 图表互定位 / 三向邻接 / 全量 / 所有默认图的箭头端点 / 断言回跳 / 深链接 / 布局与全屏 / 推演逐步取证、双向比较、操作合同和条件原图往返",
+    "1440x900 · 旅程逐步前进 / 筛选与返回 / 收藏 / 主题 / 专注 / 搜索 / 图表互定位 / 三向邻接 / 全量 / 所有默认图的箭头端点 / 断言回跳 / 深链接 / 布局与全屏 / 推演逐步取证、双向比较、操作合同和条件原图往返"
   ],
   "compare": {
     "before-ledger-1280x720.png": "9c58a0728a598ebb8bdabec73b77c1a88fd3853c5693283bf22379641373cc81",
@@ -4311,52 +5205,52 @@
     "before-tools-alembic_search-390x844.png": "f775eccc2dafcb0d9df138fb0ba88056452ed62e7da1182d1147ca6a8183831a",
     "before-tools-alembic_work-390x844.png": "15ca66e630b8454917682e8927f840ee28e737b08cc4c1eb7d20f63f79882b61",
     "before-tools-alembic_job-390x844.png": "4ccd14c4fdb92b2eb5b514268b3a341b5de22812952c97a1add9cd0fcf872283",
-    "after-ledger-865x900.png": "d17ae812ede7c7bf8a85c71ade14b02d0dd01c22a9b7d47a448cedcec3d2b863",
+    "after-ledger-865x900.png": "ace64120070e3358cfb898b5205c7fda60884ce2d8ee88efbf3c15e6d6c02c1f",
     "after-flow-11-865x900.png": "6587489c67e0070a0754b848fe56cc5f94989fd18540011cc2d605ccb42586fe",
     "after-files-07-865x900.png": "d6d77a935172ce3ec2c2b3415ff3a4f202b03e1540ee8707fa53c82d1e4ab497",
+    "after-ledger-390x844.png": "f592bd8355474c31692d293daf06b001db382776b02ae916458493491a16d918",
     "after-flow-01-865x900.png": "16efe01cc48096bf6fde668dbc3645a9e27cf12ba7d73851537143ec9b47e96c",
-    "after-ledger-390x844.png": "3f4e229ff297575422338ab0375c13243f96cdf38bc694df205c0526971ef62f",
-    "after-tools-alembic_search-865x900.png": "88fdc9368a03c10ca3f26255189680c9ee477c4c3fb49475e0b482780f02ea06",
     "after-flow-11-390x844.png": "d73c5916c8b678a9af01079f82346730eed280f0c3f1bccd120d1056e3cb826f",
-    "after-tools-alembic_work-865x900.png": "88d68ac00f91e4cf878ecd9b7708bcd8d626dbb1c34a7404e559e24874359108",
-    "after-tools-alembic_job-865x900.png": "0e56b7fed5972e9dbf16cf43d9f3719918ce55f687287305a95dd968aa2f944b",
+    "after-tools-alembic_search-865x900.png": "88fdc9368a03c10ca3f26255189680c9ee477c4c3fb49475e0b482780f02ea06",
     "after-files-07-390x844.png": "72411d779c626ad0467c25922dcd0d855ed741f0257be6e4f879501934686a5f",
+    "after-tools-alembic_work-865x900.png": "88d68ac00f91e4cf878ecd9b7708bcd8d626dbb1c34a7404e559e24874359108",
     "after-flow-01-390x844.png": "4f988cfc21032cfbefbb47b085c0f274516f4c196786823acf9fd292c7db74ea",
-    "after-strict-865x900.png": "0e92ce20da369cf7741d125c1203d1d2718c9ea01e5cd3439770f12c107715e3",
+    "after-tools-alembic_job-865x900.png": "0e56b7fed5972e9dbf16cf43d9f3719918ce55f687287305a95dd968aa2f944b",
     "after-tools-alembic_search-390x844.png": "b4df834d1efe1ff6c133926c5bb494069252c6014d08ae1e814ac756b8c2f224",
+    "after-strict-865x900.png": "05330f6727c8344024fdb3a04a7755123f3dc044209a9cda43e05f14e3408506",
     "after-tools-alembic_work-390x844.png": "0014a613665d7a38f9c02d7fc9e45d1a1b8fa51770541fa7693b23fca4ef035a",
     "after-tools-alembic_job-390x844.png": "02ee12cdedba3fc3de58779e40e81f352d3b9444e14f47cb5e70f79e6739b544",
     "after-strict-390x844.png": "383b272f057d6f48a59e4a926eba534a64f7e7eb4faceac5f16d43c545e8f760",
-    "after-ledger-light-865x900.png": "38bd454cc9984d6fd7b7ecabc3146864c6173885325939802a0265311857c2ea",
+    "after-ledger-light-865x900.png": "d71f864a476ca9483f428e7c2e876a41ed61676c7facb55c355fa0c5178f9a75",
     "after-flow-11-light-865x900.png": "aced1d26bcb5fe9ac8b72105d1050428174d826196a66b55d12110de56b33ad1",
     "after-files-07-light-865x900.png": "f505d5f10fba2dca3704d04486538840d890b85bdcd701e43522d68059c121ab",
+    "after-flow-11-light-390x844.png": "c98831e1e3f6eb0f4135fd0c559aa27b2849557fbcfb7fc353369209d719934a",
     "after-flow-01-light-865x900.png": "3a55dda1bd35ee6cc2cf911254fb8062d76e5807836218d8b7b238194e9320f1",
     "after-tools-alembic_search-light-865x900.png": "ec8a9b76d07d65ca31f38156426c79bbbc64eb8f87d8c17267978fd6d78e2322",
-    "after-flow-11-light-390x844.png": "c98831e1e3f6eb0f4135fd0c559aa27b2849557fbcfb7fc353369209d719934a",
     "after-tools-alembic_work-light-865x900.png": "b7d24c33400b58c06a8fb80ce24c7835e26ddf1278ae7d1e7ef73453fae4af4e",
-    "after-tools-alembic_job-light-865x900.png": "0f9dfe93cc5f40e87eff09a2b06253686c6b8b058f1662e96a97cc8539386638",
-    "after-strict-light-865x900.png": "76aad02f7b2d0753a819343976c5a8ee47bd6ec9af7f56a53b9a3ea72004bfc3",
     "after-strict-light-390x844.png": "df95957e88c039a24c23d125df4a66d3fc28af6cb91b7eb963525667a77328f1",
-    "after-ledger-1440x900.png": "4161bb99ad275f031b5d77d76a7c8f49e990fb5bda4f52382dfed365ef212331",
-    "after-flow-11-1440x900.png": "fc9e6fcef3ea8ce4a1e2ed4ee2983018864c4dbd9405a8b8883488eb502429e3",
-    "after-files-07-1440x900.png": "628095dbb463d6bcac8fa3f0ce2800e39015ca8bfc91da0d1a00fc84e46b3da9",
-    "after-flow-01-1440x900.png": "da923990d8cb21a863d8b2f9f170d42be16bc9045a08775fd80e4b5d979f10e1",
-    "after-tools-alembic_search-1440x900.png": "ce90a0e1e04304a8aa88ed42c2003a82fff563f6501d890f2ca37fb07946cfff",
-    "after-ledger-1280x720.png": "ac31aae4a2a897ec5e6aa087bdc7656e106fb70b83ae6e1cdb1eabf0cb73d15a",
-    "after-tools-alembic_work-1440x900.png": "6724206b84e08662f85b04b4aec0e1bc1384890f4f0a87e850108706bd300140",
-    "after-flow-11-1280x720.png": "87bccfc4d6cb6c91508b49f74deab24b54ee666c49a616cfb440a2ab9af52c68",
-    "after-tools-alembic_job-1440x900.png": "303b74a4cac15417b9a7d7cf4f5b0f59c08d858b77a650a113ca6d05cdca67f8",
-    "after-files-07-1280x720.png": "de9ae6c511d002a6b63c47b886687d3eb6949394b32d21724ab3957f66b2a535",
-    "after-strict-1440x900.png": "e7e0689c6d254e6c43997c0612ef9bf018fef5672d1900103589db757a1caddb",
-    "after-flow-01-1280x720.png": "16201121352782e6aef3c46a2e9946020df5937ca6ab637b7d7c6e8591fa631e",
-    "after-tools-alembic_search-1280x720.png": "32613eb95fdd5a696cee8953288799c7c4e6d604eba608d5274931cd4ee6aae4",
-    "after-tools-alembic_work-1280x720.png": "3adbc244eb98b4149684cdcfcdf0b865482ed31109e7fe43f8e300fdabde533b",
-    "after-tools-alembic_job-1280x720.png": "72df16a8cf439a9006cc5e54af0d2b867d8ef94ec8acbce17d9fc8325c88659d",
-    "after-strict-1280x720.png": "36ec88e1ca36ddc5f2c3bc427f053891afc89228cc71065578b1487314b023fd",
-    "after-flow-11-light-1440x900.png": "b5b6be7c335080ac6bc0d93b463280af93ebb2193a3651f66255852eb21459bf",
-    "after-strict-light-1440x900.png": "53752e81eeb1caf6830419ad4f5fb30dedb405056b99399705905528277bd0b9",
-    "after-flow-11-light-1280x720.png": "ce7f4c0ebca6c94d62b807fb0709d19363d32bd2f0fc6fdef4b8b11ed58ad682",
-    "after-strict-light-1280x720.png": "374aa77de022f8739f6ad0e1974f45dd84e9a4c7215a1ffd3524989b389a1ad9"
+    "after-tools-alembic_job-light-865x900.png": "0f9dfe93cc5f40e87eff09a2b06253686c6b8b058f1662e96a97cc8539386638",
+    "after-strict-light-865x900.png": "44bb7ceb7a76271ad5964c12d625d36a79d4cc422b9583c8d7f70305449905fe",
+    "after-ledger-1280x720.png": "5964d1664d6e76d7f811d05ce2ab9670a71b908ee69dbe96f993f2c35aa6aaae",
+    "after-flow-11-1280x720.png": "07f5026e085220b68a39c5d68cb5235280d64de665d0f138d74fbc2125cbab7f",
+    "after-files-07-1280x720.png": "74d3d9d9278440c4c00775659dbf64a7ebaad873916c2c69d4712fa90ad2da5b",
+    "after-flow-01-1280x720.png": "c657873593156b72a1bb6a7a4463ceee871fc604dc7891a5a567dd4299f7360b",
+    "after-tools-alembic_search-1280x720.png": "9c64a4f5f52a0c8b5878c5b4dc27cf3c97b1e7f7df07a4749d8ab3dba4fd3d9b",
+    "after-ledger-1440x900.png": "38f653e2bef1dc45835f2bfd2280eb126d5fe342d40e6c0ea47ef18d006ec301",
+    "after-tools-alembic_work-1280x720.png": "1ea67b43d91516f767b205ae715bce9b280d8f594dbce580441ff61f87d013bf",
+    "after-flow-11-1440x900.png": "76478a0871ff6add3a93d9a22f44c29e8dc77bf79c127090cfa6b12f10b0ab12",
+    "after-tools-alembic_job-1280x720.png": "3da707a06dd9ab0bd84b84cc377a4d6c36b08b54159472a8982cd6df438c175c",
+    "after-files-07-1440x900.png": "508f6f24a48ebe41904279b83c413994d7a961f5164b4074df9ab62e79fa54ae",
+    "after-strict-1280x720.png": "97cab20644ad4abbf603d73b7b33b5c48c0f99e0b1512992d2306ac8efa8e556",
+    "after-flow-01-1440x900.png": "b7e3f0c8602fd386756a5dfb393ed77c3b343123a33bdfa2722a0273e96833c5",
+    "after-tools-alembic_search-1440x900.png": "e41f0aea5e02f5d938891152a2b00bb38280bbc65bf452db5bd74e37f868938b",
+    "after-tools-alembic_work-1440x900.png": "76251f0fc756446b6c4c780a1fe7682bf35fb1ffde796af6f56943c2ae565c41",
+    "after-tools-alembic_job-1440x900.png": "0ede6ca6c0acfe1721e83f1291200f59a36218f2c9c61de81861107c25bfcec3",
+    "after-strict-1440x900.png": "8c33afe6270e19a1c97970c4dcb6c7f9d80e4d19f35955b37b23588f48ce7295",
+    "after-flow-11-light-1280x720.png": "e12740fa224217c361ba50bb9a027cb491301029ae16a27dd318c058c9f3eb1d",
+    "after-strict-light-1280x720.png": "a98272f9343c1ebb11db1897ba2eb7ade7da87bed8fadbf71682bf2686b1837a",
+    "after-flow-11-light-1440x900.png": "38c0d2d4bb546539a7826f160e3a92e00477dd5114b02b447ac2efc19315b156",
+    "after-strict-light-1440x900.png": "966f10a2a68f0209f0c43e7de683677502bc7edea5ad0d347bf5ce384a2023b9"
   },
   "coverage": {
     "total": 277,
@@ -4367,8 +5261,15 @@
   },
   "previous": "1927413",
   "offline": {
-    "hash": "72f397afae241f15cf6fe6cc723a5f910318d0d2646572d91cc9a3f0c8d2a482",
+    "hash": "4f5fcba16192f0e9f12eca5b85579e2e919f12f3e2c5d74a188448a35b9e19d8",
     "externalRequests": 0,
+    "walk": {
+      "route": "#/flows/search/strict/R-11-project?against=error&proof=test",
+      "evidence": true,
+      "graph": true,
+      "operation": true,
+      "reload": true
+    },
     "passed": true
   }
 }

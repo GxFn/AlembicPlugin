@@ -18,3 +18,10 @@
 |P12|plan-confirm.ts 第 480 行建议转发 projectRoot 和 planSelection。knowledge-rescan.ts 第 1359 至 1363 行从顶层阶段或 moduleScope 推断阶段。plan-generation-gate.ts 第 219 行会拒绝与选择内部阶段不一致的请求。|模块重扫需要核对顶层 generationStage。建议在确认建议和真实重扫入口之间补一次参数原样转交的测试。此处是源码推断，未调用重扫。|
 |P13|嵌入工具的上下文在 embedded-executor.ts 第 150、151 行保留 codex 字面标签。项目技能的宿主指引文件另从 ProjectSkillService.ts 第 1041 至 1054 行读取环境。|这些字段具有不同用途。不能仅凭一个标签追认真实宿主。建议在诊断说明中明确标记的来源和使用范围。|
 |P14|lib/shared/schemas/mcp-tools.ts 的 SearchInput.superRefine（446）按 refId、id、detailRefId 检查是否提供引用。lib/host-runtime/mcp/handlers/search.ts 的 search（40–41）按 refId、detailRefId、id 选择要读取的条目。read-only-search-executor.ts 的 executeReadOnlySearch（85）把原始参数交给处理器。|若同时给两个不同的别名，校验层只确认存在性，不会拒绝两值冲突。处理器会采用自己的优先顺序。建议只传一个引用，并补充冲突别名的合同测试。本次没有实际调用。|
+
+## 2026-12-13 推演复核
+
+|编号|观察与可复核材料|影响和建议|
+|---|---|---|
+|P15|lib/host-runtime/mcp/handlers/host-agent/evolve.ts 的 handleConfirmDeprecation（282–295）对 immediately-executed 和 proposal-created 都递增 deprecated、quotaChange.freed。后者只记录 proposal-only:proposal-created。attachFreshness（341–347）汇总刷新信息。|两项计数无法单独证明生命周期变化或真实可用配额。建议按网关结果分项报告，并补废弃提案分支的断言。EvolveFreshness 的提案例针对更新动作。未执行生产写入。|
+|P16|lib/recipe-pipeline/generate/dimension-completion.ts 的 markDimensionCompleteOrFailure（633–652）先调用 session.markDimensionComplete，后读实际质量报告。validateDimensionCompletionFailedQuality（1449–1477）可在此处返回拒绝。|FixFollowupPipelineAutoSyncQualityRetry 的模拟失败例中，session.isComplete 已为真。宿主还需检查失败原因与同步摘要，不能仅凭会话标记判断本次成功。未验证跨进程恢复。|

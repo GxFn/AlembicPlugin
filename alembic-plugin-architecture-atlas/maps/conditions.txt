@@ -7,3 +7,5 @@
 11|strict|offline|无活动路由|返回 strict-publication-route-unavailable，不提供 init 建议，也不切换到旧数据库。|knowledge-unavailable-result:46|StrictPublicFiveToolCompatibility:498|直接 · 核对严格发布路由缺失的诊断。
 11|strict|project|blocked|专用投影器返回 ok=false、status=blocked。修复发布路由后再查，不能拿普通缺库的初始化建议替代。|search-output:129|StrictPublicFiveToolCompatibility:498|间接 · 该测试检查诊断，外层状态由投影源码证明。
 11|vector|project|保留错误码|向量装配失败进入已分类的生产者失败投影。没有关键词检索结果。|search-output:55|StrictPublicationErrorTransport:213|间接 · 传输测试核对原始错误代码保留。
+11|error|engine|已调用后抛错|await engine.search 抛出普通 Error。跳过结果整理，执行只读入口的 finally。此处排除取消、校验和已分类的发布错误。|embedded-executor:196|FixErrorProjectionCrossTool:246|间接 · 用例从失败载荷开始，未注入引擎异常。
+11|error|project|返回 failed|生产者失败保留 INTERNAL_ERROR。宿主收到 ok=false 和空 items，不能据此判断是否有匹配。|search-output:55|FixErrorProjectionCrossTool:246|直接 · 参数化断言比对错误码，failed 由 Search 投影器决定。

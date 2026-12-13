@@ -2,6 +2,7 @@ import { strict as assert } from 'node:assert';
 import { assertion, cite, defs, documents, edges, meta, pathOf, registry } from './compile.mjs';
 import { read, source } from './inventory.mjs';
 import { operationsFor } from './operations.mjs';
+import { compileWalks } from './walks.mjs';
 
 const rows = (file) =>
   read(`maps/${file}.txt`)
@@ -274,7 +275,17 @@ export function extras() {
   const linked = flow.filter((e) => e.check).length;
   assert.equal(linked, direct + indirect);
   const coverage = { total: flow.length, direct, indirect, linked, sourceOnly: flow.length - linked };
-  return { tools: tools(), cases, journeys, guides, observed: observations, artifacts, coverage };
+  const catalog = tools();
+  return {
+    tools: catalog,
+    walks: compileWalks(docs, catalog),
+    cases,
+    journeys,
+    guides,
+    observed: observations,
+    artifacts,
+    coverage,
+  };
 }
 if (import.meta.main) {
   console.log(tools().map((t) => t.name));

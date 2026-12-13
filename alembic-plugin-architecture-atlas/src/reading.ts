@@ -72,7 +72,10 @@ export function registerReading() {
         return;
       }
       remember(link);
-      if (link.hash.startsWith('#/index?path=') && !location.hash.startsWith('#/index?')) {
+      if (
+        link.hasAttribute('data-walk-jump') ||
+        (link.hash.startsWith('#/index?path=') && !location.hash.startsWith('#/index?'))
+      ) {
         const back = location.hash.slice(2);
         const dest = new URL(link.href);
         const [base, qs] = dest.hash.split('?');

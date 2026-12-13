@@ -154,7 +154,25 @@ export function mountGraph(d: Doc, file: boolean, deep = '') {
     view = '',
     disposed = false;
   const stageEdges = () => path.ids.filter((id) => d.stages[stage].ids.includes(id));
+  // 从推演进入时，同一原图分支还可能对应两种业务结论。按情境收窄证据，切到其他条件即恢复原图说明。
+  const [walkId, caseId] = (params.get('walk') || '').split('.');
+  const scene = !file
+    ? db.walks.find((w) => w.id === walkId)?.cases.find((c) => c.id === caseId)
+    : undefined;
   const scoped = (e: Edge): Edge => {
+    const point = scene?.steps.find((s) => s.branch === path.key && s.id === e.id);
+    if (point) {
+      return {
+        ...e,
+        why: point.fact,
+        branch: undefined,
+        check: point.checks[0],
+        scope: point.scope,
+        level: point.level,
+        ref: point.refs[0],
+        related: [...point.refs.slice(1), ...point.checks.slice(1)],
+      };
+    }
     const spec = d.conditions.find((c) => c.branch === path.key && c.edge === e.id);
     if (!spec) {
       return e;
@@ -229,7 +247,11 @@ export function mountGraph(d: Doc, file: boolean, deep = '') {
     if (previousFocus) {
       q<HTMLButtonElement>(`[data-stage="${previousFocus}"]`, sr)?.focus({ preventScroll: true });
     }
-    q('.routeSummary', root).innerHTML = `<strong>${esc(path.label)}</strong>　${esc(path.summary)}`;
+    const scenario = scene?.steps.some((s) => s.topic === d.id && s.branch === path.key)
+      ? `${scene.label} · `
+      : '';
+    q('.routeSummary', root).innerHTML =
+      `<strong>${esc(scenario + path.label)}</strong>　${esc(path.summary)}`;
     q('.progress', root).textContent = `${stepNo() + 1} / ${path.ids.length}`;
     root.dataset.branch = path.key;
     root.dataset.stage = String(stage + 1);

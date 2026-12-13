@@ -28,6 +28,8 @@ export function readerHash() {
         'identity',
         'operations',
         'routes',
+        'walks',
+        'test-walks',
         'test-ledger',
         'test-reading',
         'portable',

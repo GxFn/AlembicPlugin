@@ -1,4 +1,5 @@
 import { checkReading } from './test-reading.mjs';
+import { checkWalks, offlineWalks } from './test-walks.mjs';
 // 仅启动本项目编译出的静态站与无持久用户资料的测试浏览器。全部请求限制到回环测试端口。
 
 import { strict as assert } from 'node:assert';
@@ -61,8 +62,9 @@ try {
   await offline.locator('.returnPath').click();
   await offline.waitForSelector('.diagram[data-ready="1"]');
   assert.equal(await offline.locator('.diagram').getAttribute('data-branch'), 'strict');
+  const walk = await offlineWalks(offline, pathToFileURL(resolve(single)).href);
   assert.equal(externalRequests, 0);
-  report.offline = { hash: sha(readFileSync(single)), externalRequests, passed: true };
+  report.offline = { hash: sha(readFileSync(single)), externalRequests, walk, passed: true };
   await offline.close();
   const run = async ([width, height]) => {
     const context = await browser.newContext({
@@ -355,6 +357,7 @@ try {
       assert.equal(await page.locator('.seqbox [data-step]').count(), j.items.length);
     }
     run.reading = await checkReading(page, db, { goto, ready, button, shot, key, width, probe });
+    run.walks = await checkWalks(page, db, { goto, screen, button, key, width });
     for (const c of db.cases) {
       await goto(`cases/${c.id}`);
     }
@@ -485,7 +488,7 @@ try {
       await button('close');
     }
     report.actions.push(
-      `${key} · 旅程逐步前进 / 筛选与返回 / 收藏 / 主题 / 专注 / 搜索 / 图表互定位 / 三向邻接 / 全量 / 所有默认图的箭头端点 / 断言回跳 / 深链接 / 布局与全屏`,
+      `${key} · 旅程逐步前进 / 筛选与返回 / 收藏 / 主题 / 专注 / 搜索 / 图表互定位 / 三向邻接 / 全量 / 所有默认图的箭头端点 / 断言回跳 / 深链接 / 布局与全屏 / 推演逐步取证、双向比较、操作合同和条件原图往返`,
     );
     console.log(key, run.diagrams.length, 'graphs', run.pages, 'pages', errors.length, 'findings');
     await context.close();

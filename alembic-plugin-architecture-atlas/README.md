@@ -17,6 +17,9 @@ npm run dev
 
 ## 按问题选入口
 
+- [业务推演](static/AlembicPlugin-Atlas.html#/flows)围绕「一次 MCP 调用到底做到了哪一步」展开。试试[严格发布无路由与引擎抛错](static/AlembicPlugin-Atlas.html#/flows/search/strict/R-11-offline?against=error&proof=test)、[已读作业与发起重扫](static/AlembicPlugin-Atlas.html#/flows/job/rescan/R-08-start?against=status&proof=source)、[工具就绪且规则不通过](static/AlembicPlugin-Atlas.html#/flows/guard/failed/R-12-status?against=passed&proof=test)。
+- 对照时从左、右两列切换情境。按上、下方向键移动已选步骤。点原图可看到同一关系在当前条件下的证据，点工具名进入对应操作，返回后保留步骤与证据页签。手机可从证据底部返回本步。结局和本步的判断分别展示。
+
 - 先看[给退款请求补上超时](static/AlembicPlugin-Atlas.html#/guide/journey)。选择[普通检索](static/AlembicPlugin-Atlas.html#/tools/alembic_search?operation=search)或[严格发布不可用](static/AlembicPlugin-Atlas.html#/cases/strict)，通过关系卡进入实现和断言，再返回原图。
 - [文件入口](static/AlembicPlugin-Atlas.html#/files/07)只读直接引用。[运行路径](static/AlembicPlugin-Atlas.html#/flow/11)用条件选择与阶段定位展示真实调用。文件图中的虚线是类型引用，检索往返图中的绿色虚线表示回包。
 - [业务旅程](static/AlembicPlugin-Atlas.html#/journeys)、[MCP 合同](static/AlembicPlugin-Atlas.html#/tools)和[证据台账](static/AlembicPlugin-Atlas.html#/ledger)服务不同问题。操作页默认选择一个实际分支，仍可打开“完整合同与注册依据”。
@@ -26,7 +29,7 @@ npm run dev
 - 先从[检索往返图](static/AlembicPlugin-Atlas.html#/flow/01)看一次请求与返回。初读用[项目总览](static/AlembicPlugin-Atlas.html#/guide/start)、[业务主线](static/AlembicPlugin-Atlas.html#/guide/journey)、[核心对象](static/AlembicPlugin-Atlas.html#/guide/objects)、[设计原则](static/AlembicPlugin-Atlas.html#/guide/principles)。时序图可按左右键逐步读，绿色标示当前双方和交接，手机也能在下方选择步骤。
 - 调试先看[双宿主启动](static/AlembicPlugin-Atlas.html#/topic/02)和[Search 调用](static/AlembicPlugin-Atlas.html#/flow/11?edge=R-11-engine)。再切到[文件图](static/AlembicPlugin-Atlas.html#/files/11?edge=I-90a6374627)，用源码编号在图和表之间跳转。箭头从导入方指向被引用方。文件图的全图展开专题入口文件的全部直接引用，未递归拉入整个依赖闭包。点文件可查上游、下游和更多使用位置。
 - 维护用[合同地图](static/AlembicPlugin-Atlas.html#/tools)、[情境对照](static/AlembicPlugin-Atlas.html#/cases)、[文件索引](static/AlembicPlugin-Atlas.html#/index)和[审阅台账](static/AlembicPlugin-Atlas.html#/ledger)。Codex 与 Claude Code 使用同一份源目录，宿主筛选还可选择基线采样时的会话可见名称。
-- 全局搜索使用 / 或 ⌘/Ctrl K，支持符号、工具、相对路径及证据编号。点选关系后复制页面链接会包含关系或步骤。拖动平移，⌘/Ctrl 加滚轮缩放。全图用于看整体，阅读模式优先保留字号。主题与收藏只保存在当前浏览器。
+- 全局搜索使用 / 或 ⌘/Ctrl K，支持业务问题、情境、返回字段、错误码、符号、工具、相对路径及证据编号。点选关系后复制页面链接会包含关系或步骤。拖动平移，⌘/Ctrl 加滚轮缩放。全图用于看整体，阅读模式优先保留字号。主题与收藏只保存在当前浏览器。
 
 ## 工程与核验入口
 
@@ -54,6 +57,6 @@ npm run dev
 
 ## 资料入口
 
-[专题规划](plans/PLAN.md) · [内容格式与证据](plans/method.md) · [源码库存](plans/inventory.json) · [逐文件索引](plans/file-index.json) · [静态依赖](plans/static.json) · [工具合同](plans/contracts.json) · [逐文档进度](plans/progress.md) · [按关系复核断言](plans/assertions.md) · [逐图审阅](plans/review.md) · [按操作分支查证](plans/operations.md) · [条件路径](plans/paths.json) · [对照截图](proof/compare/) · [浏览器回执](plans/browser.json) · [源码问题](plans/issues.md) · [交付说明](plans/delivery.md)
+[推演逐步依据](plans/walks.md) · [专题规划](plans/PLAN.md) · [内容格式与证据](plans/method.md) · [源码库存](plans/inventory.json) · [逐文件索引](plans/file-index.json) · [静态依赖](plans/static.json) · [工具合同](plans/contracts.json) · [逐文档进度](plans/progress.md) · [按关系复核断言](plans/assertions.md) · [逐图审阅](plans/review.md) · [按操作分支查证](plans/operations.md) · [条件路径](plans/paths.json) · [对照截图](proof/compare/) · [浏览器回执](plans/browser.json) · [源码问题](plans/issues.md) · [交付说明](plans/delivery.md)
 
-运行 `node scripts/delivery.mjs` 可在浏览器回执与当前内容一致时重新生成[交付说明](plans/delivery.md)。[证据统计](plans/coverage.json)和网页台账使用同一分类结果，关联断言总数由直接与间接两类相加。原始基线的运行记录位于 [1927413 历史回执](plans/history-1927413-browser.json)。
+运行 `node scripts/delivery.mjs` 可在浏览器回执与当前内容一致时重新生成[交付说明](plans/delivery.md)。[证据统计](plans/coverage.json)和网页台账使用同一分类结果，关联断言总数由直接与间接两类相加。本轮延续 [9cee3a3 交付](plans/history-9cee3a3-delivery.md)与[当时的浏览器回执](plans/history-9cee3a3-browser.json)。原始基线的运行记录位于 [1927413 历史回执](plans/history-1927413-browser.json)。

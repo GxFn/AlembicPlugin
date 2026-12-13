@@ -72,6 +72,7 @@ expand|展开条目 · expand|recv root dispatch embed read parse open bind invo
 missing|普通项目缺库|recv root dispatch embed read parse offline ret project|缺库时跳过装配和处理器。外层投影得到 ok=true、degraded，没有自动建库。
 strict|严格发布无路由|recv root dispatch embed read parse offline ret project|已有严格发布却缺少活动路由。外层投影得到 ok=false、blocked，不回退到旧库。
 vector|严格向量不可用|recv root dispatch embed read parse open vector ret project|严格向量要求不满足时在装配中失败，保留发布错误，尚未进入处理器。
+error|引擎抛出普通异常|recv root dispatch embed read parse open bind invoke engine ret project|已进入 search。引擎抛出普通 Error，释放快照后由执行器归类。跳过成功封装，按生产者失败投影。
 @12|工作建议 start finish decide recommend|目标与权限 snapshot engine scope preflight ref|实际检查 code inline files verify|业务结论 verdict status align
 review|明确文件|engine scope files verify verdict status|覆盖完整时仍要检查 guard.verdict，ready 可以同时有 failed。
 check|内联代码|engine scope code inline|内联调用 checkCode，不使用文件审查的覆盖判据。
@@ -99,6 +100,7 @@ submit|简报后提交|author submit quality|宿主另外发起维度提交，�
 @15|输入与内容 limit style evidence|证据检查 bound valid standalone|生产与刷新 write ready fresh|批次结果 count blocked pending reject
 created|维度提交成功|limit style evidence bound valid write ready fresh count|通过会话校验后才创建或暂存。检索材料 ready 不代表已发布。
 independent|独立提交|limit style evidence standalone write ready fresh count|不要求会话的独立条目仍受内容与内核校验约束。
+quality|内容未通过|limit style|内容质量校验已拒绝，未调用生产网关，也没有新条目可评估。
 mismatch|片段不符|limit style evidence bound|会话证据检查未通过，未进入生产网关。
 blocked|只有阻塞项|limit style evidence standalone write fresh count blocked|没有新增 ID。检查 blockedItems 的具体原因。
 pending|新增且需复核|limit style evidence bound valid write ready fresh count pending|出现语义歧义时检查下一步建议，不能据此自动合并。

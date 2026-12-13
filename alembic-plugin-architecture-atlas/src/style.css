@@ -2218,3 +2218,673 @@ aside .topicGroup > details > a {
 .fileGuide p {
   font-size: 14px;
 }
+
+/* 业务推演沿用阅读器色板。左右列身份和首处分歧均用文字标示。 */
+@media (min-width: 981px) and (max-width: 1320px) {
+  .top {
+    gap: 18px;
+  }
+  .top nav {
+    gap: clamp(10px, 1.25vw, 17px);
+    white-space: nowrap;
+  }
+  .top [data-act="search"] {
+    width: auto;
+  }
+}
+@media (min-width: 981px) and (max-width: 1110px) {
+  .top [data-act="search"] span,
+  .top [data-act="search"] kbd {
+    display: none;
+  }
+}
+#app:has(.walk) > aside {
+  display: none;
+}
+.reader:has(.walk) {
+  margin: 0 auto;
+  padding-top: 10px;
+}
+article:has(.walk) {
+  max-width: 1190px;
+}
+article:has(.walk) .crumb {
+  margin-bottom: 7px;
+}
+.walk {
+  font-size: 15px;
+  line-height: 1.55;
+}
+.walk small,
+.walkFooter {
+  font-size: 13px;
+  color: var(--muted);
+}
+.walk p {
+  margin: 7px 0;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.walkGroups,
+.walkSmall,
+.walkHeading,
+.walkPick,
+.walkPick label,
+.walkDiff,
+.walkLocator,
+.walkOut,
+.walkTabs,
+.walkFooter,
+.walk h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.walkGroups,
+.walkSmall {
+  background: var(--aside);
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.walkGroups a,
+.walkSmall a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--body);
+  border-radius: 8px;
+  padding: 8px 4px;
+  flex: 1;
+}
+.walkGroups a:hover,
+.walkSmall a:hover {
+  background: var(--lift);
+}
+.walkGroups [aria-current],
+.walkGroups [aria-current] small,
+.walk [aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--soft);
+}
+.walkHeading {
+  justify-content: space-between;
+  margin: 19px 0 15px;
+}
+.walk h1 {
+  font-size: clamp(24px, 2.3vw, 31px);
+  margin: 0;
+}
+.walkHeading p {
+  color: var(--muted);
+  margin: 5px 0 0;
+}
+.walkHeading button,
+.walkBack,
+.relatedProof {
+  border: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--body);
+}
+.walkChoices {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: stretch;
+  gap: 10px;
+}
+.walkPick {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--panel);
+  padding: 13px 16px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.walkPick.current {
+  background: color-mix(in srgb, var(--soft) 52%, var(--panel));
+  border-color: color-mix(in srgb, var(--accent) 56%, var(--panel));
+}
+.walkPick label {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 0;
+}
+.walkPick select {
+  font-weight: 600;
+  font-size: 15px;
+  padding: 7px 9px;
+  color: var(--text);
+}
+.walkPick strong {
+  font-weight: 600;
+  color: var(--c1);
+  font-size: 16px;
+}
+.walkPick.against strong {
+  color: var(--body);
+}
+.walkChoices [data-swap] {
+  font-size: 22px;
+  color: var(--accent);
+  gap: 4px;
+}
+.walkChoices [data-swap] span {
+  font-size: 14px;
+}
+.walkDiff {
+  margin: 9px 0 12px;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.walkDiff button {
+  font-size: 14px;
+  color: var(--c3);
+  padding: 5px 7px;
+  background: color-mix(in srgb, var(--c3) 9%, transparent);
+}
+.walkDiff b {
+  font-weight: 500;
+  color: var(--body);
+}
+.walkStages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 8px 0 18px;
+}
+.walkStages button {
+  display: grid;
+  gap: 5px;
+  position: relative;
+  justify-content: stretch;
+  text-align: left;
+  color: var(--body);
+  white-space: normal;
+  background: var(--aside);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 11px 15px;
+}
+.walkStages button:not(:last-child):after {
+  content: "";
+  position: absolute;
+  right: -15px;
+  top: 50%;
+  width: 14px;
+  height: 1px;
+  background: var(--c1);
+}
+.walkStages button span {
+  color: var(--c1);
+  font-size: 13px;
+}
+.walkStages button b {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.walkStages [aria-pressed="true"] {
+  border-color: var(--accent);
+}
+.walkStages button:hover,
+.walkTabs button:hover,
+.walkTrace button:hover {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.walkGrid {
+  display: grid;
+  grid-template-columns: minmax(275px, 30%) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.walkTrace,
+.walkProof,
+.walkMatrix {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 18px 21px;
+  min-width: 0;
+}
+.walk h2 {
+  font-size: 19px;
+  margin: 0 0 9px;
+  justify-content: space-between;
+}
+.walk h2 small {
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.walkTrace ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.walkTrace li {
+  position: relative;
+  margin: 2px 0;
+}
+.walkTrace li:not(:last-child):after {
+  content: "";
+  position: absolute;
+  top: calc(50% + 15px);
+  bottom: calc(-50% + 13px);
+  width: 1px;
+  left: 21px;
+  background: var(--c1);
+  pointer-events: none;
+}
+.walkTrace li button {
+  text-align: left;
+  white-space: normal;
+  width: 100%;
+  padding: 7px;
+  justify-content: flex-start;
+  gap: 10px;
+}
+.walkTrace li button[aria-current="step"] {
+  background: var(--soft);
+  color: var(--accent);
+}
+.walkTrace i {
+  display: grid;
+  place-content: center;
+  color: var(--c1);
+  font: 12px var(--mono);
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--aside);
+  flex: none;
+}
+.walkTrace [aria-current="step"] i {
+  color: var(--bg);
+  background: var(--accent);
+}
+.walkTrace em {
+  margin-left: auto;
+  color: var(--c3);
+  font-size: 12px;
+  font-style: normal;
+  white-space: nowrap;
+}
+.walkTrace small {
+  display: block;
+  text-align: left;
+  margin-top: 3px;
+  font-size: 12px;
+}
+.walkTrace p {
+  border-top: 1px solid var(--line);
+  margin: 12px 0 0;
+  padding-top: 11px;
+  font-size: 14px;
+}
+.walkTrace p b,
+.walkFooter a,
+.walkEntry,
+.walkReturn {
+  color: var(--accent);
+}
+.walkLocator {
+  justify-content: space-between;
+  color: var(--c1);
+  font-size: 13px;
+  margin: 0 0 9px;
+}
+.walkLocator small {
+  flex: none;
+  border: 1px solid var(--line);
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+.walkProof .judgement {
+  margin: 0;
+}
+.walkOut {
+  flex-wrap: wrap;
+  gap: 6px 23px;
+  margin: 11px 0 15px;
+}
+.walkOut a,
+.walkReturn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.walkOut a {
+  color: var(--accent);
+}
+.walkOut a:hover,
+.walkReturn:hover {
+  text-decoration: underline;
+}
+.diagram .walkReturn {
+  margin: 7px 14px 0;
+}
+.walkTabs {
+  border-top: 1px solid var(--line);
+  padding: 12px 0 3px;
+  gap: 4px;
+}
+.walkTabs button {
+  font-size: 14px;
+}
+.walkMaterial .proof {
+  margin-top: 8px;
+}
+.walkMaterial p {
+  font-size: 14px;
+}
+.walkMaterial pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.walkMaterial .proof summary {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.walkBack,
+.walkSmall {
+  display: none;
+}
+.walkMatrix {
+  margin-top: 18px;
+}
+.walkRow {
+  display: grid;
+  grid-template-columns: 26% 1fr 1fr;
+  border-top: 1px solid var(--line);
+  gap: 7px;
+  padding: 10px 4px;
+  align-items: center;
+}
+.walkRow > span {
+  font-size: 14px;
+  color: var(--muted);
+}
+.walkRow i {
+  font-style: normal;
+  font-size: 12px;
+  white-space: nowrap;
+  margin-right: 10px;
+  display: inline-block;
+}
+.walkRow[data-different="true"] i {
+  color: var(--c3);
+}
+.walkRow strong {
+  font-weight: 500;
+  color: var(--body);
+}
+.walkRow[data-different="true"] strong:first-of-type,
+.walkRow.labels b:nth-child(2) {
+  color: var(--accent);
+}
+.walkRow.labels {
+  border: none;
+  color: var(--muted);
+}
+.walkMatrix p {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+.walkFooter {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+@media (max-width: 980px) {
+  .walkGroups {
+    gap: 2px;
+    font-size: 14px;
+  }
+  .walkGroups small {
+    display: none;
+  }
+  .walkPick {
+    padding: 10px 13px;
+    gap: 5px;
+  }
+  .walkPick select {
+    flex: 1;
+  }
+  .walkPick label {
+    width: 100%;
+  }
+  .walkProof,
+  .walkTrace {
+    padding: 14px;
+  }
+  .walkGrid {
+    gap: 12px;
+    grid-template-columns: 255px minmax(0, 1fr);
+  }
+  .walkStages button {
+    padding: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .walkSmall {
+    display: flex;
+    justify-content: space-between;
+  }
+  .walkSmall select {
+    max-width: 47%;
+    font-size: 14px;
+  }
+  .walkSmall a {
+    font-size: 13px;
+    gap: 2px;
+  }
+  .walkGroups {
+    display: none;
+  }
+  .walkGrid {
+    display: block;
+  }
+  .walkHeading {
+    display: block;
+    margin: 12px 0;
+  }
+  .walkHeading button {
+    display: none;
+  }
+  .walk h1 {
+    font-size: 22px;
+    text-wrap: balance;
+  }
+  .walkHeading p {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .walkChoices {
+    gap: 4px;
+    grid-template-columns: minmax(0, 1fr) 38px minmax(0, 1fr);
+  }
+  .walkChoices [data-swap] {
+    flex-direction: column;
+    padding: 0;
+    gap: 0;
+  }
+  .walkChoices [data-swap] span {
+    font-size: 12px;
+  }
+  .walkPick {
+    display: block;
+    padding: 8px;
+  }
+  .walkPick label {
+    display: block;
+  }
+  .walkPick select {
+    display: block;
+    width: 100%;
+    padding: 6px 1px;
+    min-height: 36px;
+    font-size: 13px;
+    margin: 3px 0 6px;
+  }
+  .walkPick strong {
+    font-size: 14px;
+    line-height: 1.5;
+    display: block;
+  }
+  .walkDiff {
+    font-size: 13px;
+    gap: 4px 7px;
+  }
+  .walkDiff button {
+    font-size: 13px;
+  }
+  .walkStages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 9px 0 12px;
+    gap: 7px;
+  }
+  .walkStages button {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .walkStages button:after {
+    display: none;
+  }
+  .walkProof,
+  .walkMatrix {
+    margin-top: 12px;
+    padding: 12px;
+  }
+  .walkBack {
+    display: flex;
+    margin-top: 15px;
+    min-height: 40px;
+  }
+  .walkTabs {
+    justify-content: space-between;
+  }
+  .walkTabs button {
+    font-size: 13px;
+    padding: 9px 3px;
+  }
+  .walkRow {
+    grid-template-columns: 1fr 1fr;
+    font-size: 14px;
+    align-items: start;
+  }
+  .walkRow > span {
+    grid-column: 1 / -1;
+    font-size: 13px;
+  }
+  .walkRow.labels b:first-child {
+    display: none;
+  }
+  .walkRow.labels {
+    position: sticky;
+    top: var(--top);
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+  }
+  .walkRow strong {
+    padding-right: 4px;
+  }
+  .walkMaterial .proof summary {
+    font-size: 13px;
+  }
+  .walkMaterial .proof pre {
+    font-size: 12px;
+  }
+  .walkProof h2,
+  .walkTrace h2 {
+    font-size: 18px;
+  }
+}
+
+.walkFacts {
+  margin: 8px 0 12px;
+  background: var(--aside);
+  padding: 8px 12px;
+  border-radius: 9px;
+}
+.walkFacts div {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 8px;
+  font-size: 14px;
+  padding: 4px 0;
+}
+.walkFacts dt {
+  color: var(--muted);
+}
+.walkFacts dd {
+  margin: 0;
+  color: var(--c1);
+}
+.walkCompare {
+  color: var(--accent);
+  font-size: 14px;
+  margin-top: 9px;
+  padding-left: 0;
+}
+.walkTabs {
+  flex-wrap: wrap;
+}
+@media (max-width: 760px) {
+  .walkTabs {
+    gap: 2px;
+  }
+  .walkTabs button {
+    padding: 9px 2px;
+    font-size: 12px;
+  }
+  .walkBack {
+    display: inline-flex;
+    margin-left: 8px;
+  }
+  .walkPick label {
+    font-size: 13px;
+  }
+  .walkPick select {
+    font-size: 12.5px;
+  }
+}
+
+.handoff .walkEntry {
+  display: inline-flex;
+  margin: 8px 12px;
+  color: var(--accent);
+}
+.ctas {
+  flex-wrap: wrap;
+}
+.ctas a {
+  white-space: nowrap;
+}
+.ctas .caseLink {
+  padding-inline: 4px;
+  color: var(--body);
+}
+@media (min-width: 761px) and (max-width: 1210px), (max-width: 496px) {
+  .ctas {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .ctas a {
+    padding-inline: 7px;
+    gap: 4px;
+  }
+  .ctas .secondary svg {
+    display: none;
+  }
+}
+@media (max-width: 390px), (min-width: 761px) and (max-width: 895px) {
+  .ctas .primary svg {
+    display: none;
+  }
+}

@@ -18,6 +18,7 @@ import {
   stamp,
 } from './model';
 import { registerReading, resume } from './reading';
+import { mountWalk, shareWalk, walkEntry, walkIndex, walkPage } from './walks';
 
 const home = '#/home',
   app = q('#app'),
@@ -59,6 +60,7 @@ const links = [
   ['topics', '专题目录'],
   ['tools', 'MCP 工具'],
   ['journeys', '业务旅程'],
+  ['flows', '业务推演'],
   ['cases', '情境对照'],
   ['index', '文件索引'],
   ['ledger', '证据台账'],
@@ -81,7 +83,7 @@ function topics(grid = true) {
   return `<div class="filterbar"><h2>浏览专题</h2><div class="filters">${['全部', ...groups].map((g, i) => `<button class="${i === 0 ? 'active' : ''}" data-group="${g}">${g}</button>`).join('')}</div><div class="view">${btn('grid', '网格视图', 'LayoutGrid') + btn('list', '列表视图', 'List')}</div></div><section class="cards ${grid ? '' : 'list'}">${db.topics.map((t, i) => `<a data-category="${t.group}" href="#/topic/${t.id}" style="--color:var(--c${i % 4})"><div class="emblem">${icon(scenes[i])}</div><span class="num">${t.id}</span><h3>${t.title}</h3><p>${t.question}</p><small>${t.group}　·　2 图 ${icon('ArrowRight')}</small></a>`).join('')}</section>`;
 }
 function landing() {
-  return `<main class="home" id="article"><section class="hero"><div class="intro"><div class="eyebrow">ARCHITECTURE ATLAS <code>v${db.baseline.version}</code></div><h1>架构与代码图谱</h1><p>跟随一次查询超时规范的工具请求，看 Codex 与 Claude Code 如何借助 Alembic 查找项目规范、检查代码、沉淀知识。</p><div class="stats">${a('topics', `<b>${db.topics.length}</b> 专题`)}${a('tools', `<b>${db.tools?.length || 19}</b> MCP 工具`)}${a('index', `<b>${db.files.length}</b> 文件`)}${a('ledger', `<b>${db.edges.length}</b> 引用`)}</div><div class="ctas"><a class="primary" href="#/guide/start">开始阅读 ${icon('ArrowRight')}</a><a class="secondary" href="#/topic/02">${icon('Layers')}双宿主架构</a><a class="aqua" href="#/cases">${icon('GitBranch')}情境对照</a></div></div><div class="art">${hero()}</div></section>${routeCards()}${topics()}<footer>${a('ledger', '审阅台账')}<span>核验基线　${db.baseline.commit.slice(0, 8)} · ${db.baseline.date}</span></footer></main>`;
+  return `<main class="home" id="article"><section class="hero"><div class="intro"><div class="eyebrow">ARCHITECTURE ATLAS <code>v${db.baseline.version}</code></div><h1>架构与代码图谱</h1><p>跟随一次查询超时规范的工具请求，看 Codex 与 Claude Code 如何借助 Alembic 查找项目规范、检查代码、沉淀知识。</p><div class="stats">${a('topics', `<b>${db.topics.length}</b> 专题`)}${a('tools', `<b>${db.tools?.length || 19}</b> MCP 工具`)}${a('index', `<b>${db.files.length}</b> 文件`)}${a('ledger', `<b>${db.edges.length}</b> 引用`)}</div><div class="ctas"><a class="primary" href="#/guide/start">开始阅读 ${icon('ArrowRight')}</a><a class="secondary" href="#/topic/02">${icon('Layers')}双宿主架构</a><a class="aqua" href="#/flows">${icon('GitBranch')}业务推演</a><a class="caseLink" href="#/cases">情境对照</a></div></div><div class="art">${hero()}</div></section>${routeCards()}${topics()}<footer>${a('ledger', '审阅台账')}<span>核验基线　${db.baseline.commit.slice(0, 8)} · ${db.baseline.date}</span></footer></main>`;
 }
 function sidebar() {
   const [r, id] = route();
@@ -98,7 +100,7 @@ function sidebar() {
    .join('')}
  <hr><details ${r === 'journey' ? 'open' : ''}><summary>${icon('Route')} 业务旅程</summary>${db.journeys.map((j) => a(`journey/${j.id}`, `${j.id}　${j.title}`, r === 'journey' && j.id === id)).join('')}</details>
  ${links
-   .filter(([k]) => ['tools', 'cases', 'index', 'ledger'].includes(k))
+   .filter(([k]) => ['tools', 'flows', 'cases', 'index', 'ledger'].includes(k))
    .map(([k, v]) => a(k, v, r === k))
    .join('')}</aside>`;
 }
@@ -113,7 +115,7 @@ function tabStrip(d: Doc, r: string) {
     ['files', '文件依赖图'],
   ]
     .map(([k, title]) => a(`${k}/${d.id}`, title, k === r))
-    .join('')}</nav>`;
+    .join('')}${walkEntry(d.id)}</nav>`;
 }
 function readDoc(d: Doc, r: string) {
   const file = r === 'files',
@@ -162,71 +164,83 @@ function modal(content: string) {
   }
   pop.querySelector('input')?.focus();
 }
-function find() {
-  const list: [string, string, string][] = [
-    ...db.guides.map((g) => [`guide/${g.id}`, g.title, g.body] as [string, string, string]),
-    ...db.journeys.map((j) => [`journey/${j.id}`, j.title, j.scope] as [string, string, string]),
-    ...db.journeys.flatMap((j) =>
-      j.items.map(
-        (item) =>
-          [
-            `journey/${j.id}?step=${item.id}`,
-            `${item.id}　${item.label}`,
-            [item.why, item.fact, item.branch].join(' '),
-          ] as [string, string, string],
-      ),
-    ),
-    ...db.docs.map(
-      (d) =>
-        [
-          `topic/${d.id}`,
-          `${d.id}　${d.title}`,
-          `${d.question} ${d.body} ${d.note} ${d.filesIntro} ${d.flowIntro}`,
-        ] as [string, string, string],
-    ),
-    ...(db.tools || []).map(
-      (t) =>
-        [`tools/${t.name}`, `${t.name} · ${t.title}`, JSON.stringify(t)] as [string, string, string],
-    ),
-    ...(db.cases || []).map(
-      (c) => [`cases/${c.id}`, c.title, `${c.condition} ${c.result}`] as [string, string, string],
-    ),
-    ...db.docs.flatMap((d) =>
-      d.flow.map(
-        (e) =>
-          [`flow/${d.id}?edge=${e.id}`, `${e.id}　${e.from} → ${e.to}`, edgeText(e)] as [
-            string,
-            string,
-            string,
-          ],
-      ),
-    ),
-    ...db.files.map(
-      (f) =>
-        [
-          `index?path=${encodeURIComponent(f.path)}`,
-          f.path,
-          db.defs[f.path]?.flat().join(' ') || '',
-        ] as [string, string, string],
-    ),
-    ...db.edges.map(
-      (e) =>
-        [
-          db.docs.some((d) => d.allIds.includes(e.id))
-            ? `files/${db.docs.find((d) => d.allIds.includes(e.id))!.id}?edge=${e.id}`
-            : `index?path=${encodeURIComponent(e.from)}&line=${e.line}`,
-          `${e.id} · ${short(e.from)} → ${short(e.to)}`,
-          edgeText(e),
-        ] as [string, string, string],
-    ),
-  ];
+function find(onlyWalks = false) {
+  const list: [string, string, string][] = onlyWalks
+    ? walkIndex().filter(([, title]) => title.startsWith('业务推演'))
+    : [
+        ...db.guides.map((g) => [`guide/${g.id}`, g.title, g.body] as [string, string, string]),
+        ...db.journeys.map((j) => [`journey/${j.id}`, j.title, j.scope] as [string, string, string]),
+        ...db.journeys.flatMap((j) =>
+          j.items.map(
+            (item) =>
+              [
+                `journey/${j.id}?step=${item.id}`,
+                `${item.id}　${item.label}`,
+                [item.why, item.fact, item.branch].join(' '),
+              ] as [string, string, string],
+          ),
+        ),
+        ...db.docs.map(
+          (d) =>
+            [
+              `topic/${d.id}`,
+              `${d.id}　${d.title}`,
+              `${d.question} ${d.body} ${d.note} ${d.filesIntro} ${d.flowIntro}`,
+            ] as [string, string, string],
+        ),
+        ...(db.tools || []).map(
+          (t) =>
+            [`tools/${t.name}`, `${t.name} · ${t.title}`, JSON.stringify(t)] as [
+              string,
+              string,
+              string,
+            ],
+        ),
+        ...(db.cases || []).map(
+          (c) => [`cases/${c.id}`, c.title, `${c.condition} ${c.result}`] as [string, string, string],
+        ),
+        ...db.docs.flatMap((d) =>
+          d.flow.map(
+            (e) =>
+              [`flow/${d.id}?edge=${e.id}`, `${e.id}　${e.from} → ${e.to}`, edgeText(e)] as [
+                string,
+                string,
+                string,
+              ],
+          ),
+        ),
+        ...db.files.map(
+          (f) =>
+            [
+              `index?path=${encodeURIComponent(f.path)}`,
+              f.path,
+              db.defs[f.path]?.flat().join(' ') || '',
+            ] as [string, string, string],
+        ),
+        ...db.edges.map(
+          (e) =>
+            [
+              db.docs.some((d) => d.allIds.includes(e.id))
+                ? `files/${db.docs.find((d) => d.allIds.includes(e.id))!.id}?edge=${e.id}`
+                : `index?path=${encodeURIComponent(e.from)}&line=${e.line}`,
+              `${e.id} · ${short(e.from)} → ${short(e.to)}`,
+              edgeText(e),
+            ] as [string, string, string],
+        ),
+        ...walkIndex(),
+      ];
   modal(
     '<h2>搜索图谱</h2><input placeholder="专题、工具、符号、文件或证据编号" aria-label="全局搜索"><div class="results"></div>',
   );
   const input = q<HTMLInputElement>('input', pop);
+  if (onlyWalks) {
+    q('h2', pop).textContent = '查找业务推演';
+    input.placeholder = '业务问题、情境、字段、错误码或关系编号';
+  }
   const run = () => {
     const term = input.value;
-    const hits = list
+    const entries = onlyWalks && term.trim() ? walkIndex() : list;
+    const hits = entries
       .filter(([, title, s]) => match(`${title} ${s}`, term))
       .sort((x, y) => Number(match(y[1], term)) - Number(match(x[1], term)));
     q('.results', pop).innerHTML =
@@ -273,13 +287,27 @@ function render() {
         ? readDoc(doc, r)
         : r === 'topics'
           ? `<h1>专题目录</h1>${routeCards()}${topics(false)}`
-          : library(r, id, params);
+          : r === 'flows'
+            ? walkPage()
+            : library(r, id, params);
     app.innerHTML = `${sidebar()}<main class="reader"><article id="article"><div class="crumb">${a('home', '首页')}${icon('ChevronRight')}<span>${doc ? `${doc.id}　${doc.title}` : links.find((x) => x[0] === r)?.[1] || '阅读与证据'}</span><div class="actions">${btn('save', '收藏本文', saved[location.hash] ? 'Star' : 'Bookmark') + btn('copy', '复制深链接', 'Link') + btn('focus', '专注模式', 'Focus') + btn('toc', '页面目录', 'List')}</div></div>${r === 'guide' ? routeCards(true) : ''}${content}</article></main>`;
+    const back = params.get('back');
+    if (back && /^flows(?:\/[\w-]+){0,3}(?:\?.*)?$/.test(back) && (r === 'tools' || r === 'flow')) {
+      const target = q(r === 'flow' ? '.diagram' : 'article .tabs');
+      target.insertAdjacentHTML(
+        'afterbegin',
+        `<a class="walkReturn" data-back href="#/${esc(back)}">← 返回推演</a>`,
+      );
+    }
     title = q('h1')?.textContent || title;
     if (doc && (r === 'flow' || r === 'files')) {
       teardown = mountGraph(doc, r === 'files', params.get('edge') || '');
     } else {
-      teardown = mountLibrary(r, id, params);
+      if (r === 'flows') {
+        mountWalk();
+      } else {
+        teardown = mountLibrary(r, id, params);
+      }
     }
     q('aside a.active')?.scrollIntoView({ block: 'nearest' });
     all('article h2').forEach((h, i) => (h.id ||= `part-${i}`));
@@ -322,8 +350,8 @@ document.addEventListener('click', async (ev) => {
   if (el === pop || op === 'close') {
     pop.close();
   }
-  if (op === 'search') {
-    find();
+  if (op === 'search' || op === 'walk-search') {
+    find(op === 'walk-search');
   }
   if (op === 'theme') {
     localStorage.light = localStorage.light === 'yes' ? 'no' : 'yes';
@@ -369,7 +397,7 @@ document.addEventListener('click', async (ev) => {
     );
   }
   if (op === 'copy') {
-    const target = location.href;
+    const target = route()[0] === 'flows' ? shareWalk() : location.href;
     try {
       await navigator.clipboard.writeText(target);
       notify('链接已复制');

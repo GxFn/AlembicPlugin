@@ -17,6 +17,7 @@ import {
   type Tool,
 } from './model';
 import { sequence, shell } from './sequence';
+import { relatedWalk } from './walks';
 
 const a = (path: string, title: string) => `<a href="#/${path}">${esc(title)}</a>`;
 const route = (path: string, line?: number) =>
@@ -81,7 +82,7 @@ export function library(r: string, id: string, p: URLSearchParams) {
   }
   if (r === 'cases') {
     const c = db.cases.find((c) => c.id === id);
-    return `<h1>情境对照</h1><p>切换一个条件，核对能从源码、测试和当前观察中得出的结论。对照仅用于阅读。</p><div class="casePicker">${tabs([['all', 'cases', '全部对照'], ...db.cases.map((s) => [s.id, `cases/${s.id}`, s.title])], id || 'all')}</div>${c ? caseCard(c) : filterBar('搜索条件、结果或错误码')}`;
+    return `<h1>情境对照</h1><p>切换一个条件，核对能从源码、测试和当前观察中得出的结论。对照仅用于阅读。</p><div class="casePicker">${tabs([['all', 'cases', '全部对照'], ...db.cases.map((s) => [s.id, `cases/${s.id}`, s.title])], id || 'all')}</div>${c ? caseCard(c) + (['strict', 'rule-failed', 'still-pending', 'retry', 'bad-root'].includes(c.id) ? relatedWalk(c.edge, c.branch) : '') : filterBar('搜索条件、结果或错误码')}`;
   }
   if (r === 'index') {
     const path = p.get('path');
@@ -144,7 +145,10 @@ function importRow(e: Edge, line: number) {
 }
 function filePage(path: string, line: number, back: string | null) {
   const backTo =
-    back && /^(?:flow|files|tools|journey|cases|topic|guide)\/[\w-]+(?:\?.*)?$/.test(back)
+    back &&
+    /^(?:flows(?:\/[\w-]+){0,3}|(?:flow|files|tools|journey|cases|topic|guide)\/[\w-]+)(?:\?.*)?$/.test(
+      back,
+    )
       ? back
       : null;
   const f = db.files.find((f) => f.path === path);
@@ -160,7 +164,7 @@ function filePage(path: string, line: number, back: string | null) {
   return (
     '<div class="next">' +
     (backTo
-      ? `<a class="returnPath" data-back href="#/${esc(backTo)}">← 返回${/^(files|flow)/.test(backTo) ? '原图' : '原处'}</a>`
+      ? `<a class="returnPath" data-back href="#/${esc(backTo)}">← 返回${backTo.startsWith('flows') ? '推演' : /^(files|flow)/.test(backTo) ? '原图' : '原处'}</a>`
       : '') +
     a('index', '文件索引') +
     '</div><h1>' +
@@ -243,6 +247,7 @@ function ledger() {
    .join('')}
  <h2>逐图核对</h2><p>选择关系数量可进入图中查验。源码行、成员使用位置和测试内容在各图下方。</p><div class="scroll"><table><thead><tr><th>专题</th><th>关系</th><th>依赖概览 / 全图</th><th>断言</th></tr></thead><tbody>
  ${db.docs.map((d) => `<tr><td>${a(`topic/${d.id}`, `${d.id} ${d.title}`)}</td><td>${a(`flow/${d.id}`, `${d.type} · ${d.flow.length}`)}</td><td>${a(`files/${d.id}`, `${d.edgeIds.length} / ${d.allIds.length}`)}</td><td>${d.checks.length}</td></tr>`).join('')}</tbody></table></div>
+ <section id="ledger-walks"><h2>业务推演</h2><p>${db.walks.length} 组独立问题，${db.walks.flatMap((g) => g.cases).length} 个固定情境。步骤复用原图关系，不重复计入覆盖。每一步单列适用断言或仅源码的判断。</p><div class="next">${db.walks.map((g) => a(`flows/${g.id}`, `${g.name} · ${g.cases.length} 例`)).join('')}</div></section>
  <section id="ledger-journeys" aria-labelledby="business"><h2 id="business">沿业务旅程复核</h2>
  <p class="muted">选择一次交接，查看谁提供输入、谁返回结果，以及哪些效果还需要在宿主中确认。</p>
  ${journeyCards()}</section>`;

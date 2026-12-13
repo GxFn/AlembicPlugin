@@ -1,5 +1,6 @@
 import { all, btn, icon, type Journey, proof, q } from './model';
 import { setReading } from './reading';
+import { relatedWalk } from './walks';
 export function shell(j: Journey) {
   return `<section class="diagram sequence" aria-label="${j.title}交接时序" tabindex="0"><div class="gtitle">${icon('Route')}<b>${j.id} · ${j.title}</b><span class="badge counts"></span></div><div class="toolbar">
  ${btn('prev', '上一步', 'ArrowLeft') + btn('next', '下一步', 'ArrowRight')}<div class="modes">${btn('reading', '阅读', '', '阅读') + btn('whole', '全图', '', '全图')}</div>
@@ -59,7 +60,7 @@ export function sequence(j: Journey) {
       );
     }
     q('.handoff').innerHTML =
-      `<small>${current.id}　·　${current.from} → ${current.to}</small><h3>${current.label}</h3><p>${current.why}</p><p><strong>可确认</strong>　${current.fact}</p><p><strong>后续分支</strong>　${current.branch}</p>${proof(current.ref)}${current.check ? `<details class="proof"><summary>${current.level} · 能证明哪一步？</summary><p>${current.scope}</p>${proof(current.check)}</details>` : ''}${current.edge ? `<a href="#/flow/${current.edge.split('-')[1]}?edge=${current.edge}">打开关联图 ${current.edge} ↗</a>` : ''}`;
+      `<small>${current.id}　·　${current.from} → ${current.to}</small><h3>${current.label}</h3><p>${current.why}</p><p><strong>可确认</strong>　${current.fact}</p><p><strong>后续分支</strong>　${current.branch}</p>${proof(current.ref)}${current.check ? `<details class="proof"><summary>${current.level} · 能证明哪一步？</summary><p>${current.scope}</p>${proof(current.check)}</details>` : ''}${current.edge ? `<a href="#/flow/${current.edge.split('-')[1]}?edge=${current.edge}">打开关联图 ${current.edge} ↗</a>` : ''}${relatedWalk(current.edge)}`;
     const steps = q('.steps');
     steps.innerHTML = j.items
       .map(

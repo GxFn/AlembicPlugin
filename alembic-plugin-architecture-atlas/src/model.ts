@@ -252,7 +252,44 @@ export type Case = {
   edge: string;
   check: Ref;
 };
+export type WalkStep = {
+  id: string;
+  topic: string;
+  branch: string;
+  phase: number;
+  actor: string;
+  title: string;
+  fact: string;
+  refs: Ref[];
+  checks: Ref[];
+  scope: string;
+  level: string;
+};
+export type WalkCase = {
+  id: string;
+  label: string;
+  op: string;
+  values: string[];
+  outcome: string;
+  effect: string;
+  steps: WalkStep[];
+};
+export type Walk = {
+  id: string;
+  name: string;
+  tool: string;
+  topic: string;
+  title: string;
+  intro: string;
+  note: string;
+  fields: string[];
+  inputs: number;
+  request: number[];
+  wire: number[];
+  cases: WalkCase[];
+};
 export type Atlas = {
+  walks: Walk[];
   docs: Doc[];
   topics: Topic[];
   files: { path: string; kind: string; sha: string; size: number }[];
