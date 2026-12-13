@@ -1,0 +1,2621 @@
+[
+  {
+    "topic": "01",
+    "stages": [
+      {
+        "title": "请求",
+        "ids": [
+          "R-01-ask",
+          "R-01-serve",
+          "R-01-core"
+        ]
+      },
+      {
+        "title": "返回",
+        "ids": [
+          "R-01-result",
+          "R-01-reply",
+          "R-01-boundary"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "key": "search",
+        "label": "普通检索",
+        "ids": [
+          "R-01-ask",
+          "R-01-serve",
+          "R-01-core",
+          "R-01-result",
+          "R-01-reply",
+          "R-01-boundary"
+        ],
+        "summary": "上行读查询，反向读候选与回执。是否采用规则由宿主决定。"
+      }
+    ],
+    "entryIds": [
+      "I-4f561aa5d3",
+      "I-baff8b93fd",
+      "I-60ffb21704"
+    ],
+    "conditions": []
+  },
+  {
+    "topic": "02",
+    "stages": [
+      {
+        "title": "宿主清单",
+        "ids": [
+          "R-02-manifest",
+          "R-02-cod",
+          "R-02-cla"
+        ]
+      },
+      {
+        "title": "启动进程",
+        "ids": [
+          "R-02-c1",
+          "R-02-c2",
+          "R-02-bin"
+        ]
+      },
+      {
+        "title": "共用入口",
+        "ids": [
+          "R-02-env",
+          "R-02-sdk",
+          "R-02-io"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "key": "codex",
+        "label": "Codex",
+        "ids": [
+          "R-02-manifest",
+          "R-02-cod",
+          "R-02-c1",
+          "R-02-bin",
+          "R-02-env",
+          "R-02-sdk",
+          "R-02-io"
+        ],
+        "summary": "相对路径从插件根解析，启动器找到固定版本的运行包。"
+      },
+      {
+        "key": "claude",
+        "label": "Claude Code",
+        "ids": [
+          "R-02-cla",
+          "R-02-c2",
+          "R-02-bin",
+          "R-02-env",
+          "R-02-sdk",
+          "R-02-io"
+        ],
+        "summary": "宿主展开插件根占位符，两端共享入口代码，各自建立连接。"
+      }
+    ],
+    "entryIds": [
+      "I-1635964c0d",
+      "I-d7e11859a2"
+    ],
+    "conditions": []
+  },
+  {
+    "topic": "03",
+    "stages": [
+      {
+        "title": "随包技能",
+        "ids": [
+          "R-03-market",
+          "R-03-skills",
+          "R-03-cc"
+        ]
+      },
+      {
+        "title": "项目操作",
+        "ids": [
+          "R-03-route",
+          "R-03-load",
+          "R-03-write",
+          "R-03-inventory",
+          "R-03-remove",
+          "R-03-refresh"
+        ]
+      },
+      {
+        "title": "交付选择",
+        "ids": [
+          "R-03-optional",
+          "R-03-export",
+          "R-03-root"
+        ]
+      },
+      {
+        "title": "导出状态",
+        "ids": [
+          "R-03-pending",
+          "R-03-publish"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "key": "codex",
+        "label": "Codex 手册",
+        "ids": [
+          "R-03-market",
+          "R-03-skills"
+        ],
+        "summary": "清单发现文本，不会执行任何业务工具。"
+      },
+      {
+        "key": "refresh",
+        "label": "刷新已有技能",
+        "ids": [
+          "R-03-route",
+          "R-03-refresh"
+        ],
+        "summary": "知识为空时还可能清除过期引用。"
+      },
+      {
+        "key": "delete",
+        "label": "移除项目技能",
+        "ids": [
+          "R-03-route",
+          "R-03-remove"
+        ],
+        "summary": "只处理当前技能允许移除的来源与目标。"
+      },
+      {
+        "key": "list",
+        "label": "列出技能",
+        "ids": [
+          "R-03-route",
+          "R-03-inventory"
+        ],
+        "summary": "核对当前有效的 skills，不代表宿主已加载。"
+      },
+      {
+        "key": "claude",
+        "label": "Claude 手册",
+        "ids": [
+          "R-03-cc"
+        ],
+        "summary": "从内联清单找到技能目录。"
+      },
+      {
+        "key": "load",
+        "label": "加载技能",
+        "ids": [
+          "R-03-route",
+          "R-03-load"
+        ],
+        "summary": "按优先级查找，先读宿主目录。"
+      },
+      {
+        "key": "save",
+        "label": "只保存源文",
+        "ids": [
+          "R-03-route",
+          "R-03-write"
+        ],
+        "summary": "未请求导出时只保存项目来源与收据。"
+      },
+      {
+        "key": "upsert",
+        "label": "保存并导出",
+        "ids": [
+          "R-03-route",
+          "R-03-write",
+          "R-03-optional",
+          "R-03-root",
+          "R-03-publish"
+        ],
+        "summary": "本例已授权且没有归属冲突，写入技能目标不证明客户端已经发现。"
+      },
+      {
+        "key": "export",
+        "label": "已有收据导出",
+        "ids": [
+          "R-03-route",
+          "R-03-export",
+          "R-03-root",
+          "R-03-publish"
+        ],
+        "summary": "来源已经存在，单独发出导出请求。"
+      },
+      {
+        "key": "blocked",
+        "label": "缺少授权",
+        "ids": [
+          "R-03-route",
+          "R-03-export",
+          "R-03-root",
+          "R-03-pending"
+        ],
+        "summary": "没有获得授权时停在导出前。"
+      }
+    ],
+    "entryIds": [
+      "I-5068bde1a1",
+      "I-e8f242f55b"
+    ],
+    "conditions": []
+  },
+  {
+    "topic": "04",
+    "stages": [
+      {
+        "title": "识别来源",
+        "ids": [
+          "R-04-locate",
+          "R-04-shape",
+          "R-04-expected"
+        ]
+      },
+      {
+        "title": "宿主分流",
+        "ids": [
+          "R-04-cc",
+          "R-04-cod"
+        ]
+      },
+      {
+        "title": "技能位置",
+        "ids": [
+          "R-04-cd",
+          "R-04-xd"
+        ]
+      },
+      {
+        "title": "环境声明",
+        "ids": [
+          "R-04-declared",
+          "R-04-fallback"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "key": "codex",
+        "label": "Codex 目录",
+        "ids": [
+          "R-04-locate",
+          "R-04-shape",
+          "R-04-expected",
+          "R-04-cod",
+          "R-04-xd"
+        ],
+        "summary": "Codex 适配器选择 .agents/skills。"
+      },
+      {
+        "key": "claude",
+        "label": "Claude 目录",
+        "ids": [
+          "R-04-locate",
+          "R-04-shape",
+          "R-04-expected",
+          "R-04-cc",
+          "R-04-cd"
+        ],
+        "summary": "仅有 Claude 清单时选择 .claude/skills。"
+      },
+      {
+        "key": "declared",
+        "label": "环境已声明",
+        "ids": [
+          "R-04-declared"
+        ],
+        "summary": "运行时声明与适配器的选择依据要分开。"
+      },
+      {
+        "key": "fallback",
+        "label": "宿主名缺省",
+        "ids": [
+          "R-04-locate",
+          "R-04-shape",
+          "R-04-expected",
+          "R-04-fallback"
+        ],
+        "summary": "未给出有效宿主名时采用清单推断的值。"
+      }
+    ],
+    "entryIds": [
+      "I-bdc9113aae",
+      "I-31ac454031",
+      "I-7afb1dbffe",
+      "I-fb19c7cf56",
+      "I-d7e11859a2"
+    ],
+    "conditions": []
+  },
+  {
+    "topic": "05",
+    "stages": [
+      {
+        "title": "启动",
+        "ids": [
+          "R-05-enter",
+          "R-05-start",
+          "R-05-sdk"
+        ]
+      },
+      {
+        "title": "注册连接",
+        "ids": [
+          "R-05-register",
+          "R-05-connect"
+        ]
+      },
+      {
+        "title": "协议请求",
+        "ids": [
+          "R-05-list",
+          "R-05-call",
+          "R-05-handle"
+        ]
+      },
+      {
+        "title": "序列化",
+        "ids": [
+          "R-05-serialize",
+          "R-05-pass",
+          "R-05-project"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "key": "list",
+        "label": "列出工具",
+        "ids": [
+          "R-05-enter",
+          "R-05-start",
+          "R-05-sdk",
+          "R-05-register",
+          "R-05-connect",
+          "R-05-list"
+        ],
+        "summary": "连接后调用列表回调。无需打开知识库。"
+      },
+      {
+        "key": "pass",
+        "label": "已有完整结果",
+        "ids": [
+          "R-05-enter",
+          "R-05-start",
+          "R-05-sdk",
+          "R-05-register",
+          "R-05-connect",
+          "R-05-call",
+          "R-05-handle",
+          "R-05-serialize",
+          "R-05-pass"
+        ],
+        "summary": "已封装的成功结果可直接返回。"
+      },
+      {
+        "key": "project",
+        "label": "普通业务载荷",
+        "ids": [
+          "R-05-enter",
+          "R-05-start",
+          "R-05-sdk",
+          "R-05-register",
+          "R-05-connect",
+          "R-05-call",
+          "R-05-handle",
+          "R-05-serialize",
+          "R-05-project"
+        ],
+        "summary": "按工具投影并构造结构化回执。"
+      }
+    ],
+    "entryIds": [
+      "I-11cc0a9532",
+      "I-0049c384a6"
+    ],
+    "conditions": []
+  },
+  {
+    "topic": "06",
+    "stages": [
+      {
+        "title": "静态目录",
+        "ids": [
+          "R-06-list",
+          "R-06-merge",
+          "R-06-schema"
+        ]
+      },
+      {
+        "title": "本地分发",
+        "ids": [
+          "R-06-call",
+          "R-06-status",
+          "R-06-knowledge",
+          "R-06-runtime",
+          "R-06-others"
+        ]
+      },
+      {
+        "title": "执行条件",
+        "ids": [
+          "R-06-read",
+          "R-06-gate",
+          "R-06-wrap"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "key": "list",
+        "label": "发现工具",
+        "ids": [
+          "R-06-list",
+          "R-06-merge",
+          "R-06-schema"
+        ],
+        "summary": "同名声明合并。列出工具与调用工具是不同的协议请求。"
+      },
+      {
+        "key": "status",
+        "label": "项目概览",
+        "ids": [
+          "R-06-call",
+          "R-06-status"
+        ],
+        "summary": "未指定 aspect 时走项目状态概览。"
+      },
+      {
+        "key": "knowledge",
+        "label": "知识状态",
+        "ids": [
+          "R-06-call",
+          "R-06-knowledge"
+        ],
+        "summary": "仅核实知识是否存在。"
+      },
+      {
+        "key": "runtime",
+        "label": "运行诊断",
+        "ids": [
+          "R-06-call",
+          "R-06-runtime"
+        ],
+        "summary": "查看运行包与宿主信息。"
+      },
+      {
+        "key": "read",
+        "label": "只读 Search",
+        "ids": [
+          "R-06-call",
+          "R-06-others",
+          "R-06-read"
+        ],
+        "summary": "走专用读取入口。"
+      },
+      {
+        "key": "write",
+        "label": "已初始化写请求",
+        "ids": [
+          "R-06-call",
+          "R-06-others",
+          "R-06-gate",
+          "R-06-wrap"
+        ],
+        "summary": "数据库已存在，才进入完整容器和通用校验。"
+      },
+      {
+        "key": "rejected",
+        "label": "未初始化写请求",
+        "ids": [
+          "R-06-call",
+          "R-06-others",
+          "R-06-gate"
+        ],
+        "summary": "先返回 PROJECT_NOT_INITIALIZED，不进入通用处理器。"
+      }
+    ],
+    "entryIds": [
+      "I-0049c384a6",
+      "I-5049ac54db",
+      "I-bce1b15734"
+    ],
+    "conditions": []
+  },
+  {
+    "topic": "07",
+    "stages": [
+      {
+        "title": "项目来源",
+        "ids": [
+          "R-07-env",
+          "R-07-compare",
+          "R-07-explicit"
+        ]
+      },
+      {
+        "title": "信任检查",
+        "ids": [
+          "R-07-missing",
+          "R-07-reject",
+          "R-07-scope"
+        ]
+      },
+      {
+        "title": "项目分发",
+        "ids": [
+          "R-07-current",
+          "R-07-dispatch"
+        ]
+      },
+      {
+        "title": "身份与位置",
+        "ids": [
+          "R-07-identity",
+          "R-07-location",
+          "R-07-facts",
+          "R-07-initialize"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "key": "default",
+        "label": "默认项目",
+        "ids": [
+          "R-07-env",
+          "R-07-compare",
+          "R-07-current",
+          "R-07-identity",
+          "R-07-location",
+          "R-07-facts"
+        ],
+        "summary": "本次没有覆盖根，沿用可信的默认项目。"
+      },
+      {
+        "key": "init",
+        "label": "确认初始化结果",
+        "ids": [
+          "R-07-env",
+          "R-07-compare",
+          "R-07-current",
+          "R-07-identity",
+          "R-07-location",
+          "R-07-facts",
+          "R-07-initialize"
+        ],
+        "summary": "工作区模式和初始化后的身份需分别核验。"
+      },
+      {
+        "key": "other",
+        "label": "切换到乙",
+        "ids": [
+          "R-07-explicit",
+          "R-07-scope",
+          "R-07-dispatch",
+          "R-07-identity",
+          "R-07-location",
+          "R-07-facts"
+        ],
+        "summary": "另一个根通过校验后使用专属实例，不改写默认项目。"
+      },
+      {
+        "key": "rejected",
+        "label": "显式根无效",
+        "ids": [
+          "R-07-explicit",
+          "R-07-reject"
+        ],
+        "summary": "不会自动换到另一个目录，返回 PROJECT_ROOT_REQUIRED。"
+      },
+      {
+        "key": "missing",
+        "label": "缺少默认根",
+        "ids": [
+          "R-07-env",
+          "R-07-missing"
+        ],
+        "summary": "没有新的覆盖根且默认位置不可信，先补充根目录。"
+      }
+    ],
+    "entryIds": [
+      "I-db85fa7b46",
+      "I-46a298703b",
+      "I-f6c1289def"
+    ],
+    "conditions": []
+  },
+  {
+    "topic": "08",
+    "stages": [
+      {
+        "title": "请求类型",
+        "ids": [
+          "R-08-start",
+          "R-08-lookup"
+        ]
+      },
+      {
+        "title": "启动条件",
+        "ids": [
+          "R-08-gate",
+          "R-08-validation",
+          "R-08-queue"
+        ]
+      },
+      {
+        "title": "执行与落盘",
+        "ids": [
+          "R-08-run",
+          "R-08-fail",
+          "R-08-thrown",
+          "R-08-done"
+        ]
+      },
+      {
+        "title": "状态读取",
+        "ids": [
+          "R-08-read",
+          "R-08-list"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "key": "completed",
+        "label": "工作流完成",
+        "ids": [
+          "R-08-start",
+          "R-08-queue",
+          "R-08-run",
+          "R-08-done"
+        ],
+        "summary": "completed 只表示工作流返回，结果仍可能是一份简报。"
+      },
+      {
+        "key": "failed",
+        "label": "工作流拒绝",
+        "ids": [
+          "R-08-start",
+          "R-08-queue",
+          "R-08-run",
+          "R-08-fail"
+        ],
+        "summary": "业务拒绝发生在记录创建后，可以查到失败信息。"
+      },
+      {
+        "key": "thrown",
+        "label": "执行抛错",
+        "ids": [
+          "R-08-start",
+          "R-08-queue",
+          "R-08-run",
+          "R-08-thrown"
+        ],
+        "summary": "执行器抛错后走异常记录分支。"
+      },
+      {
+        "key": "invalid",
+        "label": "参数不合法",
+        "ids": [
+          "R-08-start",
+          "R-08-validation"
+        ],
+        "summary": "已初始化，但参数在创建记录之前被拒绝。"
+      },
+      {
+        "key": "uninitialized",
+        "label": "尚未建库",
+        "ids": [
+          "R-08-start",
+          "R-08-gate"
+        ],
+        "summary": "没有新作业，不应寻找 running 记录。"
+      },
+      {
+        "key": "get",
+        "label": "按 ID 查询",
+        "ids": [
+          "R-08-lookup",
+          "R-08-read"
+        ],
+        "summary": "单独读回一条记录。没有记录会返回 NOT_FOUND。"
+      },
+      {
+        "key": "list",
+        "label": "查询列表",
+        "ids": [
+          "R-08-lookup",
+          "R-08-list"
+        ],
+        "summary": "没有传 jobId 时按筛选条件找记录。"
+      }
+    ],
+    "entryIds": [
+      "I-429b102477",
+      "I-4f561aa5d3",
+      "I-155bddac2d"
+    ],
+    "conditions": []
+  },
+  {
+    "topic": "09",
+    "stages": [
+      {
+        "title": "选择能力",
+        "ids": [
+          "R-09-read",
+          "R-09-gate",
+          "R-09-prime"
+        ]
+      },
+      {
+        "title": "数据与实例",
+        "ids": [
+          "R-09-route",
+          "R-09-snapshot",
+          "R-09-reuse",
+          "R-09-write",
+          "R-09-shutdown",
+          "R-09-preload"
+        ]
+      },
+      {
+        "title": "服务装配",
+        "ids": [
+          "R-09-reader",
+          "R-09-engine",
+          "R-09-bootstrap",
+          "R-09-container",
+          "R-09-knowledge",
+          "R-09-new",
+          "R-09-drain",
+          "R-09-prequery",
+          "R-09-empty"
+        ]
+      },
+      {
+        "title": "使用与释放",
+        "ids": [
+          "R-09-closed",
+          "R-09-use"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "key": "search",
+        "label": "检索快照",
+        "ids": [
+          "R-09-read",
+          "R-09-route",
+          "R-09-snapshot",
+          "R-09-reader",
+          "R-09-engine",
+          "R-09-closed"
+        ],
+        "summary": "装配只读检索服务，查询结束后释放临时副本。"
+      },
+      {
+        "key": "primeEmpty",
+        "label": "预热文本为空",
+        "ids": [
+          "R-09-prime",
+          "R-09-preload",
+          "R-09-empty"
+        ],
+        "summary": "检索管线在文本为空时短路。"
+      },
+      {
+        "key": "prime",
+        "label": "预热时有检索词",
+        "ids": [
+          "R-09-prime",
+          "R-09-preload",
+          "R-09-prequery"
+        ],
+        "summary": "从本次读取容器取得 SearchEngine，按规则和知识分组。"
+      },
+      {
+        "key": "missing",
+        "label": "数据不可用",
+        "ids": [
+          "R-09-read",
+          "R-09-route"
+        ],
+        "summary": "读取路径不可用时提前返回，不打开完整容器。"
+      },
+      {
+        "key": "new",
+        "label": "新建写容器",
+        "ids": [
+          "R-09-gate",
+          "R-09-write",
+          "R-09-bootstrap",
+          "R-09-container",
+          "R-09-knowledge",
+          "R-09-new",
+          "R-09-use"
+        ],
+        "summary": "用恢复条目举例，沿完整容器找到可写知识服务。"
+      },
+      {
+        "key": "reuse",
+        "label": "复用同一作用域",
+        "ids": [
+          "R-09-gate",
+          "R-09-reuse",
+          "R-09-use"
+        ],
+        "summary": "作用域一致才复用，复用本身没有业务写入含义。"
+      },
+      {
+        "key": "release",
+        "label": "切换或关闭",
+        "ids": [
+          "R-09-shutdown",
+          "R-09-drain"
+        ],
+        "summary": "等待旧容器释放资源后再继续。"
+      }
+    ],
+    "entryIds": [
+      "I-b9cc434f9c",
+      "I-baff8b93fd",
+      "I-60ffb21704"
+    ],
+    "conditions": []
+  },
+  {
+    "topic": "10",
+    "stages": [
+      {
+        "title": "数据来源",
+        "ids": [
+          "R-10-temp",
+          "R-10-graph",
+          "R-10-map",
+          "R-10-missing"
+        ]
+      },
+      {
+        "title": "构建范围",
+        "ids": [
+          "R-10-live",
+          "R-10-build",
+          "R-10-mount",
+          "R-10-region"
+        ]
+      },
+      {
+        "title": "索引与挂载",
+        "ids": [
+          "R-10-refs",
+          "R-10-lookup",
+          "R-10-select",
+          "R-10-rollup"
+        ]
+      },
+      {
+        "title": "续页",
+        "ids": [
+          "R-10-publish",
+          "R-10-paged",
+          "R-10-page",
+          "R-10-next",
+          "R-10-cancelGraph",
+          "R-10-cancelMap"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "key": "graph",
+        "label": "普通源码图",
+        "ids": [
+          "R-10-graph",
+          "R-10-build",
+          "R-10-paged"
+        ],
+        "summary": "本例普通查询获得会话引用，随后发布可续读的页。"
+      },
+      {
+        "key": "cancelMap",
+        "label": "取消地图续页",
+        "ids": [
+          "R-10-map",
+          "R-10-cancelMap"
+        ],
+        "summary": "保留取消后的地图上下文。"
+      },
+      {
+        "key": "cancelGraph",
+        "label": "取消结构续页",
+        "ids": [
+          "R-10-graph",
+          "R-10-cancelGraph"
+        ],
+        "summary": "取消目标游标，停止后续读取。"
+      },
+      {
+        "key": "live",
+        "label": "渐进构建",
+        "ids": [
+          "R-10-graph",
+          "R-10-live",
+          "R-10-publish"
+        ],
+        "summary": "只在渐进提供者返回结果时发布实时续页。"
+      },
+      {
+        "key": "temp",
+        "label": "未建库查结构",
+        "ids": [
+          "R-10-temp",
+          "R-10-graph",
+          "R-10-build"
+        ],
+        "summary": "仅把内部结构索引转到临时根，项目身份仍指向真实源码。"
+      },
+      {
+        "key": "page",
+        "label": "读取图续页",
+        "ids": [
+          "R-10-graph",
+          "R-10-page"
+        ],
+        "summary": "已有有效游标时读取同一事实会话，不从头构建。"
+      },
+      {
+        "key": "map",
+        "label": "知识挂载与汇总",
+        "ids": [
+          "R-10-map",
+          "R-10-mount",
+          "R-10-region",
+          "R-10-refs",
+          "R-10-lookup",
+          "R-10-select",
+          "R-10-rollup"
+        ],
+        "summary": "限定区域后按来源引用挂载条目，再汇总下级数量。"
+      },
+      {
+        "key": "direct",
+        "label": "只看挂载",
+        "ids": [
+          "R-10-map",
+          "R-10-mount",
+          "R-10-region",
+          "R-10-refs",
+          "R-10-lookup",
+          "R-10-select"
+        ],
+        "summary": "关闭下级汇总，查看直接挂载。"
+      },
+      {
+        "key": "missing",
+        "label": "知识不可用",
+        "ids": [
+          "R-10-missing"
+        ],
+        "summary": "地图无法挂载知识。源码查询仍可独立进行。"
+      },
+      {
+        "key": "next",
+        "label": "读取地图续页",
+        "ids": [
+          "R-10-map",
+          "R-10-next"
+        ],
+        "summary": "使用原项目上下文和有效 cursor 读页。"
+      }
+    ],
+    "entryIds": [
+      "I-fb8977bdc3",
+      "I-3932d162b4"
+    ],
+    "conditions": []
+  },
+  {
+    "topic": "11",
+    "stages": [
+      {
+        "title": "项目分发",
+        "ids": [
+          "R-11-recv",
+          "R-11-root",
+          "R-11-dispatch",
+          "R-11-embed"
+        ]
+      },
+      {
+        "title": "只读装配",
+        "ids": [
+          "R-11-read",
+          "R-11-parse",
+          "R-11-offline",
+          "R-11-open",
+          "R-11-bind",
+          "R-11-vector"
+        ]
+      },
+      {
+        "title": "处理器",
+        "ids": [
+          "R-11-invoke",
+          "R-11-engine",
+          "R-11-detail",
+          "R-11-result",
+          "R-11-pack"
+        ]
+      },
+      {
+        "title": "回包",
+        "ids": [
+          "R-11-ret",
+          "R-11-pass",
+          "R-11-project"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "key": "search",
+        "label": "普通检索",
+        "ids": [
+          "R-11-recv",
+          "R-11-root",
+          "R-11-dispatch",
+          "R-11-embed",
+          "R-11-read",
+          "R-11-parse",
+          "R-11-open",
+          "R-11-bind",
+          "R-11-invoke",
+          "R-11-engine",
+          "R-11-result",
+          "R-11-pack",
+          "R-11-ret",
+          "R-11-pass"
+        ],
+        "summary": "search 调用检索引擎。处理器已经封装结果，外层按完整回执透传。"
+      },
+      {
+        "key": "get",
+        "label": "按 ID 获取 · get",
+        "ids": [
+          "R-11-recv",
+          "R-11-root",
+          "R-11-dispatch",
+          "R-11-embed",
+          "R-11-read",
+          "R-11-parse",
+          "R-11-open",
+          "R-11-bind",
+          "R-11-invoke",
+          "R-11-detail",
+          "R-11-result",
+          "R-11-pack",
+          "R-11-ret",
+          "R-11-pass"
+        ],
+        "summary": "get 复用容器，但只查询 knowledgeService.get。命中看 found，不执行 engine.search。"
+      },
+      {
+        "key": "expand",
+        "label": "展开条目 · expand",
+        "ids": [
+          "R-11-recv",
+          "R-11-root",
+          "R-11-dispatch",
+          "R-11-embed",
+          "R-11-read",
+          "R-11-parse",
+          "R-11-open",
+          "R-11-bind",
+          "R-11-invoke",
+          "R-11-detail",
+          "R-11-result",
+          "R-11-pack",
+          "R-11-ret",
+          "R-11-pass"
+        ],
+        "summary": "expand 沿 ID 查询。命中时额外返回 result.expanded，外层透传完整回执。"
+      },
+      {
+        "key": "missing",
+        "label": "普通项目缺库",
+        "ids": [
+          "R-11-recv",
+          "R-11-root",
+          "R-11-dispatch",
+          "R-11-embed",
+          "R-11-read",
+          "R-11-parse",
+          "R-11-offline",
+          "R-11-ret",
+          "R-11-project"
+        ],
+        "summary": "缺库时跳过装配和处理器。外层投影得到 ok=true、degraded，没有自动建库。"
+      },
+      {
+        "key": "strict",
+        "label": "严格发布无路由",
+        "ids": [
+          "R-11-recv",
+          "R-11-root",
+          "R-11-dispatch",
+          "R-11-embed",
+          "R-11-read",
+          "R-11-parse",
+          "R-11-offline",
+          "R-11-ret",
+          "R-11-project"
+        ],
+        "summary": "已有严格发布却缺少活动路由。外层投影得到 ok=false、blocked，不回退到旧库。"
+      },
+      {
+        "key": "vector",
+        "label": "严格向量不可用",
+        "ids": [
+          "R-11-recv",
+          "R-11-root",
+          "R-11-dispatch",
+          "R-11-embed",
+          "R-11-read",
+          "R-11-parse",
+          "R-11-open",
+          "R-11-vector",
+          "R-11-ret",
+          "R-11-project"
+        ],
+        "summary": "严格向量要求不满足时在装配中失败，保留发布错误，尚未进入处理器。"
+      }
+    ],
+    "entryIds": [
+      "I-4f561aa5d3",
+      "I-baff8b93fd",
+      "I-60ffb21704"
+    ],
+    "conditions": [
+      {
+        "branch": "search",
+        "edge": "R-11-engine",
+        "label": "执行 search",
+        "why": "query、关键词和过滤条件进入注入的 SearchEngine。返回候选后才确定实际模式和是否降级。",
+        "at": {
+          "path": "lib/host-runtime/mcp/handlers/search.ts",
+          "line": 67,
+          "symbol": "search",
+          "snippet": "    const engine = ctx.container.get('searchEngine') as SearchEngineLike;\n    const response = await engine.search(query, searchOptions(args, requestedMode, limit));\n    items = Array.isArray(response.items) ? response.items.slice(0, limit) : [];\n    const route = publicSearchRoute("
+        },
+        "check": {
+          "path": "test/unit/SearchEnginePublicRoute.test.ts",
+          "line": 44,
+          "symbol": "",
+          "snippet": "\n    expect(searchEngine.search).toHaveBeenCalledWith(\n      'module isolation',\n      expect.objectContaining({ mode: 'semantic', limit: 5 })",
+          "test": "returns underlying semantic/vector success instead of legacy zero results",
+          "assertion": "expect(searchEngine.search).toHaveBeenCalledWith( 'module isolation', expect.objectContaining({ mode: 'semantic', limit: 5 }) );"
+        },
+        "scope": "直接 · 比对传给引擎的查询和选项。"
+      },
+      {
+        "branch": "get",
+        "edge": "R-11-detail",
+        "label": "读取 get",
+        "why": "按知识 ID 取一条记录。读取 result.found、refId 和 items。没有条目时得到 search-detail-not-found。",
+        "at": {
+          "path": "lib/host-runtime/mcp/handlers/search.ts",
+          "line": 48,
+          "symbol": "search",
+          "snippet": "    result = {\n      found: Boolean(entry),\n      refId: refId ?? null,\n      requestProjectIdentity: identity,"
+        },
+        "check": {
+          "path": "test/unit/SearchOutputDetach.test.ts",
+          "line": 84,
+          "symbol": "",
+          "snippet": "  test('operation=search/get/expand are the only alembic_search operations', () => {\n    expect(searchSource).toContain(\"operation === 'get' || operation === 'expand'\");\n  });\n",
+          "test": "operation=search/get/expand are the only alembic_search operations",
+          "assertion": "expect(searchSource).toContain(\"operation === 'get' || operation === 'expand'\");"
+        },
+        "scope": "间接 · 只检查该分支的源码存在，未测试真实回读。"
+      },
+      {
+        "branch": "expand",
+        "edge": "R-11-detail",
+        "label": "展开 expand",
+        "why": "按引用取得条目。命中时才额外写入 result.expanded，未命中则省略。",
+        "at": {
+          "path": "lib/host-runtime/mcp/handlers/search.ts",
+          "line": 51,
+          "symbol": "search",
+          "snippet": "      requestProjectIdentity: identity,\n      ...(operation === 'expand' && entry ? { expanded: entry } : {}),\n    };\n    if (!entry) {"
+        },
+        "check": {
+          "path": "test/unit/SearchOutputDetach.test.ts",
+          "line": 84,
+          "symbol": "",
+          "snippet": "  test('operation=search/get/expand are the only alembic_search operations', () => {\n    expect(searchSource).toContain(\"operation === 'get' || operation === 'expand'\");\n  });\n",
+          "test": "operation=search/get/expand are the only alembic_search operations",
+          "assertion": "expect(searchSource).toContain(\"operation === 'get' || operation === 'expand'\");"
+        },
+        "scope": "间接 · 仅检查详情分支存在，字段条件由源码证明。"
+      },
+      {
+        "branch": "missing",
+        "edge": "R-11-offline",
+        "label": "普通缺库",
+        "why": "内部返回 knowledge-database-unavailable。nextActions 可建议初始化，不会自动创建数据库。",
+        "at": {
+          "path": "lib/host-runtime/mcp/host/knowledge-unavailable-result.ts",
+          "line": 57,
+          "symbol": "createKnowledgeUnavailableResult",
+          "snippet": "        ? []\n        : [{ tool: 'alembic_init', reason: INIT_NEXT_ACTION_REASON, required: false }],\n      project: {\n        projectRoot: identity.projectRoot,"
+        },
+        "check": {
+          "path": "test/unit/IndependentMcpProjectLocation.test.ts",
+          "line": 132,
+          "symbol": "",
+          "snippet": "      >;\n      expect(firstResult.success).toBe(true);\n      expect(secondResult.success).toBe(true);\n      expect(JSON.stringify(firstResult)).toContain(first);",
+          "test": "keeps sequential roots isolated and returns truthful no-database results",
+          "assertion": "expect(firstResult.success).toBe(true);"
+        },
+        "scope": "间接 · 无库样本检查内部 success，不证明公开状态。"
+      },
+      {
+        "branch": "missing",
+        "edge": "R-11-project",
+        "label": "degraded",
+        "why": "专用投影器返回 ok=true、status=degraded。没有执行查询，不能得出项目里没有这条规则。",
+        "at": {
+          "path": "lib/host-runtime/mcp/knowledge-context-tools/search-output.ts",
+          "line": 109,
+          "symbol": "buildAlembicSearchUnavailableOutput",
+          "snippet": "    ok: !unavailable.strictRouteUnavailable,\n    status: unavailable.strictRouteUnavailable ? 'blocked' : 'degraded',\n    tool: 'alembic_search',\n    toolName: 'alembic_search',"
+        },
+        "check": {
+          "path": "test/unit/IndependentMcpProjectLocation.test.ts",
+          "line": 136,
+          "symbol": "",
+          "snippet": "      expect(JSON.stringify(secondResult)).toContain(second);\n      expect(JSON.stringify(firstResult)).not.toContain(second);\n      expect(JSON.stringify(secondResult)).not.toContain(first);\n    }",
+          "test": "keeps sequential roots isolated and returns truthful no-database results",
+          "assertion": "expect(JSON.stringify(firstResult)).not.toContain(second);"
+        },
+        "scope": "间接 · 断言只验证项目隔离，公开结果按投影源码核对。"
+      },
+      {
+        "branch": "strict",
+        "edge": "R-11-offline",
+        "label": "无活动路由",
+        "why": "返回 strict-publication-route-unavailable，不提供 init 建议，也不切换到旧数据库。",
+        "at": {
+          "path": "lib/host-runtime/mcp/host/knowledge-unavailable-result.ts",
+          "line": 46,
+          "symbol": "createKnowledgeUnavailableResult",
+          "snippet": "          code: strictRouteUnavailable\n            ? STRICT_PUBLICATION_ROUTE_UNAVAILABLE_CODE\n            : KNOWLEDGE_DATABASE_UNAVAILABLE_CODE,\n          severity: 'info',"
+        },
+        "check": {
+          "path": "test/unit/StrictPublicFiveToolCompatibility.test.ts",
+          "line": 498,
+          "symbol": "",
+          "snippet": "        });\n        expect(JSON.stringify(result)).toContain('strict-publication-route-unavailable');\n        expect(JSON.stringify(result)).not.toContain('strict-expression-module');\n      }",
+          "test": "strict route-null isolates legacy knowledge while Graph remains live-source",
+          "assertion": "expect(JSON.stringify(result)).toContain('strict-publication-route-unavailable');"
+        },
+        "scope": "直接 · 核对严格发布路由缺失的诊断。"
+      },
+      {
+        "branch": "strict",
+        "edge": "R-11-project",
+        "label": "blocked",
+        "why": "专用投影器返回 ok=false、status=blocked。修复发布路由后再查，不能拿普通缺库的初始化建议替代。",
+        "at": {
+          "path": "lib/host-runtime/mcp/knowledge-context-tools/search-output.ts",
+          "line": 129,
+          "symbol": "buildAlembicSearchUnavailableOutput",
+          "snippet": "      ? {\n          error: createCleanMcpError({\n            code: unavailable.reasonCode,\n            failureKind: 'unavailable',"
+        },
+        "check": {
+          "path": "test/unit/StrictPublicFiveToolCompatibility.test.ts",
+          "line": 498,
+          "symbol": "",
+          "snippet": "        });\n        expect(JSON.stringify(result)).toContain('strict-publication-route-unavailable');\n        expect(JSON.stringify(result)).not.toContain('strict-expression-module');\n      }",
+          "test": "strict route-null isolates legacy knowledge while Graph remains live-source",
+          "assertion": "expect(JSON.stringify(result)).toContain('strict-publication-route-unavailable');"
+        },
+        "scope": "间接 · 该测试检查诊断，外层状态由投影源码证明。"
+      },
+      {
+        "branch": "vector",
+        "edge": "R-11-project",
+        "label": "保留错误码",
+        "why": "向量装配失败进入已分类的生产者失败投影。没有关键词检索结果。",
+        "at": {
+          "path": "lib/host-runtime/mcp/knowledge-context-tools/search-output.ts",
+          "line": 55,
+          "symbol": "projectAlembicSearchCleanOutput",
+          "snippet": "    );\n    return buildAlembicSearchProducerFailure(failure);\n  }\n  return buildAlembicSearchProjectionFailure();"
+        },
+        "check": {
+          "path": "test/unit/StrictPublicationErrorTransport.test.ts",
+          "line": 213,
+          "symbol": "",
+          "snippet": "      expect(producer?.success).toBe(false);\n      expect(producer?.errorCode).toBe(code);\n\n      const result = await transport.client.callTool({",
+          "test": "preserves the exact $label code from the real Search producer through HostMcpServer",
+          "assertion": "expect(producer?.errorCode).toBe(code);"
+        },
+        "scope": "间接 · 传输测试核对原始错误代码保留。"
+      }
+    ]
+  },
+  {
+    "topic": "12",
+    "stages": [
+      {
+        "title": "工作建议",
+        "ids": [
+          "R-12-start",
+          "R-12-finish",
+          "R-12-decide",
+          "R-12-recommend"
+        ]
+      },
+      {
+        "title": "目标与权限",
+        "ids": [
+          "R-12-snapshot",
+          "R-12-engine",
+          "R-12-scope",
+          "R-12-preflight",
+          "R-12-ref"
+        ]
+      },
+      {
+        "title": "实际检查",
+        "ids": [
+          "R-12-code",
+          "R-12-inline",
+          "R-12-files",
+          "R-12-verify"
+        ]
+      },
+      {
+        "title": "业务结论",
+        "ids": [
+          "R-12-verdict",
+          "R-12-status",
+          "R-12-align"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "key": "review",
+        "label": "明确文件",
+        "ids": [
+          "R-12-engine",
+          "R-12-scope",
+          "R-12-files",
+          "R-12-verify",
+          "R-12-verdict",
+          "R-12-status"
+        ],
+        "summary": "覆盖完整时仍要检查 guard.verdict，ready 可以同时有 failed。"
+      },
+      {
+        "key": "check",
+        "label": "内联代码",
+        "ids": [
+          "R-12-engine",
+          "R-12-scope",
+          "R-12-code",
+          "R-12-inline"
+        ],
+        "summary": "内联调用 checkCode，不使用文件审查的覆盖判据。"
+      },
+      {
+        "key": "start",
+        "label": "登记具体工作",
+        "ids": [
+          "R-12-start"
+        ],
+        "summary": "建立进程内记录。"
+      },
+      {
+        "key": "finish",
+        "label": "结束已有工作",
+        "ids": [
+          "R-12-finish",
+          "R-12-decide",
+          "R-12-recommend"
+        ],
+        "summary": "本例已有可用记录，策略建议针对文件检查。"
+      },
+      {
+        "key": "work",
+        "label": "工作建议运行",
+        "ids": [
+          "R-12-start",
+          "R-12-finish",
+          "R-12-decide",
+          "R-12-recommend"
+        ],
+        "summary": "这里只记录工作和给出建议。检查必须另发请求。"
+      },
+      {
+        "key": "skip",
+        "label": "工作建议跳过",
+        "ids": [
+          "R-12-start",
+          "R-12-finish",
+          "R-12-decide"
+        ],
+        "summary": "只有文档或没有文件变更时可能跳过，未调用检查工具。"
+      },
+      {
+        "key": "ref",
+        "label": "恢复文件范围",
+        "ids": [
+          "R-12-engine",
+          "R-12-scope",
+          "R-12-ref",
+          "R-12-files",
+          "R-12-verify",
+          "R-12-verdict",
+          "R-12-status"
+        ],
+        "summary": "没有显式范围且 workRef 可用时，才读取记录的文件。"
+      },
+      {
+        "key": "align",
+        "label": "核对预热材料",
+        "ids": [
+          "R-12-engine",
+          "R-12-scope",
+          "R-12-files",
+          "R-12-verify",
+          "R-12-verdict",
+          "R-12-status",
+          "R-12-align"
+        ],
+        "summary": "有效 primeRef 增加对齐观察，不修改文件结论。"
+      },
+      {
+        "key": "blocked",
+        "label": "无有效范围",
+        "ids": [
+          "R-12-engine",
+          "R-12-scope",
+          "R-12-preflight"
+        ],
+        "summary": "范围不足时不会默认扫描全项目。"
+      },
+      {
+        "key": "missing",
+        "label": "知识不可用",
+        "ids": [
+          "R-12-snapshot"
+        ],
+        "summary": "普通缺库跳过检查，严格发布无活动路由时保留错误。"
+      }
+    ],
+    "entryIds": [
+      "I-c9107ba950",
+      "I-19e84ca24f"
+    ],
+    "conditions": []
+  },
+  {
+    "topic": "13",
+    "stages": [
+      {
+        "title": "草案",
+        "ids": [
+          "R-13-draft",
+          "R-13-facts",
+          "R-13-author",
+          "R-13-removed"
+        ]
+      },
+      {
+        "title": "确认",
+        "ids": [
+          "R-13-confirm",
+          "R-13-validate",
+          "R-13-choice"
+        ]
+      },
+      {
+        "title": "选择入口",
+        "ids": [
+          "R-13-generation",
+          "R-13-rescan"
+        ]
+      },
+      {
+        "title": "阶段复核",
+        "ids": [
+          "R-13-gate",
+          "R-13-regate",
+          "R-13-check"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "key": "draft",
+        "label": "草案",
+        "ids": [
+          "R-13-draft",
+          "R-13-author"
+        ],
+        "summary": "返回候选范围后由宿主补充证据和选择。"
+      },
+      {
+        "key": "retired",
+        "label": "已移除的 get",
+        "ids": [
+          "R-13-removed"
+        ],
+        "summary": "返回 PLAN_GET_REMOVED，改为起草和确认。"
+      },
+      {
+        "key": "certified",
+        "label": "认证草案",
+        "ids": [
+          "R-13-draft",
+          "R-13-facts",
+          "R-13-author"
+        ],
+        "summary": "此处可能建立认证会话，不等于生产已经开始。"
+      },
+      {
+        "key": "confirm",
+        "label": "仅确认",
+        "ids": [
+          "R-13-confirm",
+          "R-13-validate",
+          "R-13-choice"
+        ],
+        "summary": "返回 planSelection，宿主决定是否继续。"
+      },
+      {
+        "key": "bootstrap",
+        "label": "确认后冷启动",
+        "ids": [
+          "R-13-confirm",
+          "R-13-validate",
+          "R-13-choice",
+          "R-13-generation",
+          "R-13-gate",
+          "R-13-check"
+        ],
+        "summary": "宿主另发 coldStart 的生成请求。"
+      },
+      {
+        "key": "rescan",
+        "label": "确认后重扫",
+        "ids": [
+          "R-13-confirm",
+          "R-13-validate",
+          "R-13-choice",
+          "R-13-rescan",
+          "R-13-regate",
+          "R-13-check"
+        ],
+        "summary": "选择与外层阶段必须一致。模块重扫需特别核对。"
+      }
+    ],
+    "entryIds": [
+      "I-5068bde1a1",
+      "I-ed673a1b6a"
+    ],
+    "conditions": []
+  },
+  {
+    "topic": "14",
+    "stages": [
+      {
+        "title": "生成方式",
+        "ids": [
+          "R-14-full",
+          "R-14-inc",
+          "R-14-protect"
+        ]
+      },
+      {
+        "title": "项目分析",
+        "ids": [
+          "R-14-source",
+          "R-14-clean",
+          "R-14-empty"
+        ]
+      },
+      {
+        "title": "会话与简报",
+        "ids": [
+          "R-14-session",
+          "R-14-reuse",
+          "R-14-brief"
+        ]
+      },
+      {
+        "title": "另发提交",
+        "ids": [
+          "R-14-author",
+          "R-14-submit",
+          "R-14-quality"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "key": "full",
+        "label": "完整生成",
+        "ids": [
+          "R-14-full",
+          "R-14-source",
+          "R-14-clean",
+          "R-14-session",
+          "R-14-reuse",
+          "R-14-brief"
+        ],
+        "summary": "收到简报后由宿主分析，这里尚未提交知识。"
+      },
+      {
+        "key": "protect",
+        "label": "已有知识受保护",
+        "ids": [
+          "R-14-full",
+          "R-14-protect"
+        ],
+        "summary": "要求先确认重建，停止当前流程。"
+      },
+      {
+        "key": "empty",
+        "label": "没有分析目标",
+        "ids": [
+          "R-14-full",
+          "R-14-source",
+          "R-14-clean",
+          "R-14-empty"
+        ],
+        "summary": "空项目应按返回指引处理。"
+      },
+      {
+        "key": "incremental",
+        "label": "增量生成",
+        "ids": [
+          "R-14-inc"
+        ],
+        "summary": "选择增量分支后转到重扫专题。"
+      },
+      {
+        "key": "submit",
+        "label": "简报后提交",
+        "ids": [
+          "R-14-author",
+          "R-14-submit",
+          "R-14-quality"
+        ],
+        "summary": "宿主另外发起维度提交，需核对来源与片段。"
+      }
+    ],
+    "entryIds": [
+      "I-818b5c03b6",
+      "I-57a4057755"
+    ],
+    "conditions": []
+  },
+  {
+    "topic": "15",
+    "stages": [
+      {
+        "title": "输入与内容",
+        "ids": [
+          "R-15-limit",
+          "R-15-style",
+          "R-15-evidence"
+        ]
+      },
+      {
+        "title": "证据检查",
+        "ids": [
+          "R-15-bound",
+          "R-15-valid",
+          "R-15-standalone"
+        ]
+      },
+      {
+        "title": "生产与刷新",
+        "ids": [
+          "R-15-write",
+          "R-15-ready",
+          "R-15-fresh"
+        ]
+      },
+      {
+        "title": "批次结果",
+        "ids": [
+          "R-15-count",
+          "R-15-blocked",
+          "R-15-pending",
+          "R-15-reject"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "key": "created",
+        "label": "维度提交成功",
+        "ids": [
+          "R-15-limit",
+          "R-15-style",
+          "R-15-evidence",
+          "R-15-bound",
+          "R-15-valid",
+          "R-15-write",
+          "R-15-ready",
+          "R-15-fresh",
+          "R-15-count"
+        ],
+        "summary": "通过会话校验后才创建或暂存。检索材料 ready 不代表已发布。"
+      },
+      {
+        "key": "independent",
+        "label": "独立提交",
+        "ids": [
+          "R-15-limit",
+          "R-15-style",
+          "R-15-evidence",
+          "R-15-standalone",
+          "R-15-write",
+          "R-15-ready",
+          "R-15-fresh",
+          "R-15-count"
+        ],
+        "summary": "不要求会话的独立条目仍受内容与内核校验约束。"
+      },
+      {
+        "key": "mismatch",
+        "label": "片段不符",
+        "ids": [
+          "R-15-limit",
+          "R-15-style",
+          "R-15-evidence",
+          "R-15-bound"
+        ],
+        "summary": "会话证据检查未通过，未进入生产网关。"
+      },
+      {
+        "key": "blocked",
+        "label": "只有阻塞项",
+        "ids": [
+          "R-15-limit",
+          "R-15-style",
+          "R-15-evidence",
+          "R-15-standalone",
+          "R-15-write",
+          "R-15-fresh",
+          "R-15-count",
+          "R-15-blocked"
+        ],
+        "summary": "没有新增 ID。检查 blockedItems 的具体原因。"
+      },
+      {
+        "key": "pending",
+        "label": "新增且需复核",
+        "ids": [
+          "R-15-limit",
+          "R-15-style",
+          "R-15-evidence",
+          "R-15-bound",
+          "R-15-valid",
+          "R-15-write",
+          "R-15-ready",
+          "R-15-fresh",
+          "R-15-count",
+          "R-15-pending"
+        ],
+        "summary": "出现语义歧义时检查下一步建议，不能据此自动合并。"
+      },
+      {
+        "key": "rejected",
+        "label": "全数拒绝",
+        "ids": [
+          "R-15-limit",
+          "R-15-style",
+          "R-15-evidence",
+          "R-15-standalone",
+          "R-15-write",
+          "R-15-fresh",
+          "R-15-count",
+          "R-15-reject"
+        ],
+        "summary": "INCOMPLETE_SUBMISSION 走专用错误结构，字段与常规批次不同。"
+      }
+    ],
+    "entryIds": [
+      "I-5068bde1a1",
+      "I-2fd23e55a8",
+      "I-430132c9d3"
+    ],
+    "conditions": []
+  },
+  {
+    "topic": "16",
+    "stages": [
+      {
+        "title": "会话定位",
+        "ids": [
+          "R-16-enter",
+          "R-16-missing",
+          "R-16-recover"
+        ]
+      },
+      {
+        "title": "证据与预检",
+        "ids": [
+          "R-16-verify",
+          "R-16-waive",
+          "R-16-release",
+          "R-16-cert"
+        ]
+      },
+      {
+        "title": "标记与质量",
+        "ids": [
+          "R-16-bind",
+          "R-16-mark",
+          "R-16-failed"
+        ]
+      },
+      {
+        "title": "进度与同步",
+        "ids": [
+          "R-16-checkpoint",
+          "R-16-end",
+          "R-16-skill"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "key": "done",
+        "label": "完成最后一维",
+        "ids": [
+          "R-16-enter",
+          "R-16-recover",
+          "R-16-verify",
+          "R-16-cert",
+          "R-16-bind",
+          "R-16-mark",
+          "R-16-checkpoint",
+          "R-16-end",
+          "R-16-skill"
+        ],
+        "summary": "确认进度，再看知识技能同步回执。"
+      },
+      {
+        "key": "more",
+        "label": "仍有其他维度",
+        "ids": [
+          "R-16-enter",
+          "R-16-recover",
+          "R-16-verify",
+          "R-16-cert",
+          "R-16-bind",
+          "R-16-mark",
+          "R-16-checkpoint"
+        ],
+        "summary": "本维完成不触发整轮收尾。"
+      },
+      {
+        "key": "waiver",
+        "label": "有依据的耗尽",
+        "ids": [
+          "R-16-enter",
+          "R-16-recover",
+          "R-16-verify",
+          "R-16-waive",
+          "R-16-cert",
+          "R-16-bind",
+          "R-16-mark",
+          "R-16-checkpoint"
+        ],
+        "summary": "数量例外不豁免其他质量要求。"
+      },
+      {
+        "key": "missing",
+        "label": "会话不存在",
+        "ids": [
+          "R-16-enter",
+          "R-16-missing"
+        ],
+        "summary": "不能拿另一项目的 ID 替代。"
+      },
+      {
+        "key": "release",
+        "label": "数量仍不足",
+        "ids": [
+          "R-16-enter",
+          "R-16-recover",
+          "R-16-verify",
+          "R-16-release"
+        ],
+        "summary": "满足释放条件时尝试释放会话，先核对实际状态。"
+      },
+      {
+        "key": "failed",
+        "label": "质量校验失败",
+        "ids": [
+          "R-16-enter",
+          "R-16-recover",
+          "R-16-verify",
+          "R-16-cert",
+          "R-16-bind",
+          "R-16-mark",
+          "R-16-failed"
+        ],
+        "summary": "标记可能已经写入。失败不会继续本轮的最终同步。"
+      }
+    ],
+    "entryIds": [
+      "I-42fd2c1efc",
+      "I-6124211026",
+      "I-e9d797ec3e"
+    ],
+    "conditions": []
+  },
+  {
+    "topic": "17",
+    "stages": [
+      {
+        "title": "重扫范围",
+        "ids": [
+          "R-17-scan",
+          "R-17-prepare",
+          "R-17-brief"
+        ]
+      },
+      {
+        "title": "继续条件",
+        "ids": [
+          "R-17-stop",
+          "R-17-retained",
+          "R-17-active"
+        ]
+      },
+      {
+        "title": "裁决旧知识",
+        "ids": [
+          "R-17-decide",
+          "R-17-change",
+          "R-17-gone",
+          "R-17-deferred",
+          "R-17-keep"
+        ]
+      },
+      {
+        "title": "处理新候选",
+        "ids": [
+          "R-17-ask",
+          "R-17-keepNew",
+          "R-17-merge",
+          "R-17-deprecate",
+          "R-17-reject"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "key": "rescan",
+        "label": "重扫有任务",
+        "ids": [
+          "R-17-scan",
+          "R-17-prepare",
+          "R-17-brief",
+          "R-17-active"
+        ],
+        "summary": "已有待分析维度时，宿主继续核对源码。"
+      },
+      {
+        "key": "retained",
+        "label": "无任务但保留会话",
+        "ids": [
+          "R-17-scan",
+          "R-17-prepare",
+          "R-17-brief",
+          "R-17-stop",
+          "R-17-retained"
+        ],
+        "summary": "会话仍在，不能推出还有待产出任务。"
+      },
+      {
+        "key": "change",
+        "label": "提出更新",
+        "ids": [
+          "R-17-decide",
+          "R-17-change"
+        ],
+        "summary": "只证明请求了演化，不保证更新已应用。"
+      },
+      {
+        "key": "gone",
+        "label": "确认废弃",
+        "ids": [
+          "R-17-decide",
+          "R-17-gone"
+        ],
+        "summary": "需核实网关是否立即执行。"
+      },
+      {
+        "key": "deferred",
+        "label": "仅生成废弃提案",
+        "ids": [
+          "R-17-decide",
+          "R-17-gone",
+          "R-17-deferred"
+        ],
+        "summary": "废弃计数也可能增加，要核对实际条目。"
+      },
+      {
+        "key": "keep",
+        "label": "仍然有效",
+        "ids": [
+          "R-17-decide",
+          "R-17-keep"
+        ],
+        "summary": "skipReason=still_valid 会刷新核验。"
+      },
+      {
+        "key": "independent",
+        "label": "保留新条目",
+        "ids": [
+          "R-17-ask",
+          "R-17-keepNew"
+        ],
+        "summary": "确定两条知识可以独立存在。"
+      },
+      {
+        "key": "merge",
+        "label": "合并新条目",
+        "ids": [
+          "R-17-ask",
+          "R-17-merge",
+          "R-17-deprecate"
+        ],
+        "summary": "先改目标再申请废弃新条目，分两次核对结果。"
+      },
+      {
+        "key": "reject",
+        "label": "拒绝新条目",
+        "ids": [
+          "R-17-ask",
+          "R-17-reject"
+        ],
+        "summary": "仅请求废弃新条目。"
+      }
+    ],
+    "entryIds": [
+      "I-887ba38fcb",
+      "I-26596854c9",
+      "I-0bc0da3f77"
+    ],
+    "conditions": []
+  },
+  {
+    "topic": "18",
+    "stages": [
+      {
+        "title": "来源",
+        "ids": [
+          "R-18-cancel",
+          "R-18-race"
+        ]
+      },
+      {
+        "title": "异步处理",
+        "ids": [
+          "R-18-signal",
+          "R-18-deadline",
+          "R-18-timeout",
+          "R-18-report"
+        ]
+      },
+      {
+        "title": "其他情况",
+        "ids": [
+          "R-18-sync",
+          "R-18-snapshot"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "key": "timeout",
+        "label": "等待超时",
+        "ids": [
+          "R-18-race",
+          "R-18-deadline",
+          "R-18-timeout",
+          "R-18-report"
+        ],
+        "summary": "清理等待有上限，超时不能证明写入回滚。"
+      },
+      {
+        "key": "cancel",
+        "label": "宿主取消",
+        "ids": [
+          "R-18-cancel",
+          "R-18-signal",
+          "R-18-report"
+        ],
+        "summary": "响应取消的工作可以带回取消错误。"
+      },
+      {
+        "key": "stall",
+        "label": "主线程停摆",
+        "ids": [
+          "R-18-sync"
+        ],
+        "summary": "看门狗观察整个进程，与异步请求时限不同。"
+      },
+      {
+        "key": "retry",
+        "label": "快照变化",
+        "ids": [
+          "R-18-snapshot"
+        ],
+        "summary": "只重试快照读取，不重放写请求。"
+      }
+    ],
+    "entryIds": [
+      "I-69350fc98a",
+      "I-4f561aa5d3",
+      "I-8b728b4987"
+    ],
+    "conditions": []
+  },
+  {
+    "topic": "19",
+    "stages": [
+      {
+        "title": "处理入口",
+        "ids": [
+          "R-19-input",
+          "R-19-parse",
+          "R-19-invalid",
+          "R-19-self"
+        ]
+      },
+      {
+        "title": "失败详情",
+        "ids": [
+          "R-19-redact"
+        ]
+      },
+      {
+        "title": "回执",
+        "ids": [
+          "R-19-project",
+          "R-19-wire",
+          "R-19-ready"
+        ]
+      },
+      {
+        "title": "清理",
+        "ids": [
+          "R-19-clean",
+          "R-19-erase"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "key": "standard",
+        "label": "普通业务成功",
+        "ids": [
+          "R-19-input",
+          "R-19-parse",
+          "R-19-project",
+          "R-19-wire"
+        ],
+        "summary": "按工具名投影，再构造公开结构。"
+      },
+      {
+        "key": "erase",
+        "label": "确认删除作业",
+        "ids": [
+          "R-19-erase"
+        ],
+        "summary": "删除当前项目 jobs 目录。这张图只展示调用条件。"
+      },
+      {
+        "key": "invalid",
+        "label": "通用参数错误",
+        "ids": [
+          "R-19-input",
+          "R-19-invalid",
+          "R-19-redact"
+        ],
+        "summary": "校验错误进入标准失败处理。"
+      },
+      {
+        "key": "read",
+        "label": "只读校验错误",
+        "ids": [
+          "R-19-self"
+        ],
+        "summary": "专用读取有独立的错误分类。"
+      },
+      {
+        "key": "pass",
+        "label": "已经封装的结果",
+        "ids": [
+          "R-19-ready"
+        ],
+        "summary": "合规结果直接返回，不再重复投影。"
+      },
+      {
+        "key": "clean",
+        "label": "清理预览",
+        "ids": [
+          "R-19-clean"
+        ],
+        "summary": "未确认时只返回目标，不执行删除。"
+      }
+    ],
+    "entryIds": [
+      "I-0d77e68a76",
+      "I-4f561aa5d3",
+      "I-938ec5f87f"
+    ],
+    "conditions": []
+  },
+  {
+    "topic": "20",
+    "stages": [
+      {
+        "title": "构建身份",
+        "ids": [
+          "R-20-choose",
+          "R-20-compile"
+        ]
+      },
+      {
+        "title": "检查范围",
+        "ids": [
+          "R-20-shared",
+          "R-20-shell",
+          "R-20-gate"
+        ]
+      },
+      {
+        "title": "是否准备",
+        "ids": [
+          "R-20-skip",
+          "R-20-stage"
+        ]
+      },
+      {
+        "title": "发布结果",
+        "ids": [
+          "R-20-existing",
+          "R-20-publish"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "key": "publish",
+        "label": "准备并尝试发布",
+        "ids": [
+          "R-20-choose",
+          "R-20-compile",
+          "R-20-gate",
+          "R-20-stage",
+          "R-20-publish"
+        ],
+        "summary": "确认准备步骤成功，版本查询未成功后才尝试发布。"
+      },
+      {
+        "key": "skip",
+        "label": "跳过准备",
+        "ids": [
+          "R-20-choose",
+          "R-20-compile",
+          "R-20-gate",
+          "R-20-skip"
+        ],
+        "summary": "正式包发布步骤未运行。"
+      },
+      {
+        "key": "existing",
+        "label": "同版本已存在",
+        "ids": [
+          "R-20-choose",
+          "R-20-compile",
+          "R-20-gate",
+          "R-20-stage",
+          "R-20-existing"
+        ],
+        "summary": "沿用登记版本，不会覆盖旧包。"
+      },
+      {
+        "key": "assets",
+        "label": "共享检查",
+        "ids": [
+          "R-20-shared",
+          "R-20-shell"
+        ],
+        "summary": "这两项独立比较不同的共享范围。"
+      }
+    ],
+    "entryIds": [
+      "I-0b555b1165",
+      "I-f0be83617f",
+      "I-95b6b11163"
+    ],
+    "conditions": []
+  },
+  {
+    "topic": "21",
+    "stages": [
+      {
+        "title": "运行包",
+        "ids": [
+          "R-21-bundle"
+        ]
+      },
+      {
+        "title": "缓存选择",
+        "ids": [
+          "R-21-plan",
+          "R-21-pin"
+        ]
+      },
+      {
+        "title": "探测与锁",
+        "ids": [
+          "R-21-hit",
+          "R-21-offline",
+          "R-21-miss",
+          "R-21-probe",
+          "R-21-reuse"
+        ]
+      },
+      {
+        "title": "安装与启动",
+        "ids": [
+          "R-21-install",
+          "R-21-check",
+          "R-21-start"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "key": "hit",
+        "label": "有效缓存",
+        "ids": [
+          "R-21-plan",
+          "R-21-pin",
+          "R-21-hit",
+          "R-21-start"
+        ],
+        "summary": "先探测选中目录，命中时直接执行入口。"
+      },
+      {
+        "key": "offline",
+        "label": "离线且未命中",
+        "ids": [
+          "R-21-plan",
+          "R-21-pin",
+          "R-21-offline"
+        ],
+        "summary": "未申请安装锁，报告离线不可用。"
+      },
+      {
+        "key": "reuse",
+        "label": "等待后命中",
+        "ids": [
+          "R-21-plan",
+          "R-21-pin",
+          "R-21-miss",
+          "R-21-probe",
+          "R-21-reuse",
+          "R-21-start"
+        ],
+        "summary": "另一进程已完成安装，复用其结果。"
+      },
+      {
+        "key": "install",
+        "label": "首次安装",
+        "ids": [
+          "R-21-plan",
+          "R-21-pin",
+          "R-21-miss",
+          "R-21-probe",
+          "R-21-install",
+          "R-21-check",
+          "R-21-start"
+        ],
+        "summary": "安装后仍要检查入口和版本。"
+      },
+      {
+        "key": "bundle",
+        "label": "打包阶段",
+        "ids": [
+          "R-21-bundle"
+        ],
+        "summary": "这是构建阶段的动作，不在用户启动时执行。"
+      }
+    ],
+    "entryIds": [
+      "I-053d22184c",
+      "I-9e5a48087c",
+      "I-750e2c50cf",
+      "I-ef0ca1d89d"
+    ],
+    "conditions": []
+  },
+  {
+    "topic": "22",
+    "stages": [
+      {
+        "title": "源码",
+        "ids": [
+          "R-22-source",
+          "R-22-life"
+        ]
+      },
+      {
+        "title": "工作区构建",
+        "ids": [
+          "R-22-dist",
+          "R-22-manifest",
+          "R-22-entry",
+          "R-22-gate"
+        ]
+      },
+      {
+        "title": "安装样本",
+        "ids": [
+          "R-22-cache",
+          "R-22-tier"
+        ]
+      },
+      {
+        "title": "宿主观察",
+        "ids": [
+          "R-22-observed"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "key": "compare",
+        "label": "四份独立证据",
+        "ids": [
+          "R-22-source",
+          "R-22-dist",
+          "R-22-cache",
+          "R-22-tier",
+          "R-22-observed"
+        ],
+        "summary": "对照声明、制品和会话，不能把名称集合当成进程归属证明。"
+      },
+      {
+        "key": "life",
+        "label": "生命周期动作",
+        "ids": [
+          "R-22-source",
+          "R-22-life"
+        ],
+        "summary": "看到名称不等于能发布条目。"
+      },
+      {
+        "key": "gate",
+        "label": "来源检查",
+        "ids": [
+          "R-22-manifest",
+          "R-22-entry",
+          "R-22-gate"
+        ],
+        "summary": "提交、目录与入口字节都需要核对。"
+      }
+    ],
+    "entryIds": [
+      "I-a4b9026f38",
+      "I-f536dfac6a"
+    ],
+    "conditions": []
+  },
+  {
+    "topic": "23",
+    "stages": [
+      {
+        "title": "启动准备",
+        "ids": [
+          "R-23-dry",
+          "R-23-fake"
+        ]
+      },
+      {
+        "title": "独立包",
+        "ids": [
+          "R-23-install",
+          "R-23-worker"
+        ]
+      },
+      {
+        "title": "解包测试",
+        "ids": [
+          "R-23-pack",
+          "R-23-stdio",
+          "R-23-tools"
+        ]
+      },
+      {
+        "title": "业务断言",
+        "ids": [
+          "R-23-call",
+          "R-23-symbol"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "key": "stdio",
+        "label": "实际 stdio 测试",
+        "ids": [
+          "R-23-pack",
+          "R-23-stdio",
+          "R-23-tools",
+          "R-23-call",
+          "R-23-symbol"
+        ],
+        "summary": "协议测试直启解包入口，未从市场在线安装。"
+      },
+      {
+        "key": "dry",
+        "label": "只看计划",
+        "ids": [
+          "R-23-dry"
+        ],
+        "summary": "仅验证启动计划，未建立连接。"
+      },
+      {
+        "key": "fake",
+        "label": "启动探针",
+        "ids": [
+          "R-23-fake"
+        ],
+        "summary": "使用临时 npm 与模拟入口。"
+      },
+      {
+        "key": "worker",
+        "label": "包内分析",
+        "ids": [
+          "R-23-install",
+          "R-23-worker"
+        ],
+        "summary": "运行 Core 分析会话，未启动真正的 MCP 客户端。"
+      }
+    ],
+    "entryIds": [
+      "I-63985be0d3",
+      "I-12d04f84a4",
+      "I-ebe14fbe0b"
+    ],
+    "conditions": []
+  }
+]

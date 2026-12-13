@@ -102,3 +102,9 @@
 22-gate|拒绝|直接|RuntimePackFreshness:61|插件提交身份不同即产生不匹配错误。|prepare-codex-runtime-package:37
 23-fake|调用|直接|CodexPluginStartScript:26|用例核对隔离探针的摘要。|probe-codex-plugin-startup-runtime:31
 23-call|调用|间接|FixFollowupHostJobSuccess:72|测试有初始化成功断言。实际 stdio 样本另查初始化后状态断言。|smoke-codex-plugin:494
+03-remove|写入|直接|ProjectSkillService:374|删除测试核对操作返回成功，再复核受管文件。|ProjectSkillService:297,ProjectSkillService:304
+03-refresh|条件|直接|ProjectSkillService:193|Claude 样本检查目标链接指向源文件。|ProjectSkillService:399
+10-cancelGraph|条件|直接|ProjectContextBuildSession:334|取消后 hasMore 为假。|structure:218
+10-cancelMap|条件|直接|RecipeMapTool:240|断言核对取消后的分页状态。|recipe-map:123
+09-prequery|调用|直接|SearchPrimeCandidateParity:66|核对提交给检索端口的查询选项。|PrimeSearchPipeline:91
+07-initialize|返回|间接|FixFollowupHostJobSuccess:72|成功初始化是该测试生成任务的前置条件。|HostMcpServer:996

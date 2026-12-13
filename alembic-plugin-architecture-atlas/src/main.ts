@@ -17,6 +17,7 @@ import {
   short,
   stamp,
 } from './model';
+import { registerReading, resume } from './reading';
 
 const home = '#/home',
   app = q('#app'),
@@ -57,8 +58,10 @@ const links = [
   ['home', '图谱首页'],
   ['topics', '专题目录'],
   ['tools', 'MCP 工具'],
-  ['index', '文件索引'],
+  ['journeys', '业务旅程'],
   ['cases', '情境对照'],
+  ['index', '文件索引'],
+  ['ledger', '证据台账'],
 ];
 const saved = JSON.parse(localStorage.saved || '{}') as Record<string, string>;
 let teardown: (() => void) | undefined;
@@ -78,30 +81,26 @@ function topics(grid = true) {
   return `<div class="filterbar"><h2>浏览专题</h2><div class="filters">${['全部', ...groups].map((g, i) => `<button class="${i === 0 ? 'active' : ''}" data-group="${g}">${g}</button>`).join('')}</div><div class="view">${btn('grid', '网格视图', 'LayoutGrid') + btn('list', '列表视图', 'List')}</div></div><section class="cards ${grid ? '' : 'list'}">${db.topics.map((t, i) => `<a data-category="${t.group}" href="#/topic/${t.id}" style="--color:var(--c${i % 4})"><div class="emblem">${icon(scenes[i])}</div><span class="num">${t.id}</span><h3>${t.title}</h3><p>${t.question}</p><small>${t.group}　·　2 图 ${icon('ArrowRight')}</small></a>`).join('')}</section>`;
 }
 function landing() {
-  return `<main class="home" id="article"><section class="hero"><div class="intro"><div class="eyebrow">ARCHITECTURE ATLAS <code>v${db.baseline.version}</code></div><h1>架构与代码图谱</h1><p>跟随一次真实的工具请求，看 Codex 与 Claude Code 如何借助 Alembic 查找项目规范、检查代码、沉淀知识。</p><div class="stats">${a('topics', `<b>${db.topics.length}</b> 专题`)}${a('tools', `<b>${db.tools?.length || 19}</b> MCP 工具`)}${a('index', `<b>${db.files.length}</b> 文件`)}${a('ledger', `<b>${db.edges.length}</b> 引用`)}</div><div class="ctas"><a class="primary" href="#/guide/start">开始阅读 ${icon('ArrowRight')}</a><a class="secondary" href="#/topic/02">${icon('Layers')}双宿主架构</a><a class="aqua" href="#/cases">${icon('GitBranch')}情境对照</a></div></div><div class="art">${hero()}</div></section>${routeCards()}${topics()}<footer>${a('ledger', '审阅台账')}<span>核验基线　${db.baseline.commit.slice(0, 8)} · ${db.baseline.date}</span></footer></main>`;
+  return `<main class="home" id="article"><section class="hero"><div class="intro"><div class="eyebrow">ARCHITECTURE ATLAS <code>v${db.baseline.version}</code></div><h1>架构与代码图谱</h1><p>跟随一次查询超时规范的工具请求，看 Codex 与 Claude Code 如何借助 Alembic 查找项目规范、检查代码、沉淀知识。</p><div class="stats">${a('topics', `<b>${db.topics.length}</b> 专题`)}${a('tools', `<b>${db.tools?.length || 19}</b> MCP 工具`)}${a('index', `<b>${db.files.length}</b> 文件`)}${a('ledger', `<b>${db.edges.length}</b> 引用`)}</div><div class="ctas"><a class="primary" href="#/guide/start">开始阅读 ${icon('ArrowRight')}</a><a class="secondary" href="#/topic/02">${icon('Layers')}双宿主架构</a><a class="aqua" href="#/cases">${icon('GitBranch')}情境对照</a></div></div><div class="art">${hero()}</div></section>${routeCards()}${topics()}<footer>${a('ledger', '审阅台账')}<span>核验基线　${db.baseline.commit.slice(0, 8)} · ${db.baseline.date}</span></footer></main>`;
 }
 function sidebar() {
   const [r, id] = route();
-  return `<aside><label>图谱导航</label><details ${r === 'guide' ? 'open' : ''}><summary>${icon('BookOpen')} 初读路线</summary>${guides.map(([k, v]) => a(`guide/${k}`, v, id === k)).join('')}</details>
- ${db.topics
-   .map(
-     (t) =>
-       `<details ${t.id === id ? 'open' : ''}><summary><span class="num">${t.id}</span>${t.title}</summary>${[
-         '专题解读',
-         '关系与调用',
-         '文件依赖',
-       ]
-         .map((title, i) => {
-           const key = ['topic', 'flow', 'files'][i];
-           return a(`${key}/${t.id}`, title, t.id === id && r === key);
-         })
-         .join('')}</details>`,
-   )
+  const inDoc = ['flow', 'files', 'topic'].includes(r);
+  return `<aside><label>图谱导航</label>
+ <details ${r === 'guide' ? 'open' : ''}><summary>${icon('BookOpen')} 初读路线</summary>
+ ${guides.map(([k, v], i) => a(`guide/${k}`, `0${i + 1}　${v}`, r === 'guide' && id === k)).join('')}</details>
+ ${groups
+   .map((group, i) => {
+     const members = db.topics.filter((t) => t.group === group);
+     return `<details class="topicGroup" ${inDoc && members.some((t) => t.id === id) ? 'open' : ''}><summary>${icon(['Layers', 'Network', 'Workflow', 'ShieldCheck'][i])} ${group}</summary>
+  ${members.map((t) => `<details ${inDoc && t.id === id ? 'open' : ''}><summary><span class="num">${t.id}</span>${t.title}</summary>${['topic', 'flow', 'files'].map((k, i) => a(`${k}/${t.id}`, ['专题解读', '关系与调用', '文件依赖'][i], t.id === id && r === k)).join('')}</details>`).join('')}</details>`;
+   })
    .join('')}
- <hr>${links
-   .slice(2)
+ <hr><details ${r === 'journey' ? 'open' : ''}><summary>${icon('Route')} 业务旅程</summary>${db.journeys.map((j) => a(`journey/${j.id}`, `${j.id}　${j.title}`, r === 'journey' && j.id === id)).join('')}</details>
+ ${links
+   .filter(([k]) => ['tools', 'cases', 'index', 'ledger'].includes(k))
    .map(([k, v]) => a(k, v, r === k))
-   .join('')}${a('ledger', '证据与审阅台账', r === 'ledger')}</aside>`;
+   .join('')}</aside>`;
 }
 const md = (s: string) =>
   (marked.parse(s, { async: false }) as string)
@@ -255,13 +254,16 @@ function render() {
     positions.set(last, scrollY);
   }
   last = location.hash;
+  if (history.state?.reading?.hash === last) {
+    document.body.classList.toggle('focus', !!history.state.reading.focus);
+  }
   document.body.classList.remove('drawer');
   teardown?.();
   teardown = undefined;
   header();
   const [r, id] = route(),
     params = new URLSearchParams(location.hash.split('?')[1]);
-  const doc = db.docs.find((d) => d.id === id);
+  const doc = ['topic', 'flow', 'files'].includes(r) ? db.docs.find((d) => d.id === id) : undefined;
   let title = '架构与代码图谱';
   if (!r || r === 'home') {
     app.innerHTML = landing();
@@ -279,17 +281,23 @@ function render() {
     } else {
       teardown = mountLibrary(r, id, params);
     }
-    q('aside details[open]')?.scrollIntoView({ block: 'nearest' });
+    q('aside a.active')?.scrollIntoView({ block: 'nearest' });
     all('article h2').forEach((h, i) => (h.id ||= `part-${i}`));
   }
   document.title = `${title} · AlembicPlugin`;
   const pos = positions.get(last) || 0;
   window.scrollTo(0, pos);
-  if (params.has('edge') || params.has('step')) {
+  if (
+    (params.has('edge') || params.has('step') || params.has('stage')) &&
+    history.state?.reading?.hash !== location.hash
+  ) {
     q('.diagram')?.scrollIntoView({ block: 'start' });
   }
   if (params.has('line')) {
     q('.match')?.scrollIntoView({ block: 'center' });
+  }
+  if (!doc || r === 'topic' || q('.diagram')?.dataset.ready === '1') {
+    resume();
   }
   all('.view button').forEach((b) =>
     b.classList.toggle(
@@ -361,8 +369,7 @@ document.addEventListener('click', async (ev) => {
     );
   }
   if (op === 'copy') {
-    const anchor = q('.diagram')?.dataset.anchor;
-    const target = anchor ? `${location.href.split('?')[0]}?${anchor}` : location.href;
+    const target = location.href;
     try {
       await navigator.clipboard.writeText(target);
       notify('链接已复制');
@@ -413,5 +420,6 @@ window.addEventListener(
 window.addEventListener('atlasfilter', () => {
   last = location.hash;
 });
+registerReading();
 window.onhashchange = render;
 render();

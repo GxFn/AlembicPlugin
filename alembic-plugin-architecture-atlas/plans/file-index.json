@@ -5686,6 +5686,7 @@
       "C",
       "guide-journey",
       "guide-objects",
+      "alembic_job",
       "alembic_rescan",
       "case-retained",
       "case-wrong-stage"
@@ -7494,8 +7495,10 @@
       "I-821234bfb6"
     ],
     "documents": [
+      "09-article",
       "11-article",
       "12-article",
+      "09-flow",
       "11-flow",
       "11-files",
       "12-flow",
@@ -8858,6 +8861,7 @@
       "20-flow",
       "23-flow",
       "23-files",
+      "alembic_status",
       "case-drift"
     ]
   },
@@ -9980,7 +9984,8 @@
       "14-files",
       "A",
       "guide-journey",
-      "guide-objects"
+      "guide-objects",
+      "alembic_bootstrap"
     ]
   },
   {
@@ -10094,7 +10099,9 @@
       "I-dec064529f"
     ],
     "importedBy": [],
-    "documents": []
+    "documents": [
+      "alembic_dimension_complete"
+    ]
   },
   {
     "path": "test/unit/FixErrorProjectionAgentPublic.test.ts",
@@ -10239,16 +10246,22 @@
     ],
     "importedBy": [],
     "documents": [
+      "07-article",
       "08-article",
       "23-article",
+      "07-flow",
+      "07-files",
       "08-flow",
       "08-files",
       "23-flow",
       "23-files",
+      "guide-start",
+      "guide-journey",
       "guide-objects",
       "guide-principles",
       "alembic_init",
       "alembic_job",
+      "alembic_plan",
       "alembic_bootstrap",
       "case-brief"
     ]
@@ -10505,6 +10518,7 @@
       "guide-journey",
       "guide-objects",
       "guide-principles",
+      "alembic_job",
       "case-no-init",
       "case-discover"
     ]
@@ -10860,7 +10874,8 @@
       "guide-start",
       "guide-journey",
       "guide-objects",
-      "guide-principles"
+      "guide-principles",
+      "alembic_code_guard"
     ]
   },
   {
@@ -11096,7 +11111,9 @@
       "08-flow",
       "08-files",
       "guide-objects",
-      "guide-principles"
+      "guide-principles",
+      "alembic_job",
+      "alembic_rescan"
     ]
   },
   {
@@ -11145,13 +11162,16 @@
     "documents": [
       "06-article",
       "07-article",
+      "11-article",
       "22-article",
       "06-flow",
       "06-files",
       "07-flow",
       "07-files",
+      "11-flow",
       "22-flow",
       "22-files",
+      "B",
       "guide-start",
       "guide-journey",
       "guide-objects",
@@ -11756,7 +11776,8 @@
       "B",
       "guide-start",
       "guide-journey",
-      "guide-objects"
+      "guide-objects",
+      "alembic_graph"
     ]
   },
   {
@@ -11879,7 +11900,8 @@
       "03-flow",
       "03-files",
       "guide-start",
-      "guide-journey"
+      "guide-journey",
+      "alembic_project_skill"
     ]
   },
   {
@@ -12236,6 +12258,7 @@
       "guide-journey",
       "guide-objects",
       "guide-principles",
+      "alembic_search",
       "case-fallback"
     ]
   },
@@ -12262,7 +12285,8 @@
       "guide-start",
       "guide-journey",
       "guide-objects",
-      "guide-principles"
+      "guide-principles",
+      "alembic_search"
     ]
   },
   {
@@ -12274,13 +12298,18 @@
     ],
     "importedBy": [],
     "documents": [
+      "09-article",
       "11-article",
+      "09-flow",
+      "09-files",
       "11-flow",
       "11-files",
       "B",
       "guide-start",
       "guide-journey",
-      "guide-objects"
+      "guide-objects",
+      "guide-principles",
+      "alembic_prime"
     ]
   },
   {
@@ -12490,7 +12519,14 @@
       "I-4c5ab4de54"
     ],
     "importedBy": [],
-    "documents": []
+    "documents": [
+      "11-article",
+      "11-flow",
+      "B",
+      "guide-start",
+      "guide-journey",
+      "guide-objects"
+    ]
   },
   {
     "path": "test/unit/SubmitKnowledgeProposalRouter.test.ts",
@@ -12534,6 +12570,7 @@
       "guide-journey",
       "guide-objects",
       "guide-principles",
+      "alembic_submit_knowledge",
       "alembic_consolidate",
       "case-missing-target"
     ]

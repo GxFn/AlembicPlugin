@@ -1,4 +1,5 @@
 import { marked } from 'marked';
+import { mountOperation, operationPage } from './contract';
 import {
   all,
   btn,
@@ -46,6 +47,9 @@ export function library(r: string, id: string, p: URLSearchParams) {
       stamp(g.metadata)
     );
   }
+  if (r === 'journeys') {
+    return `<h1>业务旅程</h1><p>从一次具体问题进入。每条交接都可回查参数、源码和测试范围。不同的测试样本不代表同一次运行。</p>${journeyCards()}`;
+  }
   if (r === 'journey') {
     const j = db.journeys.find((j) => j.id === id)!;
     if (j) {
@@ -58,7 +62,7 @@ export function library(r: string, id: string, p: URLSearchParams) {
   if (r === 'tools') {
     const t = db.tools.find((t) => t.name === id);
     if (t) {
-      return toolPage(t);
+      return p.get('scope') === 'all' ? toolPage(t) : operationPage(t, p);
     }
     return `<h1>MCP 工具地图</h1><p>按源码合并后的 ${db.tools.length} 个工具。先选任务目标，再核对输入、实际分发和结果。${a('topic/22', '为什么保存的会话清单里只有 18 个？')}</p>${filterBar(
       '工具、功能、处理器或 Core 子路径',
@@ -77,12 +81,12 @@ export function library(r: string, id: string, p: URLSearchParams) {
   }
   if (r === 'cases') {
     const c = db.cases.find((c) => c.id === id);
-    return `<h1>情境对照</h1><p>切换一个条件，核对能从源码、测试和当前观察中得出的结论。对照仅用于阅读。</p>${tabs([['all', 'cases', '全部对照'], ...db.cases.map((s) => [s.id, `cases/${s.id}`, s.title])], id || 'all')}${c ? caseCard(c) : filterBar('搜索条件、结果或错误码')}`;
+    return `<h1>情境对照</h1><p>切换一个条件，核对能从源码、测试和当前观察中得出的结论。对照仅用于阅读。</p><div class="casePicker">${tabs([['all', 'cases', '全部对照'], ...db.cases.map((s) => [s.id, `cases/${s.id}`, s.title])], id || 'all')}</div>${c ? caseCard(c) : filterBar('搜索条件、结果或错误码')}`;
   }
   if (r === 'index') {
     const path = p.get('path');
     if (path) {
-      return filePage(path, Number(p.get('line')));
+      return filePage(path, Number(p.get('line')), p.get('back'));
     }
     return `<h1>逐文件索引</h1><p>${db.files.length} 个受控文件与 ${db.edges.length} 条静态引用。包含两套插件资源，Core 只到公开包入口。每项可查看定义、使用行与反向引用。</p>${filterBar(
       '相对路径、符号、包名或导入编号',
@@ -98,7 +102,7 @@ export function library(r: string, id: string, p: URLSearchParams) {
   }
   return `<h1>没有找到这个入口</h1>${a('home', '回到首页')}`;
 }
-function journeyCards() {
+export function journeyCards() {
   return `<div class="tiles">${db.journeys.map((j) => `<a href="#/journey/${j.id}"><b>${j.id}　${j.title}</b><p>${j.scope}</p><small>${j.items.length} 步　开始阅读 →</small></a>`).join('')}</div>`;
 }
 function toolCard(t: Tool) {
@@ -106,7 +110,7 @@ function toolCard(t: Tool) {
 }
 function toolPage(t: Tool) {
   const fn = t.handlers.map((h) => h.symbol).join(' / ');
-  return `<div class="next">${a('tools', '← 工具地图')}${a(`topic/${t.topic}`, `${t.topic} 关联专题`)}${a(`files/${t.topic}`, '文件依赖图')}</div>
+  return `<div class="next">${a('tools', '← 工具地图')}${a(`tools/${t.name}`, '按操作阅读')}${a(`topic/${t.topic}`, `${t.topic} 关联专题`)}${a(`files/${t.topic}`, '文件依赖图')}</div>
  <h1>${esc(t.name)}</h1><p>${t.title}　<span class="badge">${t.effect}</span></p>
  <div class="facts">${[
    ['调用方', t.skill],
@@ -130,7 +134,7 @@ function toolPage(t: Tool) {
 }
 function caseCard(c: Case) {
   const e = db.docs.find((d) => d.id === c.topic)!.flow.find((e) => e.id === c.edge)!;
-  return `<section class="case"><h2>${c.title}</h2><div class="row"><div><small>已知条件</small><p>${c.condition}</p></div>${icon('ArrowRight')}<div><small>可以得出的结论</small><p>${c.result}</p></div></div><div class="wrap">${a(`cases/${c.id}`, '单独查看 ↗')}${a(`flow/${c.topic}?edge=${e.id}`, `定位 ${e.id}`)}${a(`topic/${c.topic}`, `专题 ${c.topic}`)}${btn('casecopy', '复制情境链接', 'Link')}</div>${proof(e.ref!)}${proof(c.check)}</section>`;
+  return `<section class="case"><h2>${c.title}</h2><div class="row"><div><small>已知条件</small><p>${c.condition}</p></div>${icon('ArrowRight')}<div><small>可以得出的结论</small><p>${c.result}</p></div></div><div class="wrap">${a(`cases/${c.id}`, '单独查看 ↗')}${a(`flow/${c.topic}?branch=${c.branch}&edge=${e.id}`, `定位 ${e.id}`)}${a(`topic/${c.topic}`, `专题 ${c.topic}`)}${btn('casecopy', '复制情境链接', 'Link')}</div>${proof(e.ref!)}${proof(c.check)}</section>`;
 }
 function importRow(e: Edge, line: number) {
   const d =
@@ -138,7 +142,11 @@ function importRow(e: Edge, line: number) {
   const hit = e.line === line || e.members?.some((m) => m.uses.includes(line));
   return `<div class="rel ${hit ? 'match' : ''}"><div><code>${e.id}</code><br>${e.kind} · L${e.line}</div><div>${a(route(e.from, e.line), e.from)} → ${a(route(e.to), e.to)}<p>${esc(e.spec)}<br>${esc(member(e))}</p>${d ? a(`files/${d.id}?edge=${e.id}`, '在文件画布定位 ↗') : ''}</div></div>`;
 }
-function filePage(path: string, line: number) {
+function filePage(path: string, line: number, back: string | null) {
+  const backTo =
+    back && /^(?:flow|files|tools|journey|cases|topic|guide)\/[\w-]+(?:\?.*)?$/.test(back)
+      ? back
+      : null;
   const f = db.files.find((f) => f.path === path);
   const to = db.edges.filter((e) => e.to === path),
     from = db.edges.filter((e) => e.from === path);
@@ -151,7 +159,10 @@ function filePage(path: string, line: number) {
   const text = db.sampleLines[path]?.[line];
   return (
     '<div class="next">' +
-    a('index', '← 文件索引') +
+    (backTo
+      ? `<a class="returnPath" data-back href="#/${esc(backTo)}">← 返回${/^(files|flow)/.test(backTo) ? '原图' : '原处'}</a>`
+      : '') +
+    a('index', '文件索引') +
     '</div><h1>' +
     esc(short(path)) +
     '</h1><div class="mono">' +
@@ -195,10 +206,16 @@ function filePage(path: string, line: number) {
 function ledger() {
   const a1 = db.artifacts;
   const relations = db.docs.flatMap((d) => d.flow);
-  const direct = relations.filter((e) => e.level === '直接断言').length;
-  const indirect = relations.filter((e) => e.level === '间接断言').length;
+  const { direct, indirect, sourceOnly, linked } = db.coverage;
   return `<h1>证据与审阅台账</h1><p>基线 <code>${db.baseline.commit.slice(0, 10)}</code> · ${db.baseline.date}。Git 清单记录受控文件。TypeScript AST 提取导入、定义和使用位置。工具调用与条件分支逐项核对源码。这里展示测试断言，未运行产品测试。</p>
- <h2>哪些关系有测试依据？</h2><p>共 ${relations.length} 条专题关系。${direct} 条链接到直接断言，${indirect} 条提供间接证据，另有 ${relations.length - direct - indirect} 条仅绑定源码。未绑定断言不能推导为仓库没有测试。</p>
+ <h2>哪些关系有测试依据？</h2><p>在 ${relations.length} 条专题关系中，有 ${linked} 条能回查测试断言。直接和间接证据分别统计。其余关系只标出源码，不能据此推断整个仓库缺少测试。</p>
+ <div class="ledger-counts">${[
+   ['直接断言', direct],
+   ['间接证据', indirect],
+   ['仅源码', sourceOnly],
+ ]
+   .map(([k, n]) => `<div><b>${n}</b> ${k}</div>`)
+   .join('')}</div>
  <details class="proof"><summary>按专题定位断言与对应源码</summary>
  ${db.docs
    .map(
@@ -209,11 +226,11 @@ function ledger() {
          .join('')}`,
    )
    .join('')}</details>
- <h2>声明与可见性</h2><p>源码 ${db.tools.length} 项 · dist 声明 ${a1.dist.names.length} 项 · 安装目录声明 ${a1.cache.names.length} 项 · 会话快照可见 ${db.observed.names.length} 项。缺少 <code>${db.tools
+ <h2>声明与可见性</h2><p>采样于 ${db.observed.date}。源码 ${db.tools.length} 项 · dist 声明 ${a1.dist.names.length} 项 · 安装目录声明 ${a1.cache.names.length} 项 · 会话快照可见 ${db.observed.names.length} 项。缺少 <code>${db.tools
    .filter((t) => !db.observed.names.includes(t.name))
    .map((t) => t.name)
    .join(', ')}</code>。</p>
- <p>名称采集日期为 ${db.observed.date}。这是保留的观察记录，刷新页面不会连接或激活插件。${a('topic/22', '查看证据边界 ↗')}</p>
+ <p>安装样本缺少插件提交号，也没有运行进程与安装文件的对应记录。仅凭名称差异无法锁定本次加载的包。${a('topic/22', '查看证据边界 ↗')}</p>
  ${[
    ['基线采样时的会话名称', db.observed],
    ['构建清单与采样', a1.dist],
@@ -225,13 +242,25 @@ function ledger() {
    )
    .join('')}
  <h2>逐图核对</h2><p>选择关系数量可进入图中查验。源码行、成员使用位置和测试内容在各图下方。</p><div class="scroll"><table><thead><tr><th>专题</th><th>关系</th><th>依赖概览 / 全图</th><th>断言</th></tr></thead><tbody>
- ${db.docs.map((d) => `<tr><td>${a(`topic/${d.id}`, `${d.id} ${d.title}`)}</td><td>${a(`flow/${d.id}`, `${d.type} · ${d.flow.length}`)}</td><td>${a(`files/${d.id}`, `${d.edgeIds.length} / ${d.allIds.length}`)}</td><td>${d.checks.length}</td></tr>`).join('')}</tbody></table></div>'+journeyCards()`;
+ ${db.docs.map((d) => `<tr><td>${a(`topic/${d.id}`, `${d.id} ${d.title}`)}</td><td>${a(`flow/${d.id}`, `${d.type} · ${d.flow.length}`)}</td><td>${a(`files/${d.id}`, `${d.edgeIds.length} / ${d.allIds.length}`)}</td><td>${d.checks.length}</td></tr>`).join('')}</tbody></table></div>
+ <section id="ledger-journeys" aria-labelledby="business"><h2 id="business">沿业务旅程复核</h2>
+ <p class="muted">选择一次交接，查看谁提供输入、谁返回结果，以及哪些效果还需要在宿主中确认。</p>
+ ${journeyCards()}</section>`;
 }
 export function mountLibrary(r: string, id: string, p: URLSearchParams) {
+  const tool = r === 'tools' && id ? db.tools.find((t) => t.name === id) : undefined;
+  if (tool && p.get('scope') !== 'all') {
+    mountOperation(tool);
+  }
   if (r === 'journey' && db.journeys.some((j) => j.id === id)) {
     return sequence(db.journeys.find((j) => j.id === id)!);
   }
   if (r === 'cases') {
+    const bar = q('.casePicker .tabs'),
+      active = q('.casePicker .tabs a.active');
+    if (bar && active) {
+      bar.scrollLeft = active.offsetLeft - bar.offsetLeft - 8;
+    }
     all('[data-act=casecopy]').forEach(bindCopy);
   }
   if (!q('#matches')) {
@@ -276,6 +305,7 @@ export function mountLibrary(r: string, id: string, p: URLSearchParams) {
                 t.skill,
                 t.input,
                 t.core,
+                t.operations.map((o) => `${o.key} ${o.handler} ${o.title}`).join(' '),
                 t.host,
                 'Codex Claude Code',
               ].join(' '),

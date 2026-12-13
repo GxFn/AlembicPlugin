@@ -1,8 +1,10 @@
+import { checkReading } from './test-reading.mjs';
 // 仅启动本项目编译出的静态站与无持久用户资料的测试浏览器。全部请求限制到回环测试端口。
 
 import { strict as assert } from 'node:assert';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright-core';
 import { pageKey, readerHash, sizes } from './identity.mjs';
 import { read, save, sha } from './inventory.mjs';
@@ -20,8 +22,16 @@ const report = {
   runs: [],
   screens: {},
   actions: [],
+  compare: {},
+  coverage: db.coverage,
+  previous: '1927413',
 };
 const errors = [];
+const expectedBefore = JSON.parse(read('proof/compare/before.json'));
+for (const item of expectedBefore) {
+  const file = `before-${item.route.replace('/', '-')}-${item.width}x${item.height}.png`;
+  report.compare[file] = sha(readFileSync(`proof/compare/${file}`));
+}
 mkdirSync('.tmp', { recursive: true });
 mkdirSync('proof', { recursive: true });
 process.env.TMPDIR = resolve('.tmp');
@@ -35,6 +45,25 @@ try {
       : { channel: 'chrome' }),
   });
   report.browser = `Chromium ${browser.version()}`;
+  const offline = await browser.newPage({ viewport: { width: 1280, height: 720 }, offline: true });
+  let externalRequests = 0;
+  offline.on('request', (r) => {
+    if (/^https?:/.test(r.url())) {
+      externalRequests++;
+    }
+  });
+  const single = 'static/AlembicPlugin-Atlas.html';
+  await offline.goto(`${pathToFileURL(resolve(single)).href}#/flow/11?branch=strict&edge=R-11-project`);
+  await offline.waitForSelector('.diagram[data-ready="1"]');
+  await offline.locator('.inspect .bound summary').click();
+  await offline.locator('.inspect .bound a').click();
+  await offline.waitForSelector('pre.match');
+  await offline.locator('.returnPath').click();
+  await offline.waitForSelector('.diagram[data-ready="1"]');
+  assert.equal(await offline.locator('.diagram').getAttribute('data-branch'), 'strict');
+  assert.equal(externalRequests, 0);
+  report.offline = { hash: sha(readFileSync(single)), externalRequests, passed: true };
+  await offline.close();
   const run = async ([width, height]) => {
     const context = await browser.newContext({
       viewport: { width, height },
@@ -84,6 +113,14 @@ try {
       });
       report.screens[file] = sha(data);
     };
+    const shot = async (name) => {
+      const file = `${name}-${key}.png`;
+      const bytes = await page.screenshot({
+        animations: 'disabled',
+        path: (probe ? '.tmp/' : 'proof/compare/') + file,
+      });
+      report.compare[file] = sha(bytes);
+    };
     const button = async (action) => page.locator(`[data-act="${action}"]`).first().click();
     const ready = () => page.waitForSelector('.diagram[data-ready="1"]');
     const target = async (route) => {
@@ -118,6 +155,15 @@ try {
             r.left < view.right && r.right > view.left && r.top < view.bottom && r.bottom > view.top
           );
         }).length;
+        const inside = nodes.filter((n) => {
+          const b = n.getBoundingClientRect();
+          return (
+            b.left >= view.left - 1 &&
+            b.top >= view.top - 1 &&
+            b.right <= view.right + 1 &&
+            b.bottom <= Math.min(view.bottom, innerHeight) + 1
+          );
+        }).length;
         const sizes = [...svg.querySelectorAll('text')].map(
           (t) => parseFloat(getComputedStyle(t).fontSize) * t.getScreenCTM().a,
         );
@@ -125,6 +171,7 @@ try {
           nodes: nodes.length,
           arrows: arrows.length,
           visible,
+          inside,
           overlap,
           clipped,
           minText: Math.round(Math.min(...sizes) * 10) / 10,
@@ -141,10 +188,10 @@ try {
         stats.height < 90 ||
         stats.broken ||
         stats.arrows < 1 ||
-        (stats.nodes && !stats.visible)
+        (stats.nodes && stats.inside !== stats.nodes)
       ) {
         errors.push([key, route, stats]);
-        console.log('图形检查', route, key, stats.clipped, stats.visible);
+        console.log('图形检查', route, key, stats.clipped, stats.visible, stats.inside, stats.minText);
       }
       run.diagrams.push({ route, ...stats });
     };
@@ -171,10 +218,7 @@ try {
       for (const r of ['files', 'flow']) {
         await target(`${r}/${d.id}`);
         const actual = run.diagrams.at(-1);
-        if (actual.arrows !== (r === 'files' ? d.edgeIds.length : d.flow.length)) {
-          errors.push(`edge count ${key}${r}${d.id}`);
-        }
-        // 每幅文件图还要展开一次全量直接引用，防止入口概览通过、全图实际缺边。
+        // 局部阅读与完整库存分别验收。展开后的原专题关系及每一项直接引用不能消失。
         if (r === 'files') {
           await button('mode1');
           await ready();
@@ -182,7 +226,16 @@ try {
           assert.equal(actual.full, d.allIds.length);
           await button('mode0');
           await ready();
+          if (await page.locator('[data-expand=topic]').count()) {
+            await page.locator('[data-expand=topic]').click();
+            await ready();
+          }
+        } else {
+          await button('mode1');
+          await ready();
         }
+        actual.expanded = await page.locator('.canvas [data-e]').count();
+        assert.equal(actual.expanded, r === 'files' ? d.edgeIds.length : d.flow.length);
         // 几何方向与图源逐边比对。箭头首尾必须落在对应节点的边界上。
         const arrows = await page.locator('.canvas [data-e]').evaluateAll((elements) => {
           const bounds = new Map(
@@ -250,11 +303,14 @@ try {
           }
           actual.linked = linked.length;
         }
+        await button('mode0');
+        await ready();
         if (d.id === '01' && r === 'flow' && [1440, 390].includes(width)) {
           await screen('ownership');
         }
         if (width === 1440 && d.id === '19' && r === 'flow') {
           await page.locator('[data-edge="R-19-wire"]').click();
+          await ready();
           await page.locator('.inspect summary').first().click();
           await page.locator('.inspect').evaluate((e) => e.scrollIntoView({ block: 'center' }));
           await screen('evidence');
@@ -298,13 +354,7 @@ try {
       await button('whole');
       assert.equal(await page.locator('.seqbox [data-step]').count(), j.items.length);
     }
-    for (const t of db.tools) {
-      await goto(`tools/${t.name}`);
-      const facts = await page.locator('.facts').innerText();
-      for (const h of t.handlers) {
-        assert(facts.includes(h.symbol), `缺少处理器 ${h.symbol}`);
-      }
-    }
+    run.reading = await checkReading(page, db, { goto, ready, button, shot, key, width, probe });
     for (const c of db.cases) {
       await goto(`cases/${c.id}`);
     }
@@ -428,6 +478,7 @@ try {
     await button('full');
     await page.waitForSelector('.diagram:fullscreen,.diagram.expanded');
     await button('full');
+    await page.waitForFunction(() => !document.fullscreenElement);
     if (width < 500) {
       await button('menu');
       assert(await page.locator('dialog[open]').count());
@@ -439,7 +490,11 @@ try {
     console.log(key, run.diagrams.length, 'graphs', run.pages, 'pages', errors.length, 'findings');
     await context.close();
   };
-  for (const group of [sizes.slice(2), sizes.slice(0, 2)]) {
+  const suites =
+    probe && process.env.ATLAS_TEST_WIDTH
+      ? [sizes.filter((wh) => wh[0] === Number(process.env.ATLAS_TEST_WIDTH))]
+      : [sizes.slice(2), sizes.slice(0, 2)];
+  for (const group of suites) {
     await Promise.all(group.map(run));
   }
   if (errors.length) {

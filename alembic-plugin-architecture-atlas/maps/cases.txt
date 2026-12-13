@@ -1,23 +1,23 @@
-shape|两种宿主的清单|只有 Claude 清单且没有 .mcp.json。|选择 ClaudeCodeHostAdapter。两份都有或都没有则回到 Codex 判定，仍需验证安装健康。|04-shape|ClaudeCodeHostAdapter:38
-roots|同一连接切换项目|同名工具先后显式给出两个不同的可信根。|按规范路径分别分发。应当比较返回的项目、数据根和数据库路径。|07-scope|IndependentMcpProjectLocation:158
-bad-root|请求根已经消失|显式目标不存在，即使有其他可信工作区。|返回 PROJECT_ROOT_REQUIRED，不能切到另一个项目回答。|07-reject|FixHostShellExplicitProjectRoot:94
-no-init|未建库也能查结构|项目可定位，但没有知识库。|Graph 能在临时区建立结构索引。查到节点不代表知识已初始化。|10-temp|FixHostShellUninitializedProject:174
-discover|能发现却不能生成|目录可见，项目没有数据库，发起 bootstrap。|嵌入写入被 PROJECT_NOT_INITIALIZED 拒绝，先确认目标和初始化意愿。|06-gate|FixHostShellUninitializedProject:87
-brief|成功完成却没有新知识|冷启动作业 completed，结果为 bootstrap_ready。|只证明简报可交付。是否新增看后续生产结果和实际条目。|08-done|FixFollowupHostJobSuccess:106
-new|有效的新候选|生产结果给出 created 条目及 ID。|按 ID 回查新增。发布和向量可用性需分开核实。|15-count|production-gateway:89
-repeat|与已有内容重叠|融合分析把条目列入 blocked。|不要把提案与被阻塞项算作新建。先读旧规则和实际返回的目标。|15-blocked|production-gateway:389
-fallback|语义请求退回关键词|实际模式为 keyword，fallbackReason 指向语义检索失败。|有结果也不能声称已启用向量检索。检查 vectorUsed 和诊断。|11-engine|SearchEnginePublicRoute:80
-guard|搜到规则却不适用于本文件|知识命中，检查范围却不包含该项目规则的作用域。|检查适用规则和覆盖。范围过滤测试只验证规则使用条件，不证明检索与检查会联动。|12-verdict|GuardScopeFiltering:143
-floor|分析报告已经写完|本轮已核候选过少，耗尽理由过短。|数量门槛仍在。应补真实证据，零产出不享受该豁免。|16-waive|HostAgentRecipeEvidenceGate:298
-interrupted|等待结果时中断|超过调用时限，已有工作可能还在清理。|先查同项目作业与会话，再决定补做哪些未确认步骤。超时测试只证明拒绝类型。|18-deadline|mcp-hang-guards:18
-export|项目技能尚未获授权|来源已经准备，导出授权仍 pending。|导出会被拦截。查看目标归属与导出回执，不能声称宿主已加载。|03-pending|ProjectSkillDelivery:41
-drift|共享资源与检查范围|两套 shell 的 Skill 文案不同，需要复核共享段。|先查 manifest 的 perHostSections 和主仓权威范围。技能文本断言只间接覆盖，不能代替两仓漂移检查。|20-shared|CodexSkillGuidance:31
-version|同版本的可见性差异|工作树声明 19 项，安装目录保留层级过滤，会话快照有 18 项。|源码静态目录包含 lifecycle。会话名称差异有证据，实际加载文件身份仍需关联进程。|22-tier|IndependentMcpProjectLocation:38
-strict|有库却没有活动发布版本|严格发布元数据存在，但没有活动路由。|Search 的公开结果为 blocked，不能改读旁边的旧库。Graph 仍可以查询源码。不要据此触发重新初始化。|11-offline|StrictPublicFiveToolCompatibility:498
-rule-failed|工具就绪，规则未通过|目标文件都检查完了，但命中违规。|外层 status 可以是 ready。文件审查的 guard.verdict 为 failed，继续读具体 violations。|12-status|ReadOnlyCodeGuardFingerprint:37
-still-pending|可检索材料已就绪，条目仍待审|生产接口已创建条目并返回 readiness.ready 为真。|集成样本读回的 lifecycle 仍为 pending。发布与审核要分开验证。|15-ready|SubmitKnowledgeProduction:109
-missing-target|建议裁决却找不到新条目 ID|发现需要语义裁决的候选，但缺少稳定引用。|查看 nextActionBlocked。没有可靠 ID 时不要猜测目标或执行合并。|15-pending|SubmitKnowledgeRouter:423
-retry|会话已完成，质量却失败|会话先被标记完成，质量结果随后拒绝。|重试时即使 updated 为真，也可能才第一次执行成功的技能同步。先查上次是否真正同步。|16-failed|FixFollowupPipelineAutoSyncQualityRetry:116
-retained|没有新增任务却保留会话|重扫回执有 noActionableHostAgentWork，也有 session.id。|认证会话受到保护。保留会话不代表应当继续产出候选。|17-retained|FixFollowupPipelineNoWorkRetainedSession:110
-wrong-stage|重扫选择与生成阶段不符|模块选择已经确认，却没有传顶层阶段或非空模块范围。|重扫解析可能默认 deepMining。先明确顶层 generationStage，再验证与选择一致。测试只检查阶段不匹配的拒绝。|13-check|PlanSelectionGateStateless:118
-stale|入口存在，构建来源过期|待打包的编译产物仍记录旧插件提交。|准备脚本会比较提交和文件身份。入口能打开，不代表可直接打包这个版本。|22-gate|RuntimePackFreshness:61
+shape|两种宿主的清单|只有 Claude 清单且没有 .mcp.json。|选择 ClaudeCodeHostAdapter。两份都有或都没有则回到 Codex 判定，仍需验证安装健康。|04-shape|ClaudeCodeHostAdapter:38|claude
+roots|同一连接切换项目|同名工具先后显式给出两个不同的可信根。|按规范路径分别分发。应当比较返回的项目、数据根和数据库路径。|07-scope|IndependentMcpProjectLocation:158|other
+bad-root|请求根已经消失|显式目标不存在，即使有其他可信工作区。|返回 PROJECT_ROOT_REQUIRED，不能切到另一个项目回答。|07-reject|FixHostShellExplicitProjectRoot:94|rejected
+no-init|未建库也能查结构|项目可定位，但没有知识库。|Graph 能在临时区建立结构索引。查到节点不代表知识已初始化。|10-temp|FixHostShellUninitializedProject:174|temp
+discover|能发现却不能生成|目录可见，项目没有数据库，发起 bootstrap。|嵌入写入被 PROJECT_NOT_INITIALIZED 拒绝，先确认目标和初始化意愿。|06-gate|FixHostShellUninitializedProject:87|rejected
+brief|成功完成却没有新知识|冷启动作业 completed，结果为 bootstrap_ready。|只证明简报可交付。是否新增看后续生产结果和实际条目。|08-done|FixFollowupHostJobSuccess:106|completed
+new|有效的新候选|生产结果给出 created 条目及 ID。|按 ID 回查新增。发布和向量可用性需分开核实。|15-count|production-gateway:89|independent
+repeat|与已有内容重叠|融合分析把条目列入 blocked。|不要把提案与被阻塞项算作新建。先读旧规则和实际返回的目标。|15-blocked|production-gateway:389|blocked
+fallback|语义请求退回关键词|实际模式为 keyword，fallbackReason 指向语义检索失败。|有结果也不能声称已启用向量检索。检查 vectorUsed 和诊断。|11-engine|SearchEnginePublicRoute:80|search
+guard|搜到规则却不适用于本文件|知识命中，检查范围却不包含该项目规则的作用域。|检查适用规则和覆盖。范围过滤测试只验证规则使用条件，不证明检索与检查会联动。|12-verdict|GuardScopeFiltering:143|review
+floor|分析报告已经写完|本轮已核候选过少，耗尽理由过短。|数量门槛仍在。应补真实证据，零产出不享受该豁免。|16-waive|HostAgentRecipeEvidenceGate:298|waiver
+interrupted|等待结果时中断|超过调用时限，已有工作可能还在清理。|先查同项目作业与会话，再决定补做哪些未确认步骤。超时测试只证明拒绝类型。|18-deadline|mcp-hang-guards:18|timeout
+export|项目技能尚未获授权|来源已经准备，导出授权仍 pending。|导出会被拦截。查看目标归属与导出回执，不能声称宿主已加载。|03-pending|ProjectSkillDelivery:41|blocked
+drift|共享资源与检查范围|两套 shell 的 Skill 文案不同，需要复核共享段。|先查 manifest 的 perHostSections 和主仓权威范围。技能文本断言只间接覆盖，不能代替两仓漂移检查。|20-shared|CodexSkillGuidance:31|assets
+version|同版本的可见性差异|工作树声明 19 项，安装目录保留层级过滤，会话快照有 18 项。|源码静态目录包含 lifecycle。会话名称差异有证据，实际加载文件身份仍需关联进程。|22-tier|IndependentMcpProjectLocation:38|compare
+strict|有库却没有活动发布版本|严格发布元数据存在，但没有活动路由。|Search 的公开结果为 blocked，不能改读旁边的旧库。Graph 仍可以查询源码。不要据此触发重新初始化。|11-offline|StrictPublicFiveToolCompatibility:498|strict
+rule-failed|工具就绪，规则未通过|目标文件都检查完了，但命中违规。|外层 status 可以是 ready。文件审查的 guard.verdict 为 failed，继续读具体 violations。|12-status|ReadOnlyCodeGuardFingerprint:37|review
+still-pending|可检索材料已就绪，条目仍待审|生产接口已创建条目并返回 readiness.ready 为真。|集成样本读回的 lifecycle 仍为 pending。发布与审核要分开验证。|15-ready|SubmitKnowledgeProduction:109|independent
+missing-target|建议裁决却找不到新条目 ID|发现需要语义裁决的候选，但缺少稳定引用。|查看 nextActionBlocked。没有可靠 ID 时不要猜测目标或执行合并。|15-pending|SubmitKnowledgeRouter:423|pending
+retry|会话已完成，质量却失败|会话先被标记完成，质量结果随后拒绝。|重试时即使 updated 为真，也可能才第一次执行成功的技能同步。先查上次是否真正同步。|16-failed|FixFollowupPipelineAutoSyncQualityRetry:116|failed
+retained|没有新增任务却保留会话|重扫回执有 noActionableHostAgentWork，也有 session.id。|认证会话受到保护。保留会话不代表应当继续产出候选。|17-retained|FixFollowupPipelineNoWorkRetainedSession:110|retained
+wrong-stage|重扫选择与生成阶段不符|模块选择已经确认，却没有传顶层阶段或非空模块范围。|重扫解析可能默认 deepMining。先明确顶层 generationStage，再验证与选择一致。测试只检查阶段不匹配的拒绝。|13-check|PlanSelectionGateStateless:118|rescan
+stale|入口存在，构建来源过期|待打包的编译产物仍记录旧插件提交。|准备脚本会比较提交和文件身份。入口能打开，不代表可直接打包这个版本。|22-gate|RuntimePackFreshness:61|gate

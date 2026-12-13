@@ -1,6 +1,7 @@
 import { strict as assert } from 'node:assert';
 import { existsSync } from 'node:fs';
 import { read, sha, source, topics } from './inventory.mjs';
+import { pathsFor } from './routes.mjs';
 export const files = JSON.parse(read('plans/inventory.json')),
   ast = JSON.parse(read('plans/static.json')),
   baseline = JSON.parse(read('plans/baseline.json'));
@@ -212,7 +213,9 @@ export function documentFor(topic) {
       );
     }
   }
+  const routeBook = pathsFor(id, flow, local, cite, assertion);
   const paths = [
+    ...routeBook.conditions.flatMap((c) => [c.at.path, c.check.path]),
     ...main,
     ...evidence.map((e) => e.path),
     ...flow.flatMap((r) => [r.ref, ...(r.related || [])].map((c) => c.path)),
@@ -235,6 +238,7 @@ export function documentFor(topic) {
   const body = content.join('\n\n');
   return {
     ...topic,
+    ...routeBook,
     filesIntro,
     flowIntro,
     body,

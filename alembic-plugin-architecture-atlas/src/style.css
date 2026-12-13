@@ -1717,3 +1717,504 @@ td a {
     grid-template-columns: 3.6em 1fr;
   }
 }
+
+.ledger-counts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 20px 0;
+  border-block: 1px solid var(--line);
+  padding: 15px 0;
+  color: var(--muted);
+}
+.ledger-counts > div {
+  padding-inline: 14px;
+  border-left: 1px solid var(--line);
+  font-size: 14px;
+}
+.ledger-counts > div:first-child {
+  border: 0;
+}
+.ledger-counts b {
+  font: 600 23px var(--mono);
+  display: block;
+  color: var(--c1);
+}
+.ledger-counts div:nth-child(2) b {
+  color: var(--accent);
+}
+.ledger-counts div:last-child b {
+  color: var(--body);
+}
+#ledger-journeys .tiles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#ledger-journeys .tiles a {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#ledger-journeys small {
+  margin-top: auto;
+  color: var(--c1);
+}
+#ledger-journeys .tiles p {
+  font-size: 14px;
+  color: var(--muted);
+}
+@media (max-width: 720px) {
+  #ledger-journeys .tiles {
+    grid-template-columns: 1fr;
+  }
+  .ledger-counts > div {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+}
+
+/* 阶段导航先展示本次问题能走到哪里，缩小到局部关系时仍保留上下文。 */
+.flow .gtitle,
+.files .gtitle {
+  padding: 10px 16px;
+  min-height: 48px;
+}
+.flow .counts {
+  margin-left: 0;
+}
+.branchpick {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.branchpick select,
+.operation-select {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  min-width: 168px;
+  background: var(--aside);
+  color: var(--text);
+}
+.stageRow {
+  display: flex;
+  gap: 8px;
+  padding: 12px 14px 8px;
+}
+.stageRow button {
+  border: 1px solid var(--line);
+  color: var(--body);
+  flex: 1 1 0;
+  padding: 11px 10px;
+  min-width: 0;
+  white-space: normal;
+  text-align: left;
+  justify-content: flex-start;
+  font-size: 14px;
+}
+.stageRow [aria-current="step"] {
+  background: var(--soft);
+  border-color: color-mix(in srgb, var(--accent), transparent 48%);
+  color: var(--text);
+}
+.stageRow [aria-current="step"] small {
+  color: var(--accent);
+}
+.stageRow button:disabled {
+  cursor: default;
+  opacity: 0.55;
+  border-style: dashed;
+}
+.stageRow em {
+  margin-left: auto;
+  font: 12px var(--mono);
+  white-space: nowrap;
+  color: var(--c1);
+}
+.stageRow button:disabled em {
+  color: var(--muted);
+}
+.stageRow small {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.routeSummary {
+  padding: 0 16px 11px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--body);
+}
+.routeSummary strong {
+  color: var(--c1);
+}
+.stepstrip {
+  display: flex;
+  overflow-x: auto;
+  padding: 10px 14px;
+  gap: 5px;
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.stepstrip button {
+  font-size: 12px;
+  padding: 6px 9px;
+  color: var(--muted);
+}
+.stepstrip .active {
+  color: var(--accent);
+}
+.diagram.flow:not(:fullscreen):not(.expanded):not(.horizontal-pair) .plot {
+  height: clamp(208px, 32vh, 340px);
+  min-height: 0;
+}
+.diagram.files:not(:fullscreen):not(.expanded) .plot {
+  height: clamp(322px, 47vh, 580px);
+  min-height: 0;
+}
+.diagram[data-mode="1"]:not(:fullscreen):not(.expanded) .plot {
+  height: clamp(396px, 58vh, 710px) !important;
+}
+.legend {
+  gap: 10px 15px;
+  line-height: 1.35;
+  padding: 8px 14px;
+}
+.legend button,
+.returnPath {
+  color: var(--accent);
+  font-weight: 600;
+}
+.legend button:first-of-type {
+  margin-left: auto;
+}
+.legend button {
+  padding: 4px 6px;
+}
+.legend [data-expand="topic"] {
+  color: var(--c1);
+}
+.canvas .pathEdge .line {
+  stroke: #5ecfc1;
+  stroke-width: 2;
+}
+.canvas .lit .line {
+  stroke: #70ffdf;
+  stroke-width: 3;
+}
+.canvas .lit rect,
+.canvas [data-node]:focus-visible rect,
+.canvas [data-e]:focus-visible rect {
+  stroke: #b698ff;
+  stroke-width: 2.3;
+}
+.canvas .lit text {
+  font-weight: 630;
+}
+.canvas [data-e].lit rect {
+  fill: #302c51;
+}
+.canvas [data-e].lit text {
+  fill: #e4dbff;
+}
+.canvas [data-node].picked rect {
+  fill: #3c335d;
+  stroke: #c0a7ff;
+}
+.canvas [data-node].picked text {
+  fill: white;
+}
+.stepstrip,
+.stageRow {
+  position: relative;
+}
+.light .plot {
+  background:
+    radial-gradient(#d5ddef 0.8px, transparent 1px) 0 0 / 18px 18px,
+    #f5f7fe;
+}
+.light .canvas rect {
+  fill: color-mix(in srgb, currentColor 20%, white);
+  stroke: color-mix(in srgb, currentColor 64%, #20304d);
+}
+.light .canvas text,
+.light .canvas [data-e] text {
+  fill: #162846;
+}
+.light .canvas .line {
+  stroke: #7a8ca6;
+}
+.light .canvas [data-e] rect {
+  fill: #eef1f9;
+}
+.light .canvas [data-e=""].lit rect,
+.light .canvas .lit rect {
+  stroke: #7756c7;
+  fill: #ece6ff;
+}
+.light .canvas .pathEdge .line,
+.light .canvas .lit .line,
+.light .canvas [data-kind="返回"] .line {
+  stroke: #00877e;
+}
+.light .canvas [data-kind="返回"] text {
+  fill: #007268;
+}
+.light .hint {
+  background: #e8edfaed;
+  color: #3d5271;
+}
+@media (min-width: 981px) and (max-width: 1200px) {
+  .top nav {
+    gap: 12px;
+    font-size: 13px;
+  }
+  .top {
+    gap: 16px;
+  }
+  .top [data-act="search"] {
+    width: auto;
+  }
+  .top [data-act="search"] kbd {
+    display: none;
+  }
+}
+@media (max-width: 865px) {
+  .files .toolbar input {
+    flex: 1 1 170px;
+  }
+  .files .ops button {
+    padding: 6px;
+  }
+  .legend button:first-of-type {
+    margin-left: 0;
+  }
+}
+@media (max-width: 640px) {
+  .flow .gtitle {
+    flex-wrap: wrap;
+    padding: 9px 11px;
+    gap: 7px;
+  }
+  .branchpick {
+    margin: 0;
+    width: 100%;
+  }
+  .branchpick select {
+    flex: 1;
+    font-size: 14px;
+    padding: 6px 10px;
+  }
+  .flow .counts {
+    margin-left: auto;
+  }
+  .stageRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 9px 10px;
+  }
+  .stageRow button {
+    font-size: 12px;
+    padding: 8px;
+    gap: 4px;
+  }
+  .stageRow em,
+  .stageRow small {
+    font-size: 11px;
+  }
+  .routeSummary {
+    font-size: 12px;
+    padding: 0 11px 9px;
+  }
+  .diagram.flow:not(:fullscreen):not(.expanded):not(.horizontal-pair) .plot {
+    height: 268px;
+  }
+  .diagram.flow[data-topic="01"]:not(:fullscreen):not(.expanded) .plot {
+    height: 428px !important;
+  }
+  .flow .toolbar,
+  .files .toolbar {
+    justify-content: flex-start;
+  }
+  .flow .ops,
+  .files .ops {
+    margin-inline: auto;
+  }
+  .flow .progress {
+    margin: 0 auto;
+  }
+  .stepstrip {
+    padding: 7px;
+  }
+  .legend {
+    padding: 8px 12px;
+    gap: 7px;
+  }
+  .files .toolbar input {
+    flex-basis: 100%;
+  }
+  .files .modes {
+    margin-inline: auto;
+  }
+}
+
+.opControls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--line);
+  padding: 13px 0;
+  margin: 20px 0;
+  font: 14px var(--mono);
+}
+.opControls span {
+  margin-right: 8px;
+  color: var(--muted);
+}
+.opControls button {
+  font-size: 14px;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.opControls select {
+  width: min(370px, 100%);
+  padding: 8px 12px;
+  background: var(--panel);
+}
+.opControls button[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--accent), transparent 38%);
+  background: var(--soft);
+  color: var(--accent);
+}
+.op-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 18px 0;
+}
+.op-summary small {
+  font: 13px var(--mono);
+  color: var(--c1);
+}
+.op-summary h2 {
+  margin: 5px 0 0;
+}
+.operation .next .opFlow {
+  color: var(--c1);
+}
+.operation .facts > div {
+  padding-block: 13px;
+}
+.opProof {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.opProof h3 {
+  font-size: 15px;
+  margin: 0 0 10px;
+}
+@media (max-width: 740px) {
+  .opProof {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .opControls span {
+    width: 100%;
+    margin-bottom: 6px;
+  }
+  .opControls button {
+    padding: 8px 12px;
+  }
+  .operation .facts {
+    padding: 4px 13px;
+  }
+  .operation .facts > div {
+    font-size: 14px;
+    gap: 6px;
+  }
+}
+
+/* 移动端不把桌面快捷键提示叠在节点上。长说明进入可换行的图例区。 */
+.diagram[data-ready="1"] .plot .hint {
+  display: none;
+}
+.diagram .legend .gesture {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+.diagram .stepstrip {
+  scrollbar-width: thin;
+}
+.diagram .stageRow button:focus-visible,
+.diagram .stepstrip button:focus-visible {
+  outline-offset: -2px;
+}
+:root.light .canvas [data-e] rect {
+  stroke: none;
+}
+:root.light .canvas [data-e].lit rect {
+  stroke: var(--accent);
+}
+aside .topicGroup > summary {
+  font-weight: 560;
+}
+aside .topicGroup > details {
+  margin-left: 9px;
+  padding-left: 6px;
+  border-left: 1px solid var(--line);
+}
+aside .topicGroup > details > summary {
+  font-size: 13px;
+}
+aside .topicGroup > details > a {
+  margin-left: 12px;
+  padding-left: 14px;
+}
+@media (max-width: 1140px) {
+  .gesture {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .branchpick select {
+    font-size: 16px;
+  }
+  .flow .stepstrip button {
+    padding: 9px 10px;
+  }
+  .diagram .legend {
+    font-size: 12px;
+  }
+  .diagram .legend button {
+    min-height: 32px;
+  }
+  .plot .canvas {
+    touch-action: none;
+  }
+}
+
+/* 四个角色采用纵向往返时，为整个请求和返回保留同屏高度。 */
+.diagram.flow[data-topic="01"]:not(.horizontal-pair):not(:fullscreen):not(.expanded) .plot {
+  height: 448px !important;
+}
+
+.casePicker .tabs {
+  position: relative;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding: 5px 2px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.casePicker .tabs a {
+  white-space: nowrap;
+}
+.fileGuide p {
+  font-size: 14px;
+}

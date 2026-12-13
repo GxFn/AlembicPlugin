@@ -1,0 +1,154 @@
+# 每一行代表一种可单独观察的条件。第一行为默认路径。阶段按边号引用，省略的阶段不执行。
+@01|请求 ask serve core|返回 result reply boundary
+search|普通检索|ask serve core result reply boundary|上行读查询，反向读候选与回执。是否采用规则由宿主决定。
+@02|宿主清单 manifest cod cla|启动进程 c1 c2 bin|共用入口 env sdk io
+codex|Codex|manifest cod c1 bin env sdk io|相对路径从插件根解析，启动器找到固定版本的运行包。
+claude|Claude Code|cla c2 bin env sdk io|宿主展开插件根占位符，两端共享入口代码，各自建立连接。
+@03|随包技能 market skills cc|项目操作 route load write inventory remove refresh|交付选择 optional export root|导出状态 pending publish
+codex|Codex 手册|market skills|清单发现文本，不会执行任何业务工具。
+refresh|刷新已有技能|route refresh|知识为空时还可能清除过期引用。
+delete|移除项目技能|route remove|只处理当前技能允许移除的来源与目标。
+list|列出技能|route inventory|核对当前有效的 skills，不代表宿主已加载。
+claude|Claude 手册|cc|从内联清单找到技能目录。
+load|加载技能|route load|按优先级查找，先读宿主目录。
+save|只保存源文|route write|未请求导出时只保存项目来源与收据。
+upsert|保存并导出|route write optional root publish|本例已授权且没有归属冲突，写入技能目标不证明客户端已经发现。
+export|已有收据导出|route export root publish|来源已经存在，单独发出导出请求。
+blocked|缺少授权|route export root pending|没有获得授权时停在导出前。
+@04|识别来源 locate shape expected|宿主分流 cc cod|技能位置 cd xd|环境声明 declared fallback
+codex|Codex 目录|locate shape expected cod xd|Codex 适配器选择 .agents/skills。
+claude|Claude 目录|locate shape expected cc cd|仅有 Claude 清单时选择 .claude/skills。
+declared|环境已声明|declared|运行时声明与适配器的选择依据要分开。
+fallback|宿主名缺省|locate shape expected fallback|未给出有效宿主名时采用清单推断的值。
+@05|启动 enter start sdk|注册连接 register connect|协议请求 list call handle|序列化 serialize pass project
+list|列出工具|enter start sdk register connect list|连接后调用列表回调。无需打开知识库。
+pass|已有完整结果|enter start sdk register connect call handle serialize pass|已封装的成功结果可直接返回。
+project|普通业务载荷|enter start sdk register connect call handle serialize project|按工具投影并构造结构化回执。
+@06|静态目录 list merge schema|本地分发 call status knowledge runtime others|执行条件 read gate wrap
+list|发现工具|list merge schema|同名声明合并。列出工具与调用工具是不同的协议请求。
+status|项目概览|call status|未指定 aspect 时走项目状态概览。
+knowledge|知识状态|call knowledge|仅核实知识是否存在。
+runtime|运行诊断|call runtime|查看运行包与宿主信息。
+read|只读 Search|call others read|走专用读取入口。
+write|已初始化写请求|call others gate wrap|数据库已存在，才进入完整容器和通用校验。
+rejected|未初始化写请求|call others gate|先返回 PROJECT_NOT_INITIALIZED，不进入通用处理器。
+@07|项目来源 env compare explicit|信任检查 missing reject scope|项目分发 current dispatch|身份与位置 identity location facts initialize
+default|默认项目|env compare current identity location facts|本次没有覆盖根，沿用可信的默认项目。
+init|确认初始化结果|env compare current identity location facts initialize|工作区模式和初始化后的身份需分别核验。
+other|切换到乙|explicit scope dispatch identity location facts|另一个根通过校验后使用专属实例，不改写默认项目。
+rejected|显式根无效|explicit reject|不会自动换到另一个目录，返回 PROJECT_ROOT_REQUIRED。
+missing|缺少默认根|env missing|没有新的覆盖根且默认位置不可信，先补充根目录。
+@08|请求类型 start lookup|启动条件 gate validation queue|执行与落盘 run fail thrown done|状态读取 read list
+completed|工作流完成|start queue run done|completed 只表示工作流返回，结果仍可能是一份简报。
+failed|工作流拒绝|start queue run fail|业务拒绝发生在记录创建后，可以查到失败信息。
+thrown|执行抛错|start queue run thrown|执行器抛错后走异常记录分支。
+invalid|参数不合法|start validation|已初始化，但参数在创建记录之前被拒绝。
+uninitialized|尚未建库|start gate|没有新作业，不应寻找 running 记录。
+get|按 ID 查询|lookup read|单独读回一条记录。没有记录会返回 NOT_FOUND。
+list|查询列表|lookup list|没有传 jobId 时按筛选条件找记录。
+@09|选择能力 read gate prime|数据与实例 route snapshot reuse write shutdown preload|服务装配 reader engine bootstrap container knowledge new drain prequery empty|使用与释放 closed use
+search|检索快照|read route snapshot reader engine closed|装配只读检索服务，查询结束后释放临时副本。
+primeEmpty|预热文本为空|prime preload empty|检索管线在文本为空时短路。
+prime|预热时有检索词|prime preload prequery|从本次读取容器取得 SearchEngine，按规则和知识分组。
+missing|数据不可用|read route|读取路径不可用时提前返回，不打开完整容器。
+new|新建写容器|gate write bootstrap container knowledge new use|用恢复条目举例，沿完整容器找到可写知识服务。
+reuse|复用同一作用域|gate reuse use|作用域一致才复用，复用本身没有业务写入含义。
+release|切换或关闭|shutdown drain|等待旧容器释放资源后再继续。
+@10|数据来源 temp graph map missing|构建范围 live build mount region|索引与挂载 refs lookup select rollup|续页 publish paged page next cancelGraph cancelMap
+graph|普通源码图|graph build paged|本例普通查询获得会话引用，随后发布可续读的页。
+cancelMap|取消地图续页|map cancelMap|保留取消后的地图上下文。
+cancelGraph|取消结构续页|graph cancelGraph|取消目标游标，停止后续读取。
+live|渐进构建|graph live publish|只在渐进提供者返回结果时发布实时续页。
+temp|未建库查结构|temp graph build|仅把内部结构索引转到临时根，项目身份仍指向真实源码。
+page|读取图续页|graph page|已有有效游标时读取同一事实会话，不从头构建。
+map|知识挂载与汇总|map mount region refs lookup select rollup|限定区域后按来源引用挂载条目，再汇总下级数量。
+direct|只看挂载|map mount region refs lookup select|关闭下级汇总，查看直接挂载。
+missing|知识不可用|missing|地图无法挂载知识。源码查询仍可独立进行。
+next|读取地图续页|map next|使用原项目上下文和有效 cursor 读页。
+@11|项目分发 recv root dispatch embed|只读装配 read parse offline open bind vector|处理器 invoke engine detail result pack|回包 ret pass project
+search|普通检索|recv root dispatch embed read parse open bind invoke engine result pack ret pass|search 调用检索引擎。处理器已经封装结果，外层按完整回执透传。
+get|按 ID 获取 · get|recv root dispatch embed read parse open bind invoke detail result pack ret pass|get 复用容器，但只查询 knowledgeService.get。命中看 found，不执行 engine.search。
+expand|展开条目 · expand|recv root dispatch embed read parse open bind invoke detail result pack ret pass|expand 沿 ID 查询。命中时额外返回 result.expanded，外层透传完整回执。
+missing|普通项目缺库|recv root dispatch embed read parse offline ret project|缺库时跳过装配和处理器。外层投影得到 ok=true、degraded，没有自动建库。
+strict|严格发布无路由|recv root dispatch embed read parse offline ret project|已有严格发布却缺少活动路由。外层投影得到 ok=false、blocked，不回退到旧库。
+vector|严格向量不可用|recv root dispatch embed read parse open vector ret project|严格向量要求不满足时在装配中失败，保留发布错误，尚未进入处理器。
+@12|工作建议 start finish decide recommend|目标与权限 snapshot engine scope preflight ref|实际检查 code inline files verify|业务结论 verdict status align
+review|明确文件|engine scope files verify verdict status|覆盖完整时仍要检查 guard.verdict，ready 可以同时有 failed。
+check|内联代码|engine scope code inline|内联调用 checkCode，不使用文件审查的覆盖判据。
+start|登记具体工作|start|建立进程内记录。
+finish|结束已有工作|finish decide recommend|本例已有可用记录，策略建议针对文件检查。
+work|工作建议运行|start finish decide recommend|这里只记录工作和给出建议。检查必须另发请求。
+skip|工作建议跳过|start finish decide|只有文档或没有文件变更时可能跳过，未调用检查工具。
+ref|恢复文件范围|engine scope ref files verify verdict status|没有显式范围且 workRef 可用时，才读取记录的文件。
+align|核对预热材料|engine scope files verify verdict status align|有效 primeRef 增加对齐观察，不修改文件结论。
+blocked|无有效范围|engine scope preflight|范围不足时不会默认扫描全项目。
+missing|知识不可用|snapshot|普通缺库跳过检查，严格发布无活动路由时保留错误。
+@13|草案 draft facts author removed|确认 confirm validate choice|选择入口 generation rescan|阶段复核 gate regate check
+draft|草案|draft author|返回候选范围后由宿主补充证据和选择。
+retired|已移除的 get|removed|返回 PLAN_GET_REMOVED，改为起草和确认。
+certified|认证草案|draft facts author|此处可能建立认证会话，不等于生产已经开始。
+confirm|仅确认|confirm validate choice|返回 planSelection，宿主决定是否继续。
+bootstrap|确认后冷启动|confirm validate choice generation gate check|宿主另发 coldStart 的生成请求。
+rescan|确认后重扫|confirm validate choice rescan regate check|选择与外层阶段必须一致。模块重扫需特别核对。
+@14|生成方式 full inc protect|项目分析 source clean empty|会话与简报 session reuse brief|另发提交 author submit quality
+full|完整生成|full source clean session reuse brief|收到简报后由宿主分析，这里尚未提交知识。
+protect|已有知识受保护|full protect|要求先确认重建，停止当前流程。
+empty|没有分析目标|full source clean empty|空项目应按返回指引处理。
+incremental|增量生成|inc|选择增量分支后转到重扫专题。
+submit|简报后提交|author submit quality|宿主另外发起维度提交，需核对来源与片段。
+@15|输入与内容 limit style evidence|证据检查 bound valid standalone|生产与刷新 write ready fresh|批次结果 count blocked pending reject
+created|维度提交成功|limit style evidence bound valid write ready fresh count|通过会话校验后才创建或暂存。检索材料 ready 不代表已发布。
+independent|独立提交|limit style evidence standalone write ready fresh count|不要求会话的独立条目仍受内容与内核校验约束。
+mismatch|片段不符|limit style evidence bound|会话证据检查未通过，未进入生产网关。
+blocked|只有阻塞项|limit style evidence standalone write fresh count blocked|没有新增 ID。检查 blockedItems 的具体原因。
+pending|新增且需复核|limit style evidence bound valid write ready fresh count pending|出现语义歧义时检查下一步建议，不能据此自动合并。
+rejected|全数拒绝|limit style evidence standalone write fresh count reject|INCOMPLETE_SUBMISSION 走专用错误结构，字段与常规批次不同。
+@16|会话定位 enter missing recover|证据与预检 verify waive release cert|标记与质量 bind mark failed|进度与同步 checkpoint end skill
+done|完成最后一维|enter recover verify cert bind mark checkpoint end skill|确认进度，再看知识技能同步回执。
+more|仍有其他维度|enter recover verify cert bind mark checkpoint|本维完成不触发整轮收尾。
+waiver|有依据的耗尽|enter recover verify waive cert bind mark checkpoint|数量例外不豁免其他质量要求。
+missing|会话不存在|enter missing|不能拿另一项目的 ID 替代。
+release|数量仍不足|enter recover verify release|满足释放条件时尝试释放会话，先核对实际状态。
+failed|质量校验失败|enter recover verify cert bind mark failed|标记可能已经写入。失败不会继续本轮的最终同步。
+@17|重扫范围 scan prepare brief|继续条件 stop retained active|裁决旧知识 decide change gone deferred keep|处理新候选 ask keepNew merge deprecate reject
+rescan|重扫有任务|scan prepare brief active|已有待分析维度时，宿主继续核对源码。
+retained|无任务但保留会话|scan prepare brief stop retained|会话仍在，不能推出还有待产出任务。
+change|提出更新|decide change|只证明请求了演化，不保证更新已应用。
+gone|确认废弃|decide gone|需核实网关是否立即执行。
+deferred|仅生成废弃提案|decide gone deferred|废弃计数也可能增加，要核对实际条目。
+keep|仍然有效|decide keep|skipReason=still_valid 会刷新核验。
+independent|保留新条目|ask keepNew|确定两条知识可以独立存在。
+merge|合并新条目|ask merge deprecate|先改目标再申请废弃新条目，分两次核对结果。
+reject|拒绝新条目|ask reject|仅请求废弃新条目。
+@18|来源 cancel race|异步处理 signal deadline timeout report|其他情况 sync snapshot
+timeout|等待超时|race deadline timeout report|清理等待有上限，超时不能证明写入回滚。
+cancel|宿主取消|cancel signal report|响应取消的工作可以带回取消错误。
+stall|主线程停摆|sync|看门狗观察整个进程，与异步请求时限不同。
+retry|快照变化|snapshot|只重试快照读取，不重放写请求。
+@19|处理入口 input parse invalid self|失败详情 redact|回执 project wire ready|清理 clean erase
+standard|普通业务成功|input parse project wire|按工具名投影，再构造公开结构。
+erase|确认删除作业|erase|删除当前项目 jobs 目录。这张图只展示调用条件。
+invalid|通用参数错误|input invalid redact|校验错误进入标准失败处理。
+read|只读校验错误|self|专用读取有独立的错误分类。
+pass|已经封装的结果|ready|合规结果直接返回，不再重复投影。
+clean|清理预览|clean|未确认时只返回目标，不执行删除。
+@20|构建身份 choose compile|检查范围 shared shell gate|是否准备 skip stage|发布结果 existing publish
+publish|准备并尝试发布|choose compile gate stage publish|确认准备步骤成功，版本查询未成功后才尝试发布。
+skip|跳过准备|choose compile gate skip|正式包发布步骤未运行。
+existing|同版本已存在|choose compile gate stage existing|沿用登记版本，不会覆盖旧包。
+assets|共享检查|shared shell|这两项独立比较不同的共享范围。
+@21|运行包 bundle|缓存选择 plan pin|探测与锁 hit offline miss probe reuse|安装与启动 install check start
+hit|有效缓存|plan pin hit start|先探测选中目录，命中时直接执行入口。
+offline|离线且未命中|plan pin offline|未申请安装锁，报告离线不可用。
+reuse|等待后命中|plan pin miss probe reuse start|另一进程已完成安装，复用其结果。
+install|首次安装|plan pin miss probe install check start|安装后仍要检查入口和版本。
+bundle|打包阶段|bundle|这是构建阶段的动作，不在用户启动时执行。
+@22|源码 source life|工作区构建 dist manifest entry gate|安装样本 cache tier|宿主观察 observed
+compare|四份独立证据|source dist cache tier observed|对照声明、制品和会话，不能把名称集合当成进程归属证明。
+life|生命周期动作|source life|看到名称不等于能发布条目。
+gate|来源检查|manifest entry gate|提交、目录与入口字节都需要核对。
+@23|启动准备 dry fake|独立包 install worker|解包测试 pack stdio tools|业务断言 call symbol
+stdio|实际 stdio 测试|pack stdio tools call symbol|协议测试直启解包入口，未从市场在线安装。
+dry|只看计划|dry|仅验证启动计划，未建立连接。
+fake|启动探针|fake|使用临时 npm 与模拟入口。
+worker|包内分析|install worker|运行 Core 分析会话，未启动真正的 MCP 客户端。

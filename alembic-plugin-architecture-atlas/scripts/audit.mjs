@@ -124,6 +124,7 @@ const flowIndex = new Map(docs.flatMap((d) => d.flow.map((e) => [e.id, e])));
 const known = new Set([
   ...pages.map((p) => p.route),
   'home',
+  'journeys',
   'topics',
   'tools',
   'cases',
@@ -184,7 +185,25 @@ function structure() {
             `时序步骤链接无效 ${step}`,
           );
         }
+        const branch = params.get('branch');
         const edge = params.get('edge');
+        if (branch) {
+          const d = docs.find((d) => `flow/${d.id}` === route);
+          assert(
+            d?.routes.some((p) => p.key === branch && (!edge || p.ids.includes(edge))),
+            `情境指向互斥分支 ${link}`,
+          );
+        }
+        if (route.startsWith('tools/')) {
+          const t = tools.find((t) => route === `tools/${t.name}`);
+          const v = params.get(t.field);
+          if (v) {
+            assert(
+              t.operations.some((o) => o.key === v),
+              `无效操作链接 ${link}`,
+            );
+          }
+        }
         if (edge) {
           assert(
             diagramRows.some((d) => d.route === route && d.ids.includes(edge)),
@@ -312,6 +331,27 @@ const table = (labels, values) =>
   `${[`|${labels.join('|')}|`, `|${labels.map(() => '---').join('|')}|`, ...values.map((v) => `|${v.join('|')}|`)].join('\n')}\n`;
 const record = {
   'plans/documents.json': catalog,
+  'plans/coverage.json': extra.coverage,
+  'plans/paths.json': docs.map((d) => ({
+    topic: d.id,
+    stages: d.stages,
+    paths: d.routes,
+    entryIds: d.entryIds,
+    conditions: d.conditions,
+  })),
+  'plans/operations.md': `# 操作与证据路径\n\n按每个操作单独查阅默认值、效果和断言依据。\n\n${table(
+    ['工具', '字段', '选项', '实际处理函数', '条件与边', '证据范围'],
+    tools.flatMap((t) =>
+      t.operations.map((o) => [
+        t.name,
+        t.field,
+        o.key,
+        `${o.target.path}:${o.target.line} ${o.handler}`,
+        `${o.branch} / ${o.edge}`,
+        o.bound,
+      ]),
+    ),
+  )}`,
   'plans/contracts.json': tools,
   'plans/assertions.md': `# 按图中关系复核断言\n\n直接与间接描述断言范围。本次仅阅读产品测试源代码。未列的关系只绑定源码。\n\n${table(
     ['关系', '范围', '核对结论', '断言'],
@@ -321,7 +361,7 @@ const record = {
   )}`,
   'plans/relations.json': docs.flatMap((d) => d.flow).concat(journeys.flatMap((j) => j.items)),
   'plans/diagrams.json': diagramRows,
-  'plans/review.md': `# 逐图审阅台账\n\n编号可用于站内检索。文件图使用同一 AST 索引。交接边只证明图注明的那类关系。直接、间接及未覆盖的范围须结合下方测试与各边说明阅读。\n\n${table(
+  'plans/review.md': `# 逐图审阅台账\n\n共 ${extra.coverage.total} 条专题关系，${extra.coverage.direct} 条直接断言，${extra.coverage.indirect} 条间接证据，${extra.coverage.sourceOnly} 条仅源码。关联断言的关系共 ${extra.coverage.linked} 条。\n\n编号可用于站内检索。文件图使用同一 AST 索引。交接边只证明图注明的那类关系。直接、间接及未覆盖的范围须结合下方测试与各边说明阅读。\n\n${table(
     ['路由', '问题', '默认 / 总关系', '指纹前缀', '相关测试文件'],
     diagramRows.map((d) => [
       `\u0060#/${d.route}\u0060`,
@@ -378,6 +418,13 @@ if (action === 'all' || action === 'diagrams') {
     '阅读器或内容变化，请重新运行 npm run browser 并查看截图',
   );
   assert.equal(receipt.baseline, baseline.commit);
+  assert.equal(receipt.offline.hash, sha(readFileSync('static/AlembicPlugin-Atlas.html')));
+  assert(receipt.offline.passed && receipt.offline.externalRequests === 0, '便携文件离线回跳未通过');
+  same(receipt.coverage, extra.coverage, '浏览器与台账的证据统计');
+  for (const [file, hash] of Object.entries(receipt.compare)) {
+    assert(/^[a-z0-9_-]+\.png$/.test(file));
+    assert.equal(sha(readFileSync(`proof/compare/${file}`)), hash, `对照截图不一致 ${file}`);
+  }
   assert.equal(receipt.runs.length, sizes.length);
   for (const wh of sizes) {
     const key = pageKey(...wh);
@@ -387,6 +434,37 @@ if (action === 'all' || action === 'diagrams') {
         run.diagrams.length === diagramRows.length &&
         receipt.actions.some((a) => a.startsWith(key)),
     );
+    for (const label of [
+      'ledger',
+      'flow-11',
+      'files-07',
+      'flow-01',
+      'tools-alembic_search',
+      'tools-alembic_work',
+      'tools-alembic_job',
+    ]) {
+      for (const state of ['before', 'after']) {
+        assert(receipt.compare[`${state}-${label}-${key}.png`], `对照图缺失 ${label} ${key}`);
+      }
+    }
+    const checked = run.reading;
+    assert.deepEqual(checked.modes, ['dark', 'light']);
+    for (const trial of checked.ledger) {
+      assert.deepEqual(
+        trial.visited,
+        journeys.map((j) => j.id),
+      );
+    }
+    assert.equal(
+      checked.operations,
+      tools.reduce((n, t) => n + t.operations.length, 0),
+    );
+    assert.equal(
+      checked.branches,
+      docs.reduce((n, d) => n + d.routes.length, 0),
+    );
+    assert.equal(checked.returned.length, docs.length * 2 + 4);
+    assert.equal(checked.examples.length, 2);
     for (const diagram of diagramRows) {
       const r = run.diagrams.find((d) => d.route === diagram.route);
       assert(
@@ -400,7 +478,13 @@ if (action === 'all' || action === 'diagrams') {
         `${diagram.route} ${key}`,
       );
       if (r.nodes) {
-        assert(r.visible >= 1 && r.arrows === diagram.displayed && r.mismatched === 0);
+        assert(
+          r.inside === r.nodes &&
+            r.inside >= 2 &&
+            r.arrows >= 1 &&
+            r.expanded === diagram.displayed &&
+            r.mismatched === 0,
+        );
         if (diagram.route === 'flow/01') {
           assert.equal(r.visible, r.nodes, '检索职责图需在初始位置显示全部角色');
         }

@@ -1,0 +1,128 @@
+{
+  "10": [
+    "lib/host-runtime/mcp/host/read-only-graph-executor.ts",
+    "lib/host-runtime/mcp/handlers/structure.ts",
+    "lib/host-runtime/mcp/handlers/recipe-map.ts"
+  ],
+  "11": [
+    "lib/host-runtime/mcp/HostMcpServer.ts",
+    "lib/host-runtime/mcp/host/embedded-executor.ts",
+    "lib/host-runtime/mcp/host/read-only-search-executor.ts"
+  ],
+  "12": [
+    "lib/host-runtime/mcp/host/read-only-code-guard-executor.ts",
+    "lib/repository/guard/ReadOnlyCodeGuardServices.ts",
+    "lib/host-runtime/mcp/handlers/agent-public-tools.ts"
+  ],
+  "13": [
+    "lib/host-runtime/mcp/McpServer.ts",
+    "lib/host-runtime/mcp/handlers/tool-router.ts",
+    "lib/recipe-pipeline/plan/plan-tool.ts"
+  ],
+  "14": [
+    "lib/host-runtime/mcp/McpServer.ts",
+    "lib/host-runtime/mcp/handlers/host-agent/generate.ts",
+    "lib/recipe-pipeline/generate/generate-workflow.ts"
+  ],
+  "15": [
+    "lib/host-runtime/mcp/McpServer.ts",
+    "lib/host-runtime/mcp/handlers/tool-router.ts",
+    "lib/host-runtime/mcp/handlers/recipe-content-quality-gate.ts",
+    "lib/recipe-pipeline/curate/recipe-evidence-gate.ts"
+  ],
+  "16": [
+    "lib/host-runtime/mcp/handlers/host-agent/dimension-completion.ts",
+    "lib/recipe-pipeline/generate/dimension-completion.ts",
+    "lib/recipe-pipeline/curate/recipe-evidence-gate.ts",
+    "lib/recipe-pipeline/generate/completeness-critic.ts"
+  ],
+  "17": [
+    "lib/host-runtime/mcp/McpServer.ts",
+    "lib/host-runtime/mcp/handlers/host-agent/rescan.ts",
+    "lib/host-runtime/mcp/handlers/host-agent/evolve.ts",
+    "lib/host-runtime/mcp/handlers/consolidate.ts"
+  ],
+  "18": [
+    "lib/host-runtime/mcp/HostMcpServer.ts",
+    "lib/host-runtime/mcp/tool-call-deadline.ts",
+    "lib/host-runtime/mcp/EventLoopWatchdog.ts",
+    "lib/host-runtime/mcp/host/embedded-executor.ts"
+  ],
+  "19": [
+    "lib/host-runtime/mcp/HostMcpServer.ts",
+    "lib/host-runtime/mcp/host/embedded-executor.ts",
+    "lib/host-runtime/mcp/errorHandler.ts"
+  ],
+  "20": [
+    "scripts/build-core.mjs",
+    "scripts/postbuild.mjs",
+    "scripts/local-source-paths.mjs",
+    "scripts/lib/runtime-pack-freshness.mjs"
+  ],
+  "21": [
+    "plugins/alembic-codex/bin/alembic-start.mjs",
+    "plugins/alembic-claude-code/bin/alembic-start.mjs",
+    "node:child_process",
+    "node:path"
+  ],
+  "22": [
+    "scripts/check-runtime-pack-freshness.mjs",
+    "scripts/lib/runtime-pack-freshness.mjs",
+    "scripts/local-source-paths.mjs"
+  ],
+  "23": [
+    "scripts/smoke-codex-plugin.mjs",
+    "node:child_process",
+    "@modelcontextprotocol/sdk/client/stdio.js",
+    "@modelcontextprotocol/sdk/client/index.js"
+  ],
+  "01": [
+    "lib/host-runtime/mcp/HostMcpServer.ts",
+    "lib/host-runtime/mcp/host/embedded-executor.ts",
+    "lib/host-runtime/mcp/host/read-only-search-executor.ts"
+  ],
+  "02": [
+    "bin/host-mcp.ts",
+    "lib/host-runtime/index.ts",
+    "lib/host-runtime/host-adapter/resolveHostAdapter.ts"
+  ],
+  "03": [
+    "lib/host-runtime/mcp/McpServer.ts",
+    "lib/host-runtime/mcp/handlers/tool-router.ts",
+    "lib/host-runtime/mcp/handlers/skill.ts"
+  ],
+  "04": [
+    "lib/host-runtime/index.ts",
+    "lib/host-runtime/host-adapter/resolveHostAdapter.ts",
+    "lib/host-runtime/host-adapter/ClaudeCodeHostAdapter.ts",
+    "lib/host-runtime/host-adapter/CodexHostAdapter.ts"
+  ],
+  "05": [
+    "bin/host-mcp.ts",
+    "lib/host-runtime/mcp/HostMcpServer.ts",
+    "lib/host-runtime/mcp/host/tool-catalog.ts"
+  ],
+  "06": [
+    "lib/host-runtime/mcp/HostMcpServer.ts",
+    "lib/host-runtime/mcp/host/tool-catalog.ts",
+    "lib/host-runtime/mcp/host/local-tool-catalog.ts",
+    "lib/host-runtime/mcp/tools.ts"
+  ],
+  "07": [
+    "lib/host-runtime/mcp/HostMcpServer.ts",
+    "lib/host-runtime/index.ts",
+    "lib/host-runtime/context/ProjectRootResolver.ts",
+    "lib/host-runtime/context/ProjectRuntimeContext.ts"
+  ],
+  "08": [
+    "lib/host-runtime/mcp/HostMcpServer.ts",
+    "lib/host-runtime/jobs/PluginJobStore.ts",
+    "lib/host-runtime/mcp/host/local-tool-dispatcher.ts",
+    "lib/host-runtime/mcp/host/embedded-executor.ts"
+  ],
+  "09": [
+    "lib/host-runtime/mcp/host/embedded-executor.ts",
+    "lib/host-runtime/mcp/host/read-only-search-executor.ts",
+    "lib/host-runtime/mcp/McpServer.ts"
+  ]
+}

@@ -2,6 +2,7 @@ import { copyFileSync, mkdirSync } from 'node:fs';
 import { build } from 'esbuild';
 import { baseline, defs, documents, edges, files } from './compile.mjs';
 import { save, source, topics } from './inventory.mjs';
+import { portable } from './portable.mjs';
 import { clean } from './privacy.mjs';
 
 mkdirSync('dist', { recursive: true });
@@ -62,4 +63,5 @@ await build({
   outfile: 'dist/main.js',
   minify: true,
 });
+portable();
 console.log(`${docs.length} topics · ${edges.length} imports · dist/`);

@@ -1,6 +1,7 @@
 import { strict as assert } from 'node:assert';
 import { assertion, cite, defs, documents, edges, meta, pathOf, registry } from './compile.mjs';
 import { read, source } from './inventory.mjs';
+import { operationsFor } from './operations.mjs';
 
 const rows = (file) =>
   read(`maps/${file}.txt`)
@@ -110,6 +111,8 @@ export function tools() {
         refs.push(cite(candidate.from, candidate.line));
         labels.push(responsibilities[6]);
       }
+      const { field, operations } = operationsFor(name, schema);
+      const opPaths = operations.flatMap((op) => [op.target, ...op.refs].map((site) => site.path));
       const metadata = meta(
         name,
         'MCP 合同',
@@ -117,15 +120,18 @@ export function tools() {
         refs
           .map((r) => r.path)
           .concat([
+            ...opPaths,
             pathOf('tool-catalog'),
             pathOf('HostMcpServer'),
             pathOf('PluginToolSurfaceCatalog'),
             pathOf('skillDoc'),
           ]),
-        [sample.path],
+        [sample.path, ...operations.flatMap((op) => op.samples.map((s) => s.path))],
         [decl.file, pathOf(output)],
       );
       return {
+        field,
+        operations,
         hosts: ['Codex', 'Claude Code'],
         name,
         topic,
@@ -156,7 +162,7 @@ export function extras() {
     flow = docs.flatMap((d) => d.flow);
   const observations = JSON.parse(read('plans/observed.json')),
     artifacts = JSON.parse(read('plans/artifacts.json'));
-  const cases = rows('cases').map(([id, title, condition, result, link, test]) => {
+  const cases = rows('cases').map(([id, title, condition, result, link, test, branch]) => {
     const edge = `R-${link}`,
       topic = link.slice(0, 2);
     assert(
@@ -164,10 +170,15 @@ export function extras() {
       edge,
     );
     const check = assertion(test);
+    assert(
+      docs.find((d) => d.id === topic).routes.some((p) => p.key === branch && p.ids.includes(edge)),
+      `情境路径不符 ${id}`,
+    );
     return {
       id,
       title,
       condition,
+      branch,
       result,
       topic,
       edge,
@@ -258,7 +269,12 @@ export function extras() {
       ),
     };
   });
-  return { tools: tools(), cases, journeys, guides, observed: observations, artifacts };
+  const direct = flow.filter((e) => e.level === '直接断言').length;
+  const indirect = flow.filter((e) => e.level === '间接断言').length;
+  const linked = flow.filter((e) => e.check).length;
+  assert.equal(linked, direct + indirect);
+  const coverage = { total: flow.length, direct, indirect, linked, sourceOnly: flow.length - linked };
+  return { tools: tools(), cases, journeys, guides, observed: observations, artifacts, coverage };
 }
 if (import.meta.main) {
   console.log(tools().map((t) => t.name));

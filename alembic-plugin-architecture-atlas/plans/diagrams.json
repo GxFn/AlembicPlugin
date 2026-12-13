@@ -530,9 +530,12 @@
       "R-03-export",
       "R-03-root",
       "R-03-pending",
-      "R-03-publish"
+      "R-03-publish",
+      "R-03-inventory",
+      "R-03-remove",
+      "R-03-refresh"
     ],
-    "displayed": 11
+    "displayed": 14
   },
   {
     "route": "files/03",
@@ -1350,13 +1353,14 @@
       "testPaths": [
         "test/unit/DeferredRequestRootBootstrap.test.ts",
         "test/unit/FixHostShellExplicitProjectRoot.test.ts",
-        "test/unit/IndependentMcpProjectLocation.test.ts"
+        "test/unit/IndependentMcpProjectLocation.test.ts",
+        "test/unit/FixFollowupHostJobSuccess.test.ts"
       ],
       "refreshTriggers": [
         "入口、合同、消费者或断言变更",
         "宿主资产或包身份变化"
       ],
-      "sourceFingerprint": "c4bf3a694c3e4690e14a7d3cfbef9247fa629184fdae6cd4ad2db2a1512f541d"
+      "sourceFingerprint": "57c6523b6cb182e76b9385ae8027cfdbffeca259b9262b61ef777008c732bb69"
     },
     "ids": [
       "R-07-env",
@@ -1369,9 +1373,10 @@
       "R-07-current",
       "R-07-identity",
       "R-07-location",
-      "R-07-facts"
+      "R-07-facts",
+      "R-07-initialize"
     ],
-    "displayed": 11
+    "displayed": 12
   },
   {
     "route": "files/07",
@@ -1427,13 +1432,14 @@
       "testPaths": [
         "test/unit/DeferredRequestRootBootstrap.test.ts",
         "test/unit/FixHostShellExplicitProjectRoot.test.ts",
-        "test/unit/IndependentMcpProjectLocation.test.ts"
+        "test/unit/IndependentMcpProjectLocation.test.ts",
+        "test/unit/FixFollowupHostJobSuccess.test.ts"
       ],
       "refreshTriggers": [
         "入口、合同、消费者或断言变更",
         "宿主资产或包身份变化"
       ],
-      "sourceFingerprint": "066f47f471cfe0db942643da4f2d117e79a9222f88ff8a73cb755e3c24306477"
+      "sourceFingerprint": "17ac16df30671fe8e190c906469fc020bbf61d0da95c1df55b6ad2197c80e50a"
     },
     "ids": [
       "I-61f03935b9",
@@ -1735,6 +1741,8 @@
         "lib/injection/modules/KnowledgeModule.ts",
         "lib/host-runtime/mcp/handlers/knowledge.ts",
         "lib/injection/modules/KnowledgeEvolutionModule.ts",
+        "lib/host-runtime/mcp/host/read-only-prime-executor.ts",
+        "lib/service/task/PrimeSearchPipeline.ts",
         "lib/infrastructure/audit/AuditLogger.ts",
         "lib/infrastructure/audit/AuditStore.ts",
         "lib/infrastructure/config/AppConfigLoader.ts",
@@ -1764,7 +1772,6 @@
         "lib/host-runtime/mcp/host/project-root.ts",
         "lib/host-runtime/mcp/host/read-only-code-guard-executor.ts",
         "lib/host-runtime/mcp/host/read-only-graph-executor.ts",
-        "lib/host-runtime/mcp/host/read-only-prime-executor.ts",
         "lib/host-runtime/mcp/host/read-only-recipe-map-executor.ts",
         "lib/host-runtime/mcp/host/results.ts",
         "lib/host-runtime/mcp/host/staging-access-sweep.ts",
@@ -1795,13 +1802,14 @@
         "test/unit/StrictPublicFiveToolCompatibility.test.ts",
         "test/unit/ReadOnlySearchFingerprint.test.ts",
         "test/unit/FixHostShellUninitializedProject.test.ts",
-        "test/unit/ServiceContainerShutdown.test.ts"
+        "test/unit/ServiceContainerShutdown.test.ts",
+        "test/unit/SearchPrimeCandidateParity.test.ts"
       ],
       "refreshTriggers": [
         "入口、合同、消费者或断言变更",
         "宿主资产或包身份变化"
       ],
-      "sourceFingerprint": "59781038c54e4ae989b23ddb4524409fa8fe3057c6c591348f5b42ffe2511574"
+      "sourceFingerprint": "4fff9b650605fefc853d660987a16241f51fee881b333a12877578637805eb59"
     },
     "ids": [
       "R-09-read",
@@ -1819,9 +1827,13 @@
       "R-09-new",
       "R-09-use",
       "R-09-shutdown",
-      "R-09-drain"
+      "R-09-drain",
+      "R-09-prime",
+      "R-09-preload",
+      "R-09-prequery",
+      "R-09-empty"
     ],
-    "displayed": 16
+    "displayed": 20
   },
   {
     "route": "files/09",
@@ -1904,13 +1916,14 @@
         "test/unit/StrictPublicFiveToolCompatibility.test.ts",
         "test/unit/ReadOnlySearchFingerprint.test.ts",
         "test/unit/FixHostShellUninitializedProject.test.ts",
-        "test/unit/ServiceContainerShutdown.test.ts"
+        "test/unit/ServiceContainerShutdown.test.ts",
+        "test/unit/SearchPrimeCandidateParity.test.ts"
       ],
       "refreshTriggers": [
         "入口、合同、消费者或断言变更",
         "宿主资产或包身份变化"
       ],
-      "sourceFingerprint": "dad623900167ea592a27499128f7c560769211776f4c71e11c1c59b8f5a2f8da"
+      "sourceFingerprint": "14a121abae894e5e5b55a7a1c16a86a23f2bc1bf513a70c7f77cb491abfbb124"
     },
     "ids": [
       "I-0c92db6df0",
@@ -2091,9 +2104,11 @@
       "R-10-lookup",
       "R-10-select",
       "R-10-rollup",
-      "R-10-next"
+      "R-10-next",
+      "R-10-cancelGraph",
+      "R-10-cancelMap"
     ],
-    "displayed": 16
+    "displayed": 18
   },
   {
     "route": "files/10",
@@ -2236,10 +2251,12 @@
       "verifiedAt": "2026-12-12",
       "baselineCommit": "7bcae635c20ff18cce41d462e2f472e429bb2e01",
       "sourcePaths": [
+        "lib/host-runtime/mcp/handlers/search.ts",
+        "lib/host-runtime/mcp/host/knowledge-unavailable-result.ts",
+        "lib/host-runtime/mcp/knowledge-context-tools/search-output.ts",
         "lib/host-runtime/mcp/HostMcpServer.ts",
         "lib/host-runtime/mcp/host/embedded-executor.ts",
         "lib/host-runtime/mcp/host/read-only-search-executor.ts",
-        "lib/host-runtime/mcp/handlers/search.ts",
         "lib/host-runtime/mcp/host/read-only-search-snapshot.ts",
         "lib/host-runtime/mcp/output-contract.ts",
         "lib/service/project-knowledge-context/index.ts",
@@ -2247,7 +2264,6 @@
         "lib/service/project-knowledge-context/contracts/AlembicSearchOutput.ts",
         "lib/host-runtime/mcp/host/read-only-prime-executor.ts",
         "lib/service/task/PrimeSearchPipeline.ts",
-        "lib/host-runtime/mcp/knowledge-context-tools/search-output.ts",
         "lib/service/task/host-turn-meta.ts",
         "lib/cli/SetupService.ts",
         "lib/shared/package-assets.ts",
@@ -2279,7 +2295,6 @@
         "lib/host-runtime/mcp/host/staging-access-sweep.ts",
         "lib/repository/recipe-map/ReadOnlyRecipeMapServices.ts",
         "lib/host-runtime/mcp/handlers/agent-public-tools.ts",
-        "lib/host-runtime/mcp/host/knowledge-unavailable-result.ts",
         "lib/host-runtime/mcp/host/public-knowledge-read-route.ts",
         "lib/recipe-pipeline/vector/LocalEmbedding.ts",
         "lib/repository/search/ReadOnlySearchServices.ts",
@@ -2310,13 +2325,15 @@
         "test/unit/SearchOutputDetach.test.ts",
         "test/unit/SearchPrimeCandidateParity.test.ts",
         "test/unit/StrictPublicFiveToolCompatibility.test.ts",
-        "test/unit/FixResidualReadOnlyValidation.test.ts"
+        "test/unit/FixResidualReadOnlyValidation.test.ts",
+        "test/unit/IndependentMcpProjectLocation.test.ts",
+        "test/unit/StrictPublicationErrorTransport.test.ts"
       ],
       "refreshTriggers": [
         "入口、合同、消费者或断言变更",
         "宿主资产或包身份变化"
       ],
-      "sourceFingerprint": "8ac7cdfce330f56cf16ea39651ae840a6f366be3bb33e8deaa4a7ec68f7ea39e"
+      "sourceFingerprint": "d2488552bf50dca6711434c764c042816e2291b73d20ea778b35e6c69997ca42"
     },
     "ids": [
       "R-11-recv",
@@ -2818,9 +2835,10 @@
       "R-13-rescan",
       "R-13-gate",
       "R-13-regate",
-      "R-13-check"
+      "R-13-check",
+      "R-13-removed"
     ],
-    "displayed": 11
+    "displayed": 12
   },
   {
     "route": "files/13",
@@ -4235,9 +4253,10 @@
       "R-19-project",
       "R-19-wire",
       "R-19-ready",
-      "R-19-clean"
+      "R-19-clean",
+      "R-19-erase"
     ],
-    "displayed": 9
+    "displayed": 10
   },
   {
     "route": "files/19",
@@ -4991,6 +5010,8 @@
         "test/unit/SearchPrimeCandidateParity.test.ts",
         "test/unit/StrictPublicFiveToolCompatibility.test.ts",
         "test/unit/FixResidualReadOnlyValidation.test.ts",
+        "test/unit/IndependentMcpProjectLocation.test.ts",
+        "test/unit/StrictPublicationErrorTransport.test.ts",
         "test/unit/ModuleServiceHostManagedBoundary.test.ts",
         "test/unit/CodexSkillGuidance.test.ts",
         "test/unit/FixHostShellUninitializedProject.test.ts",
@@ -5005,7 +5026,7 @@
         "入口、合同、消费者或断言变更",
         "宿主资产或包身份变化"
       ],
-      "sourceFingerprint": "9c6476a57411107242825deae626ec9c97161bf851508ad49627d0ef2996c710"
+      "sourceFingerprint": "b6dc34177feb7d0972d6c6e58a26fffaba4989e6faa838938e43a48b3932cab0"
     },
     "ids": [
       "J-B-intent",

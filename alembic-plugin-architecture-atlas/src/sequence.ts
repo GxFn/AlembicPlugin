@@ -1,4 +1,5 @@
 import { all, btn, icon, type Journey, proof, q } from './model';
+import { setReading } from './reading';
 export function shell(j: Journey) {
   return `<section class="diagram sequence" aria-label="${j.title}交接时序" tabindex="0"><div class="gtitle">${icon('Route')}<b>${j.id} · ${j.title}</b><span class="badge counts"></span></div><div class="toolbar">
  ${btn('prev', '上一步', 'ArrowLeft') + btn('next', '下一步', 'ArrowRight')}<div class="modes">${btn('reading', '阅读', '', '阅读') + btn('whole', '全图', '', '全图')}</div>
@@ -10,17 +11,26 @@ export function sequence(j: Journey) {
     root = q('.sequence'),
     box = q('.seqbox');
   const initial = new URLSearchParams(location.hash.split('?')[1]).get('step');
+  const opts = new URLSearchParams(location.hash.split('?')[1]);
+  let mounted = false;
   let step = Math.max(
       0,
       j.items.findIndex((s) => s.id === initial),
     ),
-    scale = 1,
-    whole = false;
+    scale = Math.min(2.4, Math.max(0.55, Number(opts.get('scale')) || 1)),
+    whole = opts.get('whole') === '1';
   const x = (s: string) => 95 + actors.indexOf(s) * 174;
   const w = actors.length * 174 + 16,
     h = j.items.length * 61 + 67;
   function draw() {
     const current = j.items[step];
+    if (mounted) {
+      setReading({
+        step: current.id,
+        whole: whole ? '1' : '',
+        scale: scale === 1 ? '' : String(scale),
+      });
+    }
     root.dataset.anchor = `step=${current.id}`;
     q('.counts').textContent = `${step + 1} / ${j.items.length}`;
     all('.modes button', root).forEach((b, i) => b.classList.toggle('active', Boolean(i) === whole));
@@ -114,7 +124,9 @@ export function sequence(j: Journey) {
       draw();
     }
   });
+  last = box.clientWidth;
   ro.observe(box);
   draw();
+  mounted = true;
   return () => ro.disconnect();
 }

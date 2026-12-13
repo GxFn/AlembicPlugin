@@ -28,6 +28,14 @@ try {
         item.id,
       );
       const graph = page.locator(view === 'journey' ? '.seqbox' : '.plot');
+      if (view === 'files' && (await page.locator('[data-expand=topic]').count())) {
+        await page.locator('[data-expand=topic]').click();
+        await page.waitForSelector('.diagram[data-ready="1"]');
+      }
+      if (view === 'flow') {
+        await page.locator('[data-act=mode1]').click();
+        await page.waitForSelector('.diagram[data-ready="1"]');
+      }
       if (view !== 'journey') {
         await page.locator('[data-act="fit"]').click();
       }
@@ -42,7 +50,11 @@ try {
       }
     }
   }
+  // 先等待页面及其 ELK Worker 退出，避免最后一张截图的页面还持有传输。
+  await Promise.all([page.close(),sheet.close()]);
+  console.log(`已生成 ${db.docs.length * 2+db.journeys.length} 幅图的五张缩览`);
 } finally {
-  await browser.close();
   server.close();
+  server.closeAllConnections();
+  await browser.close();
 }

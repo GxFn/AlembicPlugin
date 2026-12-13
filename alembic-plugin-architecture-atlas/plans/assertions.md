@@ -18,6 +18,8 @@
 |R-03-root|直接断言|Claude Code 的技能根包含 .claude/skills。|test/unit/ClaudeCodeHostAdapter.test.ts:95|
 |R-03-pending|直接断言|未获授权的导出仍是 pending，不能据此认定宿主技能文件已写入。|test/unit/ProjectSkillDelivery.test.ts:42|
 |R-03-publish|直接断言|测试验证受管目标是符号链接。它没有检查外部客户端是否发现该技能。|test/unit/ProjectSkillDelivery.test.ts:73|
+|R-03-remove|直接断言|删除测试核对操作返回成功，再复核受管文件。|test/unit/ProjectSkillService.test.ts:374|
+|R-03-refresh|直接断言|Claude 样本检查目标链接指向源文件。|test/unit/ProjectSkillService.test.ts:193|
 |R-04-shape|间接断言|测试核对无显式环境覆盖时的默认选择。两份清单都缺失的处理以源码为准。|test/unit/ClaudeCodeHostAdapter.test.ts:54|
 |R-04-cc|直接断言|仅有 Claude 清单时工厂选择 ClaudeCodeHostAdapter。|test/unit/ClaudeCodeHostAdapter.test.ts:38|
 |R-04-cod|直接断言|Codex 形态得到 CodexHostAdapter。|test/unit/ClaudeCodeHostAdapter.test.ts:47|
@@ -34,6 +36,7 @@
 |R-07-reject|直接断言|显式根无效时收到 PROJECT_ROOT_REQUIRED。|test/unit/FixHostShellExplicitProjectRoot.test.ts:94|
 |R-07-scope|间接断言|两个根对应的 dataRoot 不同。该断言没有覆盖任意并发交错。|test/unit/IndependentMcpProjectLocation.test.ts:158|
 |R-07-facts|直接断言|顺序访问两个受控项目得到不同 projectId。|test/unit/IndependentMcpProjectLocation.test.ts:157|
+|R-07-initialize|间接断言|成功初始化是该测试生成任务的前置条件。|test/unit/FixFollowupHostJobSuccess.test.ts:72|
 |R-08-gate|直接断言|作业被拒后列表仍为空。|test/unit/FixHostShellUninitializedProject.test.ts:117|
 |R-08-validation|直接断言|作业参数解析错误返回 VALIDATION_ERROR。|test/unit/FixHostShellJobWorkflow.test.ts:52|
 |R-08-fail|直接断言|工作流业务拒绝后留下 failed 作业。|test/unit/FixHostShellJobWorkflow.test.ts:86|
@@ -44,6 +47,7 @@
 |R-09-snapshot|直接断言|只读样本执行后活库、伴随文件等指纹保持不变。|test/unit/ReadOnlySearchFingerprint.test.ts:91|
 |R-09-gate|直接断言|写路径在未初始化时明确拒绝。|test/unit/FixHostShellUninitializedProject.test.ts:87|
 |R-09-drain|直接断言|测试核对向量相关资源与其他关闭步骤的先后次序。|test/unit/ServiceContainerShutdown.test.ts:41|
+|R-09-prequery|直接断言|核对提交给检索端口的查询选项。|test/unit/SearchPrimeCandidateParity.test.ts:66|
 |R-10-temp|直接断言|图构建会话出现在临时根。另查测试中项目目录保持不变的断言。|test/unit/FixHostShellUninitializedProject.test.ts:174|
 |R-10-graph|直接断言|检查返回的源码节点集合。|test/unit/ProjectGraphTool.test.ts:203|
 |R-10-page|直接断言|用例覆盖无效续页路径的拒绝，不能推论旧游标始终可用。|test/unit/ProjectContextBuildSession.test.ts:356|
@@ -51,6 +55,8 @@
 |R-10-select|直接断言|多个来源的样本挂载到共同目录，而非某个独立文件。|test/unit/RecipeMapTool.test.ts:373|
 |R-10-rollup|直接断言|根节点汇总包含后代的知识数量。|test/unit/RecipeMapTool.test.ts:107|
 |R-10-next|直接断言|测试核对后续页沿用的事实会话引用。|test/unit/RecipeMapTool.test.ts:195|
+|R-10-cancelGraph|直接断言|取消后 hasMore 为假。|test/unit/ProjectContextBuildSession.test.ts:334|
+|R-10-cancelMap|直接断言|断言核对取消后的分页状态。|test/unit/RecipeMapTool.test.ts:240|
 |R-11-parse|间接断言|专用只读工具错误按输入校验分类。|test/unit/FixResidualReadOnlyValidation.test.ts:87|
 |R-11-offline|直接断言|严格发布没有活动路由时返回相应诊断。|test/unit/StrictPublicFiveToolCompatibility.test.ts:498|
 |R-11-open|直接断言|核验读取后活库文件未变。|test/unit/ReadOnlySearchFingerprint.test.ts:91|

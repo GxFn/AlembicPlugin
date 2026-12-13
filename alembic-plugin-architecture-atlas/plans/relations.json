@@ -667,6 +667,90 @@
   },
   {
     "level": "源码定位 · 未绑定专项断言",
+    "id": "R-03-inventory",
+    "from": "操作分发",
+    "to": "有效技能清单",
+    "label": "list",
+    "why": "汇总同名技能的来源优先级。公开结果只保留允许的业务字段。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/skill.ts",
+      "line": 82,
+      "symbol": "projectSkill",
+      "snippet": "    case 'list':\n      return service.list();\n    case 'load':\n      return service.load(normalizedArgs);"
+    }
+  },
+  {
+    "role": "写入",
+    "level": "直接断言",
+    "scope": "删除测试核对操作返回成功，再复核受管文件。",
+    "check": {
+      "path": "test/unit/ProjectSkillService.test.ts",
+      "line": 374,
+      "symbol": "",
+      "snippet": "    const deleted = service.delete({ name: 'alembic-guard' });\n    expect(deleted.success).toBe(true);\n    expect(deleted.data).toMatchObject({ builtInProtected: true, runtimeDeleted: true });\n    expect(service.load({ name: 'alembic-guard' }).data?.source).toBe('builtin');",
+      "test": "delete removes only managed runtime projection and keeps built-in fallback available",
+      "assertion": "expect(deleted.success).toBe(true);"
+    },
+    "related": [
+      {
+        "path": "lib/service/skills/ProjectSkillService.ts",
+        "line": 297,
+        "symbol": "delete",
+        "snippet": "    const sourceExists = fs.existsSync(source.path);\n    const runtimeDeleted = this.removeManagedRuntimeExport(runtime);\n\n    if (!sourceExists && !runtimeDeleted) {"
+      },
+      {
+        "path": "lib/service/skills/ProjectSkillService.ts",
+        "line": 304,
+        "symbol": "delete",
+        "snippet": "    if (sourceExists) {\n      const removed = this.removeSourceSkill(source.path);\n      if (!removed.success) {\n        return removed;"
+      }
+    ],
+    "id": "R-03-remove",
+    "from": "操作分发",
+    "to": "删除受管技能",
+    "label": "delete",
+    "why": "校验名称后移除受管目标和项目源文，不能由此推断内置技能已删除。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/skill.ts",
+      "line": 95,
+      "symbol": "projectSkill",
+      "snippet": "    case 'delete':\n      return service.delete(normalizedArgs);\n    case 'refresh':\n      return service.refreshKnowledgeSkills(normalizedArgs);"
+    }
+  },
+  {
+    "role": "条件",
+    "level": "直接断言",
+    "scope": "Claude 样本检查目标链接指向源文件。",
+    "check": {
+      "path": "test/unit/ProjectSkillService.test.ts",
+      "line": 193,
+      "symbol": "",
+      "snippet": "    expect(fs.lstatSync(runtimePath).isSymbolicLink()).toBe(true);\n    expect(path.resolve(fs.readlinkSync(runtimePath))).toBe(path.resolve(sourcePath));\n    expect(fs.existsSync(path.join(root, '.agents', 'skills', 'alembic-recipes'))).toBe(false);\n    expect(pathGuard.isProjectWriteSafe(runtimePath)).toBe(true);",
+      "test": "refresh exports Claude Code project skills to .claude/skills via HostAdapter",
+      "assertion": "expect(path.resolve(fs.readlinkSync(runtimePath))).toBe(path.resolve(sourcePath));"
+    },
+    "related": [
+      {
+        "path": "lib/service/skills/ProjectSkillService.ts",
+        "line": 399,
+        "symbol": "refreshKnowledgeSkills",
+        "snippet": "    if (!scope.hasKnowledgeBase) {\n      for (const name of KNOWLEDGE_DEPENDENT_SKILLS) {\n        const runtimeDeleted = this.removeManagedRuntimeExport(this.runtimeLocation(name));\n        if (runtimeDeleted) {"
+      }
+    ],
+    "id": "R-03-refresh",
+    "from": "操作分发",
+    "to": "刷新知识技能",
+    "label": "refresh",
+    "why": "依赖已存在知识的状态。检查受管指引与实际交付位置。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/skill.ts",
+      "line": 97,
+      "symbol": "projectSkill",
+      "snippet": "    case 'refresh':\n      return service.refreshKnowledgeSkills(normalizedArgs);\n    default:\n      return {"
+    }
+  },
+  {
+    "level": "源码定位 · 未绑定专项断言",
     "id": "R-04-locate",
     "from": "插件根配置",
     "to": "插件根",
@@ -1500,6 +1584,38 @@
     }
   },
   {
+    "role": "返回",
+    "level": "间接断言",
+    "scope": "成功初始化是该测试生成任务的前置条件。",
+    "check": {
+      "path": "test/unit/FixFollowupHostJobSuccess.test.ts",
+      "line": 72,
+      "symbol": "",
+      "snippet": "      const init = rec(await server.handleToolCall('alembic_init', {}));\n      expect(init.success, JSON.stringify(init).slice(0, 2000)).toBe(true);\n\n      const draft = rec(",
+      "test": "a confirmed planSelection completes the job and returns the Mission Briefing",
+      "assertion": "expect(init.success, JSON.stringify(init).slice(0, 2000)).toBe(true);"
+    },
+    "related": [
+      {
+        "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+        "line": 996,
+        "symbol": "verifyPostInitConsistency",
+        "snippet": "  }\n  if (!sameResolvedPath(marker.dataRoot, markerReadback.dataRoot)) {\n    return { ok: false, reason: 'marker readback resolved a different data root' };\n  }"
+      }
+    ],
+    "id": "R-07-initialize",
+    "from": "工作区事实",
+    "to": "初始化后回读",
+    "label": "显式初始化",
+    "why": "仅限显式 init 请求。核对标记与项目身份，普通查询不会写标记。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 533,
+      "symbol": "initializeWorkspace",
+      "snippet": "    const statusData = readOptionalRecord(status.data) ?? {};\n    const postInitConsistency = verifyPostInitConsistency({\n      initData: readOptionalRecord(initResult.data) ?? {},\n      markerReadback: this.#hostAdapter.readInitMarker(this.projectRoot),"
+    }
+  },
+  {
     "level": "源码定位 · 未绑定专项断言",
     "id": "R-08-start",
     "from": "作业请求",
@@ -2001,6 +2117,80 @@
     }
   },
   {
+    "level": "源码定位 · 未绑定专项断言",
+    "id": "R-09-prime",
+    "from": "嵌入执行器",
+    "to": "Prime 只读入口",
+    "label": "选择预热",
+    "why": "公开 Prime 入口自行校验参数，在可读知识路径上装配服务。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/host/embedded-executor.ts",
+      "line": 97,
+      "symbol": "execute",
+      "snippet": "      if (name === 'alembic_prime') {\n        const result = await executeReadOnlyPrime(args, executionContext);\n        return attachExecutionContext(result, executionContext, this.#hostProjectRoot);\n      }"
+    }
+  },
+  {
+    "level": "源码定位 · 未绑定专项断言",
+    "id": "R-09-preload",
+    "from": "Prime 只读入口",
+    "to": "预热管线",
+    "label": "装配检索对象",
+    "why": "注入当前容器提供的检索引擎，没有调用另一个 MCP 工具。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/host/read-only-prime-executor.ts",
+      "line": 56,
+      "symbol": "executeReadOnlyPrime",
+      "snippet": "    >[0];\n    const primeSearchPipeline = new PrimeSearchPipeline(searchEngine);\n    const { knowledgeService, sourceRefRepository } = createReadOnlyRecipeMapRepositories(db);\n    const container: McpServiceContainer = {"
+    }
+  },
+  {
+    "role": "调用",
+    "level": "直接断言",
+    "scope": "核对提交给检索端口的查询选项。",
+    "check": {
+      "path": "test/unit/SearchPrimeCandidateParity.test.ts",
+      "line": 66,
+      "symbol": "",
+      "snippet": "\n    expect(engine.search).toHaveBeenCalledWith(\n      'layered Swift package boundaries',\n      expect.objectContaining({ limit: 3, mode: 'auto' })",
+      "test": "keeps the authoritative Search order without a second Prime admission threshold",
+      "assertion": "expect(engine.search).toHaveBeenCalledWith( 'layered Swift package boundaries', expect.objectContaining({ limit: 3, mode: 'auto' }) );"
+    },
+    "related": [
+      {
+        "path": "lib/service/task/PrimeSearchPipeline.ts",
+        "line": 91,
+        "symbol": "search",
+        "snippet": "    const items = ((response.items || []) as SearchResultItem[]).map(projectPrimeCandidate);\n    const knowledge = items.filter((r) => r.kind !== 'rule').slice(0, limit);\n    const rules = items.filter((r) => r.kind === 'rule').slice(0, limit);\n    return {"
+      }
+    ],
+    "id": "R-09-prequery",
+    "from": "预热管线",
+    "to": "Core 检索引擎",
+    "label": "有检索文本",
+    "why": "按 auto 模式检索，再把候选按知识和规则区分。",
+    "ref": {
+      "path": "lib/service/task/PrimeSearchPipeline.ts",
+      "line": 84,
+      "symbol": "search",
+      "snippet": "    const limit = boundedLimit(request.limit);\n    const response = await this.#search.search(query, {\n      ...(request.filters ?? {}),\n      mode: 'auto',"
+    }
+  },
+  {
+    "level": "源码定位 · 未绑定专项断言",
+    "id": "R-09-empty",
+    "from": "预热管线",
+    "to": "结束本次检索",
+    "label": "无文本",
+    "why": "只表示没有检索文本，不等于数据库损坏。",
+    "ref": {
+      "path": "lib/service/task/PrimeSearchPipeline.ts",
+      "line": 80,
+      "symbol": "search",
+      "snippet": "    const query = request.query?.trim();\n    if (!query) {\n      return null;\n    }"
+    }
+  },
+  {
     "role": "条件",
     "level": "直接断言",
     "scope": "图构建会话出现在临时根。另查测试中项目目录保持不变的断言。",
@@ -2312,6 +2502,70 @@
       "line": 130,
       "symbol": "recipeMap",
       "snippet": "    }\n    const page = await execution.buildSessions.readContinuation<RecipeMapPageEntry>({\n      cursor,\n      projectRoot,"
+    }
+  },
+  {
+    "role": "条件",
+    "level": "直接断言",
+    "scope": "取消后 hasMore 为假。",
+    "check": {
+      "path": "test/unit/ProjectContextBuildSession.test.ts",
+      "line": 334,
+      "symbol": "",
+      "snippet": "    const cancelled = (await graph(ctx, { cancelCursor })) as typeof first;\n    expect(cancelled.structuredContent.continuation.hasMore).toBe(false);\n    expect(fs.readdirSync(manager.debugSnapshot().tempRoot)).toEqual([]);\n    await manager.dispose();",
+      "test": "public Graph reconstructs deterministic 2+ cursor pages and supports explicit cancel",
+      "assertion": "expect(cancelled.structuredContent.continuation.hasMore).toBe(false);"
+    },
+    "related": [
+      {
+        "path": "lib/host-runtime/mcp/handlers/structure.ts",
+        "line": 218,
+        "symbol": "graph",
+        "snippet": "      const output = cancelledGraphContinuation(cancelled.context, cancelled);\n      return createAlembicGraphMcpResult(output);\n    }\n    const cursor = args.cursor;"
+      }
+    ],
+    "id": "R-10-cancelGraph",
+    "from": "graph 处理器",
+    "to": "取消结构续页",
+    "label": "cancelCursor",
+    "why": "在原项目关闭结构续页。取消不代表已读取所有结果。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/structure.ts",
+      "line": 210,
+      "symbol": "graph",
+      "snippet": "    if (args.cancelCursor) {\n      const cancelled = await execution.buildSessions.cancelContinuation<AlembicGraphOutput>({\n        cursor: args.cancelCursor,\n        projectRoot,"
+    }
+  },
+  {
+    "role": "条件",
+    "level": "直接断言",
+    "scope": "断言核对取消后的分页状态。",
+    "check": {
+      "path": "test/unit/RecipeMapTool.test.ts",
+      "line": 240,
+      "symbol": "",
+      "snippet": "      });\n      expect(cancelled.structuredContent.continuation).toMatchObject({\n        hasMore: false,\n        nextCursor: null,",
+      "test": "continuation cancellation reports incomplete conservation and removes chunks",
+      "assertion": "expect(cancelled.structuredContent.continuation).toMatchObject({ hasMore: false, nextCursor: null, });"
+    },
+    "related": [
+      {
+        "path": "lib/host-runtime/mcp/handlers/recipe-map.ts",
+        "line": 123,
+        "symbol": "recipeMap",
+        "snippet": "      return createAlembicRecipeMapMcpResult(\n        cancelledRecipeMapContinuation(cancelled.context, cancelled)\n      );\n    }"
+      }
+    ],
+    "id": "R-10-cancelMap",
+    "from": "地图处理器",
+    "to": "取消地图续页",
+    "label": "cancelCursor",
+    "why": "在有效项目下取消，不创建新地图。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/handlers/recipe-map.ts",
+      "line": 115,
+      "symbol": "recipeMap",
+      "snippet": "    if (args.cancelCursor) {\n      const cancelled = await execution.buildSessions.cancelContinuation<AlembicRecipeMapOutput>({\n        cursor: args.cancelCursor,\n        projectRoot,"
     }
   },
   {
@@ -3287,6 +3541,20 @@
       "line": 122,
       "symbol": "resolvePlanGenerationGate",
       "snippet": "  }\n  const planSelection = validatePlanSelection(input?.planSelection, generationStage);\n  if (!planSelection.ok) {\n    if (planSelection.dimensionBudgetsRejected) {"
+    }
+  },
+  {
+    "level": "源码定位 · 未绑定专项断言",
+    "id": "R-13-removed",
+    "from": "计划请求",
+    "to": "拒绝旧操作",
+    "label": "get",
+    "why": "输入枚举仍然可见，实际处理器拒绝按旧 ID 取回。",
+    "ref": {
+      "path": "lib/recipe-pipeline/plan/plan-tool.ts",
+      "line": 192,
+      "symbol": "routePlanTool",
+      "snippet": "      return blocked(\n        'PLAN_GET_REMOVED',\n        'alembic_plan get was removed with the stateless planSelection contract; run draft and confirm for each generation stage.',\n        {"
     }
   },
   {
@@ -4745,6 +5013,20 @@
       "line": 738,
       "symbol": "cleanupRuntime",
       "snippet": "\n    if (args.confirm !== true) {\n      return {\n        success: true,"
+    }
+  },
+  {
+    "level": "源码定位 · 未绑定专项断言",
+    "id": "R-19-erase",
+    "from": "本地清理",
+    "to": "删除作业目录",
+    "label": "已确认",
+    "why": "仅在 confirm 严格等于 true 时进入删除路径。回执里列出位置不表示所有位置都被删除。",
+    "ref": {
+      "path": "lib/host-runtime/mcp/HostMcpServer.ts",
+      "line": 751,
+      "symbol": "cleanupRuntime",
+      "snippet": "\n    rmSync(targets.jobsDir, { force: true, recursive: true });\n    return {\n      success: true,"
     }
   },
   {

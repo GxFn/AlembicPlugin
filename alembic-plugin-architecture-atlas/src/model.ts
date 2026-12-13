@@ -171,7 +171,20 @@ export type Meta = {
   baselineCommit: string;
 };
 export type Topic = { id: string; title: string; group: string; question: string };
+export type RoutePath = { key: string; label: string; summary: string; ids: string[] };
 export type Doc = Topic & {
+  conditions: {
+    branch: string;
+    edge: string;
+    label: string;
+    why: string;
+    at: Ref;
+    check: Ref;
+    scope: string;
+  }[];
+  stages: { title: string; ids: string[] }[];
+  routes: RoutePath[];
+  entryIds: string[];
   note: string;
   noteTitle: string;
   filesIntro: string;
@@ -188,7 +201,25 @@ export type Doc = Topic & {
   edgeIds: string[];
   allIds: string[];
 };
+export type Operation = {
+  key: string;
+  title: string;
+  effect: string;
+  input: string;
+  handler: string;
+  target: Ref;
+  refs: Ref[];
+  success: string;
+  failure: string;
+  samples: Ref[];
+  bound: string;
+  topic: string;
+  branch: string;
+  edge: string;
+};
 export type Tool = {
+  operations: Operation[];
+  field: string;
   hosts: string[];
   name: string;
   topic: string;
@@ -212,6 +243,7 @@ export type Tool = {
   metadata: Meta;
 };
 export type Case = {
+  branch: string;
   id: string;
   title: string;
   condition: string;
@@ -230,9 +262,12 @@ export type Atlas = {
   tools: Tool[];
   cases: Case[];
   observed: { date: string; names: string[]; prior: string };
-  metrics: string;
+  coverage: { total: number; direct: number; indirect: number; linked: number; sourceOnly: number };
 };
-export const db: Atlas & ExtraData = await fetch('./atlas.json').then((r) => r.json());
+const inline = document.querySelector('#atlas-inline')?.textContent;
+export const db: Atlas & ExtraData = inline
+  ? JSON.parse(inline)
+  : await fetch('./atlas.json').then((r) => r.json());
 export const kind = (p: string) =>
   p.includes('alembic-claude') || p.endsWith('/ClaudeCodeHostAdapter.ts')
     ? 'Claude Code'

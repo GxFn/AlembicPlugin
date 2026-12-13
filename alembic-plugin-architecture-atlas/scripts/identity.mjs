@@ -3,7 +3,7 @@ import { sha } from './inventory.mjs';
 export const sizes = [
   [1280, 720],
   [1440, 900],
-  [865, 880],
+  [865, 900],
   [390, 844],
 ];
 export const pageKey = (w, h) => `${w}x${h}`;
@@ -19,9 +19,19 @@ export function readerHash() {
       'plans/observed.json',
       'plans/artifacts.json',
       'package-lock.json',
-      ...['build', 'compile', 'content', 'privacy', 'browser', 'identity'].map(
-        (s) => `scripts/${s}.mjs`,
-      ),
+      ...[
+        'build',
+        'compile',
+        'content',
+        'privacy',
+        'browser',
+        'identity',
+        'operations',
+        'routes',
+        'test-ledger',
+        'test-reading',
+        'portable',
+      ].map((s) => `scripts/${s}.mjs`),
     ]);
   return sha(
     input

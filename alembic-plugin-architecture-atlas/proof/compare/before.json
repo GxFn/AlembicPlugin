@@ -1,0 +1,282 @@
+[
+  {
+    "width": 1280,
+    "height": 720,
+    "route": "ledger",
+    "title": "证据与审阅台账",
+    "tail": "据 · 9\t7 / 41\t6\n23 验收与证据\t验收 · 9\t7 / 22\t6\n'+journeyCards()",
+    "journeys": 0,
+    "nodes": 0,
+    "inside": 0
+  },
+  {
+    "width": 1280,
+    "height": 720,
+    "route": "flow/11",
+    "title": "一次 Search 请求如何抵达 Core 并返回？",
+    "tail": "ch.test.ts:59\n来源与复核记录　11-flow · 2026-12-12\n← 上一专题\n下一专题 →",
+    "journeys": 0,
+    "nodes": 18,
+    "inside": 3
+  },
+  {
+    "width": 1280,
+    "height": 720,
+    "route": "files/07",
+    "title": "请求项目与隔离 · 文件依赖",
+    "tail": ".test.ts:158\n来源与复核记录　07-files · 2026-12-12\n← 上一专题\n下一专题 →",
+    "journeys": 0,
+    "nodes": 7,
+    "inside": 3
+  },
+  {
+    "width": 1280,
+    "height": 720,
+    "route": "flow/01",
+    "title": "检索一条超时规范，谁负责哪一步？",
+    "tail": "ch.test.ts:59\n来源与复核记录　01-flow · 2026-12-12\n← 上一专题\n下一专题 →",
+    "journeys": 0,
+    "nodes": 4,
+    "inside": 4
+  },
+  {
+    "width": 1280,
+    "height": 720,
+    "route": "tools/alembic_search",
+    "title": "alembic_search",
+    "tail": "ngerprint.test.ts:91\n来源与复核记录　alembic_search · 2026-12-12",
+    "journeys": 0,
+    "nodes": 0,
+    "inside": 0
+  },
+  {
+    "width": 1280,
+    "height": 720,
+    "route": "tools/alembic_work",
+    "title": "alembic_work",
+    "tail": "cyclePolicy.test.ts:41\n来源与复核记录　alembic_work · 2026-12-12",
+    "journeys": 0,
+    "nodes": 0,
+    "inside": 0
+  },
+  {
+    "width": 1280,
+    "height": 720,
+    "route": "tools/alembic_job",
+    "title": "alembic_job",
+    "tail": "tJobSuccess.test.ts:101\n来源与复核记录　alembic_job · 2026-12-12",
+    "journeys": 0,
+    "nodes": 0,
+    "inside": 0
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "ledger",
+    "title": "证据与审阅台账",
+    "tail": "据 · 9\t7 / 41\t6\n23 验收与证据\t验收 · 9\t7 / 22\t6\n'+journeyCards()",
+    "journeys": 0,
+    "nodes": 0,
+    "inside": 0
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "flow/11",
+    "title": "一次 Search 请求如何抵达 Core 并返回？",
+    "tail": "ch.test.ts:59\n来源与复核记录　11-flow · 2026-12-12\n← 上一专题\n下一专题 →",
+    "journeys": 0,
+    "nodes": 18,
+    "inside": 6
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "files/07",
+    "title": "请求项目与隔离 · 文件依赖",
+    "tail": ".test.ts:158\n来源与复核记录　07-files · 2026-12-12\n← 上一专题\n下一专题 →",
+    "journeys": 0,
+    "nodes": 7,
+    "inside": 4
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "flow/01",
+    "title": "检索一条超时规范，谁负责哪一步？",
+    "tail": "ch.test.ts:59\n来源与复核记录　01-flow · 2026-12-12\n← 上一专题\n下一专题 →",
+    "journeys": 0,
+    "nodes": 4,
+    "inside": 4
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "tools/alembic_search",
+    "title": "alembic_search",
+    "tail": "ngerprint.test.ts:91\n来源与复核记录　alembic_search · 2026-12-12",
+    "journeys": 0,
+    "nodes": 0,
+    "inside": 0
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "tools/alembic_work",
+    "title": "alembic_work",
+    "tail": "cyclePolicy.test.ts:41\n来源与复核记录　alembic_work · 2026-12-12",
+    "journeys": 0,
+    "nodes": 0,
+    "inside": 0
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "tools/alembic_job",
+    "title": "alembic_job",
+    "tail": "tJobSuccess.test.ts:101\n来源与复核记录　alembic_job · 2026-12-12",
+    "journeys": 0,
+    "nodes": 0,
+    "inside": 0
+  },
+  {
+    "width": 865,
+    "height": 900,
+    "route": "ledger",
+    "title": "证据与审阅台账",
+    "tail": "据 · 9\t7 / 41\t6\n23 验收与证据\t验收 · 9\t7 / 22\t6\n'+journeyCards()",
+    "journeys": 0,
+    "nodes": 0,
+    "inside": 0
+  },
+  {
+    "width": 865,
+    "height": 900,
+    "route": "flow/11",
+    "title": "一次 Search 请求如何抵达 Core 并返回？",
+    "tail": "ch.test.ts:59\n来源与复核记录　11-flow · 2026-12-12\n← 上一专题\n下一专题 →",
+    "journeys": 0,
+    "nodes": 18,
+    "inside": 3
+  },
+  {
+    "width": 865,
+    "height": 900,
+    "route": "files/07",
+    "title": "请求项目与隔离 · 文件依赖",
+    "tail": ".test.ts:158\n来源与复核记录　07-files · 2026-12-12\n← 上一专题\n下一专题 →",
+    "journeys": 0,
+    "nodes": 7,
+    "inside": 3
+  },
+  {
+    "width": 865,
+    "height": 900,
+    "route": "flow/01",
+    "title": "检索一条超时规范，谁负责哪一步？",
+    "tail": "ch.test.ts:59\n来源与复核记录　01-flow · 2026-12-12\n← 上一专题\n下一专题 →",
+    "journeys": 0,
+    "nodes": 4,
+    "inside": 4
+  },
+  {
+    "width": 865,
+    "height": 900,
+    "route": "tools/alembic_search",
+    "title": "alembic_search",
+    "tail": "ngerprint.test.ts:91\n来源与复核记录　alembic_search · 2026-12-12",
+    "journeys": 0,
+    "nodes": 0,
+    "inside": 0
+  },
+  {
+    "width": 865,
+    "height": 900,
+    "route": "tools/alembic_work",
+    "title": "alembic_work",
+    "tail": "cyclePolicy.test.ts:41\n来源与复核记录　alembic_work · 2026-12-12",
+    "journeys": 0,
+    "nodes": 0,
+    "inside": 0
+  },
+  {
+    "width": 865,
+    "height": 900,
+    "route": "tools/alembic_job",
+    "title": "alembic_job",
+    "tail": "tJobSuccess.test.ts:101\n来源与复核记录　alembic_job · 2026-12-12",
+    "journeys": 0,
+    "nodes": 0,
+    "inside": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "ledger",
+    "title": "证据与审阅台账",
+    "tail": "据 · 9\t7 / 41\t6\n23 验收与证据\t验收 · 9\t7 / 22\t6\n'+journeyCards()",
+    "journeys": 0,
+    "nodes": 0,
+    "inside": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "flow/11",
+    "title": "一次 Search 请求如何抵达 Core 并返回？",
+    "tail": "ch.test.ts:59\n来源与复核记录　11-flow · 2026-12-12\n← 上一专题\n下一专题 →",
+    "journeys": 0,
+    "nodes": 18,
+    "inside": 2
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "files/07",
+    "title": "请求项目与隔离 · 文件依赖",
+    "tail": ".test.ts:158\n来源与复核记录　07-files · 2026-12-12\n← 上一专题\n下一专题 →",
+    "journeys": 0,
+    "nodes": 7,
+    "inside": 3
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "flow/01",
+    "title": "检索一条超时规范，谁负责哪一步？",
+    "tail": "ch.test.ts:59\n来源与复核记录　01-flow · 2026-12-12\n← 上一专题\n下一专题 →",
+    "journeys": 0,
+    "nodes": 4,
+    "inside": 4
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "tools/alembic_search",
+    "title": "alembic_search",
+    "tail": "ngerprint.test.ts:91\n来源与复核记录　alembic_search · 2026-12-12",
+    "journeys": 0,
+    "nodes": 0,
+    "inside": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "tools/alembic_work",
+    "title": "alembic_work",
+    "tail": "cyclePolicy.test.ts:41\n来源与复核记录　alembic_work · 2026-12-12",
+    "journeys": 0,
+    "nodes": 0,
+    "inside": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "tools/alembic_job",
+    "title": "alembic_job",
+    "tail": "tJobSuccess.test.ts:101\n来源与复核记录　alembic_job · 2026-12-12",
+    "journeys": 0,
+    "nodes": 0,
+    "inside": 0
+  }
+]
