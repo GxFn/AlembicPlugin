@@ -49,12 +49,7 @@ const LANG_EXPECTED = {
 };
 
 // ── 辅助：收集真实 langStats ──────────────────────────────────────
-async function collectLangStats(projectName) {
-  const projectRoot = path.join(GITHUB_DIR, projectName);
-  if (!fs.existsSync(projectRoot)) {
-    return null;
-  }
-
+async function collectLangStats(projectRoot: string) {
   resetDiscovererRegistry();
   const registry = getDiscovererRegistry();
   const discoverer = await registry.detect(projectRoot);
@@ -93,41 +88,30 @@ async function collectLangStats(projectName) {
 // ── 测试 ──────────────────────────────────────────────────────────
 describe('Real Project Language Detection', () => {
   for (const [projectName, expected] of Object.entries(LANG_EXPECTED)) {
-    describe(projectName, () => {
+    // 在收集时声明可选仓库，缺样例与断言通过分别计数。
+    const projectRoot = path.join(GITHUB_DIR, projectName);
+    describe.skipIf(!fs.existsSync(projectRoot))(projectName, () => {
       let langStats = null;
 
       beforeAll(async () => {
-        langStats = await collectLangStats(projectName);
+        langStats = await collectLangStats(projectRoot);
       });
 
       it('should collect langStats without error', () => {
-        if (!langStats) {
-          console.warn(`  ⏭ ${projectName} 不存在，跳过`);
-          return;
-        }
         expect(Object.keys(langStats).length).toBeGreaterThan(0);
       });
 
       it(`should detect primary language as "${expected.primary}"`, () => {
-        if (!langStats) {
-          return;
-        }
         const primary = LanguageService.detectPrimary(langStats);
         expect(primary).toBe(expected.primary);
       });
 
       it(`should have isMultiLang = ${expected.isMultiLang}`, () => {
-        if (!langStats) {
-          return;
-        }
         const profile = LanguageService.detectProfile(langStats);
         expect(profile.isMultiLang).toBe(expected.isMultiLang);
       });
 
       it('should apply DimensionCopy without error', () => {
-        if (!langStats) {
-          return;
-        }
         const profile = LanguageService.detectProfile(langStats);
         // 构造 mock dimensions
         const dims = [

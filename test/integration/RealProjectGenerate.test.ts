@@ -218,21 +218,16 @@ const E2E_CASES = {
 
 describe('Real Project Bootstrap E2E (Phase 1-4)', () => {
   for (const [projectName, expected] of Object.entries(E2E_CASES)) {
-    describe(projectName, () => {
+    // 在收集时声明可选仓库，缺样例与断言通过分别计数。
+    const projectRoot = path.join(GITHUB_DIR, projectName);
+    describe.skipIf(!fs.existsSync(projectRoot))(projectName, () => {
       let result;
 
       beforeAll(async () => {
-        const projectRoot = path.join(GITHUB_DIR, projectName);
-        if (!fs.existsSync(projectRoot)) {
-          return;
-        }
         result = await runBootstrapPhases(projectRoot);
       }, 120000); // 2min timeout for large projects
 
       it('should complete all phases without error', () => {
-        if (!result) {
-          return;
-        }
         expect(result).toBeDefined();
         expect(result.report.phases.fileCollection).toBeDefined();
         expect(result.report.phases.astAnalysis).toBeDefined();
@@ -241,30 +236,18 @@ describe('Real Project Bootstrap E2E (Phase 1-4)', () => {
       });
 
       it(`should detect discoverer: ${expected.expectDiscoverer}`, () => {
-        if (!result) {
-          return;
-        }
         expect(result.discoverer).toBe(expected.expectDiscoverer);
       });
 
       it(`should detect primary language: ${expected.expectLang}`, () => {
-        if (!result) {
-          return;
-        }
         expect(result.primaryLang).toBe(expected.expectLang);
       });
 
       it(`should collect >= ${expected.minFiles} files`, () => {
-        if (!result) {
-          return;
-        }
         expect(result.files).toBeGreaterThanOrEqual(expected.minFiles);
       });
 
       it(`should match enhancement packs: [${expected.expectEnhancement.join(', ') || 'none'}]`, () => {
-        if (!result) {
-          return;
-        }
         if (expected.expectEnhancement.length === 0) {
           // 允许有或没有 Enhancement（有些框架识别依赖 Discovery target.framework）
           // 只验证不崩溃
@@ -278,26 +261,17 @@ describe('Real Project Bootstrap E2E (Phase 1-4)', () => {
 
       if (expected.astExpect) {
         it(`should have AST classes >= ${expected.astExpect.minClasses}`, () => {
-          if (!result) {
-            return;
-          }
           expect(result.report.phases.astAnalysis.classes).toBeGreaterThanOrEqual(
             expected.astExpect.minClasses
           );
         });
       } else {
         it('should gracefully handle missing AST plugin', () => {
-          if (!result) {
-            return;
-          }
           expect(result.report.phases.astAnalysis.classes).toBe(0);
         });
       }
 
       it('should have valid language profile', () => {
-        if (!result) {
-          return;
-        }
         expect(result.langProfile).toBeDefined();
         expect(result.langProfile.primary).toBe(expected.expectLang);
         expect(Array.isArray(result.langProfile.secondary)).toBe(true);
@@ -305,9 +279,6 @@ describe('Real Project Bootstrap E2E (Phase 1-4)', () => {
       });
 
       it('should apply DimensionCopy without error', () => {
-        if (!result) {
-          return;
-        }
         const dims = [
           { id: 'code-standard', label: '代码规范', guide: 'default' },
           { id: 'architecture', label: '架构模式', guide: 'default' },
@@ -323,38 +294,43 @@ describe('Real Project Bootstrap E2E (Phase 1-4)', () => {
 
 // ── 截断测试 ──────────────────────────────────────────────────────
 describe('Bootstrap maxFiles truncation', () => {
-  it('discourse: should truncate at maxFiles=200', async () => {
-    const projectRoot = path.join(GITHUB_DIR, 'discourse');
-    if (!fs.existsSync(projectRoot)) {
-      return;
-    }
-    const result = await runBootstrapPhases(projectRoot, 200);
-    expect(result.files).toBeLessThanOrEqual(200);
-    expect(result.report.phases.fileCollection.truncated).toBe(true);
-  }, 60000);
+  const discourseRoot = path.join(GITHUB_DIR, 'discourse');
+  it.skipIf(!fs.existsSync(discourseRoot))(
+    'discourse: should truncate at maxFiles=200',
+    async () => {
+      const result = await runBootstrapPhases(discourseRoot, 200);
+      expect(result.files).toBeLessThanOrEqual(200);
+      expect(result.report.phases.fileCollection.truncated).toBe(true);
+    },
+    60000
+  );
 });
 
 // ── 性能概览 ──────────────────────────────────────────────────────
 describe('Bootstrap Phase 1-4 performance', () => {
-  it('Alamofire: full pipeline < 10s', async () => {
-    const projectRoot = path.join(GITHUB_DIR, 'Alamofire');
-    if (!fs.existsSync(projectRoot)) {
-      return;
-    }
-    const t0 = Date.now();
-    await runBootstrapPhases(projectRoot);
-    const elapsed = Date.now() - t0;
-    expect(elapsed).toBeLessThan(10000);
-  }, 15000);
+  const alamofireRoot = path.join(GITHUB_DIR, 'Alamofire');
+  it.skipIf(!fs.existsSync(alamofireRoot))(
+    'Alamofire: full pipeline < 10s',
+    async () => {
+      const projectRoot = alamofireRoot;
+      const t0 = Date.now();
+      await runBootstrapPhases(projectRoot);
+      const elapsed = Date.now() - t0;
+      expect(elapsed).toBeLessThan(10000);
+    },
+    15000
+  );
 
-  it('nest: full pipeline < 10s', async () => {
-    const projectRoot = path.join(GITHUB_DIR, 'nest');
-    if (!fs.existsSync(projectRoot)) {
-      return;
-    }
-    const t0 = Date.now();
-    await runBootstrapPhases(projectRoot);
-    const elapsed = Date.now() - t0;
-    expect(elapsed).toBeLessThan(10000);
-  }, 15000);
+  const nestRoot = path.join(GITHUB_DIR, 'nest');
+  it.skipIf(!fs.existsSync(nestRoot))(
+    'nest: full pipeline < 10s',
+    async () => {
+      const projectRoot = nestRoot;
+      const t0 = Date.now();
+      await runBootstrapPhases(projectRoot);
+      const elapsed = Date.now() - t0;
+      expect(elapsed).toBeLessThan(10000);
+    },
+    15000
+  );
 });

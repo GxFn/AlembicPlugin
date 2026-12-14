@@ -4,7 +4,6 @@
  * 验证:
  *   - GuardCheckEngine.auditFiles() 发射 guard 信号
  *   - SearchEngine.search() 发射 search 信号
- *   - RuleLearner.recordFeedback() 发射 quality 信号
  *   - SignalBus 通配符订阅收集所有信号
  */
 
@@ -41,23 +40,16 @@ describe('Integration: Signal Bus end-to-end', () => {
   describe('GuardCheckEngine signal emission', () => {
     it('should emit guard signal when auditFiles finds violations', () => {
       const engine = new GuardCheckEngine(db, { signalBus: bus });
-      const objcCode = `
-        - (void)viewDidLoad {
-          NSArray *arr = @[@1, @2];
-          id item = [arr objectAtIndex:5]; // should trigger guard rule
-        }
-      `;
-
-      const result = engine.auditFiles([{ path: 'Test.m', content: objcCode }], { scope: 'file' });
-
-      if (result.summary.totalViolations > 0) {
-        expect(collected.length).toBeGreaterThanOrEqual(1);
-        const guardSignal = collected.find((s) => s.type === 'guard');
-        expect(guardSignal).toBeDefined();
-        expect(guardSignal!.source).toBe('GuardCheckEngine');
-        expect(guardSignal!.value).toBeGreaterThanOrEqual(0);
-        expect(guardSignal!.value).toBeLessThanOrEqual(1);
-      }
+      // 使用同仓 Guard 测试已核对的内置规则，必须真正产生违规才能验证信号。
+      const result = engine.auditFiles(
+        [{ path: 'example.go', content: 'package example\nfunc fail() { panic("invalid") }' }],
+        { scope: 'file' }
+      );
+      expect(result.summary.totalViolations).toBeGreaterThan(0);
+      const guardSignal = collected.find((signal) => signal.type === 'guard');
+      expect(guardSignal?.source).toBe('GuardCheckEngine');
+      expect(guardSignal?.value).toBeGreaterThanOrEqual(0);
+      expect(guardSignal?.value).toBeLessThanOrEqual(1);
     });
 
     it('should not emit signal when no violations found', () => {
@@ -77,44 +69,40 @@ describe('Integration: Signal Bus end-to-end', () => {
     it('should emit search signal when results found', async () => {
       const engine = new SearchEngine(db, { signalBus: bus });
 
-      // Insert a searchable entry
-      try {
-        db.prepare(
-          `INSERT OR IGNORE INTO knowledge_entries
-           (id, title, description, language, category, knowledgeType, kind, content, lifecycle, tags, difficulty)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-        ).run(
-          'test-signal-entry',
-          'Signal Bus Pattern',
-          'A pub-sub signal bus implementation',
-          'typescript',
-          'infrastructure',
-          'pattern',
-          'pattern',
-          JSON.stringify({ pattern: 'class SignalBus { emit() {} }' }),
-          'active',
-          '["signal","bus"]',
-          'intermediate'
-        );
-      } catch {
-        /* may already exist */
-      }
+      // createdAt / updatedAt 是必填项。让插入失败直接暴露，避免把空索引误读为成功。
+      db.prepare(
+        `INSERT INTO knowledge_entries
+         (id, title, description, language, category, knowledgeType, kind, content, lifecycle, tags, difficulty, createdAt, updatedAt)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)`
+      ).run(
+        'test-signal-entry',
+        'Signal Bus Pattern',
+        'A pub-sub signal bus implementation',
+        'typescript',
+        'infrastructure',
+        'code-pattern',
+        'pattern',
+        'Use Signal Bus to emit events',
+        'active',
+        '["signal","bus"]',
+        'medium'
+      );
 
-      engine.buildIndex();
-      const result = await engine.search('signal bus');
-
-      if (result.total > 0) {
-        const searchSignals = collected.filter((s) => s.type === 'search');
-        expect(searchSignals.length).toBeGreaterThanOrEqual(1);
-        expect(searchSignals[0].source).toBe('SearchEngine');
-        expect(searchSignals[0].metadata.query).toBe('signal bus');
-      }
+      await engine.buildIndex();
+      const result = await engine.search('signal bus', { mode: 'keyword' });
+      expect(result.items).toEqual(
+        expect.arrayContaining([expect.objectContaining({ id: 'test-signal-entry' })])
+      );
+      const received = collected.find((signal) => signal.type === 'search');
+      expect(received?.source).toBe('SearchEngine');
+      expect(received?.metadata?.query).toBe('signal bus');
     });
 
     it('should not emit signal for empty results', async () => {
       const engine = new SearchEngine(db, { signalBus: bus });
-      engine.buildIndex();
-      await engine.search('xyznonexistent99999');
+      await engine.buildIndex();
+      const result = await engine.search('xyznonexistent99999', { mode: 'keyword' });
+      expect(result.items).toHaveLength(0);
 
       const searchSignals = collected.filter((s) => s.type === 'search');
       expect(searchSignals).toHaveLength(0);

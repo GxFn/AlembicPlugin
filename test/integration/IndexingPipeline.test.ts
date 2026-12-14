@@ -172,28 +172,32 @@ describe('Integration: Indexing Pipeline & Chunker', () => {
       fs.mkdirSync(recipesDir, { recursive: true });
       fs.writeFileSync(path.join(recipesDir, 'stable.md'), '# Stable Content');
 
-      const content = fs.readFileSync(path.join(recipesDir, 'stable.md'), 'utf-8');
-      const pipeline = new IndexingPipeline({
-        scanDirs: ['recipes'],
-        projectRoot: tmpDir,
-      });
-      const hash = pipeline.hashContent(content);
-
-      const mockVectorStore = {
-        listIds: async () => ['recipes_stable.md_0'],
-        getById: async (id: string) => {
-          if (id === 'recipes_stable.md_0') {
-            return { metadata: { sourceHash: hash } };
+      // 回放首次索引真正写入的 ID 与元数据，防止夹具只匹配历史命名规则。
+      type Row = { id: string; metadata: { sourceHash: string } };
+      const rows = new Map<string, Row>();
+      const store = {
+        listIds: async () => [...rows.keys()],
+        getById: async (id: string) => rows.get(id) ?? null,
+        batchUpsert: async (items: Row[]) => {
+          for (const item of items) {
+            rows.set(item.id, item);
           }
-          return null;
         },
-        batchUpsert: async () => {},
-        remove: async () => {},
+        remove: async (id: string) => rows.delete(id),
+      };
+      const run = () => {
+        const pipeline = new IndexingPipeline({ scanDirs: ['recipes'], projectRoot: tmpDir });
+        pipeline.setVectorStore(
+          store as unknown as Parameters<IndexingPipeline['setVectorStore']>[0]
+        );
+        return pipeline.run();
       };
 
-      pipeline.setVectorStore(mockVectorStore as any);
-      const stats = await pipeline.run();
-      expect(stats.skipped).toBeGreaterThanOrEqual(1);
+      expect(await run()).toMatchObject({ upserted: 1, skipped: 0, errors: 0 });
+      expect(rows.size).toBe(1);
+      expect(await run()).toMatchObject({ upserted: 0, skipped: 1, errors: 0 });
+      fs.writeFileSync(path.join(recipesDir, 'stable.md'), '# Updated Content');
+      expect(await run()).toMatchObject({ upserted: 1, skipped: 0, errors: 0 });
     });
 
     test('should run in dryRun mode without writing', async () => {

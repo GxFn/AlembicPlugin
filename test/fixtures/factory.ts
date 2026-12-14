@@ -1,26 +1,29 @@
-/**
- * Test Fixture Factory — 测试数据工厂
- *
- * 提供：
- *   - createTestBootstrap()  — 轻量化 Bootstrap（内存 DB、静默日志）
- *
- * 历史上还导出过 createTempGitRepo / mockCandidate / mockRecipe / mockGuardRule /
- * mockGatewayRequest / createTestToken / createExpiredToken / getTestPort /
- * onCleanup / runCleanups，均服务于已在 PDR-3（commit 366d81a）删除的 lib/http/**
- * Express 路由 + auth token + HTTP port 测试。这些消费方测试随 lib/http 一起删除后，
- * 上述工厂成为零消费方的死 fixture，已清理；当前唯一消费方是 createTestBootstrap
- * （7 个 integration 测试 named-import）。
- */
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, beforeAll, vi } from 'vitest';
 
-/**
- * 创建测试用 Bootstrap 实例（内存 SQLite、静默日志）。
- */
+// ALEMBIC_HOME 隔离用户注册表，仍需为 Bootstrap 指定项目根。否则仓库保护会让
+// 多个套件共用临时目录中的 alembic-dev/alembic.db，规则写入也可能误指向源码目录。
+let projectRoot: string;
+beforeAll(() => {
+  projectRoot = mkdtempSync(join(tmpdir(), 'alembic-bootstrap-fixture-'));
+  writeFileSync(join(projectRoot, 'package.json'), JSON.stringify({ name: 'bootstrap-fixture' }));
+  vi.stubEnv('ALEMBIC_PROJECT_DIR', projectRoot);
+});
+
+afterAll(() => {
+  vi.unstubAllEnvs();
+  if (projectRoot) {
+    rmSync(projectRoot, { recursive: true, force: true });
+  }
+});
+
 export async function createTestBootstrap() {
-  // 动态 import 避免顶层加载问题
   const { Bootstrap } = await import('../../lib/bootstrap.js');
   const bootstrap = new Bootstrap({ env: 'test' });
   const components = await bootstrap.initialize();
-  return { bootstrap, components };
+  return { bootstrap, components, projectRoot };
 }
 
 export default {

@@ -326,7 +326,7 @@ describe('RecipeImpactPlanner', () => {
     expect(plan.candidates[0].reason).toBe('source-missing');
   });
 
-  it('should merge multiple affected files for same recipe', async () => {
+  it('merges both deleted sources into one fully deleted candidate', async () => {
     const sourceRefRepo = makeSourceRefRepo({
       byPath: {
         'src/a.ts': [
@@ -376,9 +376,9 @@ describe('RecipeImpactPlanner', () => {
     const plan = await planner.plan(diff);
 
     expect(plan.candidates).toHaveLength(1);
-    expect(plan.candidates[0].affectedFiles).toContain('src/a.ts');
-    expect(plan.candidates[0].affectedFiles).toContain('src/b.ts');
-    expect(plan.candidates[0].reason).toBe('source-deleted-partial');
+    expect([...plan.candidates[0].affectedFiles].sort()).toEqual(['src/a.ts', 'src/b.ts']);
+    // 两个 active 来源都在本次删除列表中，仍有来源的情况由前面的 partial 用例覆盖。
+    expect(plan.candidates[0].reason).toBe('source-deleted');
   });
 
   it('should produce correct summary', async () => {

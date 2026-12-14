@@ -26,10 +26,10 @@ const mainPath = path.resolve(repoRoot, process.env.ALEMBIC_MAIN_PATH ?? '../Ale
 const gateScript = path.join(mainPath, 'scripts', 'check-shared-asset-drift.mjs');
 
 if (!fs.existsSync(gateScript)) {
-  console.log(
+  process.stdout.write(
     `[shared-asset-drift] SKIP — authority checkout not found at ${mainPath} ` +
       '(set ALEMBIC_MAIN_PATH to point at the Alembic main repo). ' +
-      'Standalone clones skip this gate by design.'
+      'Standalone clones skip this gate by design.\n'
   );
   process.exit(0);
 }

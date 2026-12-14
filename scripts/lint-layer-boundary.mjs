@@ -68,6 +68,6 @@ if (violations.length > 0) {
   process.exit(1);
 }
 
-console.log(
-  '[layer-boundary] PASS — no L1 → L2 backslip; the MCP surface (lib/host-runtime/mcp) imports services/workflows one-way (L2 → L1).'
+process.stdout.write(
+  '[layer-boundary] PASS — no L1 → L2 backslip; the MCP surface (lib/host-runtime/mcp) imports services/workflows one-way (L2 → L1).\n'
 );

@@ -8,15 +8,19 @@
  *   - 端到端: 创建规则 → 检查代码 → 检测修复 → 确认使用
  */
 
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import type { ServiceContainer } from '../../lib/injection/ServiceContainer.js';
 import { createTestBootstrap } from '../fixtures/factory.js';
 
 describe('Integration: Guard Service Full Flow', () => {
   let bootstrap: any;
   let components: any;
   let guardCheckEngine: any;
+  let projectRoot: string;
 
   beforeAll(async () => {
-    ({ bootstrap, components } = await createTestBootstrap());
+    ({ bootstrap, components, projectRoot } = await createTestBootstrap());
 
     // 手动创建 GuardCheckEngine（需要 DB）
     const { GuardCheckEngine } = await import('@alembic/core/guard');
@@ -24,17 +28,19 @@ describe('Integration: Guard Service Full Flow', () => {
   });
 
   afterAll(async () => {
-    await bootstrap.shutdown();
+    await bootstrap?.shutdown();
   });
 
   describe('GuardService CRUD', () => {
+    let container: ServiceContainer | undefined;
     let guardService: any;
-    let createdRuleId: string;
 
     beforeAll(async () => {
       const { ServiceContainer } = await import('../../lib/injection/ServiceContainer.js');
-      const container = new ServiceContainer();
+      container = new ServiceContainer();
       await container.initialize({
+        projectRoot,
+        workspaceResolver: components.workspaceResolver,
         db: components.db,
         auditLogger: components.auditLogger,
         config: components.config,
@@ -42,6 +48,9 @@ describe('Integration: Guard Service Full Flow', () => {
       });
 
       guardService = container.get('guardService');
+    });
+    afterAll(async () => {
+      await container?.shutdown();
     });
 
     test('should create a guard rule', async () => {
@@ -59,7 +68,9 @@ describe('Integration: Guard Service Full Flow', () => {
 
       expect(result).toBeDefined();
       expect(result.id).toBeDefined();
-      createdRuleId = result.id;
+      expect(
+        existsSync(join(projectRoot, 'Alembic/recipes/security/no-dynamic-execution.md'))
+      ).toBe(true);
     });
 
     test('should check code with created rules', () => {

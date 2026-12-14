@@ -11,7 +11,9 @@ function createMockVectorStore() {
       items.set(item.id, item);
     }),
     batchUpsert: vi.fn(async (batch: Array<{ id: string }>) => {
-      for (const item of batch) items.set(item.id, item);
+      for (const item of batch) {
+        items.set(item.id, item);
+      }
     }),
     remove: vi.fn(async (id: string) => {
       items.delete(id);
@@ -298,7 +300,9 @@ describe('SyncCoordinator', () => {
 
     it('should be safe to call with no pending changes', async () => {
       const coord = createCoordinator();
-      await coord.flush(); // should not throw
+      await expect(coord.flush()).resolves.toBeUndefined();
+      expect(vectorStore.batchUpsert).not.toHaveBeenCalled();
+      expect(embedProvider.embed).not.toHaveBeenCalled();
     });
   });
 
@@ -324,8 +328,10 @@ describe('SyncCoordinator', () => {
 
     it('should be safe to call multiple times', async () => {
       const coord = createCoordinator();
+      coord.bindEventBus(eventBus as never);
       await coord.destroy();
-      await coord.destroy(); // should not throw
+      await expect(coord.destroy()).resolves.toBeUndefined();
+      expect(eventBus.off).toHaveBeenCalledTimes(3);
     });
   });
 

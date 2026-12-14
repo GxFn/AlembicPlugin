@@ -143,7 +143,17 @@ describe('HostAgentFileChangeHandler', () => {
     mockAssessFileImpact.mockReturnValue({ level: 'reference', score: 0, matchedTokens: [] });
   });
 
-  test('keeps FileChangeHandler as the R1 compatibility alias', () => {});
+  test('没有文件变更时不发质量信号，也不要求复核', async () => {
+    const { handler, signalBus } = createHandler();
+    const report = await handler.handleFileChanges([]);
+    expect(report).toMatchObject({
+      details: [],
+      needsReview: 0,
+      deprecated: 0,
+      suggestReview: false,
+    });
+    expect(signalBus.send).not.toHaveBeenCalled();
+  });
 
   /* ─── #handleModified → impactLevel ─── */
 

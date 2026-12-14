@@ -1,7 +1,7 @@
 # AlembicPlugin CI
 # 当前仓库已经是纯 MCP 插件 runtime，不再启动旧 daemon API 服务。
 # Required gates follow the accepted DH-5 verification surface: build/static
-# checks, Claude Code runtime parity, and Codex plugin packaging smoke.
+# checks, the full Vitest suite, and Codex plugin packaging smoke.
 name: CI
 
 on:
@@ -93,8 +93,9 @@ jobs:
       - name: Build TypeScript
         run: npm run build
 
-      - name: Run Claude Code runtime parity tests
-        run: npx vitest run test/unit/ClaudeCodeHostRuntime.test.ts
+      # 保留原有宿主一致性用例，并让常规提交提前发现集成与 stdio 回归。
+      - name: Run unit, integration and E2E tests including Claude Code parity
+        run: npm test
 
   plugin-smoke:
     name: Plugin Package Smoke

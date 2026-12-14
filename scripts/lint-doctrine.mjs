@@ -107,6 +107,6 @@ if (violations.length > 0) {
   process.exit(1);
 }
 
-console.log(
-  `Doctrine lint OK: ${scanned} lib files clean (null-slot idiom honored; ${exempt.size} exemptions consumed from config/doctrine-lint-exemptions.json).`
+process.stdout.write(
+  `Doctrine lint OK: ${scanned} lib files clean (null-slot idiom honored; ${exempt.size} exemptions consumed from config/doctrine-lint-exemptions.json).\n`
 );

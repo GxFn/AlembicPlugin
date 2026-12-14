@@ -14,6 +14,7 @@ import path from 'node:path';
 import { initFrameworkEnhancements as initEnhancementRegistry } from '@alembic/core/enhancement';
 import { LanguageService } from '@alembic/core/shared';
 import { getDiscovererRegistry, resetDiscovererRegistry } from '@alembic/core/test-fixtures';
+import { assert } from 'vitest';
 
 const __dirname = import.meta.dirname;
 const GITHUB_DIR = path.resolve(__dirname, '..', '..', '..');
@@ -65,12 +66,7 @@ const NO_ENHANCEMENT_CASES = {
 };
 
 // ── 辅助：检测项目框架 ────────────────────────────────────────────
-async function detectFrameworks(projectName) {
-  const projectRoot = path.join(GITHUB_DIR, projectName);
-  if (!fs.existsSync(projectRoot)) {
-    return null;
-  }
-
+async function detectFrameworks(projectRoot: string) {
   resetDiscovererRegistry();
   const registry = getDiscovererRegistry();
   const discoverer = await registry.detect(projectRoot);
@@ -114,35 +110,25 @@ async function detectFrameworks(projectName) {
 
 // ── 应匹配 Enhancement 的项目 ────────────────────────────────────
 describe('Enhancement Pack Resolution — Positive', () => {
-  let registry;
-
-  beforeAll(async () => {
-    registry = await initEnhancementRegistry();
-  });
-
   for (const [projectName, expected] of Object.entries(ENHANCEMENT_CASES)) {
-    describe(projectName, () => {
-      let detectionResult;
+    // 在收集时声明可选仓库，缺样例与断言通过分别计数。
+    const projectRoot = path.join(GITHUB_DIR, projectName);
+    describe.skipIf(!fs.existsSync(projectRoot))(projectName, () => {
+      let registry: Awaited<ReturnType<typeof initEnhancementRegistry>>;
+      let detectionResult: Awaited<ReturnType<typeof detectFrameworks>>;
 
       beforeAll(async () => {
-        detectionResult = await detectFrameworks(projectName);
+        registry = await initEnhancementRegistry();
+        detectionResult = await detectFrameworks(projectRoot);
       });
 
       it('should detect frameworks from discovery', () => {
-        if (!detectionResult) {
-          console.warn(`  ⏭ ${projectName} 不存在，跳过`);
-          return;
-        }
         // 框架检测可能来自 Discovery 或手动 override
         // 至少 primaryLang 应匹配
         expect(detectionResult.primaryLang).toBe(expected.langOverride);
       });
 
       it(`should resolve to [${expected.expectedPacks.join(', ')}]`, () => {
-        if (!detectionResult) {
-          return;
-        }
-
         // 使用 Discovery 检测到的框架，如果为空则用预期框架
         const frameworks =
           detectionResult.frameworks.length > 0
@@ -158,16 +144,13 @@ describe('Enhancement Pack Resolution — Positive', () => {
       });
 
       it('matched packs should return valid extraDimensions', () => {
-        if (!detectionResult) {
-          return;
-        }
-
         const frameworks =
           detectionResult.frameworks.length > 0
             ? detectionResult.frameworks
             : expected.frameworksContain;
 
         const packs = registry.resolve(expected.langOverride, frameworks);
+        expect(packs.length).toBeGreaterThan(0);
         for (const pack of packs) {
           const dims = pack.getExtraDimensions();
           expect(Array.isArray(dims)).toBe(true);
@@ -180,16 +163,13 @@ describe('Enhancement Pack Resolution — Positive', () => {
       });
 
       it('matched packs should return valid guardRules', () => {
-        if (!detectionResult) {
-          return;
-        }
-
         const frameworks =
           detectionResult.frameworks.length > 0
             ? detectionResult.frameworks
             : expected.frameworksContain;
 
         const packs = registry.resolve(expected.langOverride, frameworks);
+        expect(packs.length).toBeGreaterThan(0);
         for (const pack of packs) {
           const rules = pack.getGuardRules();
           expect(Array.isArray(rules)).toBe(true);
@@ -231,67 +211,60 @@ describe('Enhancement Pack Resolution — Negative', () => {
 
 // ── Vue SFC 预处理测试 ───────────────────────────────────────────
 describe('Vue SFC Preprocessing', () => {
-  it('should extract <script> from .vue file in vue-element-admin', async () => {
-    const registry = await initEnhancementRegistry();
-    const vuePacks = registry.resolve('javascript', ['vue']);
+  const projectRoot = path.join(GITHUB_DIR, 'vue-element-admin');
+  it.skipIf(!fs.existsSync(projectRoot))(
+    'should extract <script> from .vue file in vue-element-admin',
+    async () => {
+      const registry = await initEnhancementRegistry();
+      const vuePacks = registry.resolve('javascript', ['vue']);
 
-    if (vuePacks.length === 0) {
-      console.warn('  ⏭ Vue Enhancement Pack 未加载');
-      return;
-    }
+      expect(vuePacks.length).toBeGreaterThan(0);
 
-    const vuePack = vuePacks[0];
+      const vuePack = vuePacks[0];
 
-    // 找一个真实 .vue 文件
-    const projectRoot = path.join(GITHUB_DIR, 'vue-element-admin');
-    if (!fs.existsSync(projectRoot)) {
-      console.warn('  ⏭ vue-element-admin 不存在，跳过');
-      return;
-    }
+      // 找一个真实 .vue 文件
 
-    // 递归查找第一个 .vue 文件
-    function findVue(dir, depth = 0) {
-      if (depth > 6) {
-        return null;
-      }
-      try {
-        const entries = fs.readdirSync(dir, { withFileTypes: true });
-        for (const e of entries) {
-          if (e.name.startsWith('.') || e.name === 'node_modules') {
-            continue;
-          }
-          const fp = path.join(dir, e.name);
-          if (e.isFile() && e.name.endsWith('.vue')) {
-            return fp;
-          }
-          if (e.isDirectory()) {
-            const found = findVue(fp, depth + 1);
-            if (found) {
-              return found;
+      // 递归查找第一个 .vue 文件
+      function findVue(dir, depth = 0) {
+        if (depth > 6) {
+          return null;
+        }
+        try {
+          const entries = fs.readdirSync(dir, { withFileTypes: true });
+          for (const e of entries) {
+            if (e.name.startsWith('.') || e.name === 'node_modules') {
+              continue;
+            }
+            const fp = path.join(dir, e.name);
+            if (e.isFile() && e.name.endsWith('.vue')) {
+              return fp;
+            }
+            if (e.isDirectory()) {
+              const found = findVue(fp, depth + 1);
+              if (found) {
+                return found;
+              }
             }
           }
+        } catch {
+          /* skip */
         }
-      } catch {
-        /* skip */
+        return null;
       }
-      return null;
-    }
 
-    const vueFile = findVue(projectRoot);
-    if (!vueFile) {
-      console.warn('  ⏭ vue-element-admin 中未找到 .vue 文件');
-      return;
-    }
+      const vueFile = findVue(projectRoot);
+      assert.isString(vueFile, '样例项目缺少 Vue 文件');
 
-    const content = fs.readFileSync(vueFile, 'utf8');
-    const result = vuePack.preprocessFile(content, '.vue');
+      const content = fs.readFileSync(vueFile, 'utf8');
+      const result = vuePack.preprocessFile(content, '.vue');
 
-    // preprocessFile 可能返回 null（如果没实现）或 { content, lang }
-    if (result) {
-      expect(result.content).toBeDefined();
-      expect(typeof result.content).toBe('string');
-      expect(result.lang).toBeDefined();
+      expect(result).toBeDefined();
+      if (result) {
+        expect(result.content).toBeDefined();
+        expect(typeof result.content).toBe('string');
+        expect(result.lang).toBeDefined();
+      }
+      // 无论如何不应崩溃
     }
-    // 无论如何不应崩溃
-  });
+  );
 });

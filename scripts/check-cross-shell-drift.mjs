@@ -147,6 +147,6 @@ if (issues > 0) {
   process.exit(1);
 }
 
-console.log(
-  `[cross-shell-drift] PASS — host-agnostic shared artifacts byte-identical between the two shells (${perHostSkipped} per-host skill body/-ies governed by the shared-asset per-host model; bin host-identity default normalized).`
+process.stdout.write(
+  `[cross-shell-drift] PASS — host-agnostic shared artifacts byte-identical between the two shells (${perHostSkipped} per-host skill body/-ies governed by the shared-asset per-host model; bin host-identity default normalized).\n`
 );

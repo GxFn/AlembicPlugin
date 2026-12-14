@@ -121,10 +121,9 @@ describe('Integration: zodToMcpSchema', () => {
       const result = zodToMcpSchema(schema);
       const idsProp = result.properties['ids'] as Record<string, unknown>;
       const items = idsProp['items'] as Record<string, unknown>;
-      if (items?.['minimum'] !== undefined) {
-        // Should have cleaned MAX_SAFE_INTEGER
-        expect(items['minimum']).not.toBe(-9007199254740991);
-      }
+      expect(items).toMatchObject({ type: 'integer' });
+      expect(items).not.toHaveProperty('minimum');
+      expect(items).not.toHaveProperty('maximum');
     });
 
     test('should clean union (anyOf) branches', () => {

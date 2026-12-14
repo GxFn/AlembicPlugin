@@ -11,6 +11,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { assert } from 'vitest';
 import { summarizeAstFiles } from '../support/summarizeAstFiles.js';
 
 const __dirname = import.meta.dirname;
@@ -47,12 +48,7 @@ const AST_PROJECTS = {
 const NO_AST_PROJECTS = ['discourse'];
 
 // ── 辅助 ──────────────────────────────────────────────────────────
-async function collectFiles(projectName, maxFiles = 500) {
-  const projectRoot = path.join(GITHUB_DIR, projectName);
-  if (!fs.existsSync(projectRoot)) {
-    return null;
-  }
-
+async function collectFiles(projectRoot: string, maxFiles = 500) {
   resetDiscovererRegistry();
   const registry = getDiscovererRegistry();
   const discoverer = await registry.detect(projectRoot);
@@ -99,15 +95,14 @@ async function collectFiles(projectName, maxFiles = 500) {
 // ── 有 AST 插件的项目 ────────────────────────────────────────────
 describe('Real Project AST Analysis', () => {
   for (const [projectName, expected] of Object.entries(AST_PROJECTS)) {
-    describe(projectName, () => {
+    // 在收集时声明可选仓库，缺样例与断言通过分别计数。
+    const projectRoot = path.join(GITHUB_DIR, projectName);
+    describe.skipIf(!fs.existsSync(projectRoot))(projectName, () => {
       let files = null;
       let summary = null;
 
       beforeAll(async () => {
-        files = await collectFiles(projectName);
-        if (!files || files.length === 0) {
-          return;
-        }
+        files = await collectFiles(projectRoot);
 
         const t0 = Date.now();
         summary = summarizeAstFiles(files, expected.lang);
@@ -115,39 +110,23 @@ describe('Real Project AST Analysis', () => {
       }, 60000); // 60s timeout for large projects
 
       it('should have collectible files', () => {
-        if (!files) {
-          console.warn(`  ⏭ ${projectName} 不存在，跳过`);
-          return;
-        }
         expect(files.length).toBeGreaterThan(0);
       });
 
       it('should produce AST summary', () => {
-        if (!files) {
-          return;
-        }
         expect(summary).toBeDefined();
         expect(summary).not.toBeNull();
       });
 
       it(`should find >= ${expected.minClasses} classes`, () => {
-        if (!files || !summary) {
-          return;
-        }
         expect(summary.classes.length).toBeGreaterThanOrEqual(expected.minClasses);
       });
 
       it(`should analyze >= ${expected.minFiles} files`, () => {
-        if (!files || !summary) {
-          return;
-        }
         expect(summary.fileCount).toBeGreaterThanOrEqual(expected.minFiles);
       });
 
       it('should have valid patternStats', () => {
-        if (!files || !summary) {
-          return;
-        }
         expect(summary.patternStats).toBeDefined();
         expect(typeof summary.patternStats).toBe('object');
       });
@@ -158,71 +137,68 @@ describe('Real Project AST Analysis', () => {
 // ── 无 AST 插件的项目（优雅降级）──────────────────────────────────
 describe('AST Graceful Degradation (no plugin)', () => {
   for (const projectName of NO_AST_PROJECTS) {
-    it(`${projectName}: analyzeFile() should return null without throwing`, async () => {
-      const projectRoot = path.join(GITHUB_DIR, projectName);
-      if (!fs.existsSync(projectRoot)) {
-        console.warn(`  ⏭ ${projectName} 不存在，跳过`);
-        return;
-      }
+    const projectRoot = path.join(GITHUB_DIR, projectName);
+    it.skipIf(!fs.existsSync(projectRoot))(
+      `${projectName}: analyzeFile() should return null without throwing`,
+      async () => {
+        // 找到第一个源文件读取内容
+        const langMap = { axum: 'rust', discourse: 'ruby' };
+        const extMap = { axum: '.rs', discourse: '.rb' };
 
-      // 找到第一个源文件读取内容
-      const langMap = { axum: 'rust', discourse: 'ruby' };
-      const extMap = { axum: '.rs', discourse: '.rb' };
-
-      // 递归查找第一个匹配文件
-      function findFirst(dir, ext, depth = 0) {
-        if (depth > 5) {
-          return null;
-        }
-        try {
-          const entries = fs.readdirSync(dir, { withFileTypes: true });
-          for (const e of entries) {
-            if (e.name.startsWith('.')) {
-              continue;
-            }
-            const fp = path.join(dir, e.name);
-            if (e.isFile() && e.name.endsWith(ext)) {
-              return fp;
-            }
-            if (e.isDirectory() && !['node_modules', '.git', 'vendor'].includes(e.name)) {
-              const found = findFirst(fp, ext, depth + 1);
-              if (found) {
-                return found;
+        // 递归查找第一个匹配文件
+        function findFirst(dir, ext, depth = 0) {
+          if (depth > 5) {
+            return null;
+          }
+          try {
+            const entries = fs.readdirSync(dir, { withFileTypes: true });
+            for (const e of entries) {
+              if (e.name.startsWith('.')) {
+                continue;
+              }
+              const fp = path.join(dir, e.name);
+              if (e.isFile() && e.name.endsWith(ext)) {
+                return fp;
+              }
+              if (e.isDirectory() && !['node_modules', '.git', 'vendor'].includes(e.name)) {
+                const found = findFirst(fp, ext, depth + 1);
+                if (found) {
+                  return found;
+                }
               }
             }
+          } catch {
+            /* permission error */
           }
-        } catch {
-          /* permission error */
+          return null;
         }
-        return null;
-      }
 
-      const fp = findFirst(projectRoot, extMap[projectName]);
-      if (!fp) {
-        console.warn(`  ⏭ ${projectName}: 未找到 ${extMap[projectName]} 文件`);
-        return;
-      }
+        const fp = findFirst(projectRoot, extMap[projectName]);
+        assert.isString(fp, '样例项目必须含可分析的源文件');
 
-      const content = fs.readFileSync(fp, 'utf8');
-      const result = analyzeFile(content, langMap[projectName]);
-      expect(result).toBeNull(); // 无插件 → null
-    });
+        const content = fs.readFileSync(fp, 'utf8');
+        const result = analyzeFile(content, langMap[projectName]);
+        expect(result).toBeNull(); // 无插件 → null
+      }
+    );
   }
 });
 
 // ── 性能基准 ──────────────────────────────────────────────────────
 describe('AST Performance', () => {
-  it('SwiftFormat (500+ files) should analyze in < 30s', async () => {
-    const files = await collectFiles('SwiftFormat');
-    if (!files || files.length < 50) {
-      console.warn('  ⏭ SwiftFormat 不存在或文件过少，跳过性能测试');
-      return;
-    }
+  const swiftFormatRoot = path.join(GITHUB_DIR, 'SwiftFormat');
+  it.skipIf(!fs.existsSync(swiftFormatRoot))(
+    'SwiftFormat (500+ files) should analyze in < 30s',
+    async () => {
+      const files = await collectFiles(swiftFormatRoot);
+      expect(files.length).toBeGreaterThanOrEqual(50);
 
-    const t0 = Date.now();
-    const summary = summarizeAstFiles(files, 'swift');
-    const elapsed = Date.now() - t0;
-    expect(elapsed).toBeLessThan(30000);
-    expect(summary).toBeDefined();
-  }, 60000);
+      const t0 = Date.now();
+      const summary = summarizeAstFiles(files, 'swift');
+      const elapsed = Date.now() - t0;
+      expect(elapsed).toBeLessThan(30000);
+      expect(summary).toBeDefined();
+    },
+    60000
+  );
 });

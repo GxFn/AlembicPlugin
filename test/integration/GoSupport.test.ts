@@ -10,7 +10,7 @@
  *  L4 — (removed: language reference skills no longer bundled)
  *  L5 — 新增基础设施: SUMMARY_EXTRACTORS[go]、IndexingPipeline、extForLang
  *  L6 — Guard Rules: Go 内置规则
- *  L7 — RecipeExtractor: Go 语言启发式识别
+ *  L7 — RecipeExtractor: Go 源文件语言识别
  *
  * 前置条件: 上级目录中存在 gin 项目（自动推导路径）
  */
@@ -19,6 +19,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { DimensionCopy } from '@alembic/core/dimensions';
 import { initFrameworkEnhancements as initEnhancementRegistry } from '@alembic/core/enhancement';
+import { RecipeExtractor } from '@alembic/core/knowledge';
 import { LanguageService } from '@alembic/core/shared';
 import {
   analyzeSourceFile as analyzeFile,
@@ -33,13 +34,6 @@ const GIN_ROOT = path.join(GITHUB_DIR, 'gin');
 const GIN_EXISTS = fs.existsSync(GIN_ROOT);
 
 // ── 辅助 ──────────────────────────────────────────────────────────
-function skipIfNoGin() {
-  if (!GIN_EXISTS) {
-    console.warn('  ⏭ gin 项目不存在，跳过');
-  }
-  return GIN_EXISTS;
-}
-
 async function collectGoFiles(maxFiles = 500) {
   resetDiscovererRegistry();
   const registry = getDiscovererRegistry();
@@ -88,14 +82,11 @@ async function collectGoFiles(maxFiles = 500) {
 // ══════════════════════════════════════════════════════════════════
 // L0: GoDiscoverer
 // ══════════════════════════════════════════════════════════════════
-describe('L0: GoDiscoverer (gin)', () => {
+describe.skipIf(!GIN_EXISTS)('L0: GoDiscoverer (gin)', () => {
   let discoverer;
   let targets;
 
   beforeAll(async () => {
-    if (!GIN_EXISTS) {
-      return;
-    }
     resetDiscovererRegistry();
     const registry = getDiscovererRegistry();
     discoverer = await registry.detect(GIN_ROOT);
@@ -104,32 +95,20 @@ describe('L0: GoDiscoverer (gin)', () => {
   });
 
   it('should use GoDiscoverer', () => {
-    if (!skipIfNoGin()) {
-      return;
-    }
     expect(discoverer.id).toBe('go');
   });
 
   it('should have >= 1 targets', () => {
-    if (!skipIfNoGin()) {
-      return;
-    }
     expect(targets.length).toBeGreaterThanOrEqual(1);
   });
 
   it('should collect Go source files (>= 30)', async () => {
-    if (!skipIfNoGin()) {
-      return;
-    }
     const files = await collectGoFiles();
     const goFiles = files.filter((f) => f.name.endsWith('.go'));
     expect(goFiles.length).toBeGreaterThanOrEqual(30);
   });
 
   it('should detect gin framework in targets', () => {
-    if (!skipIfNoGin()) {
-      return;
-    }
     // GoDiscoverer should detect gin as framework from go.mod
     const frameworks = targets
       .map((t) => (typeof t === 'object' ? t.framework : null))
@@ -140,9 +119,6 @@ describe('L0: GoDiscoverer (gin)', () => {
   });
 
   it('should return dependency graph without error', async () => {
-    if (!skipIfNoGin()) {
-      return;
-    }
     const depGraph = await discoverer.getDependencyGraph();
     expect(depGraph).toBeDefined();
     // Go modules should produce dependency edges
@@ -155,44 +131,29 @@ describe('L0: GoDiscoverer (gin)', () => {
 // ══════════════════════════════════════════════════════════════════
 // L1: Go AST (lang-go.js)
 // ══════════════════════════════════════════════════════════════════
-describe('L1: Go AST Analysis (gin)', () => {
+describe.skipIf(!GIN_EXISTS)('L1: Go AST Analysis (gin)', () => {
   let files;
   let summary;
 
   beforeAll(async () => {
-    if (!GIN_EXISTS) {
-      return;
-    }
     files = await collectGoFiles();
     summary = summarizeAstFiles(files, 'go');
   }, 60000);
 
   it('should produce AST summary', () => {
-    if (!skipIfNoGin()) {
-      return;
-    }
     expect(summary).toBeDefined();
     expect(summary).not.toBeNull();
   });
 
   it('should extract structs (classes) >= 5', () => {
-    if (!skipIfNoGin()) {
-      return;
-    }
     expect(summary.classes.length).toBeGreaterThanOrEqual(5);
   });
 
   it('should extract interfaces (protocols) >= 2', () => {
-    if (!skipIfNoGin()) {
-      return;
-    }
     expect(summary.protocols.length).toBeGreaterThanOrEqual(2);
   });
 
   it('should extract func declarations (methods) >= 20', () => {
-    if (!skipIfNoGin()) {
-      return;
-    }
     // methods are in fileSummaries, not top-level summary
     const totalMethods = summary.fileSummaries.reduce(
       (sum, fs) => sum + (fs.methods?.length || 0),
@@ -202,9 +163,6 @@ describe('L1: Go AST Analysis (gin)', () => {
   });
 
   it('should find Engine struct (gin core)', () => {
-    if (!skipIfNoGin()) {
-      return;
-    }
     const engineStruct = summary.classes.find(
       (c) => c.name === 'Engine' || c.name?.includes('Engine')
     );
@@ -212,9 +170,6 @@ describe('L1: Go AST Analysis (gin)', () => {
   });
 
   it('should find Context struct (gin core)', () => {
-    if (!skipIfNoGin()) {
-      return;
-    }
     const ctxStruct = summary.classes.find(
       (c) => c.name === 'Context' || c.name?.includes('Context')
     );
@@ -222,9 +177,6 @@ describe('L1: Go AST Analysis (gin)', () => {
   });
 
   it('should find RouterGroup struct', () => {
-    if (!skipIfNoGin()) {
-      return;
-    }
     const rgStruct = summary.classes.find(
       (c) => c.name === 'RouterGroup' || c.name?.includes('RouterGroup')
     );
@@ -232,35 +184,24 @@ describe('L1: Go AST Analysis (gin)', () => {
   });
 
   it('should have valid patternStats', () => {
-    if (!skipIfNoGin()) {
-      return;
-    }
     expect(summary.patternStats).toBeDefined();
     expect(typeof summary.patternStats).toBe('object');
   });
 
   it('should analyze individual file without throwing', () => {
-    if (!skipIfNoGin()) {
-      return;
-    }
     // Read gin.go directly
     const ginGo = path.join(GIN_ROOT, 'gin.go');
-    if (!fs.existsSync(ginGo)) {
-      return;
-    }
     const content = fs.readFileSync(ginGo, 'utf8');
     const result = analyzeFile(content, 'go');
     expect(result).not.toBeNull();
     expect(result.classes.length).toBeGreaterThan(0);
   });
+});
 
-  it('should handle empty Go file gracefully', () => {
-    const result = analyzeFile('package main\n', 'go');
-    // Should not throw, might be null or empty
-    if (result) {
-      expect(Array.isArray(result.classes)).toBe(true);
-    }
-  });
+// 空文件解析只依赖 Go 解析器，在没有外部 gin 项目时仍需执行。
+it('should handle empty Go file gracefully', () => {
+  const result = analyzeFile('package main\n', 'go');
+  expect(result === null || Array.isArray(result.classes)).toBe(true);
 });
 
 // ══════════════════════════════════════════════════════════════════
@@ -485,31 +426,19 @@ describe('L6: Go Built-in Guard Rules', () => {
   it('go-no-panic should match panic() in Go code', () => {
     const engine = new GuardCheckEngine(null);
     const rules = engine.getRules('go');
-    const panicRule = rules.find((r) => r.ruleId === 'go-no-panic');
-    if (panicRule?.pattern) {
-      const regex = new RegExp(panicRule.pattern);
-      expect(regex.test('panic("unexpected error")')).toBe(true);
-      expect(regex.test('// this is fine')).toBe(false);
-    }
+    const panicRule = rules.find((r) => r.id === 'go-no-panic');
+    expect(panicRule?.pattern).toBeTruthy();
+    const regex = new RegExp(panicRule.pattern);
+    expect(regex.test('panic("unexpected error")')).toBe(true);
+    expect(regex.test('// this is fine')).toBe(false);
   });
 });
 
 // ══════════════════════════════════════════════════════════════════
-// L7: RecipeExtractor Go heuristic
+// L7: RecipeExtractor Go source
 // ══════════════════════════════════════════════════════════════════
-describe('L7: RecipeExtractor Go heuristic', () => {
-  let RecipeExtractor;
-
-  beforeAll(async () => {
-    const mod = await import('@alembic/core/knowledge');
-    RecipeExtractor = mod.RecipeExtractor || mod.default;
-  });
-
-  it('should detect Go from content with package + func keywords', () => {
-    if (!RecipeExtractor) {
-      return;
-    }
-
+describe('L7: RecipeExtractor Go source', () => {
+  it('should recognize Go from the source filename during extraction', () => {
     const extractor = new RecipeExtractor();
     const goCode = `package handlers
 
@@ -519,28 +448,18 @@ func HandleRequest(w http.ResponseWriter, r *http.Request) {
     w.Write([]byte("Hello"))
 }`;
 
-    // RecipeExtractor.extractFromContent should infer Go
-    try {
-      const result = extractor.extractFromContent(goCode, 'snippet.txt', '');
-      // If language was inferred, it should be 'go'
-      if (result?.language && result.language !== 'markdown') {
-        expect(result.language).toBe('go');
-      }
-    } catch {
-      // extractFromContent may not exist as public method — this is best-effort
-    }
+    // 使用插件采集时携带的真实 .go 扩展名。匿名片段的语言猜测属于 Core。
+    expect(
+      extractor.extractFromContent(goCode, 'handler.go', 'handlers/handler.go')?.language
+    ).toBe('go');
   });
 });
 
 // ══════════════════════════════════════════════════════════════════
 // Full-stack Integration: gin project end-to-end
 // ══════════════════════════════════════════════════════════════════
-describe('Full-Stack Go Integration (gin)', () => {
+describe.skipIf(!GIN_EXISTS)('Full-Stack Go Integration (gin)', () => {
   it('should complete discovery → langStats → AST → Enhancement pipeline', async () => {
-    if (!skipIfNoGin()) {
-      return;
-    }
-
     // Step 1: Discovery
     resetDiscovererRegistry();
     const registry = getDiscovererRegistry();

@@ -43,10 +43,17 @@ const ROWS = [
   { recipeId: 'r-stale', sourcePath: 'lib/index.ts:99', status: 'stale' },
 ];
 
-function fakeDeps(): RecipeMapDeps {
+function privateDataRoot(): string {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'alembic-recipemap-data-'));
+  tempRoots.push(root);
+  return root;
+}
+
+function fakeDeps(dataRoot = privateDataRoot()): RecipeMapDeps {
   return {
+    // 与 MCP 的 resolveCertifiedGraphExecutionOptions 一致，图会话写到私有目录。
     resolveRegion: (focus, projectRoot) =>
-      defaultProjectGraphProvider.resolveProjectContextRegion({ focus, projectRoot }),
+      defaultProjectGraphProvider.resolveProjectContextRegion({ focus, projectRoot }, { dataRoot }),
     querySourceRefs: async () => ({ rows: ROWS, diagnostics: [] }),
     listRecipes: async () => RECIPES,
   };
@@ -686,10 +693,11 @@ describe('alembic_recipe_map (GMAP-4-7)', () => {
 
   test('large recipe_map reads remain inline and leave the project filesystem unchanged', async () => {
     const projectRoot = createFixtureProject();
+    const dataRoot = privateDataRoot();
     const recipeIds = Array.from({ length: 60 }, (_, index) => `r-large-${index + 1}`);
     const before = filesystemManifest(projectRoot);
     const output = await defaultRecipeMapProvider.resolveRecipeMap(request(projectRoot, 'module'), {
-      ...fakeDeps(),
+      ...fakeDeps(dataRoot),
       listRecipes: async () =>
         recipeIds.map((id) => ({ id, sources: [], tags: [], title: `Large recipe ${id}` })),
       querySourceRefs: async () => ({
@@ -714,6 +722,7 @@ describe('alembic_recipe_map (GMAP-4-7)', () => {
       recipeMountLimitReason: 'inline-byte-budget',
     });
     expect(filesystemManifest(projectRoot)).toEqual(before);
+    expect(filesystemManifest(dataRoot)).toContain('d:.asd/codegraph-sessions');
     expect(output.meta).not.toHaveProperty('fullMapRef.path');
   });
 

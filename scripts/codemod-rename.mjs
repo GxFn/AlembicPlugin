@@ -205,18 +205,18 @@ for (const filePath of allFiles.filter((file) => TEXT_SCAN_EXTENSIONS.test(file)
 // review — masked in SN3 only because its rename map was empty. Restored
 // verbatim from the SN1 pilot (Dashboard 9710a14); recorded as a tooling
 // lesson for SN5+.
-console.log(`codemod-rename plan (${apply ? 'APPLY' : 'dry-run'}):`);
+process.stdout.write(`codemod-rename plan (${apply ? 'APPLY' : 'dry-run'}):\n`);
 for (const { from, to } of renames) {
-  console.log(`  git mv ${from} ${to}`);
+  process.stdout.write(`  git mv ${from} ${to}\n`);
 }
 for (const [filePath, plans] of [...filePlans.entries()].sort()) {
   const relative = path.relative(root, filePath).replaceAll(path.sep, '/');
   for (const plan of plans) {
-    console.log(`  rewrite [${plan.kind}] ${relative}: ${plan.before} -> ${plan.after}`);
+    process.stdout.write(`  rewrite [${plan.kind}] ${relative}: ${plan.before} -> ${plan.after}\n`);
   }
 }
 if (!apply) {
-  console.log('dry-run complete; re-run with --apply to execute.');
+  process.stdout.write('dry-run complete; re-run with --apply to execute.\n');
   process.exit(0);
 }
 
@@ -239,4 +239,4 @@ for (const [filePath, plans] of filePlans.entries()) {
   }
   writeFileSync(targetPath, text);
 }
-console.log('codemod-rename applied.');
+process.stdout.write('codemod-rename applied.\n');

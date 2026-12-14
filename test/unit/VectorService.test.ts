@@ -11,7 +11,9 @@ function createMockVectorStore() {
       items.set(item.id, item);
     }),
     batchUpsert: vi.fn(async (batch: Array<{ id: string }>) => {
-      for (const item of batch) items.set(item.id, item);
+      for (const item of batch) {
+        items.set(item.id, item);
+      }
     }),
     remove: vi.fn(async (id: string) => {
       items.delete(id);
@@ -392,7 +394,8 @@ describe('VectorService', () => {
     it('should not throw on remove failure', async () => {
       vectorStore.remove.mockRejectedValue(new Error('not found'));
       const svc = createService();
-      await svc.removeEntry('123'); // should not throw
+      await expect(svc.removeEntry('123')).resolves.toBeUndefined();
+      expect(vectorStore.remove).toHaveBeenCalledWith('entry_123');
     });
   });
 
@@ -535,9 +538,18 @@ describe('VectorService', () => {
 
   describe('initialize()', () => {
     it('should be idempotent', async () => {
-      const svc = createService({ autoSyncOnCrud: false });
-      await svc.initialize();
-      await svc.initialize(); // second call is a no-op
+      const svc = createService({ autoSyncOnCrud: true });
+      try {
+        await svc.initialize();
+        await svc.initialize();
+        expect(eventBus.on.mock.calls.map(([event]) => event).sort()).toEqual([
+          'knowledge:changed',
+          'knowledge:deleted',
+          'lifecycle:transition',
+        ]);
+      } finally {
+        await svc.destroy();
+      }
     });
   });
 
@@ -576,11 +588,17 @@ describe('VectorService', () => {
 
   describe('destroy()', () => {
     it('should allow re-initialization after destroy', async () => {
-      const svc = createService({ autoSyncOnCrud: false });
+      const svc = createService({ autoSyncOnCrud: true });
       await svc.initialize();
       await svc.destroy();
-      // Should not throw on re-init
-      await svc.initialize();
+      expect(eventBus.off).toHaveBeenCalledTimes(3);
+      eventBus.on.mockClear();
+      try {
+        await svc.initialize();
+        expect(eventBus.on).toHaveBeenCalledWith('knowledge:changed', expect.any(Function));
+      } finally {
+        await svc.destroy();
+      }
     });
   });
 });

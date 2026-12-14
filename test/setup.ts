@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { afterAll } from 'vitest';
 
 process.env.NODE_ENV = 'test';
 
@@ -15,6 +16,11 @@ process.env.NODE_ENV = 'test';
 // takes precedence over HOME in Core's getUserHome(), so a per-worker temp dir
 // keeps the whole registry + ghost-workspace chain inside the sandbox and
 // gives each worker its own database.
-process.env.ALEMBIC_HOME = fs.mkdtempSync(path.join(os.tmpdir(), 'alembic-plugin-vitest-'));
+const testHome = fs.mkdtempSync(path.join(os.tmpdir(), 'alembic-plugin-vitest-'));
+process.env.ALEMBIC_HOME = testHome;
+afterAll(() => {
+  // 只清理由当前测试文件分配的目录，避免用例修改环境变量后误删别处。
+  fs.rmSync(testHome, { force: true, recursive: true });
+});
 
 export default {};

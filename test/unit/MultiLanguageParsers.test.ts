@@ -613,11 +613,7 @@ add_subdirectory(libs)
 
     const d = new CustomConfigDiscoverer();
     const result = await d.detect(projDir);
-    // Should NOT match any custom system (no specific markers)
-    // Low confidence at most (heuristic)
-    if (result.match) {
-      expect(result.confidence).toBeLessThan(0.7);
-    }
+    expect(result.match).toBe(false);
   });
 });
 

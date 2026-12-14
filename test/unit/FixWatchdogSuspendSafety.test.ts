@@ -78,22 +78,28 @@ process.stdout.write('ready\\n');
         exitedEarly.value = true;
       });
 
-      const readyDeadline = Date.now() + 5_000;
-      while (!stdout.includes('ready') && Date.now() < readyDeadline && !exitedEarly.value) {
-        await sleep(20);
-      }
-      expect(stdout).toContain('ready');
-
-      for (let i = 0; i < ITERATIONS && !exitedEarly.value; i += 1) {
-        process.kill(child.pid as number, 'SIGSTOP');
-        await sleep(SUSPEND_MS);
-        process.kill(child.pid as number, 'SIGCONT');
-        await sleep(RESUME_SETTLE_MS);
-      }
-
-      const killedByWatchdog = exitedEarly.value;
-      if (!exitedEarly.value) {
-        child.kill('SIGTERM');
+      // 冻结只能发生在收到 ready 之后。失败时保留子进程诊断并回收仍在运行的进程。
+      let killedByWatchdog = false;
+      try {
+        const readyDeadline = Date.now() + 5_000;
+        while (!stdout.includes('ready') && Date.now() < readyDeadline && !exitedEarly.value) {
+          await sleep(20);
+        }
+        expect(stdout, `watchdog child failed before ready: ${stderr}`).toContain('ready');
+        for (let i = 0; i < ITERATIONS && !exitedEarly.value; i += 1) {
+          child.kill('SIGSTOP');
+          try {
+            await sleep(SUSPEND_MS);
+          } finally {
+            child.kill('SIGCONT');
+          }
+          await sleep(RESUME_SETTLE_MS);
+        }
+        killedByWatchdog = exitedEarly.value;
+      } finally {
+        if (!exitedEarly.value) {
+          child.kill('SIGTERM');
+        }
       }
       const outcome = await closed;
       // 子进程只能由测试自己的 SIGTERM 结束;被看门狗 SIGKILL 即为误杀。

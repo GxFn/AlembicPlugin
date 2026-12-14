@@ -16,7 +16,14 @@ import { resetServiceContainer } from '../../lib/injection/ServiceContainer.js';
 // （PWD / cwd）；CallTool 的 catch 路径不得因顶层根不可解析而抛出 JSON-RPC 错误。
 
 const createdRoots: string[] = [];
-const ENV_KEYS = ['CODEX_WORKSPACE_DIR', 'ALEMBIC_MCP_TOOL_DEADLINE_MS'] as const;
+const ENV_KEYS = [
+  'CODEX_WORKSPACE_DIR',
+  'CODEX_WORKSPACE_ROOT',
+  'CLAUDE_PROJECT_DIR',
+  'INIT_CWD',
+  'PWD',
+  'ALEMBIC_MCP_TOOL_DEADLINE_MS',
+] as const;
 const originalEnv = Object.fromEntries(ENV_KEYS.map((key) => [key, process.env[key]]));
 const clients: Client[] = [];
 
@@ -259,8 +266,20 @@ describe('explicit projectRoot rejection and CallTool catch path', () => {
     60_000
   );
 
-  test('the omitted-root gate keeps its full environment candidate list', async () => {
+  test.each([
+    'INIT_CWD',
+    'PWD',
+  ])('the omitted-root gate keeps distinct candidates starting with %s after the rejected root', async (source) => {
+    // npm 会注入 INIT_CWD。相同路径只保留首次来源，后续不同根仍须出现在诊断中。
     process.env.CODEX_WORKSPACE_DIR = os.homedir();
+    delete process.env.CODEX_WORKSPACE_ROOT;
+    delete process.env.CLAUDE_PROJECT_DIR;
+    delete process.env.INIT_CWD;
+    const workspace = tempProject('fallback');
+    process.env.PWD = workspace;
+    if (source === 'INIT_CWD') {
+      process.env.INIT_CWD = workspace;
+    }
     const server = new HostMcpServer();
 
     const result = (await server.handleToolCall('alembic_status', {})) as CleanError;
@@ -269,11 +288,11 @@ describe('explicit projectRoot rejection and CallTool catch path', () => {
     const resolution = result.error?.details?.projectRootResolution as
       | { candidates?: Array<{ source?: string }> }
       | undefined;
-    const sources = (resolution?.candidates ?? []).map((candidate) => candidate.source);
-    expect(sources[0]).toBe('CODEX_WORKSPACE_DIR');
-    // 后续环境候选（PWD / process.cwd，同路径会去重）仍然保留在顶层门禁诊断里。
-    expect(sources.length).toBeGreaterThan(1);
-    expect(sources.some((source) => source === 'PWD' || source === 'process.cwd')).toBe(true);
+    expect(resolution?.candidates).toMatchObject([
+      { source: 'CODEX_WORKSPACE_DIR', path: os.homedir() },
+      { source, path: workspace },
+      { source: 'process.cwd', path: process.cwd() },
+    ]);
   }, 60_000);
 
   test('a deadline with an unresolvable top-level root still returns TOOL_TIMEOUT and logs it', async () => {

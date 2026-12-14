@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { afterEach, describe, expect, test } from 'vitest';
+import { afterEach, describe, expect, test, vi } from 'vitest';
 import { buildProjectRuntimeContext } from '../../lib/host-runtime/context/ProjectRuntimeContext.js';
 import { routeGraphTool } from '../../lib/host-runtime/mcp/handlers/tool-router.js';
 import type { McpContext } from '../../lib/host-runtime/mcp/handlers/types.js';
@@ -164,7 +164,24 @@ describe('ProjectContextRegion shared region builder (GMAP-3)', () => {
     );
   });
 
-  test('builds the region directly from ProjectContext, never via the public graph MCP tool', () => {
+  test('builds the region directly from ProjectContext, never via the public graph MCP tool', async () => {
+    // 直接构造区域时使用请求私有目录，不能改用公开 Graph 查询绕一圈。
+    const projectRoot = createFixtureProject();
+    const dataRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'alembic-region-data-'));
+    tempRoots.push(dataRoot);
+    const publicGraph = vi.spyOn(defaultProjectGraphProvider, 'resolveAlembicGraph');
+    try {
+      const result = await defaultProjectGraphProvider.resolveProjectContextRegion(
+        { projectRoot, focus: { kind: 'file', filePath: 'lib/index.ts' } },
+        { dataRoot }
+      );
+      expect(result.rootNode.nodeId).toBe('file:lib/index.ts');
+      expect(publicGraph).not.toHaveBeenCalled();
+      expect(fs.existsSync(path.join(dataRoot, '.asd/codegraph-sessions'))).toBe(true);
+      expect(fs.existsSync(path.join(projectRoot, '.asd'))).toBe(false);
+    } finally {
+      publicGraph.mockRestore();
+    }
     const providerSource = fs.readFileSync(
       path.join(
         process.cwd(),
@@ -172,8 +189,6 @@ describe('ProjectContextRegion shared region builder (GMAP-3)', () => {
       ),
       'utf8'
     );
-    expect(providerSource).toContain('resolveProjectContextRegion');
-    expect(providerSource).toContain('ProjectContextCapabilities.execute');
     // No subprocess / public-tool invocation as a project-information source.
     expect(providerSource).not.toContain('child_process');
     expect(providerSource).not.toContain('routeGraphTool');

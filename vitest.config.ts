@@ -43,6 +43,10 @@ export default defineConfig({
   test: {
     include: ['test/**/*.test.ts'],
     globals: true,
+    // Git、SQLite、图引擎和 stdio 子进程共享主机资源，避免并发启动挤占超时窗口。
+    maxWorkers: 2,
+    // 缺少外部样例要显式跳过，禁止提前 return 被当作通过。
+    expect: { requireAssertions: true },
     testTimeout: 30000,
     hookTimeout: 30000,
     teardownTimeout: 10000,

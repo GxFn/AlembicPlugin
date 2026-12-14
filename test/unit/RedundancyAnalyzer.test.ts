@@ -100,16 +100,13 @@ describe('RedundancyAnalyzer', () => {
     }
   });
 
-  it('should return 0 code similarity for null coreCode', () => {
+  it('does not mark unrelated recipes as duplicates when one has no code', () => {
     const analyzer = new RedundancyAnalyzer(mockRepo() as any);
     const a = makeRecipe({ id: 'r1', title: 'Rule A', coreCode: null });
     const b = makeRecipe({ id: 'r2', title: 'Rule B', coreCode: 'some code' });
 
     const result = analyzer.analyzePair(a, b);
-    // Without code similarity, unlikely to reach threshold
-    if (result) {
-      expect(result.dimensions.code).toBe(0);
-    }
+    expect(result).toBeNull();
   });
 
   it('should use n-gram similarity for large code', () => {
