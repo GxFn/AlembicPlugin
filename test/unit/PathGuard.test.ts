@@ -1,5 +1,6 @@
 /** PathGuard — 路径安全守卫单元测试（双层防护） */
 
+import { homedir } from 'node:os';
 import path from 'node:path';
 import { PathGuardError, pathGuard } from '@alembic/core/io';
 
@@ -63,26 +64,23 @@ describe('PathGuard', () => {
       ).not.toThrow();
     });
 
-    test('should allow Xcode snippets directory', () => {
-      if (process.platform !== 'darwin') {
-        return; // Xcode allowlist is macOS-only
+    test('only macOS allows the Xcode snippets directory', () => {
+      const userData = path.join(homedir(), 'Library/Developer/Xcode/UserData');
+      const snippet = path.join(userData, 'CodeSnippets', 'test.codesnippet');
+      // Linux CI 也验证拒绝路径，避免平台分支在断言前直接返回。
+      if (process.platform === 'darwin') {
+        expect(() => pathGuard.assertSafe(snippet)).not.toThrow();
+      } else {
+        expect(() => pathGuard.assertSafe(snippet)).toThrow(PathGuardError);
       }
-      const HOME = process.env.HOME || process.env.USERPROFILE;
-      if (HOME) {
-        const xcodePath = path.join(
-          HOME,
-          'Library/Developer/Xcode/UserData/CodeSnippets/test.codesnippet'
-        );
-        expect(() => pathGuard.assertSafe(xcodePath)).not.toThrow();
-      }
+      expect(() =>
+        pathGuard.assertSafe(path.join(userData, 'CodeSnippets-other', 'test.codesnippet'))
+      ).toThrow(PathGuardError);
     });
 
     test('should allow global .asd cache', () => {
-      const HOME = process.env.HOME || process.env.USERPROFILE;
-      if (HOME) {
-        const cachePath = path.join(HOME, '.asd/cache/embeddings.json');
-        expect(() => pathGuard.assertSafe(cachePath)).not.toThrow();
-      }
+      const cachePath = path.join(homedir(), '.asd/cache/embeddings.json');
+      expect(() => pathGuard.assertSafe(cachePath)).not.toThrow();
     });
 
     test('should block paths outside project boundaries', () => {
@@ -220,21 +218,15 @@ describe('PathGuard', () => {
     });
 
     test('should allow writes to external whitelist paths (cache only)', () => {
-      const HOME = process.env.HOME || process.env.USERPROFILE;
-      if (HOME) {
-        expect(() =>
-          pathGuard.assertProjectWriteSafe(path.join(HOME, '.asd/cache/test.json'))
-        ).not.toThrow();
-      }
+      expect(() =>
+        pathGuard.assertProjectWriteSafe(path.join(homedir(), '.asd/cache/test.json'))
+      ).not.toThrow();
     });
 
     test('should BLOCK ~/.asd/alembic.db (not in cache scope)', () => {
-      const HOME = process.env.HOME || process.env.USERPROFILE;
-      if (HOME) {
-        expect(() => pathGuard.assertProjectWriteSafe(path.join(HOME, '.asd/alembic.db'))).toThrow(
-          PathGuardError
-        );
-      }
+      expect(() =>
+        pathGuard.assertProjectWriteSafe(path.join(homedir(), '.asd/alembic.db'))
+      ).toThrow(PathGuardError);
     });
 
     // ── 禁止的写入路径 ──
