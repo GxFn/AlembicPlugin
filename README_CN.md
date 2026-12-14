@@ -321,8 +321,11 @@ alembic embed
 
 ## 参与贡献
 
-1. 提交前运行 `npm test`
-2. 遵循现有代码模式（ESM、领域驱动结构）；`npm run check` 运行完整门禁链
+沿用现有 ESM 和领域分层。开发时用 `npm run test:quick` 快速检查双宿主、MCP 合同、stdio、只读访问、计划与作业、知识写入和制品新鲜度。只复测一个文件可用 `npm test -- test/unit/RecipeMapTool.test.ts`。
+
+提交前运行 `npm test` 验证全部单元、集成和端到端测试，再运行 `npm run check` 检查类型和架构边界。CI 在同一份检出和构建产物上运行打包冒烟与完整测试，测试文件仍按进程隔离。
+
+[真实项目检查](test/integration/RealProjectPipeline.test.ts)按项目复用发现、语言、语法树和生成阶段的扫描结果。[样例清单和门槛](test/fixtures/projectExpectations.ts)对应同级可选目录。未检出的项目会明确显示为跳过，CI 始终使用独立的临时 TypeScript 项目走一遍流程。
 
 ## 许可证
 

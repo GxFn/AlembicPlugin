@@ -7,19 +7,15 @@
  * - ProjectContext 续页错误码映射到语义正确的 Core failureKind（事实变化=conflict，
  *   游标过期=not-found），可重试性由 producer 显式 retryable 决定。
  */
+
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { AjvJsonSchemaValidator } from '@modelcontextprotocol/sdk/validation/ajv';
 import { afterAll, describe, expect, test } from 'vitest';
 import { buildProjectRuntimeContext } from '#host-runtime/context/ProjectRuntimeContext.js';
 import { failureResult, isErrorResult } from '#host-runtime/mcp/host/results.js';
-import {
-  createCleanMcpError,
-  getMcpOutputProjector,
-  serializeMcpToolResult,
-  withMcpOutputSchema,
-} from '#host-runtime/mcp/output-contract.js';
+import { createCleanMcpError, serializeMcpToolResult } from '#host-runtime/mcp/output-contract.js';
+import { expectPublishedSchemaValid } from '../support/publishedSchema.js';
 import '#host-runtime/mcp/public-tools/output.js';
 import '#host-runtime/mcp/core-tools/output.js';
 import '#host-runtime/mcp/local-tools/output.js';
@@ -36,7 +32,6 @@ const PROJECTOR_TOOLS = [
   'alembic_recipe_map',
 ] as const;
 
-const ajv = new AjvJsonSchemaValidator();
 const tempRoots: string[] = [];
 
 afterAll(() => {
@@ -55,16 +50,6 @@ function makeProjectRuntime() {
   const projectRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'alembic-fix-error-long-message-'));
   tempRoots.push(projectRoot);
   return buildProjectRuntimeContext({ projectRoot });
-}
-
-function expectPublishedSchemaValid(toolName: string, structured: unknown): void {
-  expect(getMcpOutputProjector(toolName), toolName).not.toBeNull();
-  const published = withMcpOutputSchema({ name: toolName }) as { outputSchema?: unknown };
-  const validate = ajv.getValidator(
-    published.outputSchema as Parameters<typeof ajv.getValidator>[0]
-  );
-  const result = validate(structured);
-  expect(result.valid, `${toolName} ajv: ${result.errorMessage ?? ''}`).toBe(true);
 }
 
 // 与 embedded-executor 包装 ZodError 的真实形态一致：前缀 + 多行 issue JSON。

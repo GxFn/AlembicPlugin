@@ -1,78 +1,42 @@
+import {
+  buildGenerateTerminalPolicyHints,
+  buildWorkflowReport,
+  getGenerateStageTerminalTools,
+  resolveGenerateTerminalToolset,
+} from '@alembic/core/host-agent-workflows';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
-const envBackup = { ...process.env };
-
+// 解析器每次调用时读取环境。只恢复该变量，避免重载整棵工作流依赖。
 afterEach(() => {
-  process.env = { ...envBackup };
-  vi.resetModules();
+  vi.unstubAllEnvs();
 });
 
-async function loadModule() {
-  return await import('@alembic/core/host-agent-workflows');
-}
-
-function mockTerminalToolset(toolset = 'terminal-run') {
-  process.env.ALEMBIC_TERMINAL_TOOLSET = toolset;
-}
-
 describe('GenerateTerminalToolset', () => {
-  test('defaults to terminal-run', async () => {
-    delete process.env.ALEMBIC_TERMINAL_TOOLSET;
-    mockTerminalToolset();
-
-    const { resolveGenerateTerminalToolset, getGenerateStageTerminalTools } = await loadModule();
+  test.each([
+    undefined,
+    'terminal-run',
+    'terminal-shell',
+    'terminal-pty',
+  ])('resolves %s to the supported terminal-run stage policy', (value) => {
+    vi.stubEnv('ALEMBIC_TERMINAL_TOOLSET', value);
     const config = resolveGenerateTerminalToolset();
-
-    expect(config).toEqual({
-      enabled: true,
-      toolset: 'terminal-run',
-      modes: ['run'],
-    });
+    const hints = JSON.stringify(buildGenerateTerminalPolicyHints(config));
+    expect(config).toEqual({ enabled: true, toolset: 'terminal-run', modes: ['run'] });
     expect(getGenerateStageTerminalTools('analyze', config)).toEqual(['terminal']);
+    expect(getGenerateStageTerminalTools('evolution', config)).toEqual(['terminal']);
     expect(getGenerateStageTerminalTools('produce', config)).toEqual([]);
+    expect(hints).not.toMatch(/terminal_shell|terminal_pty/);
   });
 
-  test('allows explicit baseline to disable terminal tools', async () => {
-    mockTerminalToolset('baseline');
-    const { resolveGenerateTerminalToolset, getGenerateStageTerminalTools } = await loadModule();
+  test('allows explicit baseline to disable terminal tools', () => {
+    vi.stubEnv('ALEMBIC_TERMINAL_TOOLSET', 'baseline');
     const config = resolveGenerateTerminalToolset();
-
-    expect(config).toEqual({
-      enabled: false,
-      toolset: 'baseline',
-      modes: [],
-    });
+    expect(config).toEqual({ enabled: false, toolset: 'baseline', modes: [] });
     expect(getGenerateStageTerminalTools('analyze', config)).toEqual([]);
   });
 
-  test.each([
-    'terminal-shell',
-    'terminal-pty',
-  ])('collapses legacy %s requests to live terminal-run', async (toolset) => {
-    mockTerminalToolset(toolset);
-    const {
-      buildGenerateTerminalPolicyHints,
-      getGenerateStageTerminalTools,
-      resolveGenerateTerminalToolset,
-    } = await loadModule();
-    const config = resolveGenerateTerminalToolset();
-    const hints = buildGenerateTerminalPolicyHints(config);
-
-    expect(config).toEqual({
-      enabled: true,
-      toolset: 'terminal-run',
-      modes: ['run'],
-    });
-    expect(getGenerateStageTerminalTools('analyze', config)).toEqual(['terminal']);
-    expect(getGenerateStageTerminalTools('evolution', config)).toEqual(['terminal']);
-    expect(JSON.stringify(hints)).not.toContain('terminal_shell');
-    expect(JSON.stringify(hints)).not.toContain('terminal_pty');
-  });
-
-  test('removes retired terminal ids from workflow report projections', async () => {
-    mockTerminalToolset('terminal-pty');
-    const { buildWorkflowReport } = await loadModule();
-
+  test('removes retired terminal ids from workflow report projections', () => {
+    vi.stubEnv('ALEMBIC_TERMINAL_TOOLSET', 'terminal-pty');
     const report = buildWorkflowReport({
       sessionId: 'session-terminal-cleanup',
       projectInfo: { name: 'fixture', fileCount: 1, lang: 'ts' },

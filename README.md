@@ -321,8 +321,11 @@ Each repository ships its own architecture README: `AlembicCore` (kernel layers,
 
 ## Contributing
 
-1. Run `npm test` before submitting
-2. Follow existing code patterns (ESM, domain-driven structure); `npm run check` runs the full gate chain
+Follow the existing ESM and domain conventions. Use `npm run test:quick` during development for a small set of real plugin contracts. It covers host adapters, tool schemas, stdio, read-only access, plan and job routing, knowledge persistence and package freshness. To run just one suite, use `npm test -- test/unit/RecipeMapTool.test.ts`.
+
+Before submitting, run `npm test` for all unit, integration and end-to-end tests, then `npm run check` for static checks. CI builds once and uses that checkout for package smoke and the full suite. Each test file retains process isolation.
+
+The [external project checks](test/integration/RealProjectPipeline.test.ts) share a single scan per sample across discovery, language, AST and bootstrap checks. [Fixture names and thresholds](test/fixtures/projectExpectations.ts) refer to optional sibling directories. Missing checkouts are reported as skipped. An isolated TypeScript sample always runs, including on CI.
 
 ### Shared Core imports
 

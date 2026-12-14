@@ -11,13 +11,13 @@
  * - ProjectContext 续页错误（search/graph/recipe_map）保留可重试性与请求项目根；
  * - wrapHandler 的 VALIDATION_ERROR（embedded 工具）。
  */
+
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { McpServer as SdkMcpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { AjvJsonSchemaValidator } from '@modelcontextprotocol/sdk/validation/ajv';
 import { afterAll, describe, expect, test } from 'vitest';
 import { z } from 'zod';
 import {
@@ -30,12 +30,9 @@ import { EmbeddedToolExecutor } from '#host-runtime/mcp/host/embedded-executor.j
 import { createKnowledgeUnavailableResult } from '#host-runtime/mcp/host/knowledge-unavailable-result.js';
 import { failureResult, isErrorResult } from '#host-runtime/mcp/host/results.js';
 import { getToolCatalog } from '#host-runtime/mcp/host/tool-catalog.js';
-import {
-  getMcpOutputProjector,
-  serializeMcpToolResult,
-  withMcpOutputSchema,
-} from '#host-runtime/mcp/output-contract.js';
+import { serializeMcpToolResult } from '#host-runtime/mcp/output-contract.js';
 import { TOOLS } from '#host-runtime/mcp/tools.js';
+import { expectPublishedSchemaValid } from '../support/publishedSchema.js';
 import '#host-runtime/mcp/public-tools/output.js';
 import '#host-runtime/mcp/core-tools/output.js';
 import '#host-runtime/mcp/local-tools/output.js';
@@ -64,7 +61,6 @@ const KNOWLEDGE_READ_TOOLS = [
 ] as const;
 const PROJECT_CONTEXT_TOOLS = ['alembic_search', 'alembic_graph', 'alembic_recipe_map'] as const;
 
-const ajv = new AjvJsonSchemaValidator();
 const tempRoots: string[] = [];
 
 afterAll(() => {
@@ -87,17 +83,6 @@ function makeTempProject(): string {
 
 function makeProjectRuntime(): ProjectRuntimeContext {
   return buildProjectRuntimeContext({ projectRoot: makeTempProject() });
-}
-
-/** 与客户端 tools/list 收到的 outputSchema 一致的 ajv 校验（SDK Client.callTool 同款）。 */
-function expectPublishedSchemaValid(toolName: string, structured: unknown): void {
-  expect(getMcpOutputProjector(toolName), toolName).not.toBeNull();
-  const published = withMcpOutputSchema({ name: toolName }) as { outputSchema?: unknown };
-  const validate = ajv.getValidator(
-    published.outputSchema as Parameters<typeof ajv.getValidator>[0]
-  );
-  const result = validate(structured);
-  expect(result.valid, `${toolName} ajv: ${result.errorMessage ?? ''}`).toBe(true);
 }
 
 function serialize(toolName: string, value: unknown) {
@@ -232,39 +217,30 @@ describe('INTERNAL_ERROR / TOOL_TIMEOUT / CANCELLED failureResults for every too
     ['TOOL_TIMEOUT', true, 'timeout'],
     ['CANCELLED', false, 'cancelled'],
   ];
-  for (const [code, retryable, reasonCode] of cases) {
-    test.each(ALL_TOOLS)(`%s keeps ${code} with an attached projectRuntime`, (name) => {
-      const runtime = makeProjectRuntime();
-      const producer = withExecutionContext(
-        failureResult(name, `Tool failed with ${code}.`, { code, data: { retryable } }),
-        runtime
-      );
-      const { result, structured } = serialize(name, producer);
-      expect(result.isError, name).toBe(true);
-      expectPublishedSchemaValid(name, structured);
-      const error = asRecord(structured.error);
-      expect(error.code, name).toBe(code);
-      expect(error.retryable, name).toBe(retryable);
-      expect(error.reasonCode, name).toBe(reasonCode);
-      const project = asRecord(structured.project);
-      if (typeof project.projectRoot === 'string') {
-        // 已知请求项目根时，合成失败体不得回落为 '.'。
-        expect(project.projectRoot, name).toBe(runtime.identity.projectRoot);
+  // 19 个工具分别报告。每个工具只建一次隔离项目，同时校验有无请求上下文的两种回包。
+  test.each(ALL_TOOLS)('%s preserves error classification with and without a project', (name) => {
+    const runtime = makeProjectRuntime();
+    for (const [code, retryable, reasonCode] of cases) {
+      for (const attach of [true, false]) {
+        const label = `${name} / ${code} / ${attach ? 'project' : 'host catch'}`;
+        const failure = failureResult(name, `Tool failed with ${code}.`, {
+          code,
+          data: { retryable },
+        });
+        const { result, structured } = serialize(
+          name,
+          attach ? withExecutionContext(failure, runtime) : failure
+        );
+        expect(result.isError, label).toBe(true);
+        expectPublishedSchemaValid(name, structured, label);
+        expect(structured.error, label).toMatchObject({ code, retryable, reasonCode });
+        const project = asRecord(structured.project);
+        if (attach && typeof project.projectRoot === 'string') {
+          expect(project.projectRoot, label).toBe(runtime.identity.projectRoot);
+        }
       }
-    });
-
-    test.each(ALL_TOOLS)(`%s keeps ${code} without a projectRuntime (host catch path)`, (name) => {
-      const producer = failureResult(name, `Tool failed with ${code}.`, {
-        code,
-        data: { retryable },
-      });
-      const { result, structured } = serialize(name, producer);
-      expect(result.isError, name).toBe(true);
-      expectPublishedSchemaValid(name, structured);
-      expect(asRecord(structured.error).code, name).toBe(code);
-      expect(asRecord(structured.error).retryable, name).toBe(retryable);
-    });
-  }
+    }
+  });
 });
 
 describe('ProjectContext continuation errors stay retryable', () => {

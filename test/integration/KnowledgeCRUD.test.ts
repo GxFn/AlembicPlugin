@@ -1,7 +1,7 @@
 /**
  * Integration: KnowledgeService CRUD + Lifecycle
  *
- * 使用真实 Bootstrap（内存 SQLite）+ KnowledgeRepositoryImpl，
+ * 使用真实 Bootstrap（临时项目 SQLite）+ KnowledgeRepositoryImpl，
  * 测试知识条目的完整生命周期：
  *   创建 → 查询 → 更新 → 发布 → 弃用 → 重新激活 → 删除
  */
@@ -11,7 +11,10 @@ import { createAlembicRepositories } from '@alembic/core/repositories';
 import { createTestBootstrap } from '../fixtures/factory.js';
 
 describe('Integration: KnowledgeService CRUD + Lifecycle', () => {
-  let bootstrap, components, db, repo, service;
+  type Fixture = Awaited<ReturnType<typeof createTestBootstrap>>;
+  let bootstrap: Fixture['bootstrap'];
+  let db: NonNullable<Fixture['components']['db']>;
+  let service: KnowledgeService;
 
   /** 创建 wire format 测试数据 */
   function makeWireData(overrides = {}) {
@@ -34,9 +37,14 @@ describe('Integration: KnowledgeService CRUD + Lifecycle', () => {
   const ctx = { userId: 'author-metadata' };
 
   beforeAll(async () => {
-    ({ bootstrap, components } = await createTestBootstrap());
+    const fixture = await createTestBootstrap();
+    bootstrap = fixture.bootstrap;
+    const { components } = fixture;
+    if (!components.db || !components.auditLogger) {
+      throw new Error('Knowledge CRUD requires a migrated database and audit logger');
+    }
     db = components.db;
-    repo = createAlembicRepositories(db).knowledgeRepository;
+    const repo = createAlembicRepositories(db).knowledgeRepository;
     service = new KnowledgeService(
       repo,
       components.auditLogger,
@@ -75,16 +83,10 @@ describe('Integration: KnowledgeService CRUD + Lifecycle', () => {
       expect(entry.title).toBe('URLSession 网络请求指南');
       expect(entry.lifecycle).toBe(Lifecycle.PENDING);
       expect(entry.language).toBe('swift');
-    });
-
-    it('创建后可通过 get 获取', async () => {
-      const created = await service.create(
-        makeWireData({ title: 'URLSession get-test', trigger: 'get-test' }),
-        ctx
-      );
-      const fetched = await service.get(created.id);
-      expect(fetched.id).toBe(created.id);
-      expect(fetched.title).toBe(created.title);
+      expect(entry.source).toBe('manual');
+      const fetched = await service.get(entry.id);
+      expect(fetched.id).toBe(entry.id);
+      expect(fetched.title).toBe(entry.title);
     });
 
     it('缺少 title 应抛出 ValidationError', async () => {
@@ -95,11 +97,6 @@ describe('Integration: KnowledgeService CRUD + Lifecycle', () => {
       await expect(service.create({ ...makeWireData(), content: {} }, ctx)).rejects.toThrow(
         /Content/i
       );
-    });
-
-    it('source 默认为 manual', async () => {
-      const entry = await service.create(makeWireData({ title: 'URLSession source-default' }), ctx);
-      expect(entry.source).toBe('manual');
     });
 
     it('自定义 source 被保留', async () => {
@@ -114,15 +111,13 @@ describe('Integration: KnowledgeService CRUD + Lifecycle', () => {
   // ── 查询 ──────────────────────────────────────────────
 
   describe('list / search / stats', () => {
-    let _entryIds;
-
     beforeAll(async () => {
       // 清理之前的数据
       const rawDb = db.getDb();
       rawDb.prepare('DELETE FROM knowledge_entries').run();
 
       // 插入多条数据
-      const entries = await Promise.all([
+      await Promise.all([
         service.create(
           makeWireData({ title: 'URLSession 基础', language: 'swift', category: 'networking' }),
           ctx
@@ -145,7 +140,6 @@ describe('Integration: KnowledgeService CRUD + Lifecycle', () => {
           ctx
         ),
       ]);
-      _entryIds = entries.map((e) => e.id);
     });
 
     it('list 无过滤条件应返回全部', async () => {
@@ -188,7 +182,7 @@ describe('Integration: KnowledgeService CRUD + Lifecycle', () => {
   // ── 更新 ──────────────────────────────────────────────
 
   describe('update', () => {
-    let entryId;
+    let entryId: string;
 
     beforeAll(async () => {
       const entry = await service.create(
@@ -207,8 +201,8 @@ describe('Integration: KnowledgeService CRUD + Lifecycle', () => {
         },
         ctx
       );
-      expect(updated.title).toBe('更新后的标题');
-      expect(updated.description).toBe('更新后的描述');
+      expect(updated?.title).toBe('更新后的标题');
+      expect(updated?.description).toBe('更新后的描述');
     });
 
     it('更新 tags（JSON 数组）', async () => {
@@ -219,8 +213,8 @@ describe('Integration: KnowledgeService CRUD + Lifecycle', () => {
         },
         ctx
       );
-      expect(updated.tags).toContain('new-tag');
-      expect(updated.tags).toContain('updated');
+      expect(updated?.tags).toContain('new-tag');
+      expect(updated?.tags).toContain('updated');
     });
 
     it('更新 content（值对象）', async () => {
@@ -231,7 +225,7 @@ describe('Integration: KnowledgeService CRUD + Lifecycle', () => {
         },
         ctx
       );
-      expect(updated.content).toBeDefined();
+      expect(updated?.content).toBeDefined();
     });
 
     it('无可更新字段应抛出 ValidationError', async () => {
@@ -248,33 +242,23 @@ describe('Integration: KnowledgeService CRUD + Lifecycle', () => {
   // ── 生命周期 ──────────────────────────────────────────
 
   describe('Lifecycle: pending → active → deprecated → pending', () => {
-    let entryId;
-
-    beforeAll(async () => {
-      const entry = await service.create(
+    // 一个 ID 的状态演进必须能单独执行，不依赖 Vitest 跨用例的执行顺序。
+    it('同一条目发布、拒绝重复发布、废弃后可重新进入待审', async () => {
+      const { id } = await service.create(
         makeWireData({ title: 'URLSession lifecycle-test', trigger: 'lifecycle-test' }),
         ctx
       );
-      entryId = entry.id;
-    });
-
-    it('新条目处于 pending 状态', async () => {
-      const entry = await service.get(entryId);
-      expect(entry.lifecycle).toBe(Lifecycle.PENDING);
-    });
-
-    it('publish: pending → active', async () => {
-      const entry = await service.publish(entryId, ctx);
-      expect(entry.lifecycle).toBe(Lifecycle.ACTIVE);
-    });
-
-    it('重复 publish 应失败', async () => {
-      await expect(service.publish(entryId, ctx)).rejects.toThrow();
-    });
-
-    it('deprecate: active → deprecated', async () => {
-      const entry = await service.deprecate(entryId, '过时的做法', ctx);
-      expect(entry.lifecycle).toBe(Lifecycle.DEPRECATED);
+      const persisted = async () => (await service.get(id)).lifecycle;
+      expect(await persisted()).toBe(Lifecycle.PENDING);
+      expect((await service.publish(id, ctx))?.lifecycle).toBe(Lifecycle.ACTIVE);
+      await expect(service.publish(id, ctx)).rejects.toThrow();
+      expect(await persisted()).toBe(Lifecycle.ACTIVE);
+      expect((await service.deprecate(id, '过时的做法', ctx))?.lifecycle).toBe(
+        Lifecycle.DEPRECATED
+      );
+      expect(await persisted()).toBe(Lifecycle.DEPRECATED);
+      expect((await service.reactivate(id, ctx))?.lifecycle).toBe(Lifecycle.PENDING);
+      expect(await persisted()).toBe(Lifecycle.PENDING);
     });
 
     it('deprecate 无 reason 应抛出 ValidationError', async () => {
@@ -285,11 +269,6 @@ describe('Integration: KnowledgeService CRUD + Lifecycle', () => {
       );
       await service.publish(newEntry.id, ctx);
       await expect(service.deprecate(newEntry.id, '', ctx)).rejects.toThrow(/reason/i);
-    });
-
-    it('reactivate: deprecated → pending', async () => {
-      const entry = await service.reactivate(entryId, ctx);
-      expect(entry.lifecycle).toBe(Lifecycle.PENDING);
     });
   });
 
@@ -304,14 +283,6 @@ describe('Integration: KnowledgeService CRUD + Lifecycle', () => {
       const result = await service.delete(entry.id, ctx);
       expect(result.success).toBe(true);
       expect(result.id).toBe(entry.id);
-    });
-
-    it('删除后 get 应抛出 NotFoundError', async () => {
-      const entry = await service.create(
-        makeWireData({ title: 'URLSession delete-then-get', trigger: 'delete-then-get' }),
-        ctx
-      );
-      await service.delete(entry.id, ctx);
       await expect(service.get(entry.id)).rejects.toThrow();
     });
 
@@ -347,7 +318,7 @@ describe('Integration: KnowledgeService CRUD + Lifecycle', () => {
       );
       const result = await service.approve(entry.id, ctx);
       // approve 现在等同于 publish
-      expect(result.lifecycle).toBe(Lifecycle.ACTIVE);
+      expect(result?.lifecycle).toBe(Lifecycle.ACTIVE);
     });
 
     it('reject = deprecate', async () => {
@@ -357,7 +328,7 @@ describe('Integration: KnowledgeService CRUD + Lifecycle', () => {
       );
       await service.publish(entry.id, ctx);
       const result = await service.reject(entry.id, '不符合标准', ctx);
-      expect(result.lifecycle).toBe(Lifecycle.DEPRECATED);
+      expect(result?.lifecycle).toBe(Lifecycle.DEPRECATED);
     });
   });
 

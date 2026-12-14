@@ -16,7 +16,7 @@ env:
 
 jobs:
   build:
-    name: Build & Static Gates
+    name: Build, test and verify plugin
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -53,93 +53,17 @@ jobs:
         run: npm run build
 
       - name: Run static gates
+        id: gates
         run: npm run check
 
-  runtime-parity:
-    name: Runtime Parity Tests
-    needs: build
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: AlembicPlugin
-    steps:
-      - name: Checkout AlembicPlugin
-        uses: actions/checkout@v5
-        with:
-          path: AlembicPlugin
-          submodules: true
+      # 只装配一次工作区，两个验证阶段复用同一 Core 提交和 dist。
+      # 先验证制品，避免测试夹具影响打包。制品失败时仍保留完整测试结果。
+      - name: Verify Codex plugin metadata, distribution and package smoke
+        run: |
+          npm run verify:codex-plugin
+          npm run verify:plugin-distribution
+          npm run smoke:codex-plugin
 
-      - name: Checkout AlembicCore sibling
-        uses: actions/checkout@v5
-        with:
-          repository: GxFn/AlembicCore
-          path: AlembicCore
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v5
-        with:
-          node-version: '26'
-          cache: npm
-          cache-dependency-path: |
-            AlembicPlugin/package-lock.json
-            AlembicCore/package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Install Core dependencies
-        run: npm ci --prefix ../AlembicCore
-
-      - name: Build TypeScript
-        run: npm run build
-
-      # 保留原有宿主一致性用例，并让常规提交提前发现集成与 stdio 回归。
       - name: Run unit, integration and E2E tests including Claude Code parity
+        if: ${{ !cancelled() && steps.gates.outcome == 'success' }}
         run: npm test
-
-  plugin-smoke:
-    name: Plugin Package Smoke
-    needs: build
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: AlembicPlugin
-    steps:
-      - name: Checkout AlembicPlugin
-        uses: actions/checkout@v5
-        with:
-          path: AlembicPlugin
-          submodules: true
-
-      - name: Checkout AlembicCore sibling
-        uses: actions/checkout@v5
-        with:
-          repository: GxFn/AlembicCore
-          path: AlembicCore
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v5
-        with:
-          node-version: '26'
-          cache: npm
-          cache-dependency-path: |
-            AlembicPlugin/package-lock.json
-            AlembicCore/package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Install Core dependencies
-        run: npm ci --prefix ../AlembicCore
-
-      - name: Build TypeScript
-        run: npm run build
-
-      - name: Verify Codex plugin metadata
-        run: npm run verify:codex-plugin
-
-      - name: Verify plugin distribution
-        run: npm run verify:plugin-distribution
-
-      - name: Smoke Codex plugin package
-        run: npm run smoke:codex-plugin

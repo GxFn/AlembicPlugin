@@ -11,11 +11,11 @@
  * - 投影合成失败使用运行时 host，而非硬编码 codex；
  * - 遗留未映射错误码不再回落 internal-error。
  */
+
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { NotFoundError } from '@alembic/core/shared';
-import { AjvJsonSchemaValidator } from '@modelcontextprotocol/sdk/validation/ajv';
 import { afterAll, afterEach, describe, expect, test, vi } from 'vitest';
 import { z } from 'zod';
 import { buildProjectRuntimeContext } from '#host-runtime/context/ProjectRuntimeContext.js';
@@ -27,8 +27,8 @@ import {
   createCleanMcpErrorResponse,
   getMcpOutputProjector,
   serializeMcpToolResult,
-  withMcpOutputSchema,
 } from '#host-runtime/mcp/output-contract.js';
+import { expectPublishedSchemaValid as expectWireSchema } from '../support/publishedSchema.js';
 import '#host-runtime/mcp/public-tools/output.js';
 import '#host-runtime/mcp/core-tools/output.js';
 import '#host-runtime/mcp/local-tools/output.js';
@@ -39,7 +39,6 @@ import { CORE_CLEAN_OUTPUT_TOOL_NAMES } from '#host-runtime/mcp/core-tools/outpu
 import { LOCAL_CLEAN_OUTPUT_TOOL_NAMES } from '#host-runtime/mcp/local-tools/output.js';
 
 const AGENT_PUBLIC_TOOLS = ['alembic_prime', 'alembic_work', 'alembic_code_guard'] as const;
-const ajv = new AjvJsonSchemaValidator();
 const tempRoots: string[] = [];
 
 afterEach(() => {
@@ -74,12 +73,7 @@ function expectPublishedSchemaValid(toolName: string, structured: unknown) {
       `${toolName} zod: ${JSON.stringify(zodResult?.error?.issues ?? [])}`
     ).toBe(true);
   }
-  const published = withMcpOutputSchema({ name: toolName }) as { outputSchema?: unknown };
-  const validate = ajv.getValidator(
-    published.outputSchema as Parameters<typeof ajv.getValidator>[0]
-  );
-  const ajvResult = validate(structured);
-  expect(ajvResult.valid, `${toolName} ajv: ${ajvResult.errorMessage ?? ''}`).toBe(true);
+  expectWireSchema(toolName, structured);
 }
 
 function makeProjectRuntime() {

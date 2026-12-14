@@ -41,6 +41,7 @@
     "postbuild": "node scripts/postbuild.mjs",
     "prepublishOnly": "npm run release:root-npm-publish:disabled",
     "test": "vitest run",
+    "test:quick": "vitest run --config vitest.quick.config.ts",
     "test:unit": "vitest run --config vitest.unit.config.ts",
     "test:integration": "vitest run test/integration",
     "test:e2e": "vitest run test/e2e",

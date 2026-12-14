@@ -2,7 +2,6 @@ import {
   Constraints,
   Content,
   inferKind,
-  isValidTransition,
   KnowledgeEntry,
   Quality,
   Reasoning,
@@ -213,30 +212,33 @@ describe('Stats value object', () => {
   });
 });
 
-/* ════════════════════════════════════════════
- *  Lifecycle 状态机测试
- * ════════════════════════════════════════════ */
-
-describe('Lifecycle', () => {
-  test('inferKind maps correctly', () => {
+describe('inferKind', () => {
+  test('should infer rule kind', () => {
     expect(inferKind('code-standard')).toBe('rule');
+    expect(inferKind('code-style')).toBe('rule');
+    expect(inferKind('best-practice')).toBe('rule');
+    expect(inferKind('boundary-constraint')).toBe('rule');
+  });
+
+  test('should infer pattern kind', () => {
     expect(inferKind('code-pattern')).toBe('pattern');
+    expect(inferKind('architecture')).toBe('pattern');
+    expect(inferKind('solution')).toBe('pattern');
+    expect(inferKind('anti-pattern')).toBe('pattern');
+  });
+
+  test('should infer fact kind', () => {
     expect(inferKind('code-relation')).toBe('fact');
+    expect(inferKind('inheritance')).toBe('fact');
+    expect(inferKind('call-chain')).toBe('fact');
+    expect(inferKind('data-flow')).toBe('fact');
+    expect(inferKind('module-dependency')).toBe('fact');
+    expect(inferKind('dev-document')).toBe('fact');
+  });
+
+  test('should default to pattern for unknown types', () => {
+    expect(inferKind('unknown-type')).toBe('pattern');
     expect(inferKind('unknown')).toBe('pattern');
-  });
-
-  test('valid transitions (3-state model)', () => {
-    expect(isValidTransition('pending', 'active')).toBe(true);
-    expect(isValidTransition('pending', 'deprecated')).toBe(true);
-    expect(isValidTransition('active', 'deprecated')).toBe(true);
-    expect(isValidTransition('deprecated', 'pending')).toBe(true);
-  });
-
-  test('invalid transitions (3-state model)', () => {
-    expect(isValidTransition('pending', 'pending')).toBe(false);
-    expect(isValidTransition('active', 'pending')).toBe(false);
-    expect(isValidTransition('deprecated', 'active')).toBe(false);
-    expect(isValidTransition('deprecated', 'deprecated')).toBe(false);
   });
 });
 
@@ -262,8 +264,14 @@ describe('KnowledgeEntry', () => {
 
   describe('construction', () => {
     test('creates with defaults', () => {
-      const e = makeEntry();
+      const e = new KnowledgeEntry();
       expect(e.id).toBeDefined();
+      expect(e.title).toBe('');
+      expect(e.knowledgeType).toBe('code-pattern');
+      expect(e.complexity).toBe('intermediate');
+      expect(e.tags).toEqual([]);
+      expect(e.createdAt).toBeGreaterThan(0);
+      expect(e.updatedAt).toBeGreaterThanOrEqual(e.createdAt);
       expect(e.lifecycle).toBe('pending');
       expect(e.kind).toBe('pattern');
       expect(e.content).toBeInstanceOf(Content);
@@ -274,9 +282,34 @@ describe('KnowledgeEntry', () => {
       expect(e.stats).toBeInstanceOf(Stats);
     });
 
-    test('infers kind from knowledgeType', () => {
-      const e = makeEntry({ knowledgeType: 'code-standard' });
-      expect(e.kind).toBe('rule');
+    test('restores identity, source and lifecycle history from persisted fields', () => {
+      const fields = {
+        id: 'test-id-1',
+        title: 'My Pattern',
+        lifecycle: 'active',
+        language: 'typescript',
+        tags: ['ts', 'architecture'],
+        source: 'agent-scan',
+        sourceFile: 'src/auth.ts',
+        createdBy: 'insight-agent',
+        lifecycleHistory: [{ from: 'pending', to: 'active', at: Date.now() - 1000 }],
+      };
+      expect(new KnowledgeEntry({ ...fields, knowledgeType: 'best-practice' })).toMatchObject({
+        ...fields,
+        kind: 'rule',
+      });
+    });
+
+    test('infers kind when constructing a knowledge entry', () => {
+      for (const [knowledgeType, kind] of [
+        ['code-standard', 'rule'],
+        ['boundary-constraint', 'rule'],
+        ['code-relation', 'fact'],
+        ['architecture', 'pattern'],
+      ]) {
+        expect(new KnowledgeEntry({ knowledgeType }).kind, knowledgeType).toBe(kind);
+      }
+      expect(new KnowledgeEntry({ lifecycle: 'bogus' }).lifecycle).toBe('pending');
     });
 
     test('isValid checks title + content', () => {
@@ -382,7 +415,7 @@ describe('KnowledgeEntry', () => {
       const rules = e.getGuardRules();
       expect(rules).toHaveLength(1);
       expect(rules[0].type).toBe('regex');
-      expect(rules[0].pattern).toBe('URLSession\\.shared');
+      expect(rules[0]).toMatchObject({ pattern: 'URLSession\\.shared' });
       expect(rules[0].severity).toBe('error');
       expect(rules[0].source).toBe('knowledge_entry');
     });
@@ -398,7 +431,7 @@ describe('KnowledgeEntry', () => {
       const rules = e.getGuardRules();
       expect(rules).toHaveLength(1);
       expect(rules[0].type).toBe('ast');
-      expect(rules[0].astQuery.language).toBe('swift');
+      expect(rules[0]).toMatchObject({ astQuery: { language: 'swift' } });
     });
   });
 

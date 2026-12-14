@@ -10,7 +10,11 @@ import {
   createAlembicRepositories,
 } from '@alembic/core/repositories';
 import { WorkspaceResolver } from '@alembic/core/workspace';
-import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import { describe, expect, onTestFinished, test } from 'vitest';
+import {
+  generateForHostAgent,
+  getActiveSession,
+} from '../../lib/host-runtime/mcp/handlers/host-agent/generate.js';
 import { routePlanTool } from '../../lib/host-runtime/mcp/handlers/tool-router.js';
 import type { McpContext } from '../../lib/host-runtime/mcp/handlers/types.js';
 import { runHostAgentColdStartWorkflow } from '../../lib/recipe-pipeline/generate/cold-start.js';
@@ -22,8 +26,9 @@ import {
   type PlanSelectionInput,
   resolvePlanGenerationGate,
 } from '../../lib/recipe-pipeline/plan/plan-generation-gate.js';
+import { GenerateInput, RescanInput } from '../../lib/shared/schemas/mcp-tools.js';
 
-interface ToolResponse {
+interface ToolResponse extends Record<string, unknown> {
   data?: Record<string, unknown>;
   errorCode?: string;
   message?: string;
@@ -40,22 +45,12 @@ const silentLogger = {
 };
 
 describe('Plan-driven generation gate', () => {
-  beforeEach(async () => {
-    projectRoot = createFixtureProject();
-    runtime = await openAlembicDatabase(
-      { path: path.join(projectRoot, '.asd', 'alembic.db') },
-      { workspaceResolver: WorkspaceResolver.fromProject(projectRoot) }
-    );
-    repositories = createAlembicRepositories(runtime.connection);
-  });
-
-  afterEach(() => {
-    runtime.close();
-    fs.rmSync(projectRoot, { recursive: true, force: true });
-  });
-
   test('blocks bootstrap before cleanup when no confirmed Plan exists', async () => {
-    const result = (await runHostAgentColdStartWorkflow(createContext(), {
+    await openFixture();
+    // 直接穿过插件导出的真实适配器，一并验证入口可加载和未确认计划的短路。
+    expect(getActiveSession).toBeTypeOf('function');
+    // @ts-expect-error 故意从适配器送入缺少 planSelection 的请求，验证清理前的拒绝。
+    const result = (await generateForHostAgent(createContext(), {
       rebuild: true,
     })) as ToolResponse;
 
@@ -71,6 +66,7 @@ describe('Plan-driven generation gate', () => {
   });
 
   test('confirmed Plan drives bootstrap testMode without fullReset', async () => {
+    await openFixture();
     const { dimensionId, planSelection } = await confirmPlan({
       dimensionStage: 'coldStart',
       modulePath: 'src/api',
@@ -78,7 +74,7 @@ describe('Plan-driven generation gate', () => {
 
     const result = (await runHostAgentColdStartWorkflow(createContext(), {
       dimensions: [dimensionId],
-      planSelection,
+      planSelection: GenerateInput.shape.planSelection.parse(planSelection),
       scaleOverride: { maxFiles: 6, contentMaxLines: 12, totalRecipeBudget: 1 },
       testMode: true,
     })) as ToolResponse;
@@ -129,6 +125,7 @@ describe('Plan-driven generation gate', () => {
   });
 
   test('non-test Plan gate ignores caller dimensions, moduleScope, and scaleOverride', async () => {
+    await openFixture();
     const { dimensionId, planSelection } = await confirmPlan({
       dimensionStage: 'moduleMining',
       moduleBindings: ['src/api', 'src/data'],
@@ -171,6 +168,7 @@ describe('Plan-driven generation gate', () => {
   });
 
   test('Plan gate projection matches Core applyPlanSelection for budget and module scope', async () => {
+    await openFixture();
     const planSelection = {
       generationStage: 'moduleMining',
       dimensions: ['architecture', 'swift-objc-idiom', 'architecture'],
@@ -246,6 +244,7 @@ describe('Plan-driven generation gate', () => {
   });
 
   test('testMode moduleScope is an upper bound over the confirmed Plan scope', async () => {
+    await openFixture();
     const { dimensionId, planSelection } = await confirmPlan({
       dimensionStage: 'moduleMining',
       moduleBindings: ['src/api', 'src/data', 'src/components'],
@@ -287,7 +286,7 @@ describe('Plan-driven generation gate', () => {
   });
 
   test('focused Swift confirmed Plan drives bootstrap with stateless planSelection', async () => {
-    await replaceFixtureProject(createSwiftFixtureProject());
+    await openFixture(createSwiftFixtureProject);
     const focusModules = [
       'Sources/Features/VideoFeed',
       'Sources/Infrastructure',
@@ -308,7 +307,7 @@ describe('Plan-driven generation gate', () => {
 
     const result = (await runHostAgentColdStartWorkflow(createContext(), {
       dimensions: dimensionIds,
-      planSelection,
+      planSelection: GenerateInput.shape.planSelection.parse(planSelection),
       scaleOverride: { maxFiles: 8, contentMaxLines: 16, totalRecipeBudget: 1 },
       testMode: true,
     })) as ToolResponse;
@@ -337,7 +336,7 @@ describe('Plan-driven generation gate', () => {
   });
 
   test('focused Swift generation gate uses stateless planSelection after scoped source changes', async () => {
-    await replaceFixtureProject(createSwiftFixtureProject());
+    await openFixture(createSwiftFixtureProject);
     const { dimensionId, planSelection } = await confirmPlan({
       dimensionStage: 'coldStart',
       draftHints: {
@@ -363,7 +362,7 @@ describe('Plan-driven generation gate', () => {
 
     const result = (await runHostAgentColdStartWorkflow(createContext(), {
       dimensions: [dimensionId],
-      planSelection,
+      planSelection: GenerateInput.shape.planSelection.parse(planSelection),
       scaleOverride: { maxFiles: 8, contentMaxLines: 16, totalRecipeBudget: 1 },
       testMode: true,
     })) as ToolResponse;
@@ -381,6 +380,7 @@ describe('Plan-driven generation gate', () => {
   });
 
   test('confirmed Plan drives moduleMining rescan with scoped ProjectContext and no cleanup', async () => {
+    await openFixture();
     const { dimensionId, planSelection } = await confirmPlan({
       dimensionStage: 'moduleMining',
       modulePath: 'src/api',
@@ -390,7 +390,7 @@ describe('Plan-driven generation gate', () => {
       dimensions: [dimensionId],
       generationStage: 'moduleMining',
       moduleScope: ['src/api'],
-      planSelection,
+      planSelection: RescanInput.shape.planSelection.parse(planSelection),
       reason: 'rg4 moduleMining test mode',
       scaleOverride: { maxFiles: 6, contentMaxLines: 12, totalRecipeBudget: 1 },
       testMode: true,
@@ -436,6 +436,7 @@ describe('Plan-driven generation gate', () => {
   });
 
   test('moduleMining rescan preserves Plan scope and surfaces commit-driven evolution', async () => {
+    await openFixture();
     writeFile(
       projectRoot,
       'src/data/repository.ts',
@@ -544,7 +545,7 @@ describe('Plan-driven generation gate', () => {
       dimensions: [dimensionId],
       generationStage: 'moduleMining',
       moduleScope: ['src/api', 'src/data', 'src/RG10AcceptanceProbe'],
-      planSelection,
+      planSelection: RescanInput.shape.planSelection.parse(planSelection),
       reason: 'rg10 commit-driven evolution fixture',
       scaleOverride: { maxFiles: 10, contentMaxLines: 20, totalRecipeBudget: 2 },
       testMode: true,
@@ -622,6 +623,8 @@ describe('Plan-driven generation gate', () => {
   });
 
   test('moduleMining lease blocks duplicate rescanId until release', () => {
+    projectRoot = createFixtureProject();
+    onTestFinished(() => fs.rmSync(projectRoot, { recursive: true, force: true }));
     const gate = buildReadyGate({
       cleanupPolicy: 'none',
       generationStage: 'moduleMining',
@@ -818,19 +821,32 @@ function projectContextEvidenceRefs(
   ];
 }
 
-async function replaceFixtureProject(nextProjectRoot: string): Promise<void> {
-  runtime.close();
-  fs.rmSync(projectRoot, { recursive: true, force: true });
-  projectRoot = nextProjectRoot;
+// 先确定目标语言，再创建唯一的临时库。纯 lease 用例不启动数据库。
+async function openFixture(create = createFixtureProject): Promise<void> {
+  const root = create();
+  projectRoot = root;
+  let opened: AlembicDatabaseRuntime | undefined;
+  onTestFinished(() => {
+    try {
+      opened?.close();
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
   fs.mkdirSync(path.join(projectRoot, '.asd'), { recursive: true });
   runtime = await openAlembicDatabase(
     { path: path.join(projectRoot, '.asd', 'alembic.db') },
     { workspaceResolver: WorkspaceResolver.fromProject(projectRoot) }
   );
+  opened = runtime;
   repositories = createAlembicRepositories(runtime.connection);
 }
 
-function createContext(): McpContext {
+type WorkflowContext = McpContext &
+  Parameters<typeof generateForHostAgent>[0] &
+  Parameters<typeof runHostAgentKnowledgeRescanWorkflow>[0];
+
+function createContext(): WorkflowContext {
   const services: Record<string, unknown> = {
     database: runtime.connection,
     proposalGateway: {
@@ -839,7 +855,6 @@ function createContext(): McpContext {
     gitDiffCheckpointRepository: repositories.gitDiffCheckpointRepository,
     knowledgeRepository: repositories.knowledgeRepository,
     lifecycleEventRepository: repositories.lifecycleEventRepository,
-    planRepository: repositories.planRepository,
     proposalRepository: repositories.proposalRepository,
     recipeSourceRefRepository: repositories.recipeSourceRefRepository,
   };
@@ -858,7 +873,7 @@ function createContext(): McpContext {
     },
     logger: silentLogger,
     projectRuntime: { identity: { dataRoot: projectRoot } },
-  } as unknown as McpContext;
+  } as unknown as WorkflowContext;
 }
 
 function createFixtureProject(): string {
@@ -1055,8 +1070,12 @@ function buildReadyGate(overrides: Partial<PlanGenerationGateReady> = {}): PlanG
   const cleanupPolicy = overrides.cleanupPolicy ?? 'none';
   const moduleScope = overrides.moduleScope ?? ['src/api'];
   const testMode = overrides.testMode ?? true;
+  const moduleBindings = overrides.moduleBindings ?? [
+    { modulePath: 'src/api', dimensions: ['architecture'], targetRecipes: 1 },
+  ];
   return {
     cleanupPolicy,
+    moduleBindings,
     currentProjectContextSignature: 'fixture-signature',
     dimensionIds: ['architecture'],
     generationStage,
@@ -1077,13 +1096,7 @@ function buildReadyGate(overrides: Partial<PlanGenerationGateReady> = {}): PlanG
         maxFiles: 6,
         contentMaxLines: 12,
       },
-      moduleBindings: [
-        {
-          modulePath: 'src/api',
-          dimensions: ['architecture'],
-          targetRecipes: 1,
-        },
-      ],
+      moduleBindings,
     },
     projectRoot,
     scale: {
