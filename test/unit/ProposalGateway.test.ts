@@ -56,6 +56,7 @@ function createMockProposalRepo(opts: { hasDuplicate?: boolean } = {}) {
 
 function createMockLifecycle() {
   return {
+    recordVerification: vi.fn(async () => {}),
     transition: vi.fn(async () => ({ success: true })),
   };
 }
@@ -67,7 +68,6 @@ function createMockKnowledgeRepo() {
       title: `Recipe ${id}`,
       stats: {},
     })),
-    updateStats: vi.fn(async () => {}),
   };
 }
 
@@ -96,7 +96,7 @@ function createGateway(
 describe('ProposalGateway', () => {
   describe('submit — basic routing', () => {
     it('valid → updates lastVerifiedAt', async () => {
-      const { gateway, knowledgeRepo } = createGateway();
+      const { gateway, lifecycle } = createGateway();
 
       const result = await gateway.submit({
         recipeId: 'r1',
@@ -106,7 +106,9 @@ describe('ProposalGateway', () => {
       });
 
       expect(result.outcome).toBe('verified');
-      expect(knowledgeRepo.updateStats).toHaveBeenCalled();
+      expect(lifecycle.recordVerification).toHaveBeenCalledWith(
+        expect.objectContaining({ id: 'r1' })
+      );
     });
 
     it('valid → rejects active automated proposals for the recipe', async () => {

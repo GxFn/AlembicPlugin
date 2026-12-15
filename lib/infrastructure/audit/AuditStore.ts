@@ -1,14 +1,14 @@
 /** AuditStore - 审计日志存储（全 Drizzle 类型安全） */
 
 import type { DrizzleDB } from '@alembic/core/database';
-import { getDrizzle } from '@alembic/core/infrastructure/database/drizzle';
 import { auditLogs } from '@alembic/core/infrastructure/database/drizzle/schema';
 import { and, avg, count, desc, eq, gte, lte, sql } from 'drizzle-orm';
 
 export class AuditStore {
   #drizzle: DrizzleDB;
-  constructor(db: { getDb: () => import('better-sqlite3').Database }, drizzle?: DrizzleDB) {
-    this.#drizzle = drizzle ?? getDrizzle();
+  constructor(db: { getDrizzle(): DrizzleDB }, drizzle?: DrizzleDB) {
+    // 一个宿主进程可打开多个项目，禁止从最后初始化的全局连接推断审计归属。
+    this.#drizzle = drizzle ?? db.getDrizzle();
   }
 
   /** 保存审计日志 */

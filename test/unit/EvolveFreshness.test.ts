@@ -2,6 +2,21 @@ import { describe, expect, it, vi } from 'vitest';
 import { evolveForHostAgent } from '../../lib/host-runtime/mcp/handlers/host-agent/evolve.js';
 
 describe('evolveForHostAgent freshness wiring', () => {
+  it('reports a failed verification without refreshing or repeating the decision', async () => {
+    const submit = vi.fn(async () => ({ outcome: 'error', error: 'file write failed' }));
+    const refreshRecipes = vi.fn();
+    const result = await evolveForHostAgent(makeContext({ refreshRecipes, submit }), {
+      decisions: [{ action: 'skip', recipeId: 'failed', skipReason: 'still_valid' }],
+    });
+    expect(result.data).toMatchObject({
+      refreshed: 0,
+      skipped: 0,
+      errors: [{ recipeId: 'failed', error: 'file write failed' }],
+    });
+    expect(submit).toHaveBeenCalledTimes(1);
+    expect(refreshRecipes).not.toHaveBeenCalled();
+  });
+
   it('refreshes freshness after a still-valid verification updates the Recipe row', async () => {
     const submit = vi.fn(async () => ({
       action: 'valid',

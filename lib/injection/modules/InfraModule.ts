@@ -54,9 +54,7 @@ function registerInfrastructure(c: ServiceContainer) {
   c.register('logger', () => Logger.getInstance());
 
   c.singleton('auditStore', (ct: ServiceContainer) => {
-    const db = ct.get('database') as ConstructorParameters<typeof AuditStore>[0];
-    const drizzle = (db as unknown as { getDrizzle(): unknown }).getDrizzle();
-    return new AuditStore(db, drizzle as ConstructorParameters<typeof AuditStore>[1]);
+    return new AuditStore(ct.get('database'));
   });
   c.singleton(
     'auditLogger',

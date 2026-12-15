@@ -324,6 +324,13 @@ async function handleSkipDecision(
     if (gatewayResult.outcome === 'verified') {
       result.refreshed++;
       freshness.recipeIds.add(decision.recipeId);
+    } else {
+      recordEvolveError(
+        result,
+        decision,
+        gatewayResult.error ?? `Unexpected verification outcome: ${gatewayResult.outcome}`
+      );
+      return;
     }
   } else {
     freshness.skipped.push(skippedRecipe(decision.recipeId, 'skip-insufficient-info'));
